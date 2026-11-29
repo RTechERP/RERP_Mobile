@@ -40,6 +40,31 @@ class _OvertimeAddScreenPageState
   late final List<String> _slipKeys;
   int _selectedSlipIndex = 0;
 
+  /// Key của picker "Từ"/"Đến" theo từng phiếu — dùng để đẩy lại giá trị
+  /// khi ngày đăng ký thay đổi (picker không tự đồng bộ khi `initialValue` đổi).
+  final Map<String, GlobalKey<FormDateTimePickerState>> _timeStartPickerKeys = {};
+  final Map<String, GlobalKey<FormDateTimePickerState>> _timeEndPickerKeys = {};
+
+  /// Giờ bắt đầu mặc định của từng phiếu, cố định theo ngày tạo phiếu.
+  ///
+  /// Giữ giá trị này bất biến để `initialValue` của picker không đổi theo ngày
+  /// đăng ký — nếu không, `FormDateTimePicker.didUpdateWidget` sẽ tự ghi đè
+  /// giờ đã chọn của người dùng. Việc dời ngày do [_onDateRegisterChanged] đảm
+  /// nhiệm (giữ giờ phút, chỉ đổi ngày).
+  final Map<String, DateTime> _slipDefaultStarts = {};
+
+  GlobalKey<FormDateTimePickerState> _timeStartPickerKey(String slipKey) =>
+      _timeStartPickerKeys.putIfAbsent(
+        slipKey,
+        () => GlobalKey<FormDateTimePickerState>(),
+      );
+
+  GlobalKey<FormDateTimePickerState> _timeEndPickerKey(String slipKey) =>
+      _timeEndPickerKeys.putIfAbsent(
+        slipKey,
+        () => GlobalKey<FormDateTimePickerState>(),
+      );
+
   /// Predicate để giới hạn ngày đăng ký chỉ có hôm qua và hôm nay.
   bool _isYesterdayOrToday(DateTime day) {
     final d = DateTime(day.year, day.month, day.day);
@@ -53,6 +78,7 @@ class _OvertimeAddScreenPageState
     _todayStart = DateTime(now.year, now.month, now.day);
     _yesterdayStart = _todayStart.subtract(const Duration(days: 1));
     _slipKeys = ['k_${now.millisecondsSinceEpoch}'];
+    _slipDefaultStarts[_slipKeys.first] = _defaultStartOn(_todayStart);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -75,17 +101,89 @@ class _OvertimeAddScreenPageState
     return _todayStart;
   }
 
-  DateTime _defaultSlipTimeStart() {
-    final base = _getDateRegister();
-    return DateTime(base.year, base.month, base.day, 18, 0);
+  /// Giờ bắt đầu mặc định (18:00) của một ngày.
+  DateTime _defaultStartOn(DateTime day) =>
+      DateTime(day.year, day.month, day.day, 18, 0);
+
+  /// Giờ bắt đầu mặc định của phiếu — cố định theo ngày tạo phiếu nên không
+  /// bị `initialValue` ghi đè khi ngày đăng ký thay đổi.
+  DateTime _defaultSlipTimeStart(String slipKey) =>
+      _slipDefaultStarts[slipKey] ?? _defaultStartOn(_getDateRegister());
+
+  /// Khi đổi "Ngày đăng ký" → dời "Từ"/"Đến" của mọi phiếu sang ngày mới,
+  /// giữ nguyên giờ phút đã chọn.
+  ///
+  /// "Đến" được dịch theo **độ lệch ngày so với "Từ"** để ca làm qua nửa đêm
+  /// (vd. 23:00 hôm nay → 01:30 hôm sau) vẫn giữ đúng quan hệ qua đêm.
+  ///
+  /// Picker không tự cập nhật khi `initialValue` đổi nên phải đẩy giá trị qua
+  /// `pickerKey.setValue()` (gọi `didChange` cho cả field ngoài/lồng kèm
+  /// `setState` để TextField chắc chắn rebuild).
+  void _onDateRegisterChanged(DateTime? date) {
+    if (date == null) return;
+
+    final dayStart = DateTime(date.year, date.month, date.day);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      // Gom giá trị mới trước rồi mới ghi — tránh đọc field sau khi đã ghi ở
+      // phiếu trước (mỗi lần ghi kích hoạt rebuild).
+      final shifted = <String, (DateTime, DateTime?)>{};
+      for (final key in _slipKeys) {
+        final ts = _getSlipTimeStart(key);
+        final te = _formKey.currentState
+            ?.fields['ot_slip_${key}_time_end']
+            ?.value as DateTime?;
+
+        final newStart = ts == null
+            ? _defaultStartOn(dayStart)
+            : DateTime(
+                dayStart.year,
+                dayStart.month,
+                dayStart.day,
+                ts.hour,
+                ts.minute,
+              );
+
+        // Độ lệch ngày của "Đến" so với "Từ" (0 = cùng ngày, 1 = qua đêm).
+        final dayOffset =
+            (ts == null || te == null) ? 0 : _dayDiff(te, ts);
+        final newEnd = te == null
+            ? null
+            : DateTime(
+                newStart.year,
+                newStart.month,
+                newStart.day + dayOffset,
+                te.hour,
+                te.minute,
+              );
+        shifted[key] = (newStart, newEnd);
+      }
+
+      for (final entry in shifted.entries) {
+        _timeStartPickerKey(entry.key).currentState?.setValue(entry.value.$1);
+        _timeEndPickerKey(entry.key).currentState?.setValue(entry.value.$2);
+      }
+
+      if (mounted) setState(() {});
+    });
+  }
+
+  /// Số ngày lệch giữa hai mốc thời gian (`to` so với `from`).
+  int _dayDiff(DateTime to, DateTime from) {
+    final a = DateTime(to.year, to.month, to.day);
+    final b = DateTime(from.year, from.month, from.day);
+    return a.difference(b).inDays;
   }
 
   // ── Tab helpers ───────────────────────────────────────────────────────
   void _addSlip() {
     setState(() {
-      _slipKeys.add(
-        'k_${DateTime.now().microsecondsSinceEpoch}_${_slipKeys.length}',
-      );
+      final key =
+          'k_${DateTime.now().microsecondsSinceEpoch}_${_slipKeys.length}';
+      _slipKeys.add(key);
+      // Phiếu mới dùng giờ bắt đầu mặc định trên ngày đăng ký hiện tại.
+      _slipDefaultStarts[key] = _defaultStartOn(_getDateRegister());
       _selectedSlipIndex = _slipKeys.length - 1;
     });
   }
@@ -95,7 +193,8 @@ class _OvertimeAddScreenPageState
       return;
     }
     setState(() {
-      _slipKeys.removeAt(index);
+      final removedKey = _slipKeys.removeAt(index);
+      _slipDefaultStarts.remove(removedKey);
       if (_selectedSlipIndex >= _slipKeys.length) {
         _selectedSlipIndex = _slipKeys.length - 1;
       } else if (index < _selectedSlipIndex) {
@@ -143,6 +242,14 @@ class _OvertimeAddScreenPageState
   DateTime? _getSlipTimeStart(String slipKey) =>
       _formKey.currentState?.fields['ot_slip_${slipKey}_time_start']?.value
           as DateTime?;
+
+  /// ID dự án đang chọn của một phiếu (null nếu chưa chọn).
+  int? _getSlipProjectId(String slipKey) {
+    final raw =
+        _formKey.currentState?.fields['ot_slip_${slipKey}_project_id']?.value;
+    final id = int.tryParse('${raw ?? ''}');
+    return (id == null || id <= 0) ? null : id;
+  }
 
   // ── Reactive callbacks ────────────────────────────────────────────────
 
@@ -229,6 +336,8 @@ class _OvertimeAddScreenPageState
               0,
           projectId:
               int.tryParse('${values['ot_slip_${key}_project_id'] ?? ''}'),
+          projectItemId: int.tryParse(
+              '${values['ot_slip_${key}_project_item_id'] ?? ''}'),
           overnight: (values['ot_slip_${key}_overnight'] as bool?) ?? false,
           reason: '${values['ot_slip_${key}_reason'] ?? ''}'.trim(),
         ),
@@ -322,10 +431,58 @@ class _OvertimeAddScreenPageState
       displayText: (p) =>
           '${p.projectCode ?? ''} - ${p.projectName ?? ''}'.trim(),
       onSelected: (p) {
+        // Đổi dự án → xoá hạng mục cũ (không còn thuộc dự án mới).
+        form.fields['ot_slip_${slipKey}_project_item_id']?.didChange('');
+        form.fields['ot_slip_${slipKey}_project_item_text']?.didChange('');
+
         form.fields['ot_slip_${slipKey}_project_id']
             ?.didChange(p.id.toString());
         form.fields['ot_slip_${slipKey}_project_text']
             ?.didChange(p.projectName ?? '');
+
+        // Tải hạng mục công việc của dự án vừa chọn.
+        bloc.add(OvertimeEvent.loadProjectItems(projectId: p.id));
+        setState(() {});
+      },
+    );
+  }
+
+  /// Mở sheet chọn hạng mục công việc của dự án đang chọn.
+  ///
+  /// Hạng mục được tải theo `projectId` khi người dùng chọn dự án; nếu chưa có
+  /// trong cache thì gọi API ngay.
+  Future<void> _openProjectItemSheet(String slipKey) async {
+    FocusScope.of(context).unfocus();
+    final form = _formKey.currentState;
+    if (form == null) return;
+
+    final projectId =
+        int.tryParse('${form.fields['ot_slip_${slipKey}_project_id']?.value ?? ''}');
+    if (projectId == null || projectId <= 0) {
+      context.showMessage('Vui lòng chọn dự án trước',
+          type: SnackBarType.error);
+      return;
+    }
+
+    final items = await bloc.loadProjectItems(projectId);
+    if (!mounted) return;
+
+    if (items.isEmpty) {
+      context.showMessage('Dự án chưa có hạng mục công việc',
+          type: SnackBarType.error);
+      return;
+    }
+
+    await openSelectBottomSheet<OvertimeProjectItem>(
+      context: context,
+      title: 'Chọn hạng mục công việc',
+      items: items,
+      displayText: (i) => '${i.code ?? ''} - ${i.mission ?? ''}'.trim(),
+      onSelected: (i) {
+        form.fields['ot_slip_${slipKey}_project_item_id']
+            ?.didChange(i.id.toString());
+        form.fields['ot_slip_${slipKey}_project_item_text']
+            ?.didChange(i.mission ?? '');
         setState(() {});
       },
     );
@@ -371,6 +528,7 @@ class _OvertimeAddScreenPageState
       slips: _collectSlipRows(values),
       hasAttachment: attachedFiles.isNotEmpty,
       departmentId: null,
+      isProjectItemRequired: state.isProjectItemRequired,
     );
     if (err != null) {
       context.showMessage(err, type: SnackBarType.error);
@@ -391,6 +549,8 @@ class _OvertimeAddScreenPageState
           int.tryParse('${values['ot_slip_${key}_location_id'] ?? ''}') ?? 0;
       final projectId =
           int.tryParse('${values['ot_slip_${key}_project_id'] ?? ''}');
+      final projectItemId = int.tryParse(
+          '${values['ot_slip_${key}_project_item_id'] ?? ''}');
       final overnight =
           (values['ot_slip_${key}_overnight'] as bool?) ?? false;
       final reason =
@@ -404,6 +564,7 @@ class _OvertimeAddScreenPageState
         overnight: overnight,
         reason: reason,
         projectId: projectId,
+        projectItemId: projectItemId,
       ));
     }
 
@@ -526,6 +687,7 @@ class _OvertimeAddScreenPageState
                                             ? AutovalidateMode.onUserInteraction
                                             : AutovalidateMode.disabled,
                                         isRequired: true,
+                                        onChanged: _onDateRegisterChanged,
                                         validator: (v) {
                                           if (v == null) return 'Vui lòng chọn ngày đăng ký';
                                           return null;
@@ -640,10 +802,12 @@ class _OvertimeAddScreenPageState
                                               dateRegister: _getDateRegister(),
                                               onTypeTap: _openTypeSheet,
                                               onProjectTap: _openProjectSheet,
+                                              onProjectItemTap:
+                                                  _openProjectItemSheet,
                                               computedHours:
                                                   _computeSlipHours(key),
                                               initialTimeStart:
-                                                  _defaultSlipTimeStart(),
+                                                  _defaultSlipTimeStart(key),
                                               onTimeStartChanged:
                                                   _onSlipTimeStartChanged,
                                               onEndTimeChanged:
@@ -652,6 +816,14 @@ class _OvertimeAddScreenPageState
                                                   _onSlipOvernightChanged,
                                               isProjectRequired:
                                                   state.isProjectRequired,
+                                              isProjectItemRequired:
+                                                  state.isProjectItemRequired,
+                                              hasProjectSelected:
+                                                  _getSlipProjectId(key) != null,
+                                              timeStartPickerKey:
+                                                  _timeStartPickerKey(key),
+                                              timeEndPickerKey:
+                                                  _timeEndPickerKey(key),
                                             ),
                                         ],
                                       ),

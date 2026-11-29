@@ -89,15 +89,15 @@ class AppItemRegistry {
       imageUrl: AppImages.app_missed,
     ),
 
-    // AppItemModel(
-    //   id: 'reg_work:sum_personal',
-    //   name: 'reg_work.sum_personal'.tr(),
-    //   iconCodePoint: Icons.person_outline.codePoint,
-    //   iconFontFamily: 'MaterialIcons',
-    //   tab: 'reg_work',
-    //   route: '/regwork/sum-personal',
-    //   imageUrl: AppImages.app_sum_personal,
-    // ),
+    AppItemModel(
+      id: 'reg_work:sum_personal',
+      name: 'reg_work.sum_personal'.tr(),
+      iconCodePoint: Icons.person_outline.codePoint,
+      iconFontFamily: 'MaterialIcons',
+      tab: 'reg_work',
+      route: RouteNames.regworkPersonalSummary,
+      imageUrl: AppImages.app_sum_personal,
+    ),
     AppItemModel(
       id: 'reg_work:sum_salary',
       name: 'reg_work.sum_salary'.tr(),
@@ -138,6 +138,16 @@ class AppItemRegistry {
       iconFontFamily: 'MaterialIcons',
       tab: 'reg_general',
       route: RouteNames.bookingVehicle,
+      imageUrl: AppImages.reg_regneral_booking,
+    ),
+
+    AppItemModel(
+      id: 'reg_general:rental_vehicle',
+      name: 'reg_general.rental_vehicle'.tr(),
+      iconCodePoint: Icons.local_shipping_outlined.codePoint,
+      iconFontFamily: 'MaterialIcons',
+      tab: 'reg_general',
+      route: RouteNames.rentalVehicle,
       imageUrl: AppImages.reg_regneral_booking,
     ),
 
@@ -481,15 +491,15 @@ class AppItemRegistry {
       imageUrl: AppImages.warehouse_BN,
       route: RouteNames.warehouseAgv,
     ),
-    // AppItemModel(
-    //   id: 'warehouse_area:dan_phuong',
-    //   name: 'warehouse.dan_phuong'.tr(),
-    //   iconCodePoint: Icons.warehouse_outlined.codePoint,
-    //   iconFontFamily: 'MaterialIcons',
-    //   tab: 'warehouse',
-    //   imageUrl: AppImages.warehouse_DP,
-    //   route: RouteNames.warehouseProject,
-    // ),
+    AppItemModel(
+      id: 'warehouse_area:dan_phuong',
+      name: 'warehouse.dan_phuong'.tr(),
+      iconCodePoint: Icons.warehouse_outlined.codePoint,
+      iconFontFamily: 'MaterialIcons',
+      tab: 'warehouse',
+      imageUrl: AppImages.warehouse_DP,
+      route: RouteNames.warehouseSale,
+    ),
   ];
 
   static final List<AppItemModel> warehouse_sale = [

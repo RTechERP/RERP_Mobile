@@ -10,6 +10,7 @@ import '../../../../../../common/logger/index.dart';
 import '../datasource/models/report_model.dart';
 import '../datasource/service/report_service.dart';
 import 'report_repo.dart';
+import 'report_repository.dart';
 
 @LazySingleton(as: ReportRepo)
 class ReportRepoImpl implements ReportRepo {
@@ -60,13 +61,45 @@ class ReportRepoImpl implements ReportRepo {
   }
 
   /// Danh sách dự án
+  ///
+  /// Luôn gọi API để lấy danh sách mới nhất. Khi API lỗi mạng **hoặc** trả
+  /// về rỗng thì fallback về cache cục bộ (nếu có) để người dùng vẫn chọn
+  /// được dự án offline.
+  /// Cache được cập nhật mỗi lần gọi API thành công.
   @override
   Future<Either<BaseError, List<ProjectResponse>>> getProject() async {
     try {
       final res = await _service.getProject();
-      return right(res.data ?? []);
+      final projects = res.data ?? [];
+
+      if (projects.isNotEmpty) {
+        await ReportRepository.saveProjects(projects: projects);
+        return right(projects);
+      }
+
+      // API trả về rỗng → fallback về cache, tránh mất dự án vừa được tạo
+      // (BE có thể trả rỗng tạm thời).
+      final cached = await ReportRepository.getProjects();
+      if (cached.isNotEmpty) {
+        return right(cached);
+      }
+
+      return right(projects);
     } on DioException catch (e) {
+      final cached = await ReportRepository.getProjects();
+      if (cached.isNotEmpty) {
+        return right(cached);
+      }
+
       return left(e.baseError);
+    } catch (e) {
+      // Response lỗi shape (thiếu field bắt buộc) → throw TypeError khi parse.
+      final cached = await ReportRepository.getProjects();
+      if (cached.isNotEmpty) {
+        return right(cached);
+      }
+
+      return left(BaseError.httpInternalServerError(e.toString()));
     }
   }
 
@@ -98,7 +131,7 @@ class ReportRepoImpl implements ReportRepo {
   /// Trường hợp `status == 1` nhưng `data` rỗng → trả về lỗi để caller xử lý.
   @override
   Future<Either<BaseError, List<int>>> saveReportTech({
-    required Map<String, dynamic> payload,
+    required List<Map<String, dynamic>> payload,
   }) async {
     try {
       final res = await _service.saveReportTech(payload: payload);
@@ -121,6 +154,78 @@ class ReportRepoImpl implements ReportRepo {
       }
 
       return right(ids);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    }
+  }
+
+  /// Lấy ca làm thêm đã đăng ký trong ngày (kèm `ProjectItemID` liên kết).
+  @override
+  Future<Either<BaseError, List<OvertimeRecord>>> getOvertimeByDate({
+    required DateTime dateRegister,
+    int? employeeId,
+  }) async {
+    try {
+      final res = await _service.getOvertimeByDate(
+        dateRegister: dateRegister,
+        employeeId: employeeId,
+      );
+
+      return right(res.data ?? []);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    }
+  }
+
+  /// Lưu ca làm thêm kèm liên kết hạng mục công việc.
+  @override
+  Future<Either<BaseError, void>> saveOvertimeTech({
+    required Map<String, dynamic> payload,
+  }) async {
+    try {
+      final res = await _service.saveOvertimeTech(payload: payload);
+
+      if (res.status == 1) {
+        return right(null);
+      }
+
+      return left(
+        BaseError.httpInternalServerError(
+          res.message ?? 'Lưu thông tin làm thêm thất bại',
+        ),
+      );
+    } on DioException catch (e) {
+      return left(e.baseError);
+    }
+  }
+
+  /// Lấy các phát sinh của một hạng mục công việc.
+  @override
+  Future<Either<BaseError, List<ProjectHistoryProblem>>>
+  getProjectHistoryProblemByProjectItem({required int projectItemId}) async {
+    try {
+      final res = await _service.getProjectHistoryProblemByProjectItem(
+        projectItemId: projectItemId,
+      );
+
+      return right(res.data ?? []);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    }
+  }
+
+  /// Kiểm tra hạng mục công việc đã đủ thông tin để báo cáo hay chưa.
+  @override
+  Future<Either<BaseError, bool?>> checkInformationReport({
+    required int projectTaskId,
+  }) async {
+    try {
+      final res = await _service.checkInformationReport(
+        projectTaskId: projectTaskId,
+      );
+
+      // `null` = BE không xác nhận → để caller quyết định, không tự chặn.
+      return right(res.data);
     } on DioException catch (e) {
       return left(e.baseError);
     }
@@ -688,7 +793,8 @@ class ReportRepoImpl implements ReportRepo {
 
       if (list.isEmpty) {
         return left(
-        BaseError.httpInternalServerError('Không tìm thấy báo cáo'));
+          BaseError.httpInternalServerError('Không tìm thấy báo cáo'),
+        );
       }
 
       return right(list.first);
