@@ -12,11 +12,15 @@ class SolutionState extends BaseBlocState {
     this.projectRequestId,
   });
 
-  factory SolutionState.init() => const SolutionState(
-        status: BaseStateStatus.init,
-        solutions: [],
-      );
+  factory SolutionState.init() =>
+      const SolutionState(status: BaseStateStatus.init, solutions: []);
 
   @override
-  List get props => [identityHashCode(this), status, message, solutions, projectRequestId];
+  List get props => [
+    identityHashCode(this),
+    status,
+    message,
+    solutions,
+    projectRequestId,
+  ];
 }

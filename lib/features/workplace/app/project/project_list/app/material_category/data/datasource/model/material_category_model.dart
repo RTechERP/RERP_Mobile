@@ -11,12 +11,16 @@ class MaterialCategoryItem with _$MaterialCategoryItem {
     required int id,
     required String code,
     required String name,
+
     /// null = node root, ngược lại = id của node cha.
     int? parentId,
+
     /// Mã thiết bị / mã máy áp dụng.
     String? deviceCode,
+
     /// Số lượng cho 1 máy.
     int? qtyPerMachine,
+
     /// Số lượng tổng (cha và con đều có giá trị riêng, không auto-sum).
     int? totalQty,
     String? note,

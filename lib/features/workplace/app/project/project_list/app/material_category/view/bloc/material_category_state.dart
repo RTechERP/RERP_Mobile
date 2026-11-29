@@ -19,34 +19,37 @@ class MaterialCategoryState extends BaseBlocState {
   });
 
   factory MaterialCategoryState.init() => const MaterialCategoryState(
-        status: BaseStateStatus.init,
-        categories: [],
-        searchKeyword: '',
-      );
+    status: BaseStateStatus.init,
+    categories: [],
+    searchKeyword: '',
+  );
 
   /// Lọc theo searchKeyword. Lọc trên productCode, groupMaterial, manufacturer.
   List<PartListModel> get filteredCategories {
     if (searchKeyword.isEmpty) return categories;
     final keywordLower = searchKeyword.toLowerCase();
     return categories.where((item) {
-      final codeMatch =
-          (item.productCode ?? '').toLowerCase().contains(keywordLower);
-      final groupMatch =
-          (item.groupMaterial ?? '').toLowerCase().contains(keywordLower);
-      final makerMatch =
-          (item.manufacturer ?? '').toLowerCase().contains(keywordLower);
+      final codeMatch = (item.productCode ?? '').toLowerCase().contains(
+        keywordLower,
+      );
+      final groupMatch = (item.groupMaterial ?? '').toLowerCase().contains(
+        keywordLower,
+      );
+      final makerMatch = (item.manufacturer ?? '').toLowerCase().contains(
+        keywordLower,
+      );
       return codeMatch || groupMatch || makerMatch;
     }).toList();
   }
 
   @override
   List get props => [
-        status,
-        message,
-        categories,
-        searchKeyword,
-        projectId,
-        projectPartListVersionId,
-        projectTypeId,
-      ];
+    status,
+    message,
+    categories,
+    searchKeyword,
+    projectId,
+    projectPartListVersionId,
+    projectTypeId,
+  ];
 }

@@ -1,10 +1,12 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:injectable/injectable.dart';
 import 'package:rtc_erp/base/network/dio/dio_base_api_service.dart';
 import 'package:rtc_erp/base/network/models/base_data.dart';
 
 import '../../../../../../../../../../common/constants.dart';
 import '../model/part_list_model.dart';
+import '../model/json_type_keys.dart';
 import '../model/solution_model.dart';
 import '../model/version_model.dart';
 
@@ -39,10 +41,7 @@ class MaterialCategoryService extends DioBaseApiService {
       'IsApprovedTBP': isApprovedTbp,
       'IsApprovedPurchase': isApprovedPurchase,
     };
-    final result = await post<dynamic>(
-      ApiEndPoint.getPartList,
-      body: body,
-    );
+    final result = await post<dynamic>(ApiEndPoint.getPartList, body: body);
     return _parsePartListResponse(result);
   }
 
@@ -197,22 +196,34 @@ class MaterialCategoryService extends DioBaseApiService {
     };
   }
 
-  /// Parse response part list - có thể trả về List trực tiếp hoặc wrapped.
+  /// Wrapper công khai của [_parsePartListResponse] - dùng cho test.
+  @visibleForTesting
+  List<PartListModel> parsePartListResponseForTest(dynamic json) =>
+      _parsePartListResponse(json);
+
+  /// Parse response part list - hỗ trợ nhiều format body backend trả về:
+  /// - List trực tiếp
+  /// - `{ data: [...] }`
+  /// - `{ data: { items: [...] } }`
+  ///
+  /// Mỗi item được chuẩn hoá trước khi parse: các field mà backend trả về
+  /// dưới dạng chuỗi (vd `"QtyMin": "2"`) sẽ được đổi sang số, tránh lỗi
+  /// `type 'String' is not a subtype of type 'num?'` khi `fromJson` ép kiểu.
+  ///
+  /// Item nào parse lỗi sẽ bị bỏ qua thay vì làm hỏng cả danh sách — một
+  /// record hỏng không nên chặn user xem các record còn lại.
   List<PartListModel> _parsePartListResponse(dynamic json) {
-    if (json is List) {
-      return json
-          .map((e) => PartListModel.fromJson(e as Map<String, dynamic>))
-          .toList();
-    }
-    if (json is Map<String, dynamic>) {
-      final data = json['data'];
-      if (data is List) {
-        return data
-            .map((e) => PartListModel.fromJson(e as Map<String, dynamic>))
-            .toList();
+    final result = <PartListModel>[];
+    for (final raw in extractJsonItemList(json)) {
+      if (raw is! Map) continue;
+      try {
+        result.add(PartListModel.fromJson(normalizeJsonItem(raw)));
+      } catch (_) {
+        // Bỏ qua item lỗi — không làm hỏng cả response.
+        continue;
       }
     }
-    return <PartListModel>[];
+    return result;
   }
 
   /// Lấy danh sách giải pháp theo projectRequestId.
@@ -221,10 +232,7 @@ class MaterialCategoryService extends DioBaseApiService {
   Future<List<SolutionModel>> getSolutions(int projectRequestId) async {
     final result = await get<BaseData<List<SolutionModel>>>(
       '${ApiEndPoint.getSolution}/$projectRequestId',
-      parser: (json) => _parseList(
-        json,
-        SolutionModel.fromJson,
-      ),
+      parser: (json) => _parseList(json, SolutionModel.fromJson),
     );
     return result.data ?? <SolutionModel>[];
   }
@@ -234,23 +242,17 @@ class MaterialCategoryService extends DioBaseApiService {
   /// Endpoint: GET /ProjectPartListVersion/get-all
   /// Response format: `{ status, message, data: List of VersionModel }`.
   Future<({List<VersionModel> solutionVersions, List<VersionModel> poVersions})>
-      getVersions(int projectSolutionId) async {
+  getVersions(int projectSolutionId) async {
     final results = await Future.wait([
       get<BaseData<List<VersionModel>>>(
         ApiEndPoint.getVersions,
         query: {'projectSolutionId': projectSolutionId, 'isPO': false},
-        parser: (json) => _parseList(
-          json,
-          VersionModel.fromJson,
-        ),
+        parser: (json) => _parseList(json, VersionModel.fromJson),
       ),
       get<BaseData<List<VersionModel>>>(
         ApiEndPoint.getVersions,
         query: {'projectSolutionId': projectSolutionId, 'isPO': true},
-        parser: (json) => _parseList(
-          json,
-          VersionModel.fromJson,
-        ),
+        parser: (json) => _parseList(json, VersionModel.fromJson),
       ),
     ]);
 
@@ -260,36 +262,52 @@ class MaterialCategoryService extends DioBaseApiService {
     );
   }
 
-  /// Parse response thành BaseData&lt;List&lt;T&gt;&gt;, hỗ trợ nhiều format khác nhau.
+  /// Parse response thành BaseData<List<T>>, hỗ trợ nhiều format khác nhau.
+  ///
+  /// Mỗi item được chuẩn hoá kiểu dữ liệu trước khi parse (xem
+  /// [normalizeJsonItem]) — backend có thể trả field số/bool dưới dạng chuỗi.
+  /// Item lỗi bị bỏ qua thay vì làm hỏng cả danh sách.
   BaseData<List<T>> _parseList<T>(
     dynamic json,
     T Function(Map<String, dynamic>) fromJson,
   ) {
-    if (json is List) {
-      return BaseData<List<T>>.fromJson(
-        {'status': 1, 'data': json},
-        (data) => (data as List)
-            .map((e) => fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+    List<T> parseItems(List<dynamic> items) {
+      final result = <T>[];
+      for (final raw in items) {
+        if (raw is! Map) continue;
+        try {
+          result.add(fromJson(normalizeJsonItem(raw)));
+        } catch (_) {
+          continue;
+        }
+      }
+      return result;
     }
 
-    return BaseData<List<T>>.fromJson(
-      json as Map<String, dynamic>,
-      (data) {
-        if (data is List) {
-          return data.map((e) => fromJson(e as Map<String, dynamic>)).toList();
-        }
-        if (data is Map) {
-          final items = (data as Map<String, dynamic>).values
-              .whereType<List>()
-              .expand((e) => e)
-              .map((e) => fromJson(e as Map<String, dynamic>))
-              .toList();
-          if (items.isNotEmpty) return items;
-        }
-        return <T>[];
-      },
-    );
+    if (json is List) {
+      return BaseData<List<T>>.fromJson({
+        'status': 1,
+        'data': json,
+      }, (data) => parseItems(data as List));
+    }
+
+    if (json is! Map) {
+      return BaseData<List<T>>.fromJson({
+        'status': 1,
+        'data': <dynamic>[],
+      }, (data) => <T>[]);
+    }
+
+    return BaseData<List<T>>.fromJson(json as Map<String, dynamic>, (data) {
+      if (data is List) return parseItems(data);
+      if (data is Map) {
+        final items = (data as Map<String, dynamic>).values
+            .whereType<List>()
+            .expand((e) => e)
+            .toList();
+        if (items.isNotEmpty) return parseItems(items);
+      }
+      return <T>[];
+    });
   }
 }

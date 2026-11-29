@@ -55,9 +55,11 @@ class MaterialCategoryRepoImpl implements MaterialCategoryRepo {
       final msg = await _service.checkApproveNew(item);
       if (msg.trim() != checkOkMessage) {
         // Backend trả message lỗi nghiệp vụ — hiển thị nguyên văn.
-        return left(BaseError.httpInternalServerError(
-          msg.isEmpty ? 'Không thể duyệt mới' : msg,
-        ));
+        return left(
+          BaseError.httpInternalServerError(
+            msg.isEmpty ? 'Không thể duyệt mới' : msg,
+          ),
+        );
       }
       await _service.approveNew(item);
       return right(unit);
@@ -85,10 +87,7 @@ class MaterialCategoryRepoImpl implements MaterialCategoryRepo {
     required List<PartListModel> items,
   }) async {
     try {
-      await _service.requestExport(
-        warehouseCode: warehouseCode,
-        items: items,
-      );
+      await _service.requestExport(warehouseCode: warehouseCode, items: items);
       return right(unit);
     } catch (e) {
       return left(BaseError.httpInternalServerError(_extractMessage(e)));
@@ -103,7 +102,8 @@ class MaterialCategoryRepoImpl implements MaterialCategoryRepo {
     if (e is DioException) {
       final data = e.response?.data;
       if (data is Map) {
-        final m = data['message'] ??
+        final m =
+            data['message'] ??
             data['msg'] ??
             data['Message'] ??
             data['errorDescription'] ??

@@ -1,37 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:rtc_erp/common/app_theme/index.dart';
+
+import 'material_category_design.dart';
 
 /// Empty state view cho danh sách material category.
 class MaterialCategoryEmptyView extends StatelessWidget {
-  const MaterialCategoryEmptyView({super.key});
+  const MaterialCategoryEmptyView({super.key, this.hasSearch = false});
+
+  /// Đang lọc theo từ khoá hay không — đổi nội dung gợi ý cho phù hợp.
+  final bool hasSearch;
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.category_outlined,
-            size: 80,
-            color: AppColors.gray.withValues(alpha: 0.5),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'No material categories found',
-            style: AppStyles.contentText.copyWith(
-              color: AppColors.gray,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Try adjusting your search',
-            style: AppStyles.body2.copyWith(
-              color: AppColors.gray.withValues(alpha: 0.7),
-            ),
-          ),
-        ],
-      ),
+    return McEmptyState(
+      icon: Icons.category_outlined,
+      title: hasSearch ? 'Không tìm thấy vật tư phù hợp' : 'Chưa có vật tư nào',
+      subtitle: hasSearch
+          ? 'Thử từ khoá khác hoặc xoá bộ lọc'
+          : 'Vật tư sẽ hiển thị khi phiên bản được chọn',
     );
   }
 }

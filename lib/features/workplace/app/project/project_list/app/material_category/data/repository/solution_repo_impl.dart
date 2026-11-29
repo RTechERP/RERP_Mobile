@@ -13,7 +13,9 @@ class SolutionRepoImpl implements SolutionRepo {
   SolutionRepoImpl(this._service);
 
   @override
-  Future<Either<BaseError, List<SolutionModel>>> getSolutions(int projectRequestId) async {
+  Future<Either<BaseError, List<SolutionModel>>> getSolutions(
+    int projectRequestId,
+  ) async {
     try {
       final data = await _service.getSolutions(projectRequestId);
       return right(data);

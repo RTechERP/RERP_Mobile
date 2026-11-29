@@ -25,8 +25,7 @@ class VersionBloc extends BaseBloc<VersionEvent, VersionState> {
   VersionBloc(this._repo, this._log) : super(VersionState.init()) {
     on<VersionEvent>((event, emit) async {
       await event.when(
-        init: (projectSolutionId) =>
-            _onInit(projectSolutionId, emit),
+        init: (projectSolutionId) => _onInit(projectSolutionId, emit),
         refresh: () => _onRefresh(emit),
       );
     });
@@ -37,40 +36,45 @@ class VersionBloc extends BaseBloc<VersionEvent, VersionState> {
     Emitter<VersionState> emit,
   ) async {
     if (projectSolutionId == null || projectSolutionId <= 0) {
-      emit(state.copyWith(
-        status: BaseStateStatus.success,
-        versions: const [],
-        projectSolutionId: projectSolutionId,
-      ));
+      emit(
+        state.copyWith(
+          status: BaseStateStatus.success,
+          versions: const [],
+          projectSolutionId: projectSolutionId,
+        ),
+      );
       return;
     }
 
-    emit(state.copyWith(
-      status: BaseStateStatus.loading,
-      projectSolutionId: projectSolutionId,
-    ));
+    emit(
+      state.copyWith(
+        status: BaseStateStatus.loading,
+        projectSolutionId: projectSolutionId,
+      ),
+    );
 
     final result = await _repo.getVersions(projectSolutionId);
 
     result.fold(
       (error) {
         _log.logE('VersionBloc._onInit error: $error');
-        emit(state.copyWith(
-          status: BaseStateStatus.failed,
-          message: error.getErrorMessage,
-        ));
+        emit(
+          state.copyWith(
+            status: BaseStateStatus.failed,
+            message: error.getErrorMessage,
+          ),
+        );
       },
       (data) {
         final items = <VersionItem>[
-          ...data.solutionVersions
-              .map((m) => _mapToVersionItem(m, VersionType.solutionVersion)),
-          ...data.poVersions
-              .map((m) => _mapToVersionItem(m, VersionType.poVersion)),
+          ...data.solutionVersions.map(
+            (m) => _mapToVersionItem(m, VersionType.solutionVersion),
+          ),
+          ...data.poVersions.map(
+            (m) => _mapToVersionItem(m, VersionType.poVersion),
+          ),
         ];
-        emit(state.copyWith(
-          status: BaseStateStatus.success,
-          versions: items,
-        ));
+        emit(state.copyWith(status: BaseStateStatus.success, versions: items));
       },
     );
   }
@@ -96,11 +100,27 @@ class VersionBloc extends BaseBloc<VersionEvent, VersionState> {
       codeNew: model.codeNew,
       createdDate: model.createdDate,
       updatedDate: model.updatedDate,
-      tbpApprover: model.fullNameCreated,
       tbpApprovedDate: model.approvedTbpDate,
       projectSolutionId: model.projectSolutionId,
       projectId: model.projectId,
+      tbpStatus: _mapTbp(model.isApprovedTbp),
+      departmentName: model.departmentName,
+      versionName: model.versionName,
+      customerDemand: model.customerDemand,
+      scopeIncluded: model.scopeIncluded,
+      scopeExcluded: model.scopeExcluded,
+      contentError: model.contentError,
+      isProblem: model.isProblem ?? false,
+      isConsumable: model.isConsumable ?? false,
+      customerPriceCost: model.customerPriceCost ?? 0,
     );
+  }
+
+  /// Chuyển `IsApprovedTBP` sang trạng thái hiển thị.
+  /// `null` = backend chưa có dữ liệu duyệt TBP → coi như chờ duyệt.
+  VersionTbpStatus _mapTbp(bool? isApprovedTbp) {
+    if (isApprovedTbp == null) return VersionTbpStatus.pending;
+    return isApprovedTbp ? VersionTbpStatus.approved : VersionTbpStatus.pending;
   }
 
   VersionUsageStatus _mapUsage(bool? isActive) {

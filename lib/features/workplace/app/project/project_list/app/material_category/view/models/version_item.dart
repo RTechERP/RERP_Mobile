@@ -39,6 +39,27 @@ enum VersionApprovalStatus {
   }
 }
 
+/// Trạng thái duyệt TBP của Phiên bản (dựa vào `IsApprovedTBP`).
+enum VersionTbpStatus {
+  pending,
+  approved,
+  rejected,
+  unknown;
+
+  String get label {
+    switch (this) {
+      case VersionTbpStatus.approved:
+        return 'TBP đã duyệt';
+      case VersionTbpStatus.pending:
+        return 'Chờ duyệt TBP';
+      case VersionTbpStatus.rejected:
+        return 'Từ chối TBP';
+      case VersionTbpStatus.unknown:
+        return '--';
+    }
+  }
+}
+
 /// Loại phiên bản - xác định từ request isPO.
 enum VersionType {
   solutionVersion,
@@ -47,9 +68,9 @@ enum VersionType {
   String get label {
     switch (this) {
       case VersionType.solutionVersion:
-        return 'Phiên bản Giải pháp';
+        return 'GP';
       case VersionType.poVersion:
-        return 'Phiên bản PO';
+        return 'PO';
     }
   }
 }
@@ -75,6 +96,16 @@ class VersionItem {
     this.tbpApprovedDate,
     this.projectSolutionId,
     this.projectId,
+    this.tbpStatus = VersionTbpStatus.unknown,
+    this.departmentName,
+    this.versionName,
+    this.customerDemand,
+    this.scopeIncluded,
+    this.scopeExcluded,
+    this.contentError,
+    this.isProblem = false,
+    this.isConsumable = false,
+    this.customerPriceCost = 0,
   });
 
   final int id;
@@ -83,6 +114,8 @@ class VersionItem {
   final VersionUsageStatus usage;
   final VersionApprovalStatus approval;
   final VersionType type;
+
+  /// Tên danh mục (API: `ProjectTypeName`) — dùng để gom nhóm phiên bản.
   final String projectTypeName;
   final String fullNameCreated;
 
@@ -109,6 +142,36 @@ class VersionItem {
 
   final int? projectSolutionId;
   final int? projectId;
+
+  /// Trạng thái duyệt TBP (API: `IsApprovedTBP`).
+  final VersionTbpStatus tbpStatus;
+
+  /// Tên phòng ban (API: `DepartmentName`).
+  final String? departmentName;
+
+  /// Tên phiên bản (API: `VersionName`).
+  final String? versionName;
+
+  /// Nhu cầu khách hàng (API: `CustomerDemand`).
+  final String? customerDemand;
+
+  /// Phạm vi bao gồm (API: `ScopeIncluded`).
+  final String? scopeIncluded;
+
+  /// Phạm vi loại trừ (API: `ScopeExcluded`).
+  final String? scopeExcluded;
+
+  /// Nội dung phát sinh (API: `ContentError`).
+  final String? contentError;
+
+  /// Có phát sinh hay không (API: `IsProblem`).
+  final bool isProblem;
+
+  /// Đã duyệt chốt danh mục vật tư hay không (API: `IsConsumable`).
+  final bool isConsumable;
+
+  /// Chi phí khách hàng (API: `CustomerPriceCost`).
+  final double customerPriceCost;
 }
 
 /// Mapping màu cho status chip tab Phiên bản.
@@ -133,6 +196,19 @@ class VersionStatusColors {
       case VersionApprovalStatus.rejected:
         return const Color(0xFFDC2626);
       case VersionApprovalStatus.unknown:
+        return const Color(0xFF6B7280);
+    }
+  }
+
+  static Color colorForTbp(VersionTbpStatus s) {
+    switch (s) {
+      case VersionTbpStatus.approved:
+        return const Color(0xFF0D9488);
+      case VersionTbpStatus.pending:
+        return const Color(0xFFF59E0B);
+      case VersionTbpStatus.rejected:
+        return const Color(0xFFDC2626);
+      case VersionTbpStatus.unknown:
         return const Color(0xFF6B7280);
     }
   }

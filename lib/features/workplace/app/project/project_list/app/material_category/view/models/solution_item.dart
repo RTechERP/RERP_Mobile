@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Trạng thái của Giải pháp (mock data - sẽ map theo enum từ API sau).
+/// Trạng thái của Giải pháp (mapping từ `StatusSolution` của API).
 enum SolutionStatus {
   pending,
   approved,
@@ -27,7 +27,7 @@ enum SolutionStatus {
   }
 }
 
-/// Trạng thái Duyệt PO.
+/// Trạng thái Duyệt PO (mapping từ `IsApprovedPO` của API).
 enum PoApproval {
   notRequired,
   pending,
@@ -52,7 +52,9 @@ enum PoApproval {
 }
 
 /// Model hiển thị một Giải pháp.
-/// Cột: STT - Trạng thái - Duyệt PO - Ngày GP - Mã - Nội dung.
+///
+/// Cột: STT - Trạng thái - Duyệt PO - Ngày GP - Mã - Tên giải pháp -
+/// Nhu cầu khách - Scope included - Scope excluded - Nội dung.
 class SolutionItem {
   const SolutionItem({
     required this.id,
@@ -75,12 +77,19 @@ class SolutionItem {
     this.isApprovedPrice,
     this.isApprovedPO,
     this.note,
+    this.solutionName,
+    this.customerDemand,
+    this.scopeIncluded,
+    this.scopeExcluded,
+    this.departmentName,
+    this.deadlineSolution,
   });
 
   final int id;
   final String code;
   final String content;
   final SolutionStatus status;
+
   /// Mã yêu cầu dùng để gom nhóm các giải pháp liên quan.
   final String requestCode;
   final PoApproval poApproval;
@@ -99,6 +108,24 @@ class SolutionItem {
   final bool? isApprovedPrice;
   final bool? isApprovedPO;
   final String? note;
+
+  /// Tên giải pháp (API: `SolutionName`).
+  final String? solutionName;
+
+  /// Nhu cầu khách hàng (API: `CustomerDemand`).
+  final String? customerDemand;
+
+  /// Phạm vi bao gồm (API: `ScopeIncluded`).
+  final String? scopeIncluded;
+
+  /// Phạm vi loại trừ (API: `ScopeExcluded`).
+  final String? scopeExcluded;
+
+  /// Tên phòng ban (API: `ListDepartmentName`).
+  final String? departmentName;
+
+  /// Hạn chót giải pháp (API: `DeadlineSolution`).
+  final String? deadlineSolution;
 }
 
 /// Mapping màu cho status chip tab Giải pháp.

@@ -90,7 +90,8 @@ class PartListModel with _$PartListModel {
     @JsonKey(name: 'TotalDayLeadTimePurchase') int? totalDayLeadTimePurchase,
     @JsonKey(name: 'LeadTimePurchase') String? leadTimePurchase,
     @JsonKey(name: 'CurrencyRatePurchase') double? currencyRatePurchase,
-    @JsonKey(name: 'TotalPriceExchangePurchase') double? totalPriceExchangePurchase,
+    @JsonKey(name: 'TotalPriceExchangePurchase')
+    double? totalPriceExchangePurchase,
     @JsonKey(name: 'FullNameRequestPurchase') String? fullNameRequestPurchase,
     @JsonKey(name: 'FullNamePurchase') String? fullNamePurchase,
     @JsonKey(name: 'QuantityReturn') double? quantityReturn,

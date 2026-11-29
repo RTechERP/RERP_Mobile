@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 /// Static icon/color mapping for material categories by id.
 /// Used to display visual hint in UI before API/icon service is wired up.
 class MaterialCategoryStyle {
-  const MaterialCategoryStyle({
-    required this.icon,
-    required this.color,
-  });
+  const MaterialCategoryStyle({required this.icon, required this.color});
 
   final IconData icon;
   final Color color;
@@ -18,26 +15,11 @@ class MaterialCategoryStyle {
   }
 
   static const List<MaterialCategoryStyle> _palette = [
-    MaterialCategoryStyle(
-      icon: Icons.electrical_services,
-      color: Colors.amber,
-    ),
-    MaterialCategoryStyle(
-      icon: Icons.build_outlined,
-      color: Colors.blueGrey,
-    ),
-    MaterialCategoryStyle(
-      icon: Icons.handyman_outlined,
-      color: Colors.brown,
-    ),
-    MaterialCategoryStyle(
-      icon: Icons.inventory_2_outlined,
-      color: Colors.teal,
-    ),
-    MaterialCategoryStyle(
-      icon: Icons.extension_outlined,
-      color: Colors.purple,
-    ),
+    MaterialCategoryStyle(icon: Icons.electrical_services, color: Colors.amber),
+    MaterialCategoryStyle(icon: Icons.build_outlined, color: Colors.blueGrey),
+    MaterialCategoryStyle(icon: Icons.handyman_outlined, color: Colors.brown),
+    MaterialCategoryStyle(icon: Icons.inventory_2_outlined, color: Colors.teal),
+    MaterialCategoryStyle(icon: Icons.extension_outlined, color: Colors.purple),
     MaterialCategoryStyle(
       icon: Icons.health_and_safety_outlined,
       color: Colors.red,

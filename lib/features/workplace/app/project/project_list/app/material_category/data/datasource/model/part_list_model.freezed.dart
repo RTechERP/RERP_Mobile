@@ -12,7 +12,8 @@ part of 'part_list_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 PartListModel _$PartListModelFromJson(Map<String, dynamic> json) {
   return _PartListModel.fromJson(json);
@@ -270,131 +271,133 @@ mixin _$PartListModel {
 /// @nodoc
 abstract class $PartListModelCopyWith<$Res> {
   factory $PartListModelCopyWith(
-          PartListModel value, $Res Function(PartListModel) then) =
-      _$PartListModelCopyWithImpl<$Res, PartListModel>;
+    PartListModel value,
+    $Res Function(PartListModel) then,
+  ) = _$PartListModelCopyWithImpl<$Res, PartListModel>;
   @useResult
-  $Res call(
-      {@JsonKey(name: 'ID') int? id,
-      @JsonKey(name: 'ProjectID') int? projectId,
-      @JsonKey(name: 'STT') int? stt,
-      @JsonKey(name: 'TT') String? tt,
-      @JsonKey(name: 'GroupMaterial') String? groupMaterial,
-      @JsonKey(name: 'Model') String? model,
-      @JsonKey(name: 'ProductCode') String? productCode,
-      @JsonKey(name: 'Manufacturer') String? manufacturer,
-      @JsonKey(name: 'Unit') String? unit,
-      @JsonKey(name: 'QtyMin') double? qtyMin,
-      @JsonKey(name: 'QtyFull') double? qtyFull,
-      @JsonKey(name: 'RemainQuantity') double? remainQuantity,
-      @JsonKey(name: 'UnitPriceQuote') double? unitPriceQuote,
-      @JsonKey(name: 'TotalPriceQuote') double? totalPriceQuote,
-      @JsonKey(name: 'NameNCCPriceQuote') String? nameNccPriceQuote,
-      @JsonKey(name: 'LeadTimeQuote') String? leadTimeQuote,
-      @JsonKey(name: 'AmountExport') double? amountExport,
-      @JsonKey(name: 'StatusPriceRequest') int? statusPriceRequest,
-      @JsonKey(name: 'StatusPriceRequestText') String? statusPriceRequestText,
-      @JsonKey(name: 'IsApprovedTBP') bool? isApprovedTbp,
-      @JsonKey(name: 'IsApprovedTBPText') String? isApprovedTbpText,
-      @JsonKey(name: 'IsApprovedPurchase') bool? isApprovedPurchase,
-      @JsonKey(name: 'IsApprovedPurchaseText') String? isApprovedPurchaseText,
-      @JsonKey(name: 'BillExportCode') String? billExportCode,
-      @JsonKey(name: 'Note') String? note,
-      @JsonKey(name: 'CountChild') int? countChild,
-      @JsonKey(name: 'ProjectPartListVersionID') int? projectPartListVersionId,
-      @JsonKey(name: 'PartListTypeID') int? partListTypeId,
-      @JsonKey(name: 'ParentID') int? parentId,
-      @JsonKey(name: 'CreatedDate') String? createdDate,
-      @JsonKey(name: 'CreatedBy') String? createdBy,
-      @JsonKey(name: 'UpdatedDate') String? updatedDate,
-      @JsonKey(name: 'UpdatedBy') String? updatedBy,
-      @JsonKey(name: 'SpecialCode') String? specialCode,
-      @JsonKey(name: 'ProjectTypeID') int? projectTypeId,
-      @JsonKey(name: 'StatusVersion') int? statusVersion,
-      @JsonKey(name: 'DescriptionVersion') String? descriptionVersion,
-      @JsonKey(name: 'Code') String? code,
-      @JsonKey(name: 'DatePriceRequest') String? datePriceRequest,
-      @JsonKey(name: 'DeadlinePriceRequest') String? deadlinePriceRequest,
-      @JsonKey(name: 'FullNameRequestPrice') String? fullNameRequestPrice,
-      @JsonKey(name: 'EmployeeIDRequestPrice') int? employeeIdRequestPrice,
-      @JsonKey(name: 'DatePriceQuote') String? datePriceQuote,
-      @JsonKey(name: 'DateExpectedQuote') String? dateExpectedQuote,
-      @JsonKey(name: 'CurrencyQuote') String? currencyQuote,
-      @JsonKey(name: 'CurrencyRateQuote') double? currencyRateQuote,
-      @JsonKey(name: 'TotalPriceExchangeQuote') double? totalPriceExchangeQuote,
-      @JsonKey(name: 'NoteQuote') String? noteQuote,
-      @JsonKey(name: 'IsCheckPrice') bool? isCheckPrice,
-      @JsonKey(name: 'TotalDayLeadTimeQuote') int? totalDayLeadTimeQuote,
-      @JsonKey(name: 'SupplierSaleQuoteID') int? supplierSaleQuoteId,
-      @JsonKey(name: 'FullNameQuote') String? fullNameQuote,
-      @JsonKey(name: 'UnitPriceHistory') double? unitPriceHistory,
-      @JsonKey(name: 'CurrencyCode') String? currencyCode,
-      @JsonKey(name: 'ProjectCode') String? projectCode,
-      @JsonKey(name: 'IsFix') bool? isFix,
-      @JsonKey(name: 'IsProductSale') String? isProductSale,
-      @JsonKey(name: 'TotalHN') double? totalHn,
-      @JsonKey(name: 'TotalHCM') double? totalHcm,
-      @JsonKey(name: 'TotalHP') double? totalHp,
-      @JsonKey(name: 'TotalBN') double? totalBn,
-      @JsonKey(name: 'TotalBH') double? totalBh,
-      @JsonKey(name: 'TotalDP') double? totalDp,
-      @JsonKey(name: 'TotalExport') double? totalExport,
-      @JsonKey(name: 'StatusRequest') int? statusRequest,
-      @JsonKey(name: 'EffectiveDate') String? effectiveDate,
-      @JsonKey(name: 'TargetPrice') double? targetPrice,
-      @JsonKey(name: 'LeadTimeTechnical') int? leadTimeTechnical,
-      @JsonKey(name: 'IsOverQty') int? isOverQty,
-      @JsonKey(name: 'CompanyName') String? companyName,
-      @JsonKey(name: 'ReasonUnPrice') String? reasonUnPrice,
-      @JsonKey(name: 'UnitPricePurchase') double? unitPricePurchase,
-      @JsonKey(name: 'TotalPricePurchase') double? totalPricePurchase,
-      @JsonKey(name: 'BillCodePurchase') String? billCodePurchase,
-      @JsonKey(name: 'RequestDatePurchase') String? requestDatePurchase,
-      @JsonKey(name: 'ExpectedDatePurchase') String? expectedDatePurchase,
-      @JsonKey(name: 'SupplierNamePurchase') String? supplierNamePurchase,
-      @JsonKey(name: 'NotePurchase') String? notePurchase,
-      @JsonKey(name: 'CurrencyPurchase') String? currencyPurchase,
-      @JsonKey(name: 'TotalDayLeadTimePurchase') int? totalDayLeadTimePurchase,
-      @JsonKey(name: 'LeadTimePurchase') String? leadTimePurchase,
-      @JsonKey(name: 'CurrencyRatePurchase') double? currencyRatePurchase,
-      @JsonKey(name: 'TotalPriceExchangePurchase')
-      double? totalPriceExchangePurchase,
-      @JsonKey(name: 'FullNameRequestPurchase') String? fullNameRequestPurchase,
-      @JsonKey(name: 'FullNamePurchase') String? fullNamePurchase,
-      @JsonKey(name: 'QuantityReturn') double? quantityReturn,
-      @JsonKey(name: 'DateImport') String? dateImport,
-      @JsonKey(name: 'BillImportCode') String? billImportCode,
-      @JsonKey(name: 'FullNameCreated') String? fullNameCreated,
-      @JsonKey(name: 'ProductNewCode') String? productNewCode,
-      @JsonKey(name: 'Price') double? price,
-      @JsonKey(name: 'Amount') double? amount,
-      @JsonKey(name: 'VAT') String? vat,
-      @JsonKey(name: 'LeadTime') String? leadTime,
-      @JsonKey(name: 'Status') int? status,
-      @JsonKey(name: 'NCC') String? ncc,
-      @JsonKey(name: 'IsDeleted') bool? isDeleted,
-      @JsonKey(name: 'Quality') String? quality,
-      @JsonKey(name: 'OrderDate') String? orderDate,
-      @JsonKey(name: 'ReturnDate') String? returnDate,
-      @JsonKey(name: 'OrderCode') String? orderCode,
-      @JsonKey(name: 'PriceOrder') double? priceOrder,
-      @JsonKey(name: 'TotalPriceOrder') double? totalPriceOrder,
-      @JsonKey(name: 'Warehouse1') int? warehouse1,
-      @JsonKey(name: 'Warehouse2') int? warehouse2,
-      @JsonKey(name: 'Warehouse3') int? warehouse3,
-      @JsonKey(name: 'Warehouse4') int? warehouse4,
-      @JsonKey(name: 'Warehouse6') int? warehouse6,
-      @JsonKey(name: 'ProductID') int? productId,
-      @JsonKey(name: 'SomeBill') String? someBill,
-      @JsonKey(name: 'DateSomeBill') String? dateSomeBill,
-      @JsonKey(name: 'IsSameProductName') int? isSameProductName,
-      @JsonKey(name: 'IsSameProductCode') int? isSameProductCode,
-      @JsonKey(name: 'IsSameMaker') int? isSameMaker,
-      @JsonKey(name: 'IsSameUnit') int? isSameUnit,
-      @JsonKey(name: 'StatusText') String? statusText,
-      @JsonKey(name: 'Reciver') String? reciver,
-      @JsonKey(name: 'KhoType') String? khoType,
-      @JsonKey(name: 'IsLeaf') bool? isLeaf,
-      @JsonKey(name: 'IsNewCode') bool? isNewCode});
+  $Res call({
+    @JsonKey(name: 'ID') int? id,
+    @JsonKey(name: 'ProjectID') int? projectId,
+    @JsonKey(name: 'STT') int? stt,
+    @JsonKey(name: 'TT') String? tt,
+    @JsonKey(name: 'GroupMaterial') String? groupMaterial,
+    @JsonKey(name: 'Model') String? model,
+    @JsonKey(name: 'ProductCode') String? productCode,
+    @JsonKey(name: 'Manufacturer') String? manufacturer,
+    @JsonKey(name: 'Unit') String? unit,
+    @JsonKey(name: 'QtyMin') double? qtyMin,
+    @JsonKey(name: 'QtyFull') double? qtyFull,
+    @JsonKey(name: 'RemainQuantity') double? remainQuantity,
+    @JsonKey(name: 'UnitPriceQuote') double? unitPriceQuote,
+    @JsonKey(name: 'TotalPriceQuote') double? totalPriceQuote,
+    @JsonKey(name: 'NameNCCPriceQuote') String? nameNccPriceQuote,
+    @JsonKey(name: 'LeadTimeQuote') String? leadTimeQuote,
+    @JsonKey(name: 'AmountExport') double? amountExport,
+    @JsonKey(name: 'StatusPriceRequest') int? statusPriceRequest,
+    @JsonKey(name: 'StatusPriceRequestText') String? statusPriceRequestText,
+    @JsonKey(name: 'IsApprovedTBP') bool? isApprovedTbp,
+    @JsonKey(name: 'IsApprovedTBPText') String? isApprovedTbpText,
+    @JsonKey(name: 'IsApprovedPurchase') bool? isApprovedPurchase,
+    @JsonKey(name: 'IsApprovedPurchaseText') String? isApprovedPurchaseText,
+    @JsonKey(name: 'BillExportCode') String? billExportCode,
+    @JsonKey(name: 'Note') String? note,
+    @JsonKey(name: 'CountChild') int? countChild,
+    @JsonKey(name: 'ProjectPartListVersionID') int? projectPartListVersionId,
+    @JsonKey(name: 'PartListTypeID') int? partListTypeId,
+    @JsonKey(name: 'ParentID') int? parentId,
+    @JsonKey(name: 'CreatedDate') String? createdDate,
+    @JsonKey(name: 'CreatedBy') String? createdBy,
+    @JsonKey(name: 'UpdatedDate') String? updatedDate,
+    @JsonKey(name: 'UpdatedBy') String? updatedBy,
+    @JsonKey(name: 'SpecialCode') String? specialCode,
+    @JsonKey(name: 'ProjectTypeID') int? projectTypeId,
+    @JsonKey(name: 'StatusVersion') int? statusVersion,
+    @JsonKey(name: 'DescriptionVersion') String? descriptionVersion,
+    @JsonKey(name: 'Code') String? code,
+    @JsonKey(name: 'DatePriceRequest') String? datePriceRequest,
+    @JsonKey(name: 'DeadlinePriceRequest') String? deadlinePriceRequest,
+    @JsonKey(name: 'FullNameRequestPrice') String? fullNameRequestPrice,
+    @JsonKey(name: 'EmployeeIDRequestPrice') int? employeeIdRequestPrice,
+    @JsonKey(name: 'DatePriceQuote') String? datePriceQuote,
+    @JsonKey(name: 'DateExpectedQuote') String? dateExpectedQuote,
+    @JsonKey(name: 'CurrencyQuote') String? currencyQuote,
+    @JsonKey(name: 'CurrencyRateQuote') double? currencyRateQuote,
+    @JsonKey(name: 'TotalPriceExchangeQuote') double? totalPriceExchangeQuote,
+    @JsonKey(name: 'NoteQuote') String? noteQuote,
+    @JsonKey(name: 'IsCheckPrice') bool? isCheckPrice,
+    @JsonKey(name: 'TotalDayLeadTimeQuote') int? totalDayLeadTimeQuote,
+    @JsonKey(name: 'SupplierSaleQuoteID') int? supplierSaleQuoteId,
+    @JsonKey(name: 'FullNameQuote') String? fullNameQuote,
+    @JsonKey(name: 'UnitPriceHistory') double? unitPriceHistory,
+    @JsonKey(name: 'CurrencyCode') String? currencyCode,
+    @JsonKey(name: 'ProjectCode') String? projectCode,
+    @JsonKey(name: 'IsFix') bool? isFix,
+    @JsonKey(name: 'IsProductSale') String? isProductSale,
+    @JsonKey(name: 'TotalHN') double? totalHn,
+    @JsonKey(name: 'TotalHCM') double? totalHcm,
+    @JsonKey(name: 'TotalHP') double? totalHp,
+    @JsonKey(name: 'TotalBN') double? totalBn,
+    @JsonKey(name: 'TotalBH') double? totalBh,
+    @JsonKey(name: 'TotalDP') double? totalDp,
+    @JsonKey(name: 'TotalExport') double? totalExport,
+    @JsonKey(name: 'StatusRequest') int? statusRequest,
+    @JsonKey(name: 'EffectiveDate') String? effectiveDate,
+    @JsonKey(name: 'TargetPrice') double? targetPrice,
+    @JsonKey(name: 'LeadTimeTechnical') int? leadTimeTechnical,
+    @JsonKey(name: 'IsOverQty') int? isOverQty,
+    @JsonKey(name: 'CompanyName') String? companyName,
+    @JsonKey(name: 'ReasonUnPrice') String? reasonUnPrice,
+    @JsonKey(name: 'UnitPricePurchase') double? unitPricePurchase,
+    @JsonKey(name: 'TotalPricePurchase') double? totalPricePurchase,
+    @JsonKey(name: 'BillCodePurchase') String? billCodePurchase,
+    @JsonKey(name: 'RequestDatePurchase') String? requestDatePurchase,
+    @JsonKey(name: 'ExpectedDatePurchase') String? expectedDatePurchase,
+    @JsonKey(name: 'SupplierNamePurchase') String? supplierNamePurchase,
+    @JsonKey(name: 'NotePurchase') String? notePurchase,
+    @JsonKey(name: 'CurrencyPurchase') String? currencyPurchase,
+    @JsonKey(name: 'TotalDayLeadTimePurchase') int? totalDayLeadTimePurchase,
+    @JsonKey(name: 'LeadTimePurchase') String? leadTimePurchase,
+    @JsonKey(name: 'CurrencyRatePurchase') double? currencyRatePurchase,
+    @JsonKey(name: 'TotalPriceExchangePurchase')
+    double? totalPriceExchangePurchase,
+    @JsonKey(name: 'FullNameRequestPurchase') String? fullNameRequestPurchase,
+    @JsonKey(name: 'FullNamePurchase') String? fullNamePurchase,
+    @JsonKey(name: 'QuantityReturn') double? quantityReturn,
+    @JsonKey(name: 'DateImport') String? dateImport,
+    @JsonKey(name: 'BillImportCode') String? billImportCode,
+    @JsonKey(name: 'FullNameCreated') String? fullNameCreated,
+    @JsonKey(name: 'ProductNewCode') String? productNewCode,
+    @JsonKey(name: 'Price') double? price,
+    @JsonKey(name: 'Amount') double? amount,
+    @JsonKey(name: 'VAT') String? vat,
+    @JsonKey(name: 'LeadTime') String? leadTime,
+    @JsonKey(name: 'Status') int? status,
+    @JsonKey(name: 'NCC') String? ncc,
+    @JsonKey(name: 'IsDeleted') bool? isDeleted,
+    @JsonKey(name: 'Quality') String? quality,
+    @JsonKey(name: 'OrderDate') String? orderDate,
+    @JsonKey(name: 'ReturnDate') String? returnDate,
+    @JsonKey(name: 'OrderCode') String? orderCode,
+    @JsonKey(name: 'PriceOrder') double? priceOrder,
+    @JsonKey(name: 'TotalPriceOrder') double? totalPriceOrder,
+    @JsonKey(name: 'Warehouse1') int? warehouse1,
+    @JsonKey(name: 'Warehouse2') int? warehouse2,
+    @JsonKey(name: 'Warehouse3') int? warehouse3,
+    @JsonKey(name: 'Warehouse4') int? warehouse4,
+    @JsonKey(name: 'Warehouse6') int? warehouse6,
+    @JsonKey(name: 'ProductID') int? productId,
+    @JsonKey(name: 'SomeBill') String? someBill,
+    @JsonKey(name: 'DateSomeBill') String? dateSomeBill,
+    @JsonKey(name: 'IsSameProductName') int? isSameProductName,
+    @JsonKey(name: 'IsSameProductCode') int? isSameProductCode,
+    @JsonKey(name: 'IsSameMaker') int? isSameMaker,
+    @JsonKey(name: 'IsSameUnit') int? isSameUnit,
+    @JsonKey(name: 'StatusText') String? statusText,
+    @JsonKey(name: 'Reciver') String? reciver,
+    @JsonKey(name: 'KhoType') String? khoType,
+    @JsonKey(name: 'IsLeaf') bool? isLeaf,
+    @JsonKey(name: 'IsNewCode') bool? isNewCode,
+  });
 }
 
 /// @nodoc
@@ -531,488 +534,491 @@ class _$PartListModelCopyWithImpl<$Res, $Val extends PartListModel>
     Object? isLeaf = freezed,
     Object? isNewCode = freezed,
   }) {
-    return _then(_value.copyWith(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      projectId: freezed == projectId
-          ? _value.projectId
-          : projectId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      stt: freezed == stt
-          ? _value.stt
-          : stt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      tt: freezed == tt
-          ? _value.tt
-          : tt // ignore: cast_nullable_to_non_nullable
-              as String?,
-      groupMaterial: freezed == groupMaterial
-          ? _value.groupMaterial
-          : groupMaterial // ignore: cast_nullable_to_non_nullable
-              as String?,
-      model: freezed == model
-          ? _value.model
-          : model // ignore: cast_nullable_to_non_nullable
-              as String?,
-      productCode: freezed == productCode
-          ? _value.productCode
-          : productCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      manufacturer: freezed == manufacturer
-          ? _value.manufacturer
-          : manufacturer // ignore: cast_nullable_to_non_nullable
-              as String?,
-      unit: freezed == unit
-          ? _value.unit
-          : unit // ignore: cast_nullable_to_non_nullable
-              as String?,
-      qtyMin: freezed == qtyMin
-          ? _value.qtyMin
-          : qtyMin // ignore: cast_nullable_to_non_nullable
-              as double?,
-      qtyFull: freezed == qtyFull
-          ? _value.qtyFull
-          : qtyFull // ignore: cast_nullable_to_non_nullable
-              as double?,
-      remainQuantity: freezed == remainQuantity
-          ? _value.remainQuantity
-          : remainQuantity // ignore: cast_nullable_to_non_nullable
-              as double?,
-      unitPriceQuote: freezed == unitPriceQuote
-          ? _value.unitPriceQuote
-          : unitPriceQuote // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalPriceQuote: freezed == totalPriceQuote
-          ? _value.totalPriceQuote
-          : totalPriceQuote // ignore: cast_nullable_to_non_nullable
-              as double?,
-      nameNccPriceQuote: freezed == nameNccPriceQuote
-          ? _value.nameNccPriceQuote
-          : nameNccPriceQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      leadTimeQuote: freezed == leadTimeQuote
-          ? _value.leadTimeQuote
-          : leadTimeQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      amountExport: freezed == amountExport
-          ? _value.amountExport
-          : amountExport // ignore: cast_nullable_to_non_nullable
-              as double?,
-      statusPriceRequest: freezed == statusPriceRequest
-          ? _value.statusPriceRequest
-          : statusPriceRequest // ignore: cast_nullable_to_non_nullable
-              as int?,
-      statusPriceRequestText: freezed == statusPriceRequestText
-          ? _value.statusPriceRequestText
-          : statusPriceRequestText // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isApprovedTbp: freezed == isApprovedTbp
-          ? _value.isApprovedTbp
-          : isApprovedTbp // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      isApprovedTbpText: freezed == isApprovedTbpText
-          ? _value.isApprovedTbpText
-          : isApprovedTbpText // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isApprovedPurchase: freezed == isApprovedPurchase
-          ? _value.isApprovedPurchase
-          : isApprovedPurchase // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      isApprovedPurchaseText: freezed == isApprovedPurchaseText
-          ? _value.isApprovedPurchaseText
-          : isApprovedPurchaseText // ignore: cast_nullable_to_non_nullable
-              as String?,
-      billExportCode: freezed == billExportCode
-          ? _value.billExportCode
-          : billExportCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      note: freezed == note
-          ? _value.note
-          : note // ignore: cast_nullable_to_non_nullable
-              as String?,
-      countChild: freezed == countChild
-          ? _value.countChild
-          : countChild // ignore: cast_nullable_to_non_nullable
-              as int?,
-      projectPartListVersionId: freezed == projectPartListVersionId
-          ? _value.projectPartListVersionId
-          : projectPartListVersionId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      partListTypeId: freezed == partListTypeId
-          ? _value.partListTypeId
-          : partListTypeId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      parentId: freezed == parentId
-          ? _value.parentId
-          : parentId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      createdDate: freezed == createdDate
-          ? _value.createdDate
-          : createdDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      createdBy: freezed == createdBy
-          ? _value.createdBy
-          : createdBy // ignore: cast_nullable_to_non_nullable
-              as String?,
-      updatedDate: freezed == updatedDate
-          ? _value.updatedDate
-          : updatedDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      updatedBy: freezed == updatedBy
-          ? _value.updatedBy
-          : updatedBy // ignore: cast_nullable_to_non_nullable
-              as String?,
-      specialCode: freezed == specialCode
-          ? _value.specialCode
-          : specialCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      projectTypeId: freezed == projectTypeId
-          ? _value.projectTypeId
-          : projectTypeId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      statusVersion: freezed == statusVersion
-          ? _value.statusVersion
-          : statusVersion // ignore: cast_nullable_to_non_nullable
-              as int?,
-      descriptionVersion: freezed == descriptionVersion
-          ? _value.descriptionVersion
-          : descriptionVersion // ignore: cast_nullable_to_non_nullable
-              as String?,
-      code: freezed == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as String?,
-      datePriceRequest: freezed == datePriceRequest
-          ? _value.datePriceRequest
-          : datePriceRequest // ignore: cast_nullable_to_non_nullable
-              as String?,
-      deadlinePriceRequest: freezed == deadlinePriceRequest
-          ? _value.deadlinePriceRequest
-          : deadlinePriceRequest // ignore: cast_nullable_to_non_nullable
-              as String?,
-      fullNameRequestPrice: freezed == fullNameRequestPrice
-          ? _value.fullNameRequestPrice
-          : fullNameRequestPrice // ignore: cast_nullable_to_non_nullable
-              as String?,
-      employeeIdRequestPrice: freezed == employeeIdRequestPrice
-          ? _value.employeeIdRequestPrice
-          : employeeIdRequestPrice // ignore: cast_nullable_to_non_nullable
-              as int?,
-      datePriceQuote: freezed == datePriceQuote
-          ? _value.datePriceQuote
-          : datePriceQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      dateExpectedQuote: freezed == dateExpectedQuote
-          ? _value.dateExpectedQuote
-          : dateExpectedQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      currencyQuote: freezed == currencyQuote
-          ? _value.currencyQuote
-          : currencyQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      currencyRateQuote: freezed == currencyRateQuote
-          ? _value.currencyRateQuote
-          : currencyRateQuote // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalPriceExchangeQuote: freezed == totalPriceExchangeQuote
-          ? _value.totalPriceExchangeQuote
-          : totalPriceExchangeQuote // ignore: cast_nullable_to_non_nullable
-              as double?,
-      noteQuote: freezed == noteQuote
-          ? _value.noteQuote
-          : noteQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isCheckPrice: freezed == isCheckPrice
-          ? _value.isCheckPrice
-          : isCheckPrice // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      totalDayLeadTimeQuote: freezed == totalDayLeadTimeQuote
-          ? _value.totalDayLeadTimeQuote
-          : totalDayLeadTimeQuote // ignore: cast_nullable_to_non_nullable
-              as int?,
-      supplierSaleQuoteId: freezed == supplierSaleQuoteId
-          ? _value.supplierSaleQuoteId
-          : supplierSaleQuoteId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      fullNameQuote: freezed == fullNameQuote
-          ? _value.fullNameQuote
-          : fullNameQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      unitPriceHistory: freezed == unitPriceHistory
-          ? _value.unitPriceHistory
-          : unitPriceHistory // ignore: cast_nullable_to_non_nullable
-              as double?,
-      currencyCode: freezed == currencyCode
-          ? _value.currencyCode
-          : currencyCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      projectCode: freezed == projectCode
-          ? _value.projectCode
-          : projectCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isFix: freezed == isFix
-          ? _value.isFix
-          : isFix // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      isProductSale: freezed == isProductSale
-          ? _value.isProductSale
-          : isProductSale // ignore: cast_nullable_to_non_nullable
-              as String?,
-      totalHn: freezed == totalHn
-          ? _value.totalHn
-          : totalHn // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalHcm: freezed == totalHcm
-          ? _value.totalHcm
-          : totalHcm // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalHp: freezed == totalHp
-          ? _value.totalHp
-          : totalHp // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalBn: freezed == totalBn
-          ? _value.totalBn
-          : totalBn // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalBh: freezed == totalBh
-          ? _value.totalBh
-          : totalBh // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalDp: freezed == totalDp
-          ? _value.totalDp
-          : totalDp // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalExport: freezed == totalExport
-          ? _value.totalExport
-          : totalExport // ignore: cast_nullable_to_non_nullable
-              as double?,
-      statusRequest: freezed == statusRequest
-          ? _value.statusRequest
-          : statusRequest // ignore: cast_nullable_to_non_nullable
-              as int?,
-      effectiveDate: freezed == effectiveDate
-          ? _value.effectiveDate
-          : effectiveDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      targetPrice: freezed == targetPrice
-          ? _value.targetPrice
-          : targetPrice // ignore: cast_nullable_to_non_nullable
-              as double?,
-      leadTimeTechnical: freezed == leadTimeTechnical
-          ? _value.leadTimeTechnical
-          : leadTimeTechnical // ignore: cast_nullable_to_non_nullable
-              as int?,
-      isOverQty: freezed == isOverQty
-          ? _value.isOverQty
-          : isOverQty // ignore: cast_nullable_to_non_nullable
-              as int?,
-      companyName: freezed == companyName
-          ? _value.companyName
-          : companyName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      reasonUnPrice: freezed == reasonUnPrice
-          ? _value.reasonUnPrice
-          : reasonUnPrice // ignore: cast_nullable_to_non_nullable
-              as String?,
-      unitPricePurchase: freezed == unitPricePurchase
-          ? _value.unitPricePurchase
-          : unitPricePurchase // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalPricePurchase: freezed == totalPricePurchase
-          ? _value.totalPricePurchase
-          : totalPricePurchase // ignore: cast_nullable_to_non_nullable
-              as double?,
-      billCodePurchase: freezed == billCodePurchase
-          ? _value.billCodePurchase
-          : billCodePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      requestDatePurchase: freezed == requestDatePurchase
-          ? _value.requestDatePurchase
-          : requestDatePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      expectedDatePurchase: freezed == expectedDatePurchase
-          ? _value.expectedDatePurchase
-          : expectedDatePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      supplierNamePurchase: freezed == supplierNamePurchase
-          ? _value.supplierNamePurchase
-          : supplierNamePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      notePurchase: freezed == notePurchase
-          ? _value.notePurchase
-          : notePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      currencyPurchase: freezed == currencyPurchase
-          ? _value.currencyPurchase
-          : currencyPurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      totalDayLeadTimePurchase: freezed == totalDayLeadTimePurchase
-          ? _value.totalDayLeadTimePurchase
-          : totalDayLeadTimePurchase // ignore: cast_nullable_to_non_nullable
-              as int?,
-      leadTimePurchase: freezed == leadTimePurchase
-          ? _value.leadTimePurchase
-          : leadTimePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      currencyRatePurchase: freezed == currencyRatePurchase
-          ? _value.currencyRatePurchase
-          : currencyRatePurchase // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalPriceExchangePurchase: freezed == totalPriceExchangePurchase
-          ? _value.totalPriceExchangePurchase
-          : totalPriceExchangePurchase // ignore: cast_nullable_to_non_nullable
-              as double?,
-      fullNameRequestPurchase: freezed == fullNameRequestPurchase
-          ? _value.fullNameRequestPurchase
-          : fullNameRequestPurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      fullNamePurchase: freezed == fullNamePurchase
-          ? _value.fullNamePurchase
-          : fullNamePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      quantityReturn: freezed == quantityReturn
-          ? _value.quantityReturn
-          : quantityReturn // ignore: cast_nullable_to_non_nullable
-              as double?,
-      dateImport: freezed == dateImport
-          ? _value.dateImport
-          : dateImport // ignore: cast_nullable_to_non_nullable
-              as String?,
-      billImportCode: freezed == billImportCode
-          ? _value.billImportCode
-          : billImportCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      fullNameCreated: freezed == fullNameCreated
-          ? _value.fullNameCreated
-          : fullNameCreated // ignore: cast_nullable_to_non_nullable
-              as String?,
-      productNewCode: freezed == productNewCode
-          ? _value.productNewCode
-          : productNewCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      price: freezed == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as double?,
-      amount: freezed == amount
-          ? _value.amount
-          : amount // ignore: cast_nullable_to_non_nullable
-              as double?,
-      vat: freezed == vat
-          ? _value.vat
-          : vat // ignore: cast_nullable_to_non_nullable
-              as String?,
-      leadTime: freezed == leadTime
-          ? _value.leadTime
-          : leadTime // ignore: cast_nullable_to_non_nullable
-              as String?,
-      status: freezed == status
-          ? _value.status
-          : status // ignore: cast_nullable_to_non_nullable
-              as int?,
-      ncc: freezed == ncc
-          ? _value.ncc
-          : ncc // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isDeleted: freezed == isDeleted
-          ? _value.isDeleted
-          : isDeleted // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      quality: freezed == quality
-          ? _value.quality
-          : quality // ignore: cast_nullable_to_non_nullable
-              as String?,
-      orderDate: freezed == orderDate
-          ? _value.orderDate
-          : orderDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      returnDate: freezed == returnDate
-          ? _value.returnDate
-          : returnDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      orderCode: freezed == orderCode
-          ? _value.orderCode
-          : orderCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      priceOrder: freezed == priceOrder
-          ? _value.priceOrder
-          : priceOrder // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalPriceOrder: freezed == totalPriceOrder
-          ? _value.totalPriceOrder
-          : totalPriceOrder // ignore: cast_nullable_to_non_nullable
-              as double?,
-      warehouse1: freezed == warehouse1
-          ? _value.warehouse1
-          : warehouse1 // ignore: cast_nullable_to_non_nullable
-              as int?,
-      warehouse2: freezed == warehouse2
-          ? _value.warehouse2
-          : warehouse2 // ignore: cast_nullable_to_non_nullable
-              as int?,
-      warehouse3: freezed == warehouse3
-          ? _value.warehouse3
-          : warehouse3 // ignore: cast_nullable_to_non_nullable
-              as int?,
-      warehouse4: freezed == warehouse4
-          ? _value.warehouse4
-          : warehouse4 // ignore: cast_nullable_to_non_nullable
-              as int?,
-      warehouse6: freezed == warehouse6
-          ? _value.warehouse6
-          : warehouse6 // ignore: cast_nullable_to_non_nullable
-              as int?,
-      productId: freezed == productId
-          ? _value.productId
-          : productId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      someBill: freezed == someBill
-          ? _value.someBill
-          : someBill // ignore: cast_nullable_to_non_nullable
-              as String?,
-      dateSomeBill: freezed == dateSomeBill
-          ? _value.dateSomeBill
-          : dateSomeBill // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isSameProductName: freezed == isSameProductName
-          ? _value.isSameProductName
-          : isSameProductName // ignore: cast_nullable_to_non_nullable
-              as int?,
-      isSameProductCode: freezed == isSameProductCode
-          ? _value.isSameProductCode
-          : isSameProductCode // ignore: cast_nullable_to_non_nullable
-              as int?,
-      isSameMaker: freezed == isSameMaker
-          ? _value.isSameMaker
-          : isSameMaker // ignore: cast_nullable_to_non_nullable
-              as int?,
-      isSameUnit: freezed == isSameUnit
-          ? _value.isSameUnit
-          : isSameUnit // ignore: cast_nullable_to_non_nullable
-              as int?,
-      statusText: freezed == statusText
-          ? _value.statusText
-          : statusText // ignore: cast_nullable_to_non_nullable
-              as String?,
-      reciver: freezed == reciver
-          ? _value.reciver
-          : reciver // ignore: cast_nullable_to_non_nullable
-              as String?,
-      khoType: freezed == khoType
-          ? _value.khoType
-          : khoType // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isLeaf: freezed == isLeaf
-          ? _value.isLeaf
-          : isLeaf // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      isNewCode: freezed == isNewCode
-          ? _value.isNewCode
-          : isNewCode // ignore: cast_nullable_to_non_nullable
-              as bool?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: freezed == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            projectId: freezed == projectId
+                ? _value.projectId
+                : projectId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            stt: freezed == stt
+                ? _value.stt
+                : stt // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            tt: freezed == tt
+                ? _value.tt
+                : tt // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            groupMaterial: freezed == groupMaterial
+                ? _value.groupMaterial
+                : groupMaterial // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            model: freezed == model
+                ? _value.model
+                : model // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            productCode: freezed == productCode
+                ? _value.productCode
+                : productCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            manufacturer: freezed == manufacturer
+                ? _value.manufacturer
+                : manufacturer // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            unit: freezed == unit
+                ? _value.unit
+                : unit // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            qtyMin: freezed == qtyMin
+                ? _value.qtyMin
+                : qtyMin // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            qtyFull: freezed == qtyFull
+                ? _value.qtyFull
+                : qtyFull // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            remainQuantity: freezed == remainQuantity
+                ? _value.remainQuantity
+                : remainQuantity // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            unitPriceQuote: freezed == unitPriceQuote
+                ? _value.unitPriceQuote
+                : unitPriceQuote // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            totalPriceQuote: freezed == totalPriceQuote
+                ? _value.totalPriceQuote
+                : totalPriceQuote // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            nameNccPriceQuote: freezed == nameNccPriceQuote
+                ? _value.nameNccPriceQuote
+                : nameNccPriceQuote // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            leadTimeQuote: freezed == leadTimeQuote
+                ? _value.leadTimeQuote
+                : leadTimeQuote // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            amountExport: freezed == amountExport
+                ? _value.amountExport
+                : amountExport // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            statusPriceRequest: freezed == statusPriceRequest
+                ? _value.statusPriceRequest
+                : statusPriceRequest // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            statusPriceRequestText: freezed == statusPriceRequestText
+                ? _value.statusPriceRequestText
+                : statusPriceRequestText // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            isApprovedTbp: freezed == isApprovedTbp
+                ? _value.isApprovedTbp
+                : isApprovedTbp // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            isApprovedTbpText: freezed == isApprovedTbpText
+                ? _value.isApprovedTbpText
+                : isApprovedTbpText // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            isApprovedPurchase: freezed == isApprovedPurchase
+                ? _value.isApprovedPurchase
+                : isApprovedPurchase // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            isApprovedPurchaseText: freezed == isApprovedPurchaseText
+                ? _value.isApprovedPurchaseText
+                : isApprovedPurchaseText // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            billExportCode: freezed == billExportCode
+                ? _value.billExportCode
+                : billExportCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            note: freezed == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            countChild: freezed == countChild
+                ? _value.countChild
+                : countChild // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            projectPartListVersionId: freezed == projectPartListVersionId
+                ? _value.projectPartListVersionId
+                : projectPartListVersionId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            partListTypeId: freezed == partListTypeId
+                ? _value.partListTypeId
+                : partListTypeId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            parentId: freezed == parentId
+                ? _value.parentId
+                : parentId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            createdDate: freezed == createdDate
+                ? _value.createdDate
+                : createdDate // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            createdBy: freezed == createdBy
+                ? _value.createdBy
+                : createdBy // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            updatedDate: freezed == updatedDate
+                ? _value.updatedDate
+                : updatedDate // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            updatedBy: freezed == updatedBy
+                ? _value.updatedBy
+                : updatedBy // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            specialCode: freezed == specialCode
+                ? _value.specialCode
+                : specialCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            projectTypeId: freezed == projectTypeId
+                ? _value.projectTypeId
+                : projectTypeId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            statusVersion: freezed == statusVersion
+                ? _value.statusVersion
+                : statusVersion // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            descriptionVersion: freezed == descriptionVersion
+                ? _value.descriptionVersion
+                : descriptionVersion // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            code: freezed == code
+                ? _value.code
+                : code // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            datePriceRequest: freezed == datePriceRequest
+                ? _value.datePriceRequest
+                : datePriceRequest // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            deadlinePriceRequest: freezed == deadlinePriceRequest
+                ? _value.deadlinePriceRequest
+                : deadlinePriceRequest // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            fullNameRequestPrice: freezed == fullNameRequestPrice
+                ? _value.fullNameRequestPrice
+                : fullNameRequestPrice // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            employeeIdRequestPrice: freezed == employeeIdRequestPrice
+                ? _value.employeeIdRequestPrice
+                : employeeIdRequestPrice // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            datePriceQuote: freezed == datePriceQuote
+                ? _value.datePriceQuote
+                : datePriceQuote // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            dateExpectedQuote: freezed == dateExpectedQuote
+                ? _value.dateExpectedQuote
+                : dateExpectedQuote // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            currencyQuote: freezed == currencyQuote
+                ? _value.currencyQuote
+                : currencyQuote // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            currencyRateQuote: freezed == currencyRateQuote
+                ? _value.currencyRateQuote
+                : currencyRateQuote // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            totalPriceExchangeQuote: freezed == totalPriceExchangeQuote
+                ? _value.totalPriceExchangeQuote
+                : totalPriceExchangeQuote // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            noteQuote: freezed == noteQuote
+                ? _value.noteQuote
+                : noteQuote // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            isCheckPrice: freezed == isCheckPrice
+                ? _value.isCheckPrice
+                : isCheckPrice // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            totalDayLeadTimeQuote: freezed == totalDayLeadTimeQuote
+                ? _value.totalDayLeadTimeQuote
+                : totalDayLeadTimeQuote // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            supplierSaleQuoteId: freezed == supplierSaleQuoteId
+                ? _value.supplierSaleQuoteId
+                : supplierSaleQuoteId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            fullNameQuote: freezed == fullNameQuote
+                ? _value.fullNameQuote
+                : fullNameQuote // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            unitPriceHistory: freezed == unitPriceHistory
+                ? _value.unitPriceHistory
+                : unitPriceHistory // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            currencyCode: freezed == currencyCode
+                ? _value.currencyCode
+                : currencyCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            projectCode: freezed == projectCode
+                ? _value.projectCode
+                : projectCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            isFix: freezed == isFix
+                ? _value.isFix
+                : isFix // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            isProductSale: freezed == isProductSale
+                ? _value.isProductSale
+                : isProductSale // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            totalHn: freezed == totalHn
+                ? _value.totalHn
+                : totalHn // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            totalHcm: freezed == totalHcm
+                ? _value.totalHcm
+                : totalHcm // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            totalHp: freezed == totalHp
+                ? _value.totalHp
+                : totalHp // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            totalBn: freezed == totalBn
+                ? _value.totalBn
+                : totalBn // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            totalBh: freezed == totalBh
+                ? _value.totalBh
+                : totalBh // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            totalDp: freezed == totalDp
+                ? _value.totalDp
+                : totalDp // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            totalExport: freezed == totalExport
+                ? _value.totalExport
+                : totalExport // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            statusRequest: freezed == statusRequest
+                ? _value.statusRequest
+                : statusRequest // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            effectiveDate: freezed == effectiveDate
+                ? _value.effectiveDate
+                : effectiveDate // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            targetPrice: freezed == targetPrice
+                ? _value.targetPrice
+                : targetPrice // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            leadTimeTechnical: freezed == leadTimeTechnical
+                ? _value.leadTimeTechnical
+                : leadTimeTechnical // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            isOverQty: freezed == isOverQty
+                ? _value.isOverQty
+                : isOverQty // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            companyName: freezed == companyName
+                ? _value.companyName
+                : companyName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            reasonUnPrice: freezed == reasonUnPrice
+                ? _value.reasonUnPrice
+                : reasonUnPrice // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            unitPricePurchase: freezed == unitPricePurchase
+                ? _value.unitPricePurchase
+                : unitPricePurchase // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            totalPricePurchase: freezed == totalPricePurchase
+                ? _value.totalPricePurchase
+                : totalPricePurchase // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            billCodePurchase: freezed == billCodePurchase
+                ? _value.billCodePurchase
+                : billCodePurchase // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            requestDatePurchase: freezed == requestDatePurchase
+                ? _value.requestDatePurchase
+                : requestDatePurchase // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            expectedDatePurchase: freezed == expectedDatePurchase
+                ? _value.expectedDatePurchase
+                : expectedDatePurchase // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            supplierNamePurchase: freezed == supplierNamePurchase
+                ? _value.supplierNamePurchase
+                : supplierNamePurchase // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            notePurchase: freezed == notePurchase
+                ? _value.notePurchase
+                : notePurchase // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            currencyPurchase: freezed == currencyPurchase
+                ? _value.currencyPurchase
+                : currencyPurchase // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            totalDayLeadTimePurchase: freezed == totalDayLeadTimePurchase
+                ? _value.totalDayLeadTimePurchase
+                : totalDayLeadTimePurchase // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            leadTimePurchase: freezed == leadTimePurchase
+                ? _value.leadTimePurchase
+                : leadTimePurchase // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            currencyRatePurchase: freezed == currencyRatePurchase
+                ? _value.currencyRatePurchase
+                : currencyRatePurchase // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            totalPriceExchangePurchase: freezed == totalPriceExchangePurchase
+                ? _value.totalPriceExchangePurchase
+                : totalPriceExchangePurchase // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            fullNameRequestPurchase: freezed == fullNameRequestPurchase
+                ? _value.fullNameRequestPurchase
+                : fullNameRequestPurchase // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            fullNamePurchase: freezed == fullNamePurchase
+                ? _value.fullNamePurchase
+                : fullNamePurchase // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            quantityReturn: freezed == quantityReturn
+                ? _value.quantityReturn
+                : quantityReturn // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            dateImport: freezed == dateImport
+                ? _value.dateImport
+                : dateImport // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            billImportCode: freezed == billImportCode
+                ? _value.billImportCode
+                : billImportCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            fullNameCreated: freezed == fullNameCreated
+                ? _value.fullNameCreated
+                : fullNameCreated // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            productNewCode: freezed == productNewCode
+                ? _value.productNewCode
+                : productNewCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            amount: freezed == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            vat: freezed == vat
+                ? _value.vat
+                : vat // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            leadTime: freezed == leadTime
+                ? _value.leadTime
+                : leadTime // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            status: freezed == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            ncc: freezed == ncc
+                ? _value.ncc
+                : ncc // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            isDeleted: freezed == isDeleted
+                ? _value.isDeleted
+                : isDeleted // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            quality: freezed == quality
+                ? _value.quality
+                : quality // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            orderDate: freezed == orderDate
+                ? _value.orderDate
+                : orderDate // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            returnDate: freezed == returnDate
+                ? _value.returnDate
+                : returnDate // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            orderCode: freezed == orderCode
+                ? _value.orderCode
+                : orderCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            priceOrder: freezed == priceOrder
+                ? _value.priceOrder
+                : priceOrder // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            totalPriceOrder: freezed == totalPriceOrder
+                ? _value.totalPriceOrder
+                : totalPriceOrder // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            warehouse1: freezed == warehouse1
+                ? _value.warehouse1
+                : warehouse1 // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            warehouse2: freezed == warehouse2
+                ? _value.warehouse2
+                : warehouse2 // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            warehouse3: freezed == warehouse3
+                ? _value.warehouse3
+                : warehouse3 // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            warehouse4: freezed == warehouse4
+                ? _value.warehouse4
+                : warehouse4 // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            warehouse6: freezed == warehouse6
+                ? _value.warehouse6
+                : warehouse6 // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            productId: freezed == productId
+                ? _value.productId
+                : productId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            someBill: freezed == someBill
+                ? _value.someBill
+                : someBill // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            dateSomeBill: freezed == dateSomeBill
+                ? _value.dateSomeBill
+                : dateSomeBill // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            isSameProductName: freezed == isSameProductName
+                ? _value.isSameProductName
+                : isSameProductName // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            isSameProductCode: freezed == isSameProductCode
+                ? _value.isSameProductCode
+                : isSameProductCode // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            isSameMaker: freezed == isSameMaker
+                ? _value.isSameMaker
+                : isSameMaker // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            isSameUnit: freezed == isSameUnit
+                ? _value.isSameUnit
+                : isSameUnit // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            statusText: freezed == statusText
+                ? _value.statusText
+                : statusText // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            reciver: freezed == reciver
+                ? _value.reciver
+                : reciver // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            khoType: freezed == khoType
+                ? _value.khoType
+                : khoType // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            isLeaf: freezed == isLeaf
+                ? _value.isLeaf
+                : isLeaf // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            isNewCode: freezed == isNewCode
+                ? _value.isNewCode
+                : isNewCode // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -1020,132 +1026,134 @@ class _$PartListModelCopyWithImpl<$Res, $Val extends PartListModel>
 abstract class _$$PartListModelImplCopyWith<$Res>
     implements $PartListModelCopyWith<$Res> {
   factory _$$PartListModelImplCopyWith(
-          _$PartListModelImpl value, $Res Function(_$PartListModelImpl) then) =
-      __$$PartListModelImplCopyWithImpl<$Res>;
+    _$PartListModelImpl value,
+    $Res Function(_$PartListModelImpl) then,
+  ) = __$$PartListModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: 'ID') int? id,
-      @JsonKey(name: 'ProjectID') int? projectId,
-      @JsonKey(name: 'STT') int? stt,
-      @JsonKey(name: 'TT') String? tt,
-      @JsonKey(name: 'GroupMaterial') String? groupMaterial,
-      @JsonKey(name: 'Model') String? model,
-      @JsonKey(name: 'ProductCode') String? productCode,
-      @JsonKey(name: 'Manufacturer') String? manufacturer,
-      @JsonKey(name: 'Unit') String? unit,
-      @JsonKey(name: 'QtyMin') double? qtyMin,
-      @JsonKey(name: 'QtyFull') double? qtyFull,
-      @JsonKey(name: 'RemainQuantity') double? remainQuantity,
-      @JsonKey(name: 'UnitPriceQuote') double? unitPriceQuote,
-      @JsonKey(name: 'TotalPriceQuote') double? totalPriceQuote,
-      @JsonKey(name: 'NameNCCPriceQuote') String? nameNccPriceQuote,
-      @JsonKey(name: 'LeadTimeQuote') String? leadTimeQuote,
-      @JsonKey(name: 'AmountExport') double? amountExport,
-      @JsonKey(name: 'StatusPriceRequest') int? statusPriceRequest,
-      @JsonKey(name: 'StatusPriceRequestText') String? statusPriceRequestText,
-      @JsonKey(name: 'IsApprovedTBP') bool? isApprovedTbp,
-      @JsonKey(name: 'IsApprovedTBPText') String? isApprovedTbpText,
-      @JsonKey(name: 'IsApprovedPurchase') bool? isApprovedPurchase,
-      @JsonKey(name: 'IsApprovedPurchaseText') String? isApprovedPurchaseText,
-      @JsonKey(name: 'BillExportCode') String? billExportCode,
-      @JsonKey(name: 'Note') String? note,
-      @JsonKey(name: 'CountChild') int? countChild,
-      @JsonKey(name: 'ProjectPartListVersionID') int? projectPartListVersionId,
-      @JsonKey(name: 'PartListTypeID') int? partListTypeId,
-      @JsonKey(name: 'ParentID') int? parentId,
-      @JsonKey(name: 'CreatedDate') String? createdDate,
-      @JsonKey(name: 'CreatedBy') String? createdBy,
-      @JsonKey(name: 'UpdatedDate') String? updatedDate,
-      @JsonKey(name: 'UpdatedBy') String? updatedBy,
-      @JsonKey(name: 'SpecialCode') String? specialCode,
-      @JsonKey(name: 'ProjectTypeID') int? projectTypeId,
-      @JsonKey(name: 'StatusVersion') int? statusVersion,
-      @JsonKey(name: 'DescriptionVersion') String? descriptionVersion,
-      @JsonKey(name: 'Code') String? code,
-      @JsonKey(name: 'DatePriceRequest') String? datePriceRequest,
-      @JsonKey(name: 'DeadlinePriceRequest') String? deadlinePriceRequest,
-      @JsonKey(name: 'FullNameRequestPrice') String? fullNameRequestPrice,
-      @JsonKey(name: 'EmployeeIDRequestPrice') int? employeeIdRequestPrice,
-      @JsonKey(name: 'DatePriceQuote') String? datePriceQuote,
-      @JsonKey(name: 'DateExpectedQuote') String? dateExpectedQuote,
-      @JsonKey(name: 'CurrencyQuote') String? currencyQuote,
-      @JsonKey(name: 'CurrencyRateQuote') double? currencyRateQuote,
-      @JsonKey(name: 'TotalPriceExchangeQuote') double? totalPriceExchangeQuote,
-      @JsonKey(name: 'NoteQuote') String? noteQuote,
-      @JsonKey(name: 'IsCheckPrice') bool? isCheckPrice,
-      @JsonKey(name: 'TotalDayLeadTimeQuote') int? totalDayLeadTimeQuote,
-      @JsonKey(name: 'SupplierSaleQuoteID') int? supplierSaleQuoteId,
-      @JsonKey(name: 'FullNameQuote') String? fullNameQuote,
-      @JsonKey(name: 'UnitPriceHistory') double? unitPriceHistory,
-      @JsonKey(name: 'CurrencyCode') String? currencyCode,
-      @JsonKey(name: 'ProjectCode') String? projectCode,
-      @JsonKey(name: 'IsFix') bool? isFix,
-      @JsonKey(name: 'IsProductSale') String? isProductSale,
-      @JsonKey(name: 'TotalHN') double? totalHn,
-      @JsonKey(name: 'TotalHCM') double? totalHcm,
-      @JsonKey(name: 'TotalHP') double? totalHp,
-      @JsonKey(name: 'TotalBN') double? totalBn,
-      @JsonKey(name: 'TotalBH') double? totalBh,
-      @JsonKey(name: 'TotalDP') double? totalDp,
-      @JsonKey(name: 'TotalExport') double? totalExport,
-      @JsonKey(name: 'StatusRequest') int? statusRequest,
-      @JsonKey(name: 'EffectiveDate') String? effectiveDate,
-      @JsonKey(name: 'TargetPrice') double? targetPrice,
-      @JsonKey(name: 'LeadTimeTechnical') int? leadTimeTechnical,
-      @JsonKey(name: 'IsOverQty') int? isOverQty,
-      @JsonKey(name: 'CompanyName') String? companyName,
-      @JsonKey(name: 'ReasonUnPrice') String? reasonUnPrice,
-      @JsonKey(name: 'UnitPricePurchase') double? unitPricePurchase,
-      @JsonKey(name: 'TotalPricePurchase') double? totalPricePurchase,
-      @JsonKey(name: 'BillCodePurchase') String? billCodePurchase,
-      @JsonKey(name: 'RequestDatePurchase') String? requestDatePurchase,
-      @JsonKey(name: 'ExpectedDatePurchase') String? expectedDatePurchase,
-      @JsonKey(name: 'SupplierNamePurchase') String? supplierNamePurchase,
-      @JsonKey(name: 'NotePurchase') String? notePurchase,
-      @JsonKey(name: 'CurrencyPurchase') String? currencyPurchase,
-      @JsonKey(name: 'TotalDayLeadTimePurchase') int? totalDayLeadTimePurchase,
-      @JsonKey(name: 'LeadTimePurchase') String? leadTimePurchase,
-      @JsonKey(name: 'CurrencyRatePurchase') double? currencyRatePurchase,
-      @JsonKey(name: 'TotalPriceExchangePurchase')
-      double? totalPriceExchangePurchase,
-      @JsonKey(name: 'FullNameRequestPurchase') String? fullNameRequestPurchase,
-      @JsonKey(name: 'FullNamePurchase') String? fullNamePurchase,
-      @JsonKey(name: 'QuantityReturn') double? quantityReturn,
-      @JsonKey(name: 'DateImport') String? dateImport,
-      @JsonKey(name: 'BillImportCode') String? billImportCode,
-      @JsonKey(name: 'FullNameCreated') String? fullNameCreated,
-      @JsonKey(name: 'ProductNewCode') String? productNewCode,
-      @JsonKey(name: 'Price') double? price,
-      @JsonKey(name: 'Amount') double? amount,
-      @JsonKey(name: 'VAT') String? vat,
-      @JsonKey(name: 'LeadTime') String? leadTime,
-      @JsonKey(name: 'Status') int? status,
-      @JsonKey(name: 'NCC') String? ncc,
-      @JsonKey(name: 'IsDeleted') bool? isDeleted,
-      @JsonKey(name: 'Quality') String? quality,
-      @JsonKey(name: 'OrderDate') String? orderDate,
-      @JsonKey(name: 'ReturnDate') String? returnDate,
-      @JsonKey(name: 'OrderCode') String? orderCode,
-      @JsonKey(name: 'PriceOrder') double? priceOrder,
-      @JsonKey(name: 'TotalPriceOrder') double? totalPriceOrder,
-      @JsonKey(name: 'Warehouse1') int? warehouse1,
-      @JsonKey(name: 'Warehouse2') int? warehouse2,
-      @JsonKey(name: 'Warehouse3') int? warehouse3,
-      @JsonKey(name: 'Warehouse4') int? warehouse4,
-      @JsonKey(name: 'Warehouse6') int? warehouse6,
-      @JsonKey(name: 'ProductID') int? productId,
-      @JsonKey(name: 'SomeBill') String? someBill,
-      @JsonKey(name: 'DateSomeBill') String? dateSomeBill,
-      @JsonKey(name: 'IsSameProductName') int? isSameProductName,
-      @JsonKey(name: 'IsSameProductCode') int? isSameProductCode,
-      @JsonKey(name: 'IsSameMaker') int? isSameMaker,
-      @JsonKey(name: 'IsSameUnit') int? isSameUnit,
-      @JsonKey(name: 'StatusText') String? statusText,
-      @JsonKey(name: 'Reciver') String? reciver,
-      @JsonKey(name: 'KhoType') String? khoType,
-      @JsonKey(name: 'IsLeaf') bool? isLeaf,
-      @JsonKey(name: 'IsNewCode') bool? isNewCode});
+  $Res call({
+    @JsonKey(name: 'ID') int? id,
+    @JsonKey(name: 'ProjectID') int? projectId,
+    @JsonKey(name: 'STT') int? stt,
+    @JsonKey(name: 'TT') String? tt,
+    @JsonKey(name: 'GroupMaterial') String? groupMaterial,
+    @JsonKey(name: 'Model') String? model,
+    @JsonKey(name: 'ProductCode') String? productCode,
+    @JsonKey(name: 'Manufacturer') String? manufacturer,
+    @JsonKey(name: 'Unit') String? unit,
+    @JsonKey(name: 'QtyMin') double? qtyMin,
+    @JsonKey(name: 'QtyFull') double? qtyFull,
+    @JsonKey(name: 'RemainQuantity') double? remainQuantity,
+    @JsonKey(name: 'UnitPriceQuote') double? unitPriceQuote,
+    @JsonKey(name: 'TotalPriceQuote') double? totalPriceQuote,
+    @JsonKey(name: 'NameNCCPriceQuote') String? nameNccPriceQuote,
+    @JsonKey(name: 'LeadTimeQuote') String? leadTimeQuote,
+    @JsonKey(name: 'AmountExport') double? amountExport,
+    @JsonKey(name: 'StatusPriceRequest') int? statusPriceRequest,
+    @JsonKey(name: 'StatusPriceRequestText') String? statusPriceRequestText,
+    @JsonKey(name: 'IsApprovedTBP') bool? isApprovedTbp,
+    @JsonKey(name: 'IsApprovedTBPText') String? isApprovedTbpText,
+    @JsonKey(name: 'IsApprovedPurchase') bool? isApprovedPurchase,
+    @JsonKey(name: 'IsApprovedPurchaseText') String? isApprovedPurchaseText,
+    @JsonKey(name: 'BillExportCode') String? billExportCode,
+    @JsonKey(name: 'Note') String? note,
+    @JsonKey(name: 'CountChild') int? countChild,
+    @JsonKey(name: 'ProjectPartListVersionID') int? projectPartListVersionId,
+    @JsonKey(name: 'PartListTypeID') int? partListTypeId,
+    @JsonKey(name: 'ParentID') int? parentId,
+    @JsonKey(name: 'CreatedDate') String? createdDate,
+    @JsonKey(name: 'CreatedBy') String? createdBy,
+    @JsonKey(name: 'UpdatedDate') String? updatedDate,
+    @JsonKey(name: 'UpdatedBy') String? updatedBy,
+    @JsonKey(name: 'SpecialCode') String? specialCode,
+    @JsonKey(name: 'ProjectTypeID') int? projectTypeId,
+    @JsonKey(name: 'StatusVersion') int? statusVersion,
+    @JsonKey(name: 'DescriptionVersion') String? descriptionVersion,
+    @JsonKey(name: 'Code') String? code,
+    @JsonKey(name: 'DatePriceRequest') String? datePriceRequest,
+    @JsonKey(name: 'DeadlinePriceRequest') String? deadlinePriceRequest,
+    @JsonKey(name: 'FullNameRequestPrice') String? fullNameRequestPrice,
+    @JsonKey(name: 'EmployeeIDRequestPrice') int? employeeIdRequestPrice,
+    @JsonKey(name: 'DatePriceQuote') String? datePriceQuote,
+    @JsonKey(name: 'DateExpectedQuote') String? dateExpectedQuote,
+    @JsonKey(name: 'CurrencyQuote') String? currencyQuote,
+    @JsonKey(name: 'CurrencyRateQuote') double? currencyRateQuote,
+    @JsonKey(name: 'TotalPriceExchangeQuote') double? totalPriceExchangeQuote,
+    @JsonKey(name: 'NoteQuote') String? noteQuote,
+    @JsonKey(name: 'IsCheckPrice') bool? isCheckPrice,
+    @JsonKey(name: 'TotalDayLeadTimeQuote') int? totalDayLeadTimeQuote,
+    @JsonKey(name: 'SupplierSaleQuoteID') int? supplierSaleQuoteId,
+    @JsonKey(name: 'FullNameQuote') String? fullNameQuote,
+    @JsonKey(name: 'UnitPriceHistory') double? unitPriceHistory,
+    @JsonKey(name: 'CurrencyCode') String? currencyCode,
+    @JsonKey(name: 'ProjectCode') String? projectCode,
+    @JsonKey(name: 'IsFix') bool? isFix,
+    @JsonKey(name: 'IsProductSale') String? isProductSale,
+    @JsonKey(name: 'TotalHN') double? totalHn,
+    @JsonKey(name: 'TotalHCM') double? totalHcm,
+    @JsonKey(name: 'TotalHP') double? totalHp,
+    @JsonKey(name: 'TotalBN') double? totalBn,
+    @JsonKey(name: 'TotalBH') double? totalBh,
+    @JsonKey(name: 'TotalDP') double? totalDp,
+    @JsonKey(name: 'TotalExport') double? totalExport,
+    @JsonKey(name: 'StatusRequest') int? statusRequest,
+    @JsonKey(name: 'EffectiveDate') String? effectiveDate,
+    @JsonKey(name: 'TargetPrice') double? targetPrice,
+    @JsonKey(name: 'LeadTimeTechnical') int? leadTimeTechnical,
+    @JsonKey(name: 'IsOverQty') int? isOverQty,
+    @JsonKey(name: 'CompanyName') String? companyName,
+    @JsonKey(name: 'ReasonUnPrice') String? reasonUnPrice,
+    @JsonKey(name: 'UnitPricePurchase') double? unitPricePurchase,
+    @JsonKey(name: 'TotalPricePurchase') double? totalPricePurchase,
+    @JsonKey(name: 'BillCodePurchase') String? billCodePurchase,
+    @JsonKey(name: 'RequestDatePurchase') String? requestDatePurchase,
+    @JsonKey(name: 'ExpectedDatePurchase') String? expectedDatePurchase,
+    @JsonKey(name: 'SupplierNamePurchase') String? supplierNamePurchase,
+    @JsonKey(name: 'NotePurchase') String? notePurchase,
+    @JsonKey(name: 'CurrencyPurchase') String? currencyPurchase,
+    @JsonKey(name: 'TotalDayLeadTimePurchase') int? totalDayLeadTimePurchase,
+    @JsonKey(name: 'LeadTimePurchase') String? leadTimePurchase,
+    @JsonKey(name: 'CurrencyRatePurchase') double? currencyRatePurchase,
+    @JsonKey(name: 'TotalPriceExchangePurchase')
+    double? totalPriceExchangePurchase,
+    @JsonKey(name: 'FullNameRequestPurchase') String? fullNameRequestPurchase,
+    @JsonKey(name: 'FullNamePurchase') String? fullNamePurchase,
+    @JsonKey(name: 'QuantityReturn') double? quantityReturn,
+    @JsonKey(name: 'DateImport') String? dateImport,
+    @JsonKey(name: 'BillImportCode') String? billImportCode,
+    @JsonKey(name: 'FullNameCreated') String? fullNameCreated,
+    @JsonKey(name: 'ProductNewCode') String? productNewCode,
+    @JsonKey(name: 'Price') double? price,
+    @JsonKey(name: 'Amount') double? amount,
+    @JsonKey(name: 'VAT') String? vat,
+    @JsonKey(name: 'LeadTime') String? leadTime,
+    @JsonKey(name: 'Status') int? status,
+    @JsonKey(name: 'NCC') String? ncc,
+    @JsonKey(name: 'IsDeleted') bool? isDeleted,
+    @JsonKey(name: 'Quality') String? quality,
+    @JsonKey(name: 'OrderDate') String? orderDate,
+    @JsonKey(name: 'ReturnDate') String? returnDate,
+    @JsonKey(name: 'OrderCode') String? orderCode,
+    @JsonKey(name: 'PriceOrder') double? priceOrder,
+    @JsonKey(name: 'TotalPriceOrder') double? totalPriceOrder,
+    @JsonKey(name: 'Warehouse1') int? warehouse1,
+    @JsonKey(name: 'Warehouse2') int? warehouse2,
+    @JsonKey(name: 'Warehouse3') int? warehouse3,
+    @JsonKey(name: 'Warehouse4') int? warehouse4,
+    @JsonKey(name: 'Warehouse6') int? warehouse6,
+    @JsonKey(name: 'ProductID') int? productId,
+    @JsonKey(name: 'SomeBill') String? someBill,
+    @JsonKey(name: 'DateSomeBill') String? dateSomeBill,
+    @JsonKey(name: 'IsSameProductName') int? isSameProductName,
+    @JsonKey(name: 'IsSameProductCode') int? isSameProductCode,
+    @JsonKey(name: 'IsSameMaker') int? isSameMaker,
+    @JsonKey(name: 'IsSameUnit') int? isSameUnit,
+    @JsonKey(name: 'StatusText') String? statusText,
+    @JsonKey(name: 'Reciver') String? reciver,
+    @JsonKey(name: 'KhoType') String? khoType,
+    @JsonKey(name: 'IsLeaf') bool? isLeaf,
+    @JsonKey(name: 'IsNewCode') bool? isNewCode,
+  });
 }
 
 /// @nodoc
@@ -1153,8 +1161,9 @@ class __$$PartListModelImplCopyWithImpl<$Res>
     extends _$PartListModelCopyWithImpl<$Res, _$PartListModelImpl>
     implements _$$PartListModelImplCopyWith<$Res> {
   __$$PartListModelImplCopyWithImpl(
-      _$PartListModelImpl _value, $Res Function(_$PartListModelImpl) _then)
-      : super(_value, _then);
+    _$PartListModelImpl _value,
+    $Res Function(_$PartListModelImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -1280,616 +1289,619 @@ class __$$PartListModelImplCopyWithImpl<$Res>
     Object? isLeaf = freezed,
     Object? isNewCode = freezed,
   }) {
-    return _then(_$PartListModelImpl(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      projectId: freezed == projectId
-          ? _value.projectId
-          : projectId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      stt: freezed == stt
-          ? _value.stt
-          : stt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      tt: freezed == tt
-          ? _value.tt
-          : tt // ignore: cast_nullable_to_non_nullable
-              as String?,
-      groupMaterial: freezed == groupMaterial
-          ? _value.groupMaterial
-          : groupMaterial // ignore: cast_nullable_to_non_nullable
-              as String?,
-      model: freezed == model
-          ? _value.model
-          : model // ignore: cast_nullable_to_non_nullable
-              as String?,
-      productCode: freezed == productCode
-          ? _value.productCode
-          : productCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      manufacturer: freezed == manufacturer
-          ? _value.manufacturer
-          : manufacturer // ignore: cast_nullable_to_non_nullable
-              as String?,
-      unit: freezed == unit
-          ? _value.unit
-          : unit // ignore: cast_nullable_to_non_nullable
-              as String?,
-      qtyMin: freezed == qtyMin
-          ? _value.qtyMin
-          : qtyMin // ignore: cast_nullable_to_non_nullable
-              as double?,
-      qtyFull: freezed == qtyFull
-          ? _value.qtyFull
-          : qtyFull // ignore: cast_nullable_to_non_nullable
-              as double?,
-      remainQuantity: freezed == remainQuantity
-          ? _value.remainQuantity
-          : remainQuantity // ignore: cast_nullable_to_non_nullable
-              as double?,
-      unitPriceQuote: freezed == unitPriceQuote
-          ? _value.unitPriceQuote
-          : unitPriceQuote // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalPriceQuote: freezed == totalPriceQuote
-          ? _value.totalPriceQuote
-          : totalPriceQuote // ignore: cast_nullable_to_non_nullable
-              as double?,
-      nameNccPriceQuote: freezed == nameNccPriceQuote
-          ? _value.nameNccPriceQuote
-          : nameNccPriceQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      leadTimeQuote: freezed == leadTimeQuote
-          ? _value.leadTimeQuote
-          : leadTimeQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      amountExport: freezed == amountExport
-          ? _value.amountExport
-          : amountExport // ignore: cast_nullable_to_non_nullable
-              as double?,
-      statusPriceRequest: freezed == statusPriceRequest
-          ? _value.statusPriceRequest
-          : statusPriceRequest // ignore: cast_nullable_to_non_nullable
-              as int?,
-      statusPriceRequestText: freezed == statusPriceRequestText
-          ? _value.statusPriceRequestText
-          : statusPriceRequestText // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isApprovedTbp: freezed == isApprovedTbp
-          ? _value.isApprovedTbp
-          : isApprovedTbp // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      isApprovedTbpText: freezed == isApprovedTbpText
-          ? _value.isApprovedTbpText
-          : isApprovedTbpText // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isApprovedPurchase: freezed == isApprovedPurchase
-          ? _value.isApprovedPurchase
-          : isApprovedPurchase // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      isApprovedPurchaseText: freezed == isApprovedPurchaseText
-          ? _value.isApprovedPurchaseText
-          : isApprovedPurchaseText // ignore: cast_nullable_to_non_nullable
-              as String?,
-      billExportCode: freezed == billExportCode
-          ? _value.billExportCode
-          : billExportCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      note: freezed == note
-          ? _value.note
-          : note // ignore: cast_nullable_to_non_nullable
-              as String?,
-      countChild: freezed == countChild
-          ? _value.countChild
-          : countChild // ignore: cast_nullable_to_non_nullable
-              as int?,
-      projectPartListVersionId: freezed == projectPartListVersionId
-          ? _value.projectPartListVersionId
-          : projectPartListVersionId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      partListTypeId: freezed == partListTypeId
-          ? _value.partListTypeId
-          : partListTypeId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      parentId: freezed == parentId
-          ? _value.parentId
-          : parentId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      createdDate: freezed == createdDate
-          ? _value.createdDate
-          : createdDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      createdBy: freezed == createdBy
-          ? _value.createdBy
-          : createdBy // ignore: cast_nullable_to_non_nullable
-              as String?,
-      updatedDate: freezed == updatedDate
-          ? _value.updatedDate
-          : updatedDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      updatedBy: freezed == updatedBy
-          ? _value.updatedBy
-          : updatedBy // ignore: cast_nullable_to_non_nullable
-              as String?,
-      specialCode: freezed == specialCode
-          ? _value.specialCode
-          : specialCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      projectTypeId: freezed == projectTypeId
-          ? _value.projectTypeId
-          : projectTypeId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      statusVersion: freezed == statusVersion
-          ? _value.statusVersion
-          : statusVersion // ignore: cast_nullable_to_non_nullable
-              as int?,
-      descriptionVersion: freezed == descriptionVersion
-          ? _value.descriptionVersion
-          : descriptionVersion // ignore: cast_nullable_to_non_nullable
-              as String?,
-      code: freezed == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as String?,
-      datePriceRequest: freezed == datePriceRequest
-          ? _value.datePriceRequest
-          : datePriceRequest // ignore: cast_nullable_to_non_nullable
-              as String?,
-      deadlinePriceRequest: freezed == deadlinePriceRequest
-          ? _value.deadlinePriceRequest
-          : deadlinePriceRequest // ignore: cast_nullable_to_non_nullable
-              as String?,
-      fullNameRequestPrice: freezed == fullNameRequestPrice
-          ? _value.fullNameRequestPrice
-          : fullNameRequestPrice // ignore: cast_nullable_to_non_nullable
-              as String?,
-      employeeIdRequestPrice: freezed == employeeIdRequestPrice
-          ? _value.employeeIdRequestPrice
-          : employeeIdRequestPrice // ignore: cast_nullable_to_non_nullable
-              as int?,
-      datePriceQuote: freezed == datePriceQuote
-          ? _value.datePriceQuote
-          : datePriceQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      dateExpectedQuote: freezed == dateExpectedQuote
-          ? _value.dateExpectedQuote
-          : dateExpectedQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      currencyQuote: freezed == currencyQuote
-          ? _value.currencyQuote
-          : currencyQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      currencyRateQuote: freezed == currencyRateQuote
-          ? _value.currencyRateQuote
-          : currencyRateQuote // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalPriceExchangeQuote: freezed == totalPriceExchangeQuote
-          ? _value.totalPriceExchangeQuote
-          : totalPriceExchangeQuote // ignore: cast_nullable_to_non_nullable
-              as double?,
-      noteQuote: freezed == noteQuote
-          ? _value.noteQuote
-          : noteQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isCheckPrice: freezed == isCheckPrice
-          ? _value.isCheckPrice
-          : isCheckPrice // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      totalDayLeadTimeQuote: freezed == totalDayLeadTimeQuote
-          ? _value.totalDayLeadTimeQuote
-          : totalDayLeadTimeQuote // ignore: cast_nullable_to_non_nullable
-              as int?,
-      supplierSaleQuoteId: freezed == supplierSaleQuoteId
-          ? _value.supplierSaleQuoteId
-          : supplierSaleQuoteId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      fullNameQuote: freezed == fullNameQuote
-          ? _value.fullNameQuote
-          : fullNameQuote // ignore: cast_nullable_to_non_nullable
-              as String?,
-      unitPriceHistory: freezed == unitPriceHistory
-          ? _value.unitPriceHistory
-          : unitPriceHistory // ignore: cast_nullable_to_non_nullable
-              as double?,
-      currencyCode: freezed == currencyCode
-          ? _value.currencyCode
-          : currencyCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      projectCode: freezed == projectCode
-          ? _value.projectCode
-          : projectCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isFix: freezed == isFix
-          ? _value.isFix
-          : isFix // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      isProductSale: freezed == isProductSale
-          ? _value.isProductSale
-          : isProductSale // ignore: cast_nullable_to_non_nullable
-              as String?,
-      totalHn: freezed == totalHn
-          ? _value.totalHn
-          : totalHn // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalHcm: freezed == totalHcm
-          ? _value.totalHcm
-          : totalHcm // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalHp: freezed == totalHp
-          ? _value.totalHp
-          : totalHp // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalBn: freezed == totalBn
-          ? _value.totalBn
-          : totalBn // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalBh: freezed == totalBh
-          ? _value.totalBh
-          : totalBh // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalDp: freezed == totalDp
-          ? _value.totalDp
-          : totalDp // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalExport: freezed == totalExport
-          ? _value.totalExport
-          : totalExport // ignore: cast_nullable_to_non_nullable
-              as double?,
-      statusRequest: freezed == statusRequest
-          ? _value.statusRequest
-          : statusRequest // ignore: cast_nullable_to_non_nullable
-              as int?,
-      effectiveDate: freezed == effectiveDate
-          ? _value.effectiveDate
-          : effectiveDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      targetPrice: freezed == targetPrice
-          ? _value.targetPrice
-          : targetPrice // ignore: cast_nullable_to_non_nullable
-              as double?,
-      leadTimeTechnical: freezed == leadTimeTechnical
-          ? _value.leadTimeTechnical
-          : leadTimeTechnical // ignore: cast_nullable_to_non_nullable
-              as int?,
-      isOverQty: freezed == isOverQty
-          ? _value.isOverQty
-          : isOverQty // ignore: cast_nullable_to_non_nullable
-              as int?,
-      companyName: freezed == companyName
-          ? _value.companyName
-          : companyName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      reasonUnPrice: freezed == reasonUnPrice
-          ? _value.reasonUnPrice
-          : reasonUnPrice // ignore: cast_nullable_to_non_nullable
-              as String?,
-      unitPricePurchase: freezed == unitPricePurchase
-          ? _value.unitPricePurchase
-          : unitPricePurchase // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalPricePurchase: freezed == totalPricePurchase
-          ? _value.totalPricePurchase
-          : totalPricePurchase // ignore: cast_nullable_to_non_nullable
-              as double?,
-      billCodePurchase: freezed == billCodePurchase
-          ? _value.billCodePurchase
-          : billCodePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      requestDatePurchase: freezed == requestDatePurchase
-          ? _value.requestDatePurchase
-          : requestDatePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      expectedDatePurchase: freezed == expectedDatePurchase
-          ? _value.expectedDatePurchase
-          : expectedDatePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      supplierNamePurchase: freezed == supplierNamePurchase
-          ? _value.supplierNamePurchase
-          : supplierNamePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      notePurchase: freezed == notePurchase
-          ? _value.notePurchase
-          : notePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      currencyPurchase: freezed == currencyPurchase
-          ? _value.currencyPurchase
-          : currencyPurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      totalDayLeadTimePurchase: freezed == totalDayLeadTimePurchase
-          ? _value.totalDayLeadTimePurchase
-          : totalDayLeadTimePurchase // ignore: cast_nullable_to_non_nullable
-              as int?,
-      leadTimePurchase: freezed == leadTimePurchase
-          ? _value.leadTimePurchase
-          : leadTimePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      currencyRatePurchase: freezed == currencyRatePurchase
-          ? _value.currencyRatePurchase
-          : currencyRatePurchase // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalPriceExchangePurchase: freezed == totalPriceExchangePurchase
-          ? _value.totalPriceExchangePurchase
-          : totalPriceExchangePurchase // ignore: cast_nullable_to_non_nullable
-              as double?,
-      fullNameRequestPurchase: freezed == fullNameRequestPurchase
-          ? _value.fullNameRequestPurchase
-          : fullNameRequestPurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      fullNamePurchase: freezed == fullNamePurchase
-          ? _value.fullNamePurchase
-          : fullNamePurchase // ignore: cast_nullable_to_non_nullable
-              as String?,
-      quantityReturn: freezed == quantityReturn
-          ? _value.quantityReturn
-          : quantityReturn // ignore: cast_nullable_to_non_nullable
-              as double?,
-      dateImport: freezed == dateImport
-          ? _value.dateImport
-          : dateImport // ignore: cast_nullable_to_non_nullable
-              as String?,
-      billImportCode: freezed == billImportCode
-          ? _value.billImportCode
-          : billImportCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      fullNameCreated: freezed == fullNameCreated
-          ? _value.fullNameCreated
-          : fullNameCreated // ignore: cast_nullable_to_non_nullable
-              as String?,
-      productNewCode: freezed == productNewCode
-          ? _value.productNewCode
-          : productNewCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      price: freezed == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as double?,
-      amount: freezed == amount
-          ? _value.amount
-          : amount // ignore: cast_nullable_to_non_nullable
-              as double?,
-      vat: freezed == vat
-          ? _value.vat
-          : vat // ignore: cast_nullable_to_non_nullable
-              as String?,
-      leadTime: freezed == leadTime
-          ? _value.leadTime
-          : leadTime // ignore: cast_nullable_to_non_nullable
-              as String?,
-      status: freezed == status
-          ? _value.status
-          : status // ignore: cast_nullable_to_non_nullable
-              as int?,
-      ncc: freezed == ncc
-          ? _value.ncc
-          : ncc // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isDeleted: freezed == isDeleted
-          ? _value.isDeleted
-          : isDeleted // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      quality: freezed == quality
-          ? _value.quality
-          : quality // ignore: cast_nullable_to_non_nullable
-              as String?,
-      orderDate: freezed == orderDate
-          ? _value.orderDate
-          : orderDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      returnDate: freezed == returnDate
-          ? _value.returnDate
-          : returnDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      orderCode: freezed == orderCode
-          ? _value.orderCode
-          : orderCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      priceOrder: freezed == priceOrder
-          ? _value.priceOrder
-          : priceOrder // ignore: cast_nullable_to_non_nullable
-              as double?,
-      totalPriceOrder: freezed == totalPriceOrder
-          ? _value.totalPriceOrder
-          : totalPriceOrder // ignore: cast_nullable_to_non_nullable
-              as double?,
-      warehouse1: freezed == warehouse1
-          ? _value.warehouse1
-          : warehouse1 // ignore: cast_nullable_to_non_nullable
-              as int?,
-      warehouse2: freezed == warehouse2
-          ? _value.warehouse2
-          : warehouse2 // ignore: cast_nullable_to_non_nullable
-              as int?,
-      warehouse3: freezed == warehouse3
-          ? _value.warehouse3
-          : warehouse3 // ignore: cast_nullable_to_non_nullable
-              as int?,
-      warehouse4: freezed == warehouse4
-          ? _value.warehouse4
-          : warehouse4 // ignore: cast_nullable_to_non_nullable
-              as int?,
-      warehouse6: freezed == warehouse6
-          ? _value.warehouse6
-          : warehouse6 // ignore: cast_nullable_to_non_nullable
-              as int?,
-      productId: freezed == productId
-          ? _value.productId
-          : productId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      someBill: freezed == someBill
-          ? _value.someBill
-          : someBill // ignore: cast_nullable_to_non_nullable
-              as String?,
-      dateSomeBill: freezed == dateSomeBill
-          ? _value.dateSomeBill
-          : dateSomeBill // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isSameProductName: freezed == isSameProductName
-          ? _value.isSameProductName
-          : isSameProductName // ignore: cast_nullable_to_non_nullable
-              as int?,
-      isSameProductCode: freezed == isSameProductCode
-          ? _value.isSameProductCode
-          : isSameProductCode // ignore: cast_nullable_to_non_nullable
-              as int?,
-      isSameMaker: freezed == isSameMaker
-          ? _value.isSameMaker
-          : isSameMaker // ignore: cast_nullable_to_non_nullable
-              as int?,
-      isSameUnit: freezed == isSameUnit
-          ? _value.isSameUnit
-          : isSameUnit // ignore: cast_nullable_to_non_nullable
-              as int?,
-      statusText: freezed == statusText
-          ? _value.statusText
-          : statusText // ignore: cast_nullable_to_non_nullable
-              as String?,
-      reciver: freezed == reciver
-          ? _value.reciver
-          : reciver // ignore: cast_nullable_to_non_nullable
-              as String?,
-      khoType: freezed == khoType
-          ? _value.khoType
-          : khoType // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isLeaf: freezed == isLeaf
-          ? _value.isLeaf
-          : isLeaf // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      isNewCode: freezed == isNewCode
-          ? _value.isNewCode
-          : isNewCode // ignore: cast_nullable_to_non_nullable
-              as bool?,
-    ));
+    return _then(
+      _$PartListModelImpl(
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        projectId: freezed == projectId
+            ? _value.projectId
+            : projectId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        stt: freezed == stt
+            ? _value.stt
+            : stt // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        tt: freezed == tt
+            ? _value.tt
+            : tt // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        groupMaterial: freezed == groupMaterial
+            ? _value.groupMaterial
+            : groupMaterial // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        model: freezed == model
+            ? _value.model
+            : model // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        productCode: freezed == productCode
+            ? _value.productCode
+            : productCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        manufacturer: freezed == manufacturer
+            ? _value.manufacturer
+            : manufacturer // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        unit: freezed == unit
+            ? _value.unit
+            : unit // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        qtyMin: freezed == qtyMin
+            ? _value.qtyMin
+            : qtyMin // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        qtyFull: freezed == qtyFull
+            ? _value.qtyFull
+            : qtyFull // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        remainQuantity: freezed == remainQuantity
+            ? _value.remainQuantity
+            : remainQuantity // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        unitPriceQuote: freezed == unitPriceQuote
+            ? _value.unitPriceQuote
+            : unitPriceQuote // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        totalPriceQuote: freezed == totalPriceQuote
+            ? _value.totalPriceQuote
+            : totalPriceQuote // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        nameNccPriceQuote: freezed == nameNccPriceQuote
+            ? _value.nameNccPriceQuote
+            : nameNccPriceQuote // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        leadTimeQuote: freezed == leadTimeQuote
+            ? _value.leadTimeQuote
+            : leadTimeQuote // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        amountExport: freezed == amountExport
+            ? _value.amountExport
+            : amountExport // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        statusPriceRequest: freezed == statusPriceRequest
+            ? _value.statusPriceRequest
+            : statusPriceRequest // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        statusPriceRequestText: freezed == statusPriceRequestText
+            ? _value.statusPriceRequestText
+            : statusPriceRequestText // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        isApprovedTbp: freezed == isApprovedTbp
+            ? _value.isApprovedTbp
+            : isApprovedTbp // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        isApprovedTbpText: freezed == isApprovedTbpText
+            ? _value.isApprovedTbpText
+            : isApprovedTbpText // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        isApprovedPurchase: freezed == isApprovedPurchase
+            ? _value.isApprovedPurchase
+            : isApprovedPurchase // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        isApprovedPurchaseText: freezed == isApprovedPurchaseText
+            ? _value.isApprovedPurchaseText
+            : isApprovedPurchaseText // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        billExportCode: freezed == billExportCode
+            ? _value.billExportCode
+            : billExportCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        note: freezed == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        countChild: freezed == countChild
+            ? _value.countChild
+            : countChild // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        projectPartListVersionId: freezed == projectPartListVersionId
+            ? _value.projectPartListVersionId
+            : projectPartListVersionId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        partListTypeId: freezed == partListTypeId
+            ? _value.partListTypeId
+            : partListTypeId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        parentId: freezed == parentId
+            ? _value.parentId
+            : parentId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        createdDate: freezed == createdDate
+            ? _value.createdDate
+            : createdDate // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        createdBy: freezed == createdBy
+            ? _value.createdBy
+            : createdBy // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        updatedDate: freezed == updatedDate
+            ? _value.updatedDate
+            : updatedDate // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        updatedBy: freezed == updatedBy
+            ? _value.updatedBy
+            : updatedBy // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        specialCode: freezed == specialCode
+            ? _value.specialCode
+            : specialCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        projectTypeId: freezed == projectTypeId
+            ? _value.projectTypeId
+            : projectTypeId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        statusVersion: freezed == statusVersion
+            ? _value.statusVersion
+            : statusVersion // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        descriptionVersion: freezed == descriptionVersion
+            ? _value.descriptionVersion
+            : descriptionVersion // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        code: freezed == code
+            ? _value.code
+            : code // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        datePriceRequest: freezed == datePriceRequest
+            ? _value.datePriceRequest
+            : datePriceRequest // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        deadlinePriceRequest: freezed == deadlinePriceRequest
+            ? _value.deadlinePriceRequest
+            : deadlinePriceRequest // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        fullNameRequestPrice: freezed == fullNameRequestPrice
+            ? _value.fullNameRequestPrice
+            : fullNameRequestPrice // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        employeeIdRequestPrice: freezed == employeeIdRequestPrice
+            ? _value.employeeIdRequestPrice
+            : employeeIdRequestPrice // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        datePriceQuote: freezed == datePriceQuote
+            ? _value.datePriceQuote
+            : datePriceQuote // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        dateExpectedQuote: freezed == dateExpectedQuote
+            ? _value.dateExpectedQuote
+            : dateExpectedQuote // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        currencyQuote: freezed == currencyQuote
+            ? _value.currencyQuote
+            : currencyQuote // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        currencyRateQuote: freezed == currencyRateQuote
+            ? _value.currencyRateQuote
+            : currencyRateQuote // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        totalPriceExchangeQuote: freezed == totalPriceExchangeQuote
+            ? _value.totalPriceExchangeQuote
+            : totalPriceExchangeQuote // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        noteQuote: freezed == noteQuote
+            ? _value.noteQuote
+            : noteQuote // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        isCheckPrice: freezed == isCheckPrice
+            ? _value.isCheckPrice
+            : isCheckPrice // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        totalDayLeadTimeQuote: freezed == totalDayLeadTimeQuote
+            ? _value.totalDayLeadTimeQuote
+            : totalDayLeadTimeQuote // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        supplierSaleQuoteId: freezed == supplierSaleQuoteId
+            ? _value.supplierSaleQuoteId
+            : supplierSaleQuoteId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        fullNameQuote: freezed == fullNameQuote
+            ? _value.fullNameQuote
+            : fullNameQuote // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        unitPriceHistory: freezed == unitPriceHistory
+            ? _value.unitPriceHistory
+            : unitPriceHistory // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        currencyCode: freezed == currencyCode
+            ? _value.currencyCode
+            : currencyCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        projectCode: freezed == projectCode
+            ? _value.projectCode
+            : projectCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        isFix: freezed == isFix
+            ? _value.isFix
+            : isFix // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        isProductSale: freezed == isProductSale
+            ? _value.isProductSale
+            : isProductSale // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        totalHn: freezed == totalHn
+            ? _value.totalHn
+            : totalHn // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        totalHcm: freezed == totalHcm
+            ? _value.totalHcm
+            : totalHcm // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        totalHp: freezed == totalHp
+            ? _value.totalHp
+            : totalHp // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        totalBn: freezed == totalBn
+            ? _value.totalBn
+            : totalBn // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        totalBh: freezed == totalBh
+            ? _value.totalBh
+            : totalBh // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        totalDp: freezed == totalDp
+            ? _value.totalDp
+            : totalDp // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        totalExport: freezed == totalExport
+            ? _value.totalExport
+            : totalExport // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        statusRequest: freezed == statusRequest
+            ? _value.statusRequest
+            : statusRequest // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        effectiveDate: freezed == effectiveDate
+            ? _value.effectiveDate
+            : effectiveDate // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        targetPrice: freezed == targetPrice
+            ? _value.targetPrice
+            : targetPrice // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        leadTimeTechnical: freezed == leadTimeTechnical
+            ? _value.leadTimeTechnical
+            : leadTimeTechnical // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        isOverQty: freezed == isOverQty
+            ? _value.isOverQty
+            : isOverQty // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        companyName: freezed == companyName
+            ? _value.companyName
+            : companyName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        reasonUnPrice: freezed == reasonUnPrice
+            ? _value.reasonUnPrice
+            : reasonUnPrice // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        unitPricePurchase: freezed == unitPricePurchase
+            ? _value.unitPricePurchase
+            : unitPricePurchase // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        totalPricePurchase: freezed == totalPricePurchase
+            ? _value.totalPricePurchase
+            : totalPricePurchase // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        billCodePurchase: freezed == billCodePurchase
+            ? _value.billCodePurchase
+            : billCodePurchase // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        requestDatePurchase: freezed == requestDatePurchase
+            ? _value.requestDatePurchase
+            : requestDatePurchase // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        expectedDatePurchase: freezed == expectedDatePurchase
+            ? _value.expectedDatePurchase
+            : expectedDatePurchase // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        supplierNamePurchase: freezed == supplierNamePurchase
+            ? _value.supplierNamePurchase
+            : supplierNamePurchase // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        notePurchase: freezed == notePurchase
+            ? _value.notePurchase
+            : notePurchase // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        currencyPurchase: freezed == currencyPurchase
+            ? _value.currencyPurchase
+            : currencyPurchase // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        totalDayLeadTimePurchase: freezed == totalDayLeadTimePurchase
+            ? _value.totalDayLeadTimePurchase
+            : totalDayLeadTimePurchase // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        leadTimePurchase: freezed == leadTimePurchase
+            ? _value.leadTimePurchase
+            : leadTimePurchase // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        currencyRatePurchase: freezed == currencyRatePurchase
+            ? _value.currencyRatePurchase
+            : currencyRatePurchase // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        totalPriceExchangePurchase: freezed == totalPriceExchangePurchase
+            ? _value.totalPriceExchangePurchase
+            : totalPriceExchangePurchase // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        fullNameRequestPurchase: freezed == fullNameRequestPurchase
+            ? _value.fullNameRequestPurchase
+            : fullNameRequestPurchase // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        fullNamePurchase: freezed == fullNamePurchase
+            ? _value.fullNamePurchase
+            : fullNamePurchase // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        quantityReturn: freezed == quantityReturn
+            ? _value.quantityReturn
+            : quantityReturn // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        dateImport: freezed == dateImport
+            ? _value.dateImport
+            : dateImport // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        billImportCode: freezed == billImportCode
+            ? _value.billImportCode
+            : billImportCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        fullNameCreated: freezed == fullNameCreated
+            ? _value.fullNameCreated
+            : fullNameCreated // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        productNewCode: freezed == productNewCode
+            ? _value.productNewCode
+            : productNewCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        amount: freezed == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        vat: freezed == vat
+            ? _value.vat
+            : vat // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        leadTime: freezed == leadTime
+            ? _value.leadTime
+            : leadTime // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        status: freezed == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        ncc: freezed == ncc
+            ? _value.ncc
+            : ncc // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        isDeleted: freezed == isDeleted
+            ? _value.isDeleted
+            : isDeleted // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        quality: freezed == quality
+            ? _value.quality
+            : quality // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        orderDate: freezed == orderDate
+            ? _value.orderDate
+            : orderDate // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        returnDate: freezed == returnDate
+            ? _value.returnDate
+            : returnDate // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        orderCode: freezed == orderCode
+            ? _value.orderCode
+            : orderCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        priceOrder: freezed == priceOrder
+            ? _value.priceOrder
+            : priceOrder // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        totalPriceOrder: freezed == totalPriceOrder
+            ? _value.totalPriceOrder
+            : totalPriceOrder // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        warehouse1: freezed == warehouse1
+            ? _value.warehouse1
+            : warehouse1 // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        warehouse2: freezed == warehouse2
+            ? _value.warehouse2
+            : warehouse2 // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        warehouse3: freezed == warehouse3
+            ? _value.warehouse3
+            : warehouse3 // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        warehouse4: freezed == warehouse4
+            ? _value.warehouse4
+            : warehouse4 // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        warehouse6: freezed == warehouse6
+            ? _value.warehouse6
+            : warehouse6 // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        productId: freezed == productId
+            ? _value.productId
+            : productId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        someBill: freezed == someBill
+            ? _value.someBill
+            : someBill // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        dateSomeBill: freezed == dateSomeBill
+            ? _value.dateSomeBill
+            : dateSomeBill // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        isSameProductName: freezed == isSameProductName
+            ? _value.isSameProductName
+            : isSameProductName // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        isSameProductCode: freezed == isSameProductCode
+            ? _value.isSameProductCode
+            : isSameProductCode // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        isSameMaker: freezed == isSameMaker
+            ? _value.isSameMaker
+            : isSameMaker // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        isSameUnit: freezed == isSameUnit
+            ? _value.isSameUnit
+            : isSameUnit // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        statusText: freezed == statusText
+            ? _value.statusText
+            : statusText // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        reciver: freezed == reciver
+            ? _value.reciver
+            : reciver // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        khoType: freezed == khoType
+            ? _value.khoType
+            : khoType // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        isLeaf: freezed == isLeaf
+            ? _value.isLeaf
+            : isLeaf // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        isNewCode: freezed == isNewCode
+            ? _value.isNewCode
+            : isNewCode // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$PartListModelImpl implements _PartListModel {
-  const _$PartListModelImpl(
-      {@JsonKey(name: 'ID') this.id,
-      @JsonKey(name: 'ProjectID') this.projectId,
-      @JsonKey(name: 'STT') this.stt,
-      @JsonKey(name: 'TT') this.tt,
-      @JsonKey(name: 'GroupMaterial') this.groupMaterial,
-      @JsonKey(name: 'Model') this.model,
-      @JsonKey(name: 'ProductCode') this.productCode,
-      @JsonKey(name: 'Manufacturer') this.manufacturer,
-      @JsonKey(name: 'Unit') this.unit,
-      @JsonKey(name: 'QtyMin') this.qtyMin,
-      @JsonKey(name: 'QtyFull') this.qtyFull,
-      @JsonKey(name: 'RemainQuantity') this.remainQuantity,
-      @JsonKey(name: 'UnitPriceQuote') this.unitPriceQuote,
-      @JsonKey(name: 'TotalPriceQuote') this.totalPriceQuote,
-      @JsonKey(name: 'NameNCCPriceQuote') this.nameNccPriceQuote,
-      @JsonKey(name: 'LeadTimeQuote') this.leadTimeQuote,
-      @JsonKey(name: 'AmountExport') this.amountExport,
-      @JsonKey(name: 'StatusPriceRequest') this.statusPriceRequest,
-      @JsonKey(name: 'StatusPriceRequestText') this.statusPriceRequestText,
-      @JsonKey(name: 'IsApprovedTBP') this.isApprovedTbp,
-      @JsonKey(name: 'IsApprovedTBPText') this.isApprovedTbpText,
-      @JsonKey(name: 'IsApprovedPurchase') this.isApprovedPurchase,
-      @JsonKey(name: 'IsApprovedPurchaseText') this.isApprovedPurchaseText,
-      @JsonKey(name: 'BillExportCode') this.billExportCode,
-      @JsonKey(name: 'Note') this.note,
-      @JsonKey(name: 'CountChild') this.countChild,
-      @JsonKey(name: 'ProjectPartListVersionID') this.projectPartListVersionId,
-      @JsonKey(name: 'PartListTypeID') this.partListTypeId,
-      @JsonKey(name: 'ParentID') this.parentId,
-      @JsonKey(name: 'CreatedDate') this.createdDate,
-      @JsonKey(name: 'CreatedBy') this.createdBy,
-      @JsonKey(name: 'UpdatedDate') this.updatedDate,
-      @JsonKey(name: 'UpdatedBy') this.updatedBy,
-      @JsonKey(name: 'SpecialCode') this.specialCode,
-      @JsonKey(name: 'ProjectTypeID') this.projectTypeId,
-      @JsonKey(name: 'StatusVersion') this.statusVersion,
-      @JsonKey(name: 'DescriptionVersion') this.descriptionVersion,
-      @JsonKey(name: 'Code') this.code,
-      @JsonKey(name: 'DatePriceRequest') this.datePriceRequest,
-      @JsonKey(name: 'DeadlinePriceRequest') this.deadlinePriceRequest,
-      @JsonKey(name: 'FullNameRequestPrice') this.fullNameRequestPrice,
-      @JsonKey(name: 'EmployeeIDRequestPrice') this.employeeIdRequestPrice,
-      @JsonKey(name: 'DatePriceQuote') this.datePriceQuote,
-      @JsonKey(name: 'DateExpectedQuote') this.dateExpectedQuote,
-      @JsonKey(name: 'CurrencyQuote') this.currencyQuote,
-      @JsonKey(name: 'CurrencyRateQuote') this.currencyRateQuote,
-      @JsonKey(name: 'TotalPriceExchangeQuote') this.totalPriceExchangeQuote,
-      @JsonKey(name: 'NoteQuote') this.noteQuote,
-      @JsonKey(name: 'IsCheckPrice') this.isCheckPrice,
-      @JsonKey(name: 'TotalDayLeadTimeQuote') this.totalDayLeadTimeQuote,
-      @JsonKey(name: 'SupplierSaleQuoteID') this.supplierSaleQuoteId,
-      @JsonKey(name: 'FullNameQuote') this.fullNameQuote,
-      @JsonKey(name: 'UnitPriceHistory') this.unitPriceHistory,
-      @JsonKey(name: 'CurrencyCode') this.currencyCode,
-      @JsonKey(name: 'ProjectCode') this.projectCode,
-      @JsonKey(name: 'IsFix') this.isFix,
-      @JsonKey(name: 'IsProductSale') this.isProductSale,
-      @JsonKey(name: 'TotalHN') this.totalHn,
-      @JsonKey(name: 'TotalHCM') this.totalHcm,
-      @JsonKey(name: 'TotalHP') this.totalHp,
-      @JsonKey(name: 'TotalBN') this.totalBn,
-      @JsonKey(name: 'TotalBH') this.totalBh,
-      @JsonKey(name: 'TotalDP') this.totalDp,
-      @JsonKey(name: 'TotalExport') this.totalExport,
-      @JsonKey(name: 'StatusRequest') this.statusRequest,
-      @JsonKey(name: 'EffectiveDate') this.effectiveDate,
-      @JsonKey(name: 'TargetPrice') this.targetPrice,
-      @JsonKey(name: 'LeadTimeTechnical') this.leadTimeTechnical,
-      @JsonKey(name: 'IsOverQty') this.isOverQty,
-      @JsonKey(name: 'CompanyName') this.companyName,
-      @JsonKey(name: 'ReasonUnPrice') this.reasonUnPrice,
-      @JsonKey(name: 'UnitPricePurchase') this.unitPricePurchase,
-      @JsonKey(name: 'TotalPricePurchase') this.totalPricePurchase,
-      @JsonKey(name: 'BillCodePurchase') this.billCodePurchase,
-      @JsonKey(name: 'RequestDatePurchase') this.requestDatePurchase,
-      @JsonKey(name: 'ExpectedDatePurchase') this.expectedDatePurchase,
-      @JsonKey(name: 'SupplierNamePurchase') this.supplierNamePurchase,
-      @JsonKey(name: 'NotePurchase') this.notePurchase,
-      @JsonKey(name: 'CurrencyPurchase') this.currencyPurchase,
-      @JsonKey(name: 'TotalDayLeadTimePurchase') this.totalDayLeadTimePurchase,
-      @JsonKey(name: 'LeadTimePurchase') this.leadTimePurchase,
-      @JsonKey(name: 'CurrencyRatePurchase') this.currencyRatePurchase,
-      @JsonKey(name: 'TotalPriceExchangePurchase')
-      this.totalPriceExchangePurchase,
-      @JsonKey(name: 'FullNameRequestPurchase') this.fullNameRequestPurchase,
-      @JsonKey(name: 'FullNamePurchase') this.fullNamePurchase,
-      @JsonKey(name: 'QuantityReturn') this.quantityReturn,
-      @JsonKey(name: 'DateImport') this.dateImport,
-      @JsonKey(name: 'BillImportCode') this.billImportCode,
-      @JsonKey(name: 'FullNameCreated') this.fullNameCreated,
-      @JsonKey(name: 'ProductNewCode') this.productNewCode,
-      @JsonKey(name: 'Price') this.price,
-      @JsonKey(name: 'Amount') this.amount,
-      @JsonKey(name: 'VAT') this.vat,
-      @JsonKey(name: 'LeadTime') this.leadTime,
-      @JsonKey(name: 'Status') this.status,
-      @JsonKey(name: 'NCC') this.ncc,
-      @JsonKey(name: 'IsDeleted') this.isDeleted,
-      @JsonKey(name: 'Quality') this.quality,
-      @JsonKey(name: 'OrderDate') this.orderDate,
-      @JsonKey(name: 'ReturnDate') this.returnDate,
-      @JsonKey(name: 'OrderCode') this.orderCode,
-      @JsonKey(name: 'PriceOrder') this.priceOrder,
-      @JsonKey(name: 'TotalPriceOrder') this.totalPriceOrder,
-      @JsonKey(name: 'Warehouse1') this.warehouse1,
-      @JsonKey(name: 'Warehouse2') this.warehouse2,
-      @JsonKey(name: 'Warehouse3') this.warehouse3,
-      @JsonKey(name: 'Warehouse4') this.warehouse4,
-      @JsonKey(name: 'Warehouse6') this.warehouse6,
-      @JsonKey(name: 'ProductID') this.productId,
-      @JsonKey(name: 'SomeBill') this.someBill,
-      @JsonKey(name: 'DateSomeBill') this.dateSomeBill,
-      @JsonKey(name: 'IsSameProductName') this.isSameProductName,
-      @JsonKey(name: 'IsSameProductCode') this.isSameProductCode,
-      @JsonKey(name: 'IsSameMaker') this.isSameMaker,
-      @JsonKey(name: 'IsSameUnit') this.isSameUnit,
-      @JsonKey(name: 'StatusText') this.statusText,
-      @JsonKey(name: 'Reciver') this.reciver,
-      @JsonKey(name: 'KhoType') this.khoType,
-      @JsonKey(name: 'IsLeaf') this.isLeaf,
-      @JsonKey(name: 'IsNewCode') this.isNewCode});
+  const _$PartListModelImpl({
+    @JsonKey(name: 'ID') this.id,
+    @JsonKey(name: 'ProjectID') this.projectId,
+    @JsonKey(name: 'STT') this.stt,
+    @JsonKey(name: 'TT') this.tt,
+    @JsonKey(name: 'GroupMaterial') this.groupMaterial,
+    @JsonKey(name: 'Model') this.model,
+    @JsonKey(name: 'ProductCode') this.productCode,
+    @JsonKey(name: 'Manufacturer') this.manufacturer,
+    @JsonKey(name: 'Unit') this.unit,
+    @JsonKey(name: 'QtyMin') this.qtyMin,
+    @JsonKey(name: 'QtyFull') this.qtyFull,
+    @JsonKey(name: 'RemainQuantity') this.remainQuantity,
+    @JsonKey(name: 'UnitPriceQuote') this.unitPriceQuote,
+    @JsonKey(name: 'TotalPriceQuote') this.totalPriceQuote,
+    @JsonKey(name: 'NameNCCPriceQuote') this.nameNccPriceQuote,
+    @JsonKey(name: 'LeadTimeQuote') this.leadTimeQuote,
+    @JsonKey(name: 'AmountExport') this.amountExport,
+    @JsonKey(name: 'StatusPriceRequest') this.statusPriceRequest,
+    @JsonKey(name: 'StatusPriceRequestText') this.statusPriceRequestText,
+    @JsonKey(name: 'IsApprovedTBP') this.isApprovedTbp,
+    @JsonKey(name: 'IsApprovedTBPText') this.isApprovedTbpText,
+    @JsonKey(name: 'IsApprovedPurchase') this.isApprovedPurchase,
+    @JsonKey(name: 'IsApprovedPurchaseText') this.isApprovedPurchaseText,
+    @JsonKey(name: 'BillExportCode') this.billExportCode,
+    @JsonKey(name: 'Note') this.note,
+    @JsonKey(name: 'CountChild') this.countChild,
+    @JsonKey(name: 'ProjectPartListVersionID') this.projectPartListVersionId,
+    @JsonKey(name: 'PartListTypeID') this.partListTypeId,
+    @JsonKey(name: 'ParentID') this.parentId,
+    @JsonKey(name: 'CreatedDate') this.createdDate,
+    @JsonKey(name: 'CreatedBy') this.createdBy,
+    @JsonKey(name: 'UpdatedDate') this.updatedDate,
+    @JsonKey(name: 'UpdatedBy') this.updatedBy,
+    @JsonKey(name: 'SpecialCode') this.specialCode,
+    @JsonKey(name: 'ProjectTypeID') this.projectTypeId,
+    @JsonKey(name: 'StatusVersion') this.statusVersion,
+    @JsonKey(name: 'DescriptionVersion') this.descriptionVersion,
+    @JsonKey(name: 'Code') this.code,
+    @JsonKey(name: 'DatePriceRequest') this.datePriceRequest,
+    @JsonKey(name: 'DeadlinePriceRequest') this.deadlinePriceRequest,
+    @JsonKey(name: 'FullNameRequestPrice') this.fullNameRequestPrice,
+    @JsonKey(name: 'EmployeeIDRequestPrice') this.employeeIdRequestPrice,
+    @JsonKey(name: 'DatePriceQuote') this.datePriceQuote,
+    @JsonKey(name: 'DateExpectedQuote') this.dateExpectedQuote,
+    @JsonKey(name: 'CurrencyQuote') this.currencyQuote,
+    @JsonKey(name: 'CurrencyRateQuote') this.currencyRateQuote,
+    @JsonKey(name: 'TotalPriceExchangeQuote') this.totalPriceExchangeQuote,
+    @JsonKey(name: 'NoteQuote') this.noteQuote,
+    @JsonKey(name: 'IsCheckPrice') this.isCheckPrice,
+    @JsonKey(name: 'TotalDayLeadTimeQuote') this.totalDayLeadTimeQuote,
+    @JsonKey(name: 'SupplierSaleQuoteID') this.supplierSaleQuoteId,
+    @JsonKey(name: 'FullNameQuote') this.fullNameQuote,
+    @JsonKey(name: 'UnitPriceHistory') this.unitPriceHistory,
+    @JsonKey(name: 'CurrencyCode') this.currencyCode,
+    @JsonKey(name: 'ProjectCode') this.projectCode,
+    @JsonKey(name: 'IsFix') this.isFix,
+    @JsonKey(name: 'IsProductSale') this.isProductSale,
+    @JsonKey(name: 'TotalHN') this.totalHn,
+    @JsonKey(name: 'TotalHCM') this.totalHcm,
+    @JsonKey(name: 'TotalHP') this.totalHp,
+    @JsonKey(name: 'TotalBN') this.totalBn,
+    @JsonKey(name: 'TotalBH') this.totalBh,
+    @JsonKey(name: 'TotalDP') this.totalDp,
+    @JsonKey(name: 'TotalExport') this.totalExport,
+    @JsonKey(name: 'StatusRequest') this.statusRequest,
+    @JsonKey(name: 'EffectiveDate') this.effectiveDate,
+    @JsonKey(name: 'TargetPrice') this.targetPrice,
+    @JsonKey(name: 'LeadTimeTechnical') this.leadTimeTechnical,
+    @JsonKey(name: 'IsOverQty') this.isOverQty,
+    @JsonKey(name: 'CompanyName') this.companyName,
+    @JsonKey(name: 'ReasonUnPrice') this.reasonUnPrice,
+    @JsonKey(name: 'UnitPricePurchase') this.unitPricePurchase,
+    @JsonKey(name: 'TotalPricePurchase') this.totalPricePurchase,
+    @JsonKey(name: 'BillCodePurchase') this.billCodePurchase,
+    @JsonKey(name: 'RequestDatePurchase') this.requestDatePurchase,
+    @JsonKey(name: 'ExpectedDatePurchase') this.expectedDatePurchase,
+    @JsonKey(name: 'SupplierNamePurchase') this.supplierNamePurchase,
+    @JsonKey(name: 'NotePurchase') this.notePurchase,
+    @JsonKey(name: 'CurrencyPurchase') this.currencyPurchase,
+    @JsonKey(name: 'TotalDayLeadTimePurchase') this.totalDayLeadTimePurchase,
+    @JsonKey(name: 'LeadTimePurchase') this.leadTimePurchase,
+    @JsonKey(name: 'CurrencyRatePurchase') this.currencyRatePurchase,
+    @JsonKey(name: 'TotalPriceExchangePurchase')
+    this.totalPriceExchangePurchase,
+    @JsonKey(name: 'FullNameRequestPurchase') this.fullNameRequestPurchase,
+    @JsonKey(name: 'FullNamePurchase') this.fullNamePurchase,
+    @JsonKey(name: 'QuantityReturn') this.quantityReturn,
+    @JsonKey(name: 'DateImport') this.dateImport,
+    @JsonKey(name: 'BillImportCode') this.billImportCode,
+    @JsonKey(name: 'FullNameCreated') this.fullNameCreated,
+    @JsonKey(name: 'ProductNewCode') this.productNewCode,
+    @JsonKey(name: 'Price') this.price,
+    @JsonKey(name: 'Amount') this.amount,
+    @JsonKey(name: 'VAT') this.vat,
+    @JsonKey(name: 'LeadTime') this.leadTime,
+    @JsonKey(name: 'Status') this.status,
+    @JsonKey(name: 'NCC') this.ncc,
+    @JsonKey(name: 'IsDeleted') this.isDeleted,
+    @JsonKey(name: 'Quality') this.quality,
+    @JsonKey(name: 'OrderDate') this.orderDate,
+    @JsonKey(name: 'ReturnDate') this.returnDate,
+    @JsonKey(name: 'OrderCode') this.orderCode,
+    @JsonKey(name: 'PriceOrder') this.priceOrder,
+    @JsonKey(name: 'TotalPriceOrder') this.totalPriceOrder,
+    @JsonKey(name: 'Warehouse1') this.warehouse1,
+    @JsonKey(name: 'Warehouse2') this.warehouse2,
+    @JsonKey(name: 'Warehouse3') this.warehouse3,
+    @JsonKey(name: 'Warehouse4') this.warehouse4,
+    @JsonKey(name: 'Warehouse6') this.warehouse6,
+    @JsonKey(name: 'ProductID') this.productId,
+    @JsonKey(name: 'SomeBill') this.someBill,
+    @JsonKey(name: 'DateSomeBill') this.dateSomeBill,
+    @JsonKey(name: 'IsSameProductName') this.isSameProductName,
+    @JsonKey(name: 'IsSameProductCode') this.isSameProductCode,
+    @JsonKey(name: 'IsSameMaker') this.isSameMaker,
+    @JsonKey(name: 'IsSameUnit') this.isSameUnit,
+    @JsonKey(name: 'StatusText') this.statusText,
+    @JsonKey(name: 'Reciver') this.reciver,
+    @JsonKey(name: 'KhoType') this.khoType,
+    @JsonKey(name: 'IsLeaf') this.isLeaf,
+    @JsonKey(name: 'IsNewCode') this.isNewCode,
+  });
 
   factory _$PartListModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$PartListModelImplFromJson(json);
@@ -2309,7 +2321,10 @@ class _$PartListModelImpl implements _PartListModel {
             (identical(other.note, note) || other.note == note) &&
             (identical(other.countChild, countChild) ||
                 other.countChild == countChild) &&
-            (identical(other.projectPartListVersionId, projectPartListVersionId) ||
+            (identical(
+                  other.projectPartListVersionId,
+                  projectPartListVersionId,
+                ) ||
                 other.projectPartListVersionId == projectPartListVersionId) &&
             (identical(other.partListTypeId, partListTypeId) ||
                 other.partListTypeId == partListTypeId) &&
@@ -2348,209 +2363,279 @@ class _$PartListModelImpl implements _PartListModel {
                 other.currencyQuote == currencyQuote) &&
             (identical(other.currencyRateQuote, currencyRateQuote) ||
                 other.currencyRateQuote == currencyRateQuote) &&
-            (identical(other.totalPriceExchangeQuote, totalPriceExchangeQuote) ||
+            (identical(
+                  other.totalPriceExchangeQuote,
+                  totalPriceExchangeQuote,
+                ) ||
                 other.totalPriceExchangeQuote == totalPriceExchangeQuote) &&
             (identical(other.noteQuote, noteQuote) ||
                 other.noteQuote == noteQuote) &&
-            (identical(other.isCheckPrice, isCheckPrice) || other.isCheckPrice == isCheckPrice) &&
-            (identical(other.totalDayLeadTimeQuote, totalDayLeadTimeQuote) || other.totalDayLeadTimeQuote == totalDayLeadTimeQuote) &&
-            (identical(other.supplierSaleQuoteId, supplierSaleQuoteId) || other.supplierSaleQuoteId == supplierSaleQuoteId) &&
-            (identical(other.fullNameQuote, fullNameQuote) || other.fullNameQuote == fullNameQuote) &&
-            (identical(other.unitPriceHistory, unitPriceHistory) || other.unitPriceHistory == unitPriceHistory) &&
-            (identical(other.currencyCode, currencyCode) || other.currencyCode == currencyCode) &&
-            (identical(other.projectCode, projectCode) || other.projectCode == projectCode) &&
+            (identical(other.isCheckPrice, isCheckPrice) ||
+                other.isCheckPrice == isCheckPrice) &&
+            (identical(other.totalDayLeadTimeQuote, totalDayLeadTimeQuote) ||
+                other.totalDayLeadTimeQuote == totalDayLeadTimeQuote) &&
+            (identical(other.supplierSaleQuoteId, supplierSaleQuoteId) ||
+                other.supplierSaleQuoteId == supplierSaleQuoteId) &&
+            (identical(other.fullNameQuote, fullNameQuote) ||
+                other.fullNameQuote == fullNameQuote) &&
+            (identical(other.unitPriceHistory, unitPriceHistory) ||
+                other.unitPriceHistory == unitPriceHistory) &&
+            (identical(other.currencyCode, currencyCode) ||
+                other.currencyCode == currencyCode) &&
+            (identical(other.projectCode, projectCode) ||
+                other.projectCode == projectCode) &&
             (identical(other.isFix, isFix) || other.isFix == isFix) &&
-            (identical(other.isProductSale, isProductSale) || other.isProductSale == isProductSale) &&
+            (identical(other.isProductSale, isProductSale) ||
+                other.isProductSale == isProductSale) &&
             (identical(other.totalHn, totalHn) || other.totalHn == totalHn) &&
-            (identical(other.totalHcm, totalHcm) || other.totalHcm == totalHcm) &&
+            (identical(other.totalHcm, totalHcm) ||
+                other.totalHcm == totalHcm) &&
             (identical(other.totalHp, totalHp) || other.totalHp == totalHp) &&
             (identical(other.totalBn, totalBn) || other.totalBn == totalBn) &&
             (identical(other.totalBh, totalBh) || other.totalBh == totalBh) &&
             (identical(other.totalDp, totalDp) || other.totalDp == totalDp) &&
-            (identical(other.totalExport, totalExport) || other.totalExport == totalExport) &&
-            (identical(other.statusRequest, statusRequest) || other.statusRequest == statusRequest) &&
-            (identical(other.effectiveDate, effectiveDate) || other.effectiveDate == effectiveDate) &&
-            (identical(other.targetPrice, targetPrice) || other.targetPrice == targetPrice) &&
-            (identical(other.leadTimeTechnical, leadTimeTechnical) || other.leadTimeTechnical == leadTimeTechnical) &&
-            (identical(other.isOverQty, isOverQty) || other.isOverQty == isOverQty) &&
-            (identical(other.companyName, companyName) || other.companyName == companyName) &&
-            (identical(other.reasonUnPrice, reasonUnPrice) || other.reasonUnPrice == reasonUnPrice) &&
-            (identical(other.unitPricePurchase, unitPricePurchase) || other.unitPricePurchase == unitPricePurchase) &&
-            (identical(other.totalPricePurchase, totalPricePurchase) || other.totalPricePurchase == totalPricePurchase) &&
-            (identical(other.billCodePurchase, billCodePurchase) || other.billCodePurchase == billCodePurchase) &&
-            (identical(other.requestDatePurchase, requestDatePurchase) || other.requestDatePurchase == requestDatePurchase) &&
-            (identical(other.expectedDatePurchase, expectedDatePurchase) || other.expectedDatePurchase == expectedDatePurchase) &&
-            (identical(other.supplierNamePurchase, supplierNamePurchase) || other.supplierNamePurchase == supplierNamePurchase) &&
-            (identical(other.notePurchase, notePurchase) || other.notePurchase == notePurchase) &&
-            (identical(other.currencyPurchase, currencyPurchase) || other.currencyPurchase == currencyPurchase) &&
-            (identical(other.totalDayLeadTimePurchase, totalDayLeadTimePurchase) || other.totalDayLeadTimePurchase == totalDayLeadTimePurchase) &&
-            (identical(other.leadTimePurchase, leadTimePurchase) || other.leadTimePurchase == leadTimePurchase) &&
-            (identical(other.currencyRatePurchase, currencyRatePurchase) || other.currencyRatePurchase == currencyRatePurchase) &&
-            (identical(other.totalPriceExchangePurchase, totalPriceExchangePurchase) || other.totalPriceExchangePurchase == totalPriceExchangePurchase) &&
-            (identical(other.fullNameRequestPurchase, fullNameRequestPurchase) || other.fullNameRequestPurchase == fullNameRequestPurchase) &&
-            (identical(other.fullNamePurchase, fullNamePurchase) || other.fullNamePurchase == fullNamePurchase) &&
-            (identical(other.quantityReturn, quantityReturn) || other.quantityReturn == quantityReturn) &&
-            (identical(other.dateImport, dateImport) || other.dateImport == dateImport) &&
-            (identical(other.billImportCode, billImportCode) || other.billImportCode == billImportCode) &&
-            (identical(other.fullNameCreated, fullNameCreated) || other.fullNameCreated == fullNameCreated) &&
-            (identical(other.productNewCode, productNewCode) || other.productNewCode == productNewCode) &&
+            (identical(other.totalExport, totalExport) ||
+                other.totalExport == totalExport) &&
+            (identical(other.statusRequest, statusRequest) ||
+                other.statusRequest == statusRequest) &&
+            (identical(other.effectiveDate, effectiveDate) ||
+                other.effectiveDate == effectiveDate) &&
+            (identical(other.targetPrice, targetPrice) ||
+                other.targetPrice == targetPrice) &&
+            (identical(other.leadTimeTechnical, leadTimeTechnical) ||
+                other.leadTimeTechnical == leadTimeTechnical) &&
+            (identical(other.isOverQty, isOverQty) ||
+                other.isOverQty == isOverQty) &&
+            (identical(other.companyName, companyName) ||
+                other.companyName == companyName) &&
+            (identical(other.reasonUnPrice, reasonUnPrice) ||
+                other.reasonUnPrice == reasonUnPrice) &&
+            (identical(other.unitPricePurchase, unitPricePurchase) ||
+                other.unitPricePurchase == unitPricePurchase) &&
+            (identical(other.totalPricePurchase, totalPricePurchase) ||
+                other.totalPricePurchase == totalPricePurchase) &&
+            (identical(other.billCodePurchase, billCodePurchase) ||
+                other.billCodePurchase == billCodePurchase) &&
+            (identical(other.requestDatePurchase, requestDatePurchase) ||
+                other.requestDatePurchase == requestDatePurchase) &&
+            (identical(other.expectedDatePurchase, expectedDatePurchase) ||
+                other.expectedDatePurchase == expectedDatePurchase) &&
+            (identical(other.supplierNamePurchase, supplierNamePurchase) ||
+                other.supplierNamePurchase == supplierNamePurchase) &&
+            (identical(other.notePurchase, notePurchase) ||
+                other.notePurchase == notePurchase) &&
+            (identical(other.currencyPurchase, currencyPurchase) ||
+                other.currencyPurchase == currencyPurchase) &&
+            (identical(
+                  other.totalDayLeadTimePurchase,
+                  totalDayLeadTimePurchase,
+                ) ||
+                other.totalDayLeadTimePurchase == totalDayLeadTimePurchase) &&
+            (identical(other.leadTimePurchase, leadTimePurchase) ||
+                other.leadTimePurchase == leadTimePurchase) &&
+            (identical(other.currencyRatePurchase, currencyRatePurchase) ||
+                other.currencyRatePurchase == currencyRatePurchase) &&
+            (identical(
+                  other.totalPriceExchangePurchase,
+                  totalPriceExchangePurchase,
+                ) ||
+                other.totalPriceExchangePurchase ==
+                    totalPriceExchangePurchase) &&
+            (identical(
+                  other.fullNameRequestPurchase,
+                  fullNameRequestPurchase,
+                ) ||
+                other.fullNameRequestPurchase == fullNameRequestPurchase) &&
+            (identical(other.fullNamePurchase, fullNamePurchase) ||
+                other.fullNamePurchase == fullNamePurchase) &&
+            (identical(other.quantityReturn, quantityReturn) ||
+                other.quantityReturn == quantityReturn) &&
+            (identical(other.dateImport, dateImport) ||
+                other.dateImport == dateImport) &&
+            (identical(other.billImportCode, billImportCode) ||
+                other.billImportCode == billImportCode) &&
+            (identical(other.fullNameCreated, fullNameCreated) ||
+                other.fullNameCreated == fullNameCreated) &&
+            (identical(other.productNewCode, productNewCode) ||
+                other.productNewCode == productNewCode) &&
             (identical(other.price, price) || other.price == price) &&
             (identical(other.amount, amount) || other.amount == amount) &&
             (identical(other.vat, vat) || other.vat == vat) &&
-            (identical(other.leadTime, leadTime) || other.leadTime == leadTime) &&
+            (identical(other.leadTime, leadTime) ||
+                other.leadTime == leadTime) &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.ncc, ncc) || other.ncc == ncc) &&
-            (identical(other.isDeleted, isDeleted) || other.isDeleted == isDeleted) &&
+            (identical(other.isDeleted, isDeleted) ||
+                other.isDeleted == isDeleted) &&
             (identical(other.quality, quality) || other.quality == quality) &&
-            (identical(other.orderDate, orderDate) || other.orderDate == orderDate) &&
-            (identical(other.returnDate, returnDate) || other.returnDate == returnDate) &&
-            (identical(other.orderCode, orderCode) || other.orderCode == orderCode) &&
-            (identical(other.priceOrder, priceOrder) || other.priceOrder == priceOrder) &&
-            (identical(other.totalPriceOrder, totalPriceOrder) || other.totalPriceOrder == totalPriceOrder) &&
-            (identical(other.warehouse1, warehouse1) || other.warehouse1 == warehouse1) &&
-            (identical(other.warehouse2, warehouse2) || other.warehouse2 == warehouse2) &&
-            (identical(other.warehouse3, warehouse3) || other.warehouse3 == warehouse3) &&
-            (identical(other.warehouse4, warehouse4) || other.warehouse4 == warehouse4) &&
-            (identical(other.warehouse6, warehouse6) || other.warehouse6 == warehouse6) &&
-            (identical(other.productId, productId) || other.productId == productId) &&
-            (identical(other.someBill, someBill) || other.someBill == someBill) &&
-            (identical(other.dateSomeBill, dateSomeBill) || other.dateSomeBill == dateSomeBill) &&
-            (identical(other.isSameProductName, isSameProductName) || other.isSameProductName == isSameProductName) &&
-            (identical(other.isSameProductCode, isSameProductCode) || other.isSameProductCode == isSameProductCode) &&
-            (identical(other.isSameMaker, isSameMaker) || other.isSameMaker == isSameMaker) &&
-            (identical(other.isSameUnit, isSameUnit) || other.isSameUnit == isSameUnit) &&
-            (identical(other.statusText, statusText) || other.statusText == statusText) &&
+            (identical(other.orderDate, orderDate) ||
+                other.orderDate == orderDate) &&
+            (identical(other.returnDate, returnDate) ||
+                other.returnDate == returnDate) &&
+            (identical(other.orderCode, orderCode) ||
+                other.orderCode == orderCode) &&
+            (identical(other.priceOrder, priceOrder) ||
+                other.priceOrder == priceOrder) &&
+            (identical(other.totalPriceOrder, totalPriceOrder) ||
+                other.totalPriceOrder == totalPriceOrder) &&
+            (identical(other.warehouse1, warehouse1) ||
+                other.warehouse1 == warehouse1) &&
+            (identical(other.warehouse2, warehouse2) ||
+                other.warehouse2 == warehouse2) &&
+            (identical(other.warehouse3, warehouse3) ||
+                other.warehouse3 == warehouse3) &&
+            (identical(other.warehouse4, warehouse4) ||
+                other.warehouse4 == warehouse4) &&
+            (identical(other.warehouse6, warehouse6) ||
+                other.warehouse6 == warehouse6) &&
+            (identical(other.productId, productId) ||
+                other.productId == productId) &&
+            (identical(other.someBill, someBill) ||
+                other.someBill == someBill) &&
+            (identical(other.dateSomeBill, dateSomeBill) ||
+                other.dateSomeBill == dateSomeBill) &&
+            (identical(other.isSameProductName, isSameProductName) ||
+                other.isSameProductName == isSameProductName) &&
+            (identical(other.isSameProductCode, isSameProductCode) ||
+                other.isSameProductCode == isSameProductCode) &&
+            (identical(other.isSameMaker, isSameMaker) ||
+                other.isSameMaker == isSameMaker) &&
+            (identical(other.isSameUnit, isSameUnit) ||
+                other.isSameUnit == isSameUnit) &&
+            (identical(other.statusText, statusText) ||
+                other.statusText == statusText) &&
             (identical(other.reciver, reciver) || other.reciver == reciver) &&
             (identical(other.khoType, khoType) || other.khoType == khoType) &&
             (identical(other.isLeaf, isLeaf) || other.isLeaf == isLeaf) &&
-            (identical(other.isNewCode, isNewCode) || other.isNewCode == isNewCode));
+            (identical(other.isNewCode, isNewCode) ||
+                other.isNewCode == isNewCode));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hashAll([
-        runtimeType,
-        id,
-        projectId,
-        stt,
-        tt,
-        groupMaterial,
-        model,
-        productCode,
-        manufacturer,
-        unit,
-        qtyMin,
-        qtyFull,
-        remainQuantity,
-        unitPriceQuote,
-        totalPriceQuote,
-        nameNccPriceQuote,
-        leadTimeQuote,
-        amountExport,
-        statusPriceRequest,
-        statusPriceRequestText,
-        isApprovedTbp,
-        isApprovedTbpText,
-        isApprovedPurchase,
-        isApprovedPurchaseText,
-        billExportCode,
-        note,
-        countChild,
-        projectPartListVersionId,
-        partListTypeId,
-        parentId,
-        createdDate,
-        createdBy,
-        updatedDate,
-        updatedBy,
-        specialCode,
-        projectTypeId,
-        statusVersion,
-        descriptionVersion,
-        code,
-        datePriceRequest,
-        deadlinePriceRequest,
-        fullNameRequestPrice,
-        employeeIdRequestPrice,
-        datePriceQuote,
-        dateExpectedQuote,
-        currencyQuote,
-        currencyRateQuote,
-        totalPriceExchangeQuote,
-        noteQuote,
-        isCheckPrice,
-        totalDayLeadTimeQuote,
-        supplierSaleQuoteId,
-        fullNameQuote,
-        unitPriceHistory,
-        currencyCode,
-        projectCode,
-        isFix,
-        isProductSale,
-        totalHn,
-        totalHcm,
-        totalHp,
-        totalBn,
-        totalBh,
-        totalDp,
-        totalExport,
-        statusRequest,
-        effectiveDate,
-        targetPrice,
-        leadTimeTechnical,
-        isOverQty,
-        companyName,
-        reasonUnPrice,
-        unitPricePurchase,
-        totalPricePurchase,
-        billCodePurchase,
-        requestDatePurchase,
-        expectedDatePurchase,
-        supplierNamePurchase,
-        notePurchase,
-        currencyPurchase,
-        totalDayLeadTimePurchase,
-        leadTimePurchase,
-        currencyRatePurchase,
-        totalPriceExchangePurchase,
-        fullNameRequestPurchase,
-        fullNamePurchase,
-        quantityReturn,
-        dateImport,
-        billImportCode,
-        fullNameCreated,
-        productNewCode,
-        price,
-        amount,
-        vat,
-        leadTime,
-        status,
-        ncc,
-        isDeleted,
-        quality,
-        orderDate,
-        returnDate,
-        orderCode,
-        priceOrder,
-        totalPriceOrder,
-        warehouse1,
-        warehouse2,
-        warehouse3,
-        warehouse4,
-        warehouse6,
-        productId,
-        someBill,
-        dateSomeBill,
-        isSameProductName,
-        isSameProductCode,
-        isSameMaker,
-        isSameUnit,
-        statusText,
-        reciver,
-        khoType,
-        isLeaf,
-        isNewCode
-      ]);
+    runtimeType,
+    id,
+    projectId,
+    stt,
+    tt,
+    groupMaterial,
+    model,
+    productCode,
+    manufacturer,
+    unit,
+    qtyMin,
+    qtyFull,
+    remainQuantity,
+    unitPriceQuote,
+    totalPriceQuote,
+    nameNccPriceQuote,
+    leadTimeQuote,
+    amountExport,
+    statusPriceRequest,
+    statusPriceRequestText,
+    isApprovedTbp,
+    isApprovedTbpText,
+    isApprovedPurchase,
+    isApprovedPurchaseText,
+    billExportCode,
+    note,
+    countChild,
+    projectPartListVersionId,
+    partListTypeId,
+    parentId,
+    createdDate,
+    createdBy,
+    updatedDate,
+    updatedBy,
+    specialCode,
+    projectTypeId,
+    statusVersion,
+    descriptionVersion,
+    code,
+    datePriceRequest,
+    deadlinePriceRequest,
+    fullNameRequestPrice,
+    employeeIdRequestPrice,
+    datePriceQuote,
+    dateExpectedQuote,
+    currencyQuote,
+    currencyRateQuote,
+    totalPriceExchangeQuote,
+    noteQuote,
+    isCheckPrice,
+    totalDayLeadTimeQuote,
+    supplierSaleQuoteId,
+    fullNameQuote,
+    unitPriceHistory,
+    currencyCode,
+    projectCode,
+    isFix,
+    isProductSale,
+    totalHn,
+    totalHcm,
+    totalHp,
+    totalBn,
+    totalBh,
+    totalDp,
+    totalExport,
+    statusRequest,
+    effectiveDate,
+    targetPrice,
+    leadTimeTechnical,
+    isOverQty,
+    companyName,
+    reasonUnPrice,
+    unitPricePurchase,
+    totalPricePurchase,
+    billCodePurchase,
+    requestDatePurchase,
+    expectedDatePurchase,
+    supplierNamePurchase,
+    notePurchase,
+    currencyPurchase,
+    totalDayLeadTimePurchase,
+    leadTimePurchase,
+    currencyRatePurchase,
+    totalPriceExchangePurchase,
+    fullNameRequestPurchase,
+    fullNamePurchase,
+    quantityReturn,
+    dateImport,
+    billImportCode,
+    fullNameCreated,
+    productNewCode,
+    price,
+    amount,
+    vat,
+    leadTime,
+    status,
+    ncc,
+    isDeleted,
+    quality,
+    orderDate,
+    returnDate,
+    orderCode,
+    priceOrder,
+    totalPriceOrder,
+    warehouse1,
+    warehouse2,
+    warehouse3,
+    warehouse4,
+    warehouse6,
+    productId,
+    someBill,
+    dateSomeBill,
+    isSameProductName,
+    isSameProductCode,
+    isSameMaker,
+    isSameUnit,
+    statusText,
+    reciver,
+    khoType,
+    isLeaf,
+    isNewCode,
+  ]);
 
   @JsonKey(ignore: true)
   @override
@@ -2560,142 +2645,140 @@ class _$PartListModelImpl implements _PartListModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$PartListModelImplToJson(
-      this,
-    );
+    return _$$PartListModelImplToJson(this);
   }
 }
 
 abstract class _PartListModel implements PartListModel {
-  const factory _PartListModel(
-      {@JsonKey(name: 'ID') final int? id,
-      @JsonKey(name: 'ProjectID') final int? projectId,
-      @JsonKey(name: 'STT') final int? stt,
-      @JsonKey(name: 'TT') final String? tt,
-      @JsonKey(name: 'GroupMaterial') final String? groupMaterial,
-      @JsonKey(name: 'Model') final String? model,
-      @JsonKey(name: 'ProductCode') final String? productCode,
-      @JsonKey(name: 'Manufacturer') final String? manufacturer,
-      @JsonKey(name: 'Unit') final String? unit,
-      @JsonKey(name: 'QtyMin') final double? qtyMin,
-      @JsonKey(name: 'QtyFull') final double? qtyFull,
-      @JsonKey(name: 'RemainQuantity') final double? remainQuantity,
-      @JsonKey(name: 'UnitPriceQuote') final double? unitPriceQuote,
-      @JsonKey(name: 'TotalPriceQuote') final double? totalPriceQuote,
-      @JsonKey(name: 'NameNCCPriceQuote') final String? nameNccPriceQuote,
-      @JsonKey(name: 'LeadTimeQuote') final String? leadTimeQuote,
-      @JsonKey(name: 'AmountExport') final double? amountExport,
-      @JsonKey(name: 'StatusPriceRequest') final int? statusPriceRequest,
-      @JsonKey(name: 'StatusPriceRequestText')
-      final String? statusPriceRequestText,
-      @JsonKey(name: 'IsApprovedTBP') final bool? isApprovedTbp,
-      @JsonKey(name: 'IsApprovedTBPText') final String? isApprovedTbpText,
-      @JsonKey(name: 'IsApprovedPurchase') final bool? isApprovedPurchase,
-      @JsonKey(name: 'IsApprovedPurchaseText')
-      final String? isApprovedPurchaseText,
-      @JsonKey(name: 'BillExportCode') final String? billExportCode,
-      @JsonKey(name: 'Note') final String? note,
-      @JsonKey(name: 'CountChild') final int? countChild,
-      @JsonKey(name: 'ProjectPartListVersionID')
-      final int? projectPartListVersionId,
-      @JsonKey(name: 'PartListTypeID') final int? partListTypeId,
-      @JsonKey(name: 'ParentID') final int? parentId,
-      @JsonKey(name: 'CreatedDate') final String? createdDate,
-      @JsonKey(name: 'CreatedBy') final String? createdBy,
-      @JsonKey(name: 'UpdatedDate') final String? updatedDate,
-      @JsonKey(name: 'UpdatedBy') final String? updatedBy,
-      @JsonKey(name: 'SpecialCode') final String? specialCode,
-      @JsonKey(name: 'ProjectTypeID') final int? projectTypeId,
-      @JsonKey(name: 'StatusVersion') final int? statusVersion,
-      @JsonKey(name: 'DescriptionVersion') final String? descriptionVersion,
-      @JsonKey(name: 'Code') final String? code,
-      @JsonKey(name: 'DatePriceRequest') final String? datePriceRequest,
-      @JsonKey(name: 'DeadlinePriceRequest') final String? deadlinePriceRequest,
-      @JsonKey(name: 'FullNameRequestPrice') final String? fullNameRequestPrice,
-      @JsonKey(name: 'EmployeeIDRequestPrice')
-      final int? employeeIdRequestPrice,
-      @JsonKey(name: 'DatePriceQuote') final String? datePriceQuote,
-      @JsonKey(name: 'DateExpectedQuote') final String? dateExpectedQuote,
-      @JsonKey(name: 'CurrencyQuote') final String? currencyQuote,
-      @JsonKey(name: 'CurrencyRateQuote') final double? currencyRateQuote,
-      @JsonKey(name: 'TotalPriceExchangeQuote')
-      final double? totalPriceExchangeQuote,
-      @JsonKey(name: 'NoteQuote') final String? noteQuote,
-      @JsonKey(name: 'IsCheckPrice') final bool? isCheckPrice,
-      @JsonKey(name: 'TotalDayLeadTimeQuote') final int? totalDayLeadTimeQuote,
-      @JsonKey(name: 'SupplierSaleQuoteID') final int? supplierSaleQuoteId,
-      @JsonKey(name: 'FullNameQuote') final String? fullNameQuote,
-      @JsonKey(name: 'UnitPriceHistory') final double? unitPriceHistory,
-      @JsonKey(name: 'CurrencyCode') final String? currencyCode,
-      @JsonKey(name: 'ProjectCode') final String? projectCode,
-      @JsonKey(name: 'IsFix') final bool? isFix,
-      @JsonKey(name: 'IsProductSale') final String? isProductSale,
-      @JsonKey(name: 'TotalHN') final double? totalHn,
-      @JsonKey(name: 'TotalHCM') final double? totalHcm,
-      @JsonKey(name: 'TotalHP') final double? totalHp,
-      @JsonKey(name: 'TotalBN') final double? totalBn,
-      @JsonKey(name: 'TotalBH') final double? totalBh,
-      @JsonKey(name: 'TotalDP') final double? totalDp,
-      @JsonKey(name: 'TotalExport') final double? totalExport,
-      @JsonKey(name: 'StatusRequest') final int? statusRequest,
-      @JsonKey(name: 'EffectiveDate') final String? effectiveDate,
-      @JsonKey(name: 'TargetPrice') final double? targetPrice,
-      @JsonKey(name: 'LeadTimeTechnical') final int? leadTimeTechnical,
-      @JsonKey(name: 'IsOverQty') final int? isOverQty,
-      @JsonKey(name: 'CompanyName') final String? companyName,
-      @JsonKey(name: 'ReasonUnPrice') final String? reasonUnPrice,
-      @JsonKey(name: 'UnitPricePurchase') final double? unitPricePurchase,
-      @JsonKey(name: 'TotalPricePurchase') final double? totalPricePurchase,
-      @JsonKey(name: 'BillCodePurchase') final String? billCodePurchase,
-      @JsonKey(name: 'RequestDatePurchase') final String? requestDatePurchase,
-      @JsonKey(name: 'ExpectedDatePurchase') final String? expectedDatePurchase,
-      @JsonKey(name: 'SupplierNamePurchase') final String? supplierNamePurchase,
-      @JsonKey(name: 'NotePurchase') final String? notePurchase,
-      @JsonKey(name: 'CurrencyPurchase') final String? currencyPurchase,
-      @JsonKey(name: 'TotalDayLeadTimePurchase')
-      final int? totalDayLeadTimePurchase,
-      @JsonKey(name: 'LeadTimePurchase') final String? leadTimePurchase,
-      @JsonKey(name: 'CurrencyRatePurchase') final double? currencyRatePurchase,
-      @JsonKey(name: 'TotalPriceExchangePurchase')
-      final double? totalPriceExchangePurchase,
-      @JsonKey(name: 'FullNameRequestPurchase')
-      final String? fullNameRequestPurchase,
-      @JsonKey(name: 'FullNamePurchase') final String? fullNamePurchase,
-      @JsonKey(name: 'QuantityReturn') final double? quantityReturn,
-      @JsonKey(name: 'DateImport') final String? dateImport,
-      @JsonKey(name: 'BillImportCode') final String? billImportCode,
-      @JsonKey(name: 'FullNameCreated') final String? fullNameCreated,
-      @JsonKey(name: 'ProductNewCode') final String? productNewCode,
-      @JsonKey(name: 'Price') final double? price,
-      @JsonKey(name: 'Amount') final double? amount,
-      @JsonKey(name: 'VAT') final String? vat,
-      @JsonKey(name: 'LeadTime') final String? leadTime,
-      @JsonKey(name: 'Status') final int? status,
-      @JsonKey(name: 'NCC') final String? ncc,
-      @JsonKey(name: 'IsDeleted') final bool? isDeleted,
-      @JsonKey(name: 'Quality') final String? quality,
-      @JsonKey(name: 'OrderDate') final String? orderDate,
-      @JsonKey(name: 'ReturnDate') final String? returnDate,
-      @JsonKey(name: 'OrderCode') final String? orderCode,
-      @JsonKey(name: 'PriceOrder') final double? priceOrder,
-      @JsonKey(name: 'TotalPriceOrder') final double? totalPriceOrder,
-      @JsonKey(name: 'Warehouse1') final int? warehouse1,
-      @JsonKey(name: 'Warehouse2') final int? warehouse2,
-      @JsonKey(name: 'Warehouse3') final int? warehouse3,
-      @JsonKey(name: 'Warehouse4') final int? warehouse4,
-      @JsonKey(name: 'Warehouse6') final int? warehouse6,
-      @JsonKey(name: 'ProductID') final int? productId,
-      @JsonKey(name: 'SomeBill') final String? someBill,
-      @JsonKey(name: 'DateSomeBill') final String? dateSomeBill,
-      @JsonKey(name: 'IsSameProductName') final int? isSameProductName,
-      @JsonKey(name: 'IsSameProductCode') final int? isSameProductCode,
-      @JsonKey(name: 'IsSameMaker') final int? isSameMaker,
-      @JsonKey(name: 'IsSameUnit') final int? isSameUnit,
-      @JsonKey(name: 'StatusText') final String? statusText,
-      @JsonKey(name: 'Reciver') final String? reciver,
-      @JsonKey(name: 'KhoType') final String? khoType,
-      @JsonKey(name: 'IsLeaf') final bool? isLeaf,
-      @JsonKey(name: 'IsNewCode') final bool? isNewCode}) = _$PartListModelImpl;
+  const factory _PartListModel({
+    @JsonKey(name: 'ID') final int? id,
+    @JsonKey(name: 'ProjectID') final int? projectId,
+    @JsonKey(name: 'STT') final int? stt,
+    @JsonKey(name: 'TT') final String? tt,
+    @JsonKey(name: 'GroupMaterial') final String? groupMaterial,
+    @JsonKey(name: 'Model') final String? model,
+    @JsonKey(name: 'ProductCode') final String? productCode,
+    @JsonKey(name: 'Manufacturer') final String? manufacturer,
+    @JsonKey(name: 'Unit') final String? unit,
+    @JsonKey(name: 'QtyMin') final double? qtyMin,
+    @JsonKey(name: 'QtyFull') final double? qtyFull,
+    @JsonKey(name: 'RemainQuantity') final double? remainQuantity,
+    @JsonKey(name: 'UnitPriceQuote') final double? unitPriceQuote,
+    @JsonKey(name: 'TotalPriceQuote') final double? totalPriceQuote,
+    @JsonKey(name: 'NameNCCPriceQuote') final String? nameNccPriceQuote,
+    @JsonKey(name: 'LeadTimeQuote') final String? leadTimeQuote,
+    @JsonKey(name: 'AmountExport') final double? amountExport,
+    @JsonKey(name: 'StatusPriceRequest') final int? statusPriceRequest,
+    @JsonKey(name: 'StatusPriceRequestText')
+    final String? statusPriceRequestText,
+    @JsonKey(name: 'IsApprovedTBP') final bool? isApprovedTbp,
+    @JsonKey(name: 'IsApprovedTBPText') final String? isApprovedTbpText,
+    @JsonKey(name: 'IsApprovedPurchase') final bool? isApprovedPurchase,
+    @JsonKey(name: 'IsApprovedPurchaseText')
+    final String? isApprovedPurchaseText,
+    @JsonKey(name: 'BillExportCode') final String? billExportCode,
+    @JsonKey(name: 'Note') final String? note,
+    @JsonKey(name: 'CountChild') final int? countChild,
+    @JsonKey(name: 'ProjectPartListVersionID')
+    final int? projectPartListVersionId,
+    @JsonKey(name: 'PartListTypeID') final int? partListTypeId,
+    @JsonKey(name: 'ParentID') final int? parentId,
+    @JsonKey(name: 'CreatedDate') final String? createdDate,
+    @JsonKey(name: 'CreatedBy') final String? createdBy,
+    @JsonKey(name: 'UpdatedDate') final String? updatedDate,
+    @JsonKey(name: 'UpdatedBy') final String? updatedBy,
+    @JsonKey(name: 'SpecialCode') final String? specialCode,
+    @JsonKey(name: 'ProjectTypeID') final int? projectTypeId,
+    @JsonKey(name: 'StatusVersion') final int? statusVersion,
+    @JsonKey(name: 'DescriptionVersion') final String? descriptionVersion,
+    @JsonKey(name: 'Code') final String? code,
+    @JsonKey(name: 'DatePriceRequest') final String? datePriceRequest,
+    @JsonKey(name: 'DeadlinePriceRequest') final String? deadlinePriceRequest,
+    @JsonKey(name: 'FullNameRequestPrice') final String? fullNameRequestPrice,
+    @JsonKey(name: 'EmployeeIDRequestPrice') final int? employeeIdRequestPrice,
+    @JsonKey(name: 'DatePriceQuote') final String? datePriceQuote,
+    @JsonKey(name: 'DateExpectedQuote') final String? dateExpectedQuote,
+    @JsonKey(name: 'CurrencyQuote') final String? currencyQuote,
+    @JsonKey(name: 'CurrencyRateQuote') final double? currencyRateQuote,
+    @JsonKey(name: 'TotalPriceExchangeQuote')
+    final double? totalPriceExchangeQuote,
+    @JsonKey(name: 'NoteQuote') final String? noteQuote,
+    @JsonKey(name: 'IsCheckPrice') final bool? isCheckPrice,
+    @JsonKey(name: 'TotalDayLeadTimeQuote') final int? totalDayLeadTimeQuote,
+    @JsonKey(name: 'SupplierSaleQuoteID') final int? supplierSaleQuoteId,
+    @JsonKey(name: 'FullNameQuote') final String? fullNameQuote,
+    @JsonKey(name: 'UnitPriceHistory') final double? unitPriceHistory,
+    @JsonKey(name: 'CurrencyCode') final String? currencyCode,
+    @JsonKey(name: 'ProjectCode') final String? projectCode,
+    @JsonKey(name: 'IsFix') final bool? isFix,
+    @JsonKey(name: 'IsProductSale') final String? isProductSale,
+    @JsonKey(name: 'TotalHN') final double? totalHn,
+    @JsonKey(name: 'TotalHCM') final double? totalHcm,
+    @JsonKey(name: 'TotalHP') final double? totalHp,
+    @JsonKey(name: 'TotalBN') final double? totalBn,
+    @JsonKey(name: 'TotalBH') final double? totalBh,
+    @JsonKey(name: 'TotalDP') final double? totalDp,
+    @JsonKey(name: 'TotalExport') final double? totalExport,
+    @JsonKey(name: 'StatusRequest') final int? statusRequest,
+    @JsonKey(name: 'EffectiveDate') final String? effectiveDate,
+    @JsonKey(name: 'TargetPrice') final double? targetPrice,
+    @JsonKey(name: 'LeadTimeTechnical') final int? leadTimeTechnical,
+    @JsonKey(name: 'IsOverQty') final int? isOverQty,
+    @JsonKey(name: 'CompanyName') final String? companyName,
+    @JsonKey(name: 'ReasonUnPrice') final String? reasonUnPrice,
+    @JsonKey(name: 'UnitPricePurchase') final double? unitPricePurchase,
+    @JsonKey(name: 'TotalPricePurchase') final double? totalPricePurchase,
+    @JsonKey(name: 'BillCodePurchase') final String? billCodePurchase,
+    @JsonKey(name: 'RequestDatePurchase') final String? requestDatePurchase,
+    @JsonKey(name: 'ExpectedDatePurchase') final String? expectedDatePurchase,
+    @JsonKey(name: 'SupplierNamePurchase') final String? supplierNamePurchase,
+    @JsonKey(name: 'NotePurchase') final String? notePurchase,
+    @JsonKey(name: 'CurrencyPurchase') final String? currencyPurchase,
+    @JsonKey(name: 'TotalDayLeadTimePurchase')
+    final int? totalDayLeadTimePurchase,
+    @JsonKey(name: 'LeadTimePurchase') final String? leadTimePurchase,
+    @JsonKey(name: 'CurrencyRatePurchase') final double? currencyRatePurchase,
+    @JsonKey(name: 'TotalPriceExchangePurchase')
+    final double? totalPriceExchangePurchase,
+    @JsonKey(name: 'FullNameRequestPurchase')
+    final String? fullNameRequestPurchase,
+    @JsonKey(name: 'FullNamePurchase') final String? fullNamePurchase,
+    @JsonKey(name: 'QuantityReturn') final double? quantityReturn,
+    @JsonKey(name: 'DateImport') final String? dateImport,
+    @JsonKey(name: 'BillImportCode') final String? billImportCode,
+    @JsonKey(name: 'FullNameCreated') final String? fullNameCreated,
+    @JsonKey(name: 'ProductNewCode') final String? productNewCode,
+    @JsonKey(name: 'Price') final double? price,
+    @JsonKey(name: 'Amount') final double? amount,
+    @JsonKey(name: 'VAT') final String? vat,
+    @JsonKey(name: 'LeadTime') final String? leadTime,
+    @JsonKey(name: 'Status') final int? status,
+    @JsonKey(name: 'NCC') final String? ncc,
+    @JsonKey(name: 'IsDeleted') final bool? isDeleted,
+    @JsonKey(name: 'Quality') final String? quality,
+    @JsonKey(name: 'OrderDate') final String? orderDate,
+    @JsonKey(name: 'ReturnDate') final String? returnDate,
+    @JsonKey(name: 'OrderCode') final String? orderCode,
+    @JsonKey(name: 'PriceOrder') final double? priceOrder,
+    @JsonKey(name: 'TotalPriceOrder') final double? totalPriceOrder,
+    @JsonKey(name: 'Warehouse1') final int? warehouse1,
+    @JsonKey(name: 'Warehouse2') final int? warehouse2,
+    @JsonKey(name: 'Warehouse3') final int? warehouse3,
+    @JsonKey(name: 'Warehouse4') final int? warehouse4,
+    @JsonKey(name: 'Warehouse6') final int? warehouse6,
+    @JsonKey(name: 'ProductID') final int? productId,
+    @JsonKey(name: 'SomeBill') final String? someBill,
+    @JsonKey(name: 'DateSomeBill') final String? dateSomeBill,
+    @JsonKey(name: 'IsSameProductName') final int? isSameProductName,
+    @JsonKey(name: 'IsSameProductCode') final int? isSameProductCode,
+    @JsonKey(name: 'IsSameMaker') final int? isSameMaker,
+    @JsonKey(name: 'IsSameUnit') final int? isSameUnit,
+    @JsonKey(name: 'StatusText') final String? statusText,
+    @JsonKey(name: 'Reciver') final String? reciver,
+    @JsonKey(name: 'KhoType') final String? khoType,
+    @JsonKey(name: 'IsLeaf') final bool? isLeaf,
+    @JsonKey(name: 'IsNewCode') final bool? isNewCode,
+  }) = _$PartListModelImpl;
 
   factory _PartListModel.fromJson(Map<String, dynamic> json) =
       _$PartListModelImpl.fromJson;

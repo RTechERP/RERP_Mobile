@@ -12,7 +12,8 @@ part of 'material_category_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$MaterialCategoryItem {
@@ -41,25 +42,29 @@ mixin _$MaterialCategoryItem {
 
 /// @nodoc
 abstract class $MaterialCategoryItemCopyWith<$Res> {
-  factory $MaterialCategoryItemCopyWith(MaterialCategoryItem value,
-          $Res Function(MaterialCategoryItem) then) =
-      _$MaterialCategoryItemCopyWithImpl<$Res, MaterialCategoryItem>;
+  factory $MaterialCategoryItemCopyWith(
+    MaterialCategoryItem value,
+    $Res Function(MaterialCategoryItem) then,
+  ) = _$MaterialCategoryItemCopyWithImpl<$Res, MaterialCategoryItem>;
   @useResult
-  $Res call(
-      {int id,
-      String code,
-      String name,
-      int? parentId,
-      String? deviceCode,
-      int? qtyPerMachine,
-      int? totalQty,
-      String? note,
-      bool isActive});
+  $Res call({
+    int id,
+    String code,
+    String name,
+    int? parentId,
+    String? deviceCode,
+    int? qtyPerMachine,
+    int? totalQty,
+    String? note,
+    bool isActive,
+  });
 }
 
 /// @nodoc
-class _$MaterialCategoryItemCopyWithImpl<$Res,
-        $Val extends MaterialCategoryItem>
+class _$MaterialCategoryItemCopyWithImpl<
+  $Res,
+  $Val extends MaterialCategoryItem
+>
     implements $MaterialCategoryItemCopyWith<$Res> {
   _$MaterialCategoryItemCopyWithImpl(this._value, this._then);
 
@@ -81,74 +86,80 @@ class _$MaterialCategoryItemCopyWithImpl<$Res,
     Object? note = freezed,
     Object? isActive = null,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      code: null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      parentId: freezed == parentId
-          ? _value.parentId
-          : parentId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      deviceCode: freezed == deviceCode
-          ? _value.deviceCode
-          : deviceCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      qtyPerMachine: freezed == qtyPerMachine
-          ? _value.qtyPerMachine
-          : qtyPerMachine // ignore: cast_nullable_to_non_nullable
-              as int?,
-      totalQty: freezed == totalQty
-          ? _value.totalQty
-          : totalQty // ignore: cast_nullable_to_non_nullable
-              as int?,
-      note: freezed == note
-          ? _value.note
-          : note // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isActive: null == isActive
-          ? _value.isActive
-          : isActive // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
+            code: null == code
+                ? _value.code
+                : code // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            parentId: freezed == parentId
+                ? _value.parentId
+                : parentId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            deviceCode: freezed == deviceCode
+                ? _value.deviceCode
+                : deviceCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            qtyPerMachine: freezed == qtyPerMachine
+                ? _value.qtyPerMachine
+                : qtyPerMachine // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            totalQty: freezed == totalQty
+                ? _value.totalQty
+                : totalQty // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            note: freezed == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            isActive: null == isActive
+                ? _value.isActive
+                : isActive // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$MaterialCategoryItemImplCopyWith<$Res>
     implements $MaterialCategoryItemCopyWith<$Res> {
-  factory _$$MaterialCategoryItemImplCopyWith(_$MaterialCategoryItemImpl value,
-          $Res Function(_$MaterialCategoryItemImpl) then) =
-      __$$MaterialCategoryItemImplCopyWithImpl<$Res>;
+  factory _$$MaterialCategoryItemImplCopyWith(
+    _$MaterialCategoryItemImpl value,
+    $Res Function(_$MaterialCategoryItemImpl) then,
+  ) = __$$MaterialCategoryItemImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      String code,
-      String name,
-      int? parentId,
-      String? deviceCode,
-      int? qtyPerMachine,
-      int? totalQty,
-      String? note,
-      bool isActive});
+  $Res call({
+    int id,
+    String code,
+    String name,
+    int? parentId,
+    String? deviceCode,
+    int? qtyPerMachine,
+    int? totalQty,
+    String? note,
+    bool isActive,
+  });
 }
 
 /// @nodoc
 class __$$MaterialCategoryItemImplCopyWithImpl<$Res>
     extends _$MaterialCategoryItemCopyWithImpl<$Res, _$MaterialCategoryItemImpl>
     implements _$$MaterialCategoryItemImplCopyWith<$Res> {
-  __$$MaterialCategoryItemImplCopyWithImpl(_$MaterialCategoryItemImpl _value,
-      $Res Function(_$MaterialCategoryItemImpl) _then)
-      : super(_value, _then);
+  __$$MaterialCategoryItemImplCopyWithImpl(
+    _$MaterialCategoryItemImpl _value,
+    $Res Function(_$MaterialCategoryItemImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -163,60 +174,63 @@ class __$$MaterialCategoryItemImplCopyWithImpl<$Res>
     Object? note = freezed,
     Object? isActive = null,
   }) {
-    return _then(_$MaterialCategoryItemImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      code: null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      parentId: freezed == parentId
-          ? _value.parentId
-          : parentId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      deviceCode: freezed == deviceCode
-          ? _value.deviceCode
-          : deviceCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      qtyPerMachine: freezed == qtyPerMachine
-          ? _value.qtyPerMachine
-          : qtyPerMachine // ignore: cast_nullable_to_non_nullable
-              as int?,
-      totalQty: freezed == totalQty
-          ? _value.totalQty
-          : totalQty // ignore: cast_nullable_to_non_nullable
-              as int?,
-      note: freezed == note
-          ? _value.note
-          : note // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isActive: null == isActive
-          ? _value.isActive
-          : isActive // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
+    return _then(
+      _$MaterialCategoryItemImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        code: null == code
+            ? _value.code
+            : code // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        parentId: freezed == parentId
+            ? _value.parentId
+            : parentId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        deviceCode: freezed == deviceCode
+            ? _value.deviceCode
+            : deviceCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        qtyPerMachine: freezed == qtyPerMachine
+            ? _value.qtyPerMachine
+            : qtyPerMachine // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        totalQty: freezed == totalQty
+            ? _value.totalQty
+            : totalQty // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        note: freezed == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        isActive: null == isActive
+            ? _value.isActive
+            : isActive // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$MaterialCategoryItemImpl implements _MaterialCategoryItem {
-  const _$MaterialCategoryItemImpl(
-      {required this.id,
-      required this.code,
-      required this.name,
-      this.parentId,
-      this.deviceCode,
-      this.qtyPerMachine,
-      this.totalQty,
-      this.note,
-      this.isActive = true});
+  const _$MaterialCategoryItemImpl({
+    required this.id,
+    required this.code,
+    required this.name,
+    this.parentId,
+    this.deviceCode,
+    this.qtyPerMachine,
+    this.totalQty,
+    this.note,
+    this.isActive = true,
+  });
 
   @override
   final int id;
@@ -273,29 +287,42 @@ class _$MaterialCategoryItemImpl implements _MaterialCategoryItem {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, id, code, name, parentId,
-      deviceCode, qtyPerMachine, totalQty, note, isActive);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    code,
+    name,
+    parentId,
+    deviceCode,
+    qtyPerMachine,
+    totalQty,
+    note,
+    isActive,
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$MaterialCategoryItemImplCopyWith<_$MaterialCategoryItemImpl>
-      get copyWith =>
-          __$$MaterialCategoryItemImplCopyWithImpl<_$MaterialCategoryItemImpl>(
-              this, _$identity);
+  get copyWith =>
+      __$$MaterialCategoryItemImplCopyWithImpl<_$MaterialCategoryItemImpl>(
+        this,
+        _$identity,
+      );
 }
 
 abstract class _MaterialCategoryItem implements MaterialCategoryItem {
-  const factory _MaterialCategoryItem(
-      {required final int id,
-      required final String code,
-      required final String name,
-      final int? parentId,
-      final String? deviceCode,
-      final int? qtyPerMachine,
-      final int? totalQty,
-      final String? note,
-      final bool isActive}) = _$MaterialCategoryItemImpl;
+  const factory _MaterialCategoryItem({
+    required final int id,
+    required final String code,
+    required final String name,
+    final int? parentId,
+    final String? deviceCode,
+    final int? qtyPerMachine,
+    final int? totalQty,
+    final String? note,
+    final bool isActive,
+  }) = _$MaterialCategoryItemImpl;
 
   @override
   int get id;
@@ -304,19 +331,15 @@ abstract class _MaterialCategoryItem implements MaterialCategoryItem {
   @override
   String get name;
   @override
-
   /// null = node root, ngược lại = id của node cha.
   int? get parentId;
   @override
-
   /// Mã thiết bị / mã máy áp dụng.
   String? get deviceCode;
   @override
-
   /// Số lượng cho 1 máy.
   int? get qtyPerMachine;
   @override
-
   /// Số lượng tổng (cha và con đều có giá trị riêng, không auto-sum).
   int? get totalQty;
   @override
@@ -326,5 +349,5 @@ abstract class _MaterialCategoryItem implements MaterialCategoryItem {
   @override
   @JsonKey(ignore: true)
   _$$MaterialCategoryItemImplCopyWith<_$MaterialCategoryItemImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  get copyWith => throw _privateConstructorUsedError;
 }

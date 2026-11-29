@@ -64,15 +64,14 @@ class _$MaterialCategoryStateCWProxyImpl
 
   @override
   MaterialCategoryState projectPartListVersionId(
-          int? projectPartListVersionId) =>
-      this(projectPartListVersionId: projectPartListVersionId);
+    int? projectPartListVersionId,
+  ) => this(projectPartListVersionId: projectPartListVersionId);
 
   @override
   MaterialCategoryState projectTypeId(int? projectTypeId) =>
       this(projectTypeId: projectTypeId);
 
   @override
-
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MaterialCategoryState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -99,23 +98,23 @@ class _$MaterialCategoryStateCWProxyImpl
           : message as String?,
       categories:
           categories == const $CopyWithPlaceholder() || categories == null
-              ? _value.categories
-              // ignore: cast_nullable_to_non_nullable
-              : categories as List<PartListModel>,
+          ? _value.categories
+          // ignore: cast_nullable_to_non_nullable
+          : categories as List<PartListModel>,
       searchKeyword:
           searchKeyword == const $CopyWithPlaceholder() || searchKeyword == null
-              ? _value.searchKeyword
-              // ignore: cast_nullable_to_non_nullable
-              : searchKeyword as String,
+          ? _value.searchKeyword
+          // ignore: cast_nullable_to_non_nullable
+          : searchKeyword as String,
       projectId: projectId == const $CopyWithPlaceholder()
           ? _value.projectId
           // ignore: cast_nullable_to_non_nullable
           : projectId as int?,
       projectPartListVersionId:
           projectPartListVersionId == const $CopyWithPlaceholder()
-              ? _value.projectPartListVersionId
-              // ignore: cast_nullable_to_non_nullable
-              : projectPartListVersionId as int?,
+          ? _value.projectPartListVersionId
+          // ignore: cast_nullable_to_non_nullable
+          : projectPartListVersionId as int?,
       projectTypeId: projectTypeId == const $CopyWithPlaceholder()
           ? _value.projectTypeId
           // ignore: cast_nullable_to_non_nullable

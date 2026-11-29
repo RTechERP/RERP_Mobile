@@ -12,12 +12,15 @@ class VersionState extends BaseBlocState {
     this.projectSolutionId,
   });
 
-  factory VersionState.init() => const VersionState(
-        status: BaseStateStatus.init,
-        versions: [],
-      );
+  factory VersionState.init() =>
+      const VersionState(status: BaseStateStatus.init, versions: []);
 
   @override
-  List get props =>
-      [identityHashCode(this), status, message, versions, projectSolutionId];
+  List get props => [
+    identityHashCode(this),
+    status,
+    message,
+    versions,
+    projectSolutionId,
+  ];
 }

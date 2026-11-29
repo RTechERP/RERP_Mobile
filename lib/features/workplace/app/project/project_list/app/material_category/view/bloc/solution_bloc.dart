@@ -29,12 +29,12 @@ class SolutionBloc extends BaseBloc<SolutionEvent, SolutionState> {
     });
   }
 
-  Future<void> _onInit(int? projectRequestId, Emitter<SolutionState> emit) async {
+  Future<void> _onInit(
+    int? projectRequestId,
+    Emitter<SolutionState> emit,
+  ) async {
     if (projectRequestId == null || projectRequestId <= 0) {
-      emit(state.copyWith(
-        status: BaseStateStatus.success,
-        solutions: [],
-      ));
+      emit(state.copyWith(status: BaseStateStatus.success, solutions: []));
       return;
     }
 
@@ -45,17 +45,16 @@ class SolutionBloc extends BaseBloc<SolutionEvent, SolutionState> {
     result.fold(
       (error) {
         _log.logE('SolutionBloc._onInit error: $error');
-        emit(state.copyWith(
-          status: BaseStateStatus.failed,
-          message: error.getErrorMessage,
-        ));
+        emit(
+          state.copyWith(
+            status: BaseStateStatus.failed,
+            message: error.getErrorMessage,
+          ),
+        );
       },
       (data) {
         final items = data.map(_mapToSolutionItem).toList();
-        emit(state.copyWith(
-          status: BaseStateStatus.success,
-          solutions: items,
-        ));
+        emit(state.copyWith(status: BaseStateStatus.success, solutions: items));
       },
     );
   }
@@ -88,6 +87,12 @@ class SolutionBloc extends BaseBloc<SolutionEvent, SolutionState> {
       isApprovedPrice: model.isApprovedPrice,
       isApprovedPO: model.isApprovedPO,
       note: model.note,
+      solutionName: model.solutionName,
+      customerDemand: model.customerDemand,
+      scopeIncluded: model.scopeIncluded,
+      scopeExcluded: model.scopeExcluded,
+      departmentName: model.listDepartmentName,
+      deadlineSolution: model.deadlineSolution,
     );
   }
 

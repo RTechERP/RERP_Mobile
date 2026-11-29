@@ -14,8 +14,13 @@ class VersionRepoImpl implements VersionRepo {
   VersionRepoImpl(this._service);
 
   @override
-  Future<Either<BaseError, ({List<VersionModel> solutionVersions, List<VersionModel> poVersions})>>
-      getVersions(int projectSolutionId) async {
+  Future<
+    Either<
+      BaseError,
+      ({List<VersionModel> solutionVersions, List<VersionModel> poVersions})
+    >
+  >
+  getVersions(int projectSolutionId) async {
     try {
       final data = await _service.getVersions(projectSolutionId);
       return right(data);

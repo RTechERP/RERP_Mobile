@@ -7,6 +7,11 @@ import '../datasource/model/version_model.dart';
 abstract class VersionRepo {
   /// Lấy danh sách phiên bản theo projectSolutionId.
   /// Trả về cặp: versions giải pháp (isPO=false) và versions PO (isPO=true).
-  Future<Either<BaseError, ({List<VersionModel> solutionVersions, List<VersionModel> poVersions})>>
-      getVersions(int projectSolutionId);
+  Future<
+    Either<
+      BaseError,
+      ({List<VersionModel> solutionVersions, List<VersionModel> poVersions})
+    >
+  >
+  getVersions(int projectSolutionId);
 }

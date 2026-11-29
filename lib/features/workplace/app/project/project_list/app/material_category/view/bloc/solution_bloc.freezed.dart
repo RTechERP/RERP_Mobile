@@ -12,7 +12,8 @@ part of 'solution_bloc.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$SolutionEvent {
@@ -20,47 +21,42 @@ mixin _$SolutionEvent {
   TResult when<TResult extends Object?>({
     required TResult Function(int? projectRequestId) init,
     required TResult Function() refresh,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(int? projectRequestId)? init,
     TResult? Function()? refresh,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(int? projectRequestId)? init,
     TResult Function()? refresh,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Init value) init,
     required TResult Function(_Refresh value) refresh,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Init value)? init,
     TResult? Function(_Refresh value)? refresh,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Init value)? init,
     TResult Function(_Refresh value)? refresh,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $SolutionEventCopyWith<$Res> {
   factory $SolutionEventCopyWith(
-          SolutionEvent value, $Res Function(SolutionEvent) then) =
-      _$SolutionEventCopyWithImpl<$Res, SolutionEvent>;
+    SolutionEvent value,
+    $Res Function(SolutionEvent) then,
+  ) = _$SolutionEventCopyWithImpl<$Res, SolutionEvent>;
 }
 
 /// @nodoc
@@ -77,8 +73,9 @@ class _$SolutionEventCopyWithImpl<$Res, $Val extends SolutionEvent>
 /// @nodoc
 abstract class _$$InitImplCopyWith<$Res> {
   factory _$$InitImplCopyWith(
-          _$InitImpl value, $Res Function(_$InitImpl) then) =
-      __$$InitImplCopyWithImpl<$Res>;
+    _$InitImpl value,
+    $Res Function(_$InitImpl) then,
+  ) = __$$InitImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int? projectRequestId});
 }
@@ -88,19 +85,19 @@ class __$$InitImplCopyWithImpl<$Res>
     extends _$SolutionEventCopyWithImpl<$Res, _$InitImpl>
     implements _$$InitImplCopyWith<$Res> {
   __$$InitImplCopyWithImpl(_$InitImpl _value, $Res Function(_$InitImpl) _then)
-      : super(_value, _then);
+    : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? projectRequestId = freezed,
-  }) {
-    return _then(_$InitImpl(
-      projectRequestId: freezed == projectRequestId
-          ? _value.projectRequestId
-          : projectRequestId // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ));
+  $Res call({Object? projectRequestId = freezed}) {
+    return _then(
+      _$InitImpl(
+        projectRequestId: freezed == projectRequestId
+            ? _value.projectRequestId
+            : projectRequestId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
   }
 }
 
@@ -210,8 +207,9 @@ abstract class _Init implements SolutionEvent {
 /// @nodoc
 abstract class _$$RefreshImplCopyWith<$Res> {
   factory _$$RefreshImplCopyWith(
-          _$RefreshImpl value, $Res Function(_$RefreshImpl) then) =
-      __$$RefreshImplCopyWithImpl<$Res>;
+    _$RefreshImpl value,
+    $Res Function(_$RefreshImpl) then,
+  ) = __$$RefreshImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -219,8 +217,9 @@ class __$$RefreshImplCopyWithImpl<$Res>
     extends _$SolutionEventCopyWithImpl<$Res, _$RefreshImpl>
     implements _$$RefreshImplCopyWith<$Res> {
   __$$RefreshImplCopyWithImpl(
-      _$RefreshImpl _value, $Res Function(_$RefreshImpl) _then)
-      : super(_value, _then);
+    _$RefreshImpl _value,
+    $Res Function(_$RefreshImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc

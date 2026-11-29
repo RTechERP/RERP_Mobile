@@ -22,7 +22,13 @@ class MaterialCategoryBloc
     on<MaterialCategoryEvent>((event, emit) async {
       await event.when(
         init: (projectId, projectPartListVersionId, projectTypeId, keyword) =>
-            _onInit(emit, projectId, projectPartListVersionId, projectTypeId, keyword),
+            _onInit(
+              emit,
+              projectId,
+              projectPartListVersionId,
+              projectTypeId,
+              keyword,
+            ),
         refresh: () => _onRefresh(emit),
         search: (keyword) => _onSearch(emit, keyword: keyword),
         changeKeyword: (keyword) => _onChangeKeyword(emit, keyword: keyword),
@@ -43,16 +49,18 @@ class MaterialCategoryBloc
     int projectTypeId,
     String? keyword,
   ) async {
-    emit(state.copyWith(
-      status: BaseStateStatus.loading,
-      projectId: projectId,
-      projectPartListVersionId: projectPartListVersionId,
-      projectTypeId: projectTypeId,
-      searchKeyword: keyword ?? '',
-      // Dispose data cũ để hiển thị loading indicator khi user chọn
-      // version khác ở tab Phiên bản.
-      categories: [],
-    ));
+    emit(
+      state.copyWith(
+        status: BaseStateStatus.loading,
+        projectId: projectId,
+        projectPartListVersionId: projectPartListVersionId,
+        projectTypeId: projectTypeId,
+        searchKeyword: keyword ?? '',
+        // Dispose data cũ để hiển thị loading indicator khi user chọn
+        // version khác ở tab Phiên bản.
+        categories: [],
+      ),
+    );
 
     try {
       final result = await _repo.getPartList(
@@ -62,50 +70,52 @@ class MaterialCategoryBloc
         keyword: keyword ?? '',
       );
       result.fold(
-        (error) => emit(state.copyWith(
-          status: BaseStateStatus.failed,
-          message: error.getErrorMessage,
-        )),
+        (error) => emit(
+          state.copyWith(
+            status: BaseStateStatus.failed,
+            message: error.getErrorMessage,
+          ),
+        ),
         (data) {
-          emit(state.copyWith(
-            status: BaseStateStatus.success,
-            categories: data,
-          ));
+          emit(
+            state.copyWith(status: BaseStateStatus.success, categories: data),
+          );
         },
       );
     } catch (e) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: e.toString(),
-      ));
+      emit(
+        state.copyWith(status: BaseStateStatus.failed, message: e.toString()),
+      );
     }
   }
 
   Future<void> _onRefresh(Emitter<MaterialCategoryState> emit) async {
-    if (state.projectId == null || state.projectPartListVersionId == null) return;
+    if (state.projectId == null || state.projectPartListVersionId == null)
+      return;
     emit(state.copyWith(status: BaseStateStatus.loading));
 
     try {
       final result = await _repo.getPartList(
         projectId: state.projectId!,
         projectPartListVersionId: state.projectPartListVersionId!,
-        keyword: state.searchKeyword, projectTypeId: state.projectTypeId!,
+        keyword: state.searchKeyword,
+        projectTypeId: state.projectTypeId!,
       );
       result.fold(
-        (error) => emit(state.copyWith(
-          status: BaseStateStatus.failed,
-          message: error.getErrorMessage,
-        )),
-        (data) => emit(state.copyWith(
-          status: BaseStateStatus.success,
-          categories: data,
-        )),
+        (error) => emit(
+          state.copyWith(
+            status: BaseStateStatus.failed,
+            message: error.getErrorMessage,
+          ),
+        ),
+        (data) => emit(
+          state.copyWith(status: BaseStateStatus.success, categories: data),
+        ),
       );
     } catch (e) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: e.toString(),
-      ));
+      emit(
+        state.copyWith(status: BaseStateStatus.failed, message: e.toString()),
+      );
     }
   }
 
@@ -113,33 +123,37 @@ class MaterialCategoryBloc
     Emitter<MaterialCategoryState> emit, {
     String? keyword,
   }) async {
-    if (state.projectId == null || state.projectPartListVersionId == null) return;
-    emit(state.copyWith(
-      status: BaseStateStatus.loading,
-      searchKeyword: keyword ?? state.searchKeyword,
-    ));
+    if (state.projectId == null || state.projectPartListVersionId == null)
+      return;
+    emit(
+      state.copyWith(
+        status: BaseStateStatus.loading,
+        searchKeyword: keyword ?? state.searchKeyword,
+      ),
+    );
 
     try {
       final result = await _repo.getPartList(
         projectId: state.projectId!,
         projectPartListVersionId: state.projectPartListVersionId!,
-        keyword: state.searchKeyword, projectTypeId: state.projectTypeId!,
+        keyword: state.searchKeyword,
+        projectTypeId: state.projectTypeId!,
       );
       result.fold(
-        (error) => emit(state.copyWith(
-          status: BaseStateStatus.failed,
-          message: error.getErrorMessage,
-        )),
-        (data) => emit(state.copyWith(
-          status: BaseStateStatus.success,
-          categories: data,
-        )),
+        (error) => emit(
+          state.copyWith(
+            status: BaseStateStatus.failed,
+            message: error.getErrorMessage,
+          ),
+        ),
+        (data) => emit(
+          state.copyWith(status: BaseStateStatus.success, categories: data),
+        ),
       );
     } catch (e) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: e.toString(),
-      ));
+      emit(
+        state.copyWith(status: BaseStateStatus.failed, message: e.toString()),
+      );
     }
   }
 
@@ -158,10 +172,12 @@ class MaterialCategoryBloc
     PartListModel item,
   ) async {
     if (state.projectId == null || state.projectPartListVersionId == null) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: 'Thiếu thông tin dự án để huỷ duyệt',
-      ));
+      emit(
+        state.copyWith(
+          status: BaseStateStatus.failed,
+          message: 'Thiếu thông tin dự án để huỷ duyệt',
+        ),
+      );
       return;
     }
 
@@ -170,27 +186,32 @@ class MaterialCategoryBloc
     try {
       final result = await _repo.cancelApproveNew(item);
       await result.fold(
-        (error) async => emit(state.copyWith(
-          status: BaseStateStatus.failed,
-          message: error.getErrorMessage,
-        )),
+        (error) async => emit(
+          state.copyWith(
+            status: BaseStateStatus.failed,
+            message: error.getErrorMessage,
+          ),
+        ),
         (_) async {
-          emit(state.copyWith(
-            status: BaseStateStatus.success,
-            message: 'Đã huỷ duyệt mới',
-          ));
+          emit(
+            state.copyWith(
+              status: BaseStateStatus.success,
+              message: 'Đã huỷ duyệt mới',
+            ),
+          );
           // Refresh ngầm để đồng bộ cờ mới nhất; lỗi refresh không ảnh hưởng
           // snackbar vừa hiện. Dùng add() thay vì emit ngoài handler.
-          add(const MaterialCategoryEvent.refreshAfterApprove(
-            message: 'Đã huỷ duyệt mới',
-          ));
+          add(
+            const MaterialCategoryEvent.refreshAfterApprove(
+              message: 'Đã huỷ duyệt mới',
+            ),
+          );
         },
       );
     } catch (e) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: e.toString(),
-      ));
+      emit(
+        state.copyWith(status: BaseStateStatus.failed, message: e.toString()),
+      );
     }
   }
 
@@ -202,10 +223,12 @@ class MaterialCategoryBloc
     PartListModel item,
   ) async {
     if (state.projectId == null || state.projectPartListVersionId == null) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: 'Thiếu thông tin dự án để duyệt mới',
-      ));
+      emit(
+        state.copyWith(
+          status: BaseStateStatus.failed,
+          message: 'Thiếu thông tin dự án để duyệt mới',
+        ),
+      );
       return;
     }
 
@@ -214,25 +237,30 @@ class MaterialCategoryBloc
     try {
       final result = await _repo.approveNew(item);
       await result.fold(
-        (error) async => emit(state.copyWith(
-          status: BaseStateStatus.failed,
-          message: error.getErrorMessage,
-        )),
+        (error) async => emit(
+          state.copyWith(
+            status: BaseStateStatus.failed,
+            message: error.getErrorMessage,
+          ),
+        ),
         (_) async {
-          emit(state.copyWith(
-            status: BaseStateStatus.success,
-            message: 'Đã duyệt mới',
-          ));
-          add(const MaterialCategoryEvent.refreshAfterApprove(
-            message: 'Đã duyệt mới',
-          ));
+          emit(
+            state.copyWith(
+              status: BaseStateStatus.success,
+              message: 'Đã duyệt mới',
+            ),
+          );
+          add(
+            const MaterialCategoryEvent.refreshAfterApprove(
+              message: 'Đã duyệt mới',
+            ),
+          );
         },
       );
     } catch (e) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: e.toString(),
-      ));
+      emit(
+        state.copyWith(status: BaseStateStatus.failed, message: e.toString()),
+      );
     }
   }
 
@@ -245,38 +273,46 @@ class MaterialCategoryBloc
     bool isFix,
   ) async {
     if (state.projectId == null || state.projectPartListVersionId == null) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: 'Thiếu thông tin dự án để duyệt tích xanh',
-      ));
+      emit(
+        state.copyWith(
+          status: BaseStateStatus.failed,
+          message: 'Thiếu thông tin dự án để duyệt tích xanh',
+        ),
+      );
       return;
     }
 
     emit(state.copyWith(status: BaseStateStatus.loading));
 
-    final successMessage =
-        isFix ? 'Đã duyệt tích xanh' : 'Đã huỷ duyệt tích xanh';
+    final successMessage = isFix
+        ? 'Đã duyệt tích xanh'
+        : 'Đã huỷ duyệt tích xanh';
 
     try {
       final result = await _repo.approveFix(item, isFix: isFix);
       await result.fold(
-        (error) async => emit(state.copyWith(
-          status: BaseStateStatus.failed,
-          message: error.getErrorMessage,
-        )),
+        (error) async => emit(
+          state.copyWith(
+            status: BaseStateStatus.failed,
+            message: error.getErrorMessage,
+          ),
+        ),
         (_) async {
-          emit(state.copyWith(
-            status: BaseStateStatus.success,
-            message: successMessage,
-          ));
-          add(MaterialCategoryEvent.refreshAfterApprove(message: successMessage));
+          emit(
+            state.copyWith(
+              status: BaseStateStatus.success,
+              message: successMessage,
+            ),
+          );
+          add(
+            MaterialCategoryEvent.refreshAfterApprove(message: successMessage),
+          );
         },
       );
     } catch (e) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: e.toString(),
-      ));
+      emit(
+        state.copyWith(status: BaseStateStatus.failed, message: e.toString()),
+      );
     }
   }
 
@@ -297,11 +333,13 @@ class MaterialCategoryBloc
     );
     result.fold(
       (_) {},
-      (data) => emit(state.copyWith(
-        status: BaseStateStatus.success,
-        categories: data,
-        message: message,
-      )),
+      (data) => emit(
+        state.copyWith(
+          status: BaseStateStatus.success,
+          categories: data,
+          message: message,
+        ),
+      ),
     );
   }
 
@@ -315,17 +353,21 @@ class MaterialCategoryBloc
     List<PartListModel> items,
   ) async {
     if (state.projectId == null || state.projectPartListVersionId == null) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: 'Thiếu thông tin dự án để chuyển kho',
-      ));
+      emit(
+        state.copyWith(
+          status: BaseStateStatus.failed,
+          message: 'Thiếu thông tin dự án để chuyển kho',
+        ),
+      );
       return;
     }
     if (items.isEmpty) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: 'Không có vật tư nào để chuyển kho',
-      ));
+      emit(
+        state.copyWith(
+          status: BaseStateStatus.failed,
+          message: 'Không có vật tư nào để chuyển kho',
+        ),
+      );
       return;
     }
 
@@ -337,25 +379,30 @@ class MaterialCategoryBloc
         items: items,
       );
       await result.fold(
-        (error) async => emit(state.copyWith(
-          status: BaseStateStatus.failed,
-          message: error.getErrorMessage,
-        )),
+        (error) async => emit(
+          state.copyWith(
+            status: BaseStateStatus.failed,
+            message: error.getErrorMessage,
+          ),
+        ),
         (_) async {
-          emit(state.copyWith(
-            status: BaseStateStatus.success,
-            message: 'Đã chuyển kho',
-          ));
-          add(const MaterialCategoryEvent.refreshAfterApprove(
-            message: 'Đã chuyển kho',
-          ));
+          emit(
+            state.copyWith(
+              status: BaseStateStatus.success,
+              message: 'Đã chuyển kho',
+            ),
+          );
+          add(
+            const MaterialCategoryEvent.refreshAfterApprove(
+              message: 'Đã chuyển kho',
+            ),
+          );
         },
       );
     } catch (e) {
-      emit(state.copyWith(
-        status: BaseStateStatus.failed,
-        message: e.toString(),
-      ));
+      emit(
+        state.copyWith(status: BaseStateStatus.failed, message: e.toString()),
+      );
     }
   }
 }

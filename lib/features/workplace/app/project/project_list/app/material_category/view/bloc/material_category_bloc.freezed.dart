@@ -12,15 +12,20 @@ part of 'material_category_bloc.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$MaterialCategoryEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)
-        init,
+    required TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )
+    init,
     required TResult Function() refresh,
     required TResult Function(String? keyword) search,
     required TResult Function(String keyword) changeKeyword,
@@ -29,14 +34,17 @@ mixin _$MaterialCategoryEvent {
     required TResult Function(PartListModel item, bool isFix) approveFix,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
-        requestExportTransfer,
-  }) =>
-      throw _privateConstructorUsedError;
+    requestExportTransfer,
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult? Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult? Function()? refresh,
     TResult? Function(String? keyword)? search,
     TResult? Function(String keyword)? changeKeyword,
@@ -45,14 +53,17 @@ mixin _$MaterialCategoryEvent {
     TResult? Function(PartListModel item, bool isFix)? approveFix,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
-  }) =>
-      throw _privateConstructorUsedError;
+    requestExportTransfer,
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult Function()? refresh,
     TResult Function(String? keyword)? search,
     TResult Function(String keyword)? changeKeyword,
@@ -61,10 +72,9 @@ mixin _$MaterialCategoryEvent {
     TResult Function(PartListModel item, bool isFix)? approveFix,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Init value) init,
@@ -76,9 +86,8 @@ mixin _$MaterialCategoryEvent {
     required TResult Function(_ApproveFix value) approveFix,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
-        requestExportTransfer,
-  }) =>
-      throw _privateConstructorUsedError;
+    requestExportTransfer,
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Init value)? init,
@@ -90,8 +99,7 @@ mixin _$MaterialCategoryEvent {
     TResult? Function(_ApproveFix value)? approveFix,
     TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Init value)? init,
@@ -104,20 +112,22 @@ mixin _$MaterialCategoryEvent {
     TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult Function(_RequestExportTransfer value)? requestExportTransfer,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $MaterialCategoryEventCopyWith<$Res> {
-  factory $MaterialCategoryEventCopyWith(MaterialCategoryEvent value,
-          $Res Function(MaterialCategoryEvent) then) =
-      _$MaterialCategoryEventCopyWithImpl<$Res, MaterialCategoryEvent>;
+  factory $MaterialCategoryEventCopyWith(
+    MaterialCategoryEvent value,
+    $Res Function(MaterialCategoryEvent) then,
+  ) = _$MaterialCategoryEventCopyWithImpl<$Res, MaterialCategoryEvent>;
 }
 
 /// @nodoc
-class _$MaterialCategoryEventCopyWithImpl<$Res,
-        $Val extends MaterialCategoryEvent>
+class _$MaterialCategoryEventCopyWithImpl<
+  $Res,
+  $Val extends MaterialCategoryEvent
+>
     implements $MaterialCategoryEventCopyWith<$Res> {
   _$MaterialCategoryEventCopyWithImpl(this._value, this._then);
 
@@ -130,14 +140,16 @@ class _$MaterialCategoryEventCopyWithImpl<$Res,
 /// @nodoc
 abstract class _$$InitImplCopyWith<$Res> {
   factory _$$InitImplCopyWith(
-          _$InitImpl value, $Res Function(_$InitImpl) then) =
-      __$$InitImplCopyWithImpl<$Res>;
+    _$InitImpl value,
+    $Res Function(_$InitImpl) then,
+  ) = __$$InitImplCopyWithImpl<$Res>;
   @useResult
-  $Res call(
-      {int projectId,
-      int projectPartListVersionId,
-      int projectTypeId,
-      String? keyword});
+  $Res call({
+    int projectId,
+    int projectPartListVersionId,
+    int projectTypeId,
+    String? keyword,
+  });
 }
 
 /// @nodoc
@@ -145,7 +157,7 @@ class __$$InitImplCopyWithImpl<$Res>
     extends _$MaterialCategoryEventCopyWithImpl<$Res, _$InitImpl>
     implements _$$InitImplCopyWith<$Res> {
   __$$InitImplCopyWithImpl(_$InitImpl _value, $Res Function(_$InitImpl) _then)
-      : super(_value, _then);
+    : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -155,35 +167,38 @@ class __$$InitImplCopyWithImpl<$Res>
     Object? projectTypeId = null,
     Object? keyword = freezed,
   }) {
-    return _then(_$InitImpl(
-      projectId: null == projectId
-          ? _value.projectId
-          : projectId // ignore: cast_nullable_to_non_nullable
-              as int,
-      projectPartListVersionId: null == projectPartListVersionId
-          ? _value.projectPartListVersionId
-          : projectPartListVersionId // ignore: cast_nullable_to_non_nullable
-              as int,
-      projectTypeId: null == projectTypeId
-          ? _value.projectTypeId
-          : projectTypeId // ignore: cast_nullable_to_non_nullable
-              as int,
-      keyword: freezed == keyword
-          ? _value.keyword
-          : keyword // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
+    return _then(
+      _$InitImpl(
+        projectId: null == projectId
+            ? _value.projectId
+            : projectId // ignore: cast_nullable_to_non_nullable
+                  as int,
+        projectPartListVersionId: null == projectPartListVersionId
+            ? _value.projectPartListVersionId
+            : projectPartListVersionId // ignore: cast_nullable_to_non_nullable
+                  as int,
+        projectTypeId: null == projectTypeId
+            ? _value.projectTypeId
+            : projectTypeId // ignore: cast_nullable_to_non_nullable
+                  as int,
+        keyword: freezed == keyword
+            ? _value.keyword
+            : keyword // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$InitImpl implements _Init {
-  const _$InitImpl(
-      {required this.projectId,
-      required this.projectPartListVersionId,
-      required this.projectTypeId,
-      this.keyword});
+  const _$InitImpl({
+    required this.projectId,
+    required this.projectPartListVersionId,
+    required this.projectTypeId,
+    this.keyword,
+  });
 
   @override
   final int projectId;
@@ -207,7 +222,9 @@ class _$InitImpl implements _Init {
             (identical(other.projectId, projectId) ||
                 other.projectId == projectId) &&
             (identical(
-                    other.projectPartListVersionId, projectPartListVersionId) ||
+                  other.projectPartListVersionId,
+                  projectPartListVersionId,
+                ) ||
                 other.projectPartListVersionId == projectPartListVersionId) &&
             (identical(other.projectTypeId, projectTypeId) ||
                 other.projectTypeId == projectTypeId) &&
@@ -216,7 +233,12 @@ class _$InitImpl implements _Init {
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, projectId, projectPartListVersionId, projectTypeId, keyword);
+    runtimeType,
+    projectId,
+    projectPartListVersionId,
+    projectTypeId,
+    keyword,
+  );
 
   @JsonKey(ignore: true)
   @override
@@ -227,9 +249,13 @@ class _$InitImpl implements _Init {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)
-        init,
+    required TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )
+    init,
     required TResult Function() refresh,
     required TResult Function(String? keyword) search,
     required TResult Function(String keyword) changeKeyword,
@@ -238,7 +264,7 @@ class _$InitImpl implements _Init {
     required TResult Function(PartListModel item, bool isFix) approveFix,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return init(projectId, projectPartListVersionId, projectTypeId, keyword);
   }
@@ -246,9 +272,13 @@ class _$InitImpl implements _Init {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult? Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult? Function()? refresh,
     TResult? Function(String? keyword)? search,
     TResult? Function(String keyword)? changeKeyword,
@@ -257,18 +287,26 @@ class _$InitImpl implements _Init {
     TResult? Function(PartListModel item, bool isFix)? approveFix,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return init?.call(
-        projectId, projectPartListVersionId, projectTypeId, keyword);
+      projectId,
+      projectPartListVersionId,
+      projectTypeId,
+      keyword,
+    );
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult Function()? refresh,
     TResult Function(String? keyword)? search,
     TResult Function(String keyword)? changeKeyword,
@@ -277,7 +315,7 @@ class _$InitImpl implements _Init {
     TResult Function(PartListModel item, bool isFix)? approveFix,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
     required TResult orElse(),
   }) {
     if (init != null) {
@@ -298,7 +336,7 @@ class _$InitImpl implements _Init {
     required TResult Function(_ApproveFix value) approveFix,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return init(this);
   }
@@ -341,11 +379,12 @@ class _$InitImpl implements _Init {
 }
 
 abstract class _Init implements MaterialCategoryEvent {
-  const factory _Init(
-      {required final int projectId,
-      required final int projectPartListVersionId,
-      required final int projectTypeId,
-      final String? keyword}) = _$InitImpl;
+  const factory _Init({
+    required final int projectId,
+    required final int projectPartListVersionId,
+    required final int projectTypeId,
+    final String? keyword,
+  }) = _$InitImpl;
 
   int get projectId;
   int get projectPartListVersionId;
@@ -359,8 +398,9 @@ abstract class _Init implements MaterialCategoryEvent {
 /// @nodoc
 abstract class _$$RefreshImplCopyWith<$Res> {
   factory _$$RefreshImplCopyWith(
-          _$RefreshImpl value, $Res Function(_$RefreshImpl) then) =
-      __$$RefreshImplCopyWithImpl<$Res>;
+    _$RefreshImpl value,
+    $Res Function(_$RefreshImpl) then,
+  ) = __$$RefreshImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -368,8 +408,9 @@ class __$$RefreshImplCopyWithImpl<$Res>
     extends _$MaterialCategoryEventCopyWithImpl<$Res, _$RefreshImpl>
     implements _$$RefreshImplCopyWith<$Res> {
   __$$RefreshImplCopyWithImpl(
-      _$RefreshImpl _value, $Res Function(_$RefreshImpl) _then)
-      : super(_value, _then);
+    _$RefreshImpl _value,
+    $Res Function(_$RefreshImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -394,9 +435,13 @@ class _$RefreshImpl implements _Refresh {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)
-        init,
+    required TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )
+    init,
     required TResult Function() refresh,
     required TResult Function(String? keyword) search,
     required TResult Function(String keyword) changeKeyword,
@@ -405,7 +450,7 @@ class _$RefreshImpl implements _Refresh {
     required TResult Function(PartListModel item, bool isFix) approveFix,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return refresh();
   }
@@ -413,9 +458,13 @@ class _$RefreshImpl implements _Refresh {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult? Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult? Function()? refresh,
     TResult? Function(String? keyword)? search,
     TResult? Function(String keyword)? changeKeyword,
@@ -424,7 +473,7 @@ class _$RefreshImpl implements _Refresh {
     TResult? Function(PartListModel item, bool isFix)? approveFix,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return refresh?.call();
   }
@@ -432,9 +481,13 @@ class _$RefreshImpl implements _Refresh {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult Function()? refresh,
     TResult Function(String? keyword)? search,
     TResult Function(String keyword)? changeKeyword,
@@ -443,7 +496,7 @@ class _$RefreshImpl implements _Refresh {
     TResult Function(PartListModel item, bool isFix)? approveFix,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
     required TResult orElse(),
   }) {
     if (refresh != null) {
@@ -464,7 +517,7 @@ class _$RefreshImpl implements _Refresh {
     required TResult Function(_ApproveFix value) approveFix,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return refresh(this);
   }
@@ -513,8 +566,9 @@ abstract class _Refresh implements MaterialCategoryEvent {
 /// @nodoc
 abstract class _$$SearchImplCopyWith<$Res> {
   factory _$$SearchImplCopyWith(
-          _$SearchImpl value, $Res Function(_$SearchImpl) then) =
-      __$$SearchImplCopyWithImpl<$Res>;
+    _$SearchImpl value,
+    $Res Function(_$SearchImpl) then,
+  ) = __$$SearchImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String? keyword});
 }
@@ -524,20 +578,21 @@ class __$$SearchImplCopyWithImpl<$Res>
     extends _$MaterialCategoryEventCopyWithImpl<$Res, _$SearchImpl>
     implements _$$SearchImplCopyWith<$Res> {
   __$$SearchImplCopyWithImpl(
-      _$SearchImpl _value, $Res Function(_$SearchImpl) _then)
-      : super(_value, _then);
+    _$SearchImpl _value,
+    $Res Function(_$SearchImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? keyword = freezed,
-  }) {
-    return _then(_$SearchImpl(
-      keyword: freezed == keyword
-          ? _value.keyword
-          : keyword // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
+  $Res call({Object? keyword = freezed}) {
+    return _then(
+      _$SearchImpl(
+        keyword: freezed == keyword
+            ? _value.keyword
+            : keyword // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
   }
 }
 
@@ -574,9 +629,13 @@ class _$SearchImpl implements _Search {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)
-        init,
+    required TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )
+    init,
     required TResult Function() refresh,
     required TResult Function(String? keyword) search,
     required TResult Function(String keyword) changeKeyword,
@@ -585,7 +644,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(PartListModel item, bool isFix) approveFix,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return search(keyword);
   }
@@ -593,9 +652,13 @@ class _$SearchImpl implements _Search {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult? Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult? Function()? refresh,
     TResult? Function(String? keyword)? search,
     TResult? Function(String keyword)? changeKeyword,
@@ -604,7 +667,7 @@ class _$SearchImpl implements _Search {
     TResult? Function(PartListModel item, bool isFix)? approveFix,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return search?.call(keyword);
   }
@@ -612,9 +675,13 @@ class _$SearchImpl implements _Search {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult Function()? refresh,
     TResult Function(String? keyword)? search,
     TResult Function(String keyword)? changeKeyword,
@@ -623,7 +690,7 @@ class _$SearchImpl implements _Search {
     TResult Function(PartListModel item, bool isFix)? approveFix,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
     required TResult orElse(),
   }) {
     if (search != null) {
@@ -644,7 +711,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(_ApproveFix value) approveFix,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return search(this);
   }
@@ -698,8 +765,9 @@ abstract class _Search implements MaterialCategoryEvent {
 /// @nodoc
 abstract class _$$ChangeKeywordImplCopyWith<$Res> {
   factory _$$ChangeKeywordImplCopyWith(
-          _$ChangeKeywordImpl value, $Res Function(_$ChangeKeywordImpl) then) =
-      __$$ChangeKeywordImplCopyWithImpl<$Res>;
+    _$ChangeKeywordImpl value,
+    $Res Function(_$ChangeKeywordImpl) then,
+  ) = __$$ChangeKeywordImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String keyword});
 }
@@ -709,20 +777,21 @@ class __$$ChangeKeywordImplCopyWithImpl<$Res>
     extends _$MaterialCategoryEventCopyWithImpl<$Res, _$ChangeKeywordImpl>
     implements _$$ChangeKeywordImplCopyWith<$Res> {
   __$$ChangeKeywordImplCopyWithImpl(
-      _$ChangeKeywordImpl _value, $Res Function(_$ChangeKeywordImpl) _then)
-      : super(_value, _then);
+    _$ChangeKeywordImpl _value,
+    $Res Function(_$ChangeKeywordImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? keyword = null,
-  }) {
-    return _then(_$ChangeKeywordImpl(
-      keyword: null == keyword
-          ? _value.keyword
-          : keyword // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? keyword = null}) {
+    return _then(
+      _$ChangeKeywordImpl(
+        keyword: null == keyword
+            ? _value.keyword
+            : keyword // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -759,9 +828,13 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)
-        init,
+    required TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )
+    init,
     required TResult Function() refresh,
     required TResult Function(String? keyword) search,
     required TResult Function(String keyword) changeKeyword,
@@ -770,7 +843,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
     required TResult Function(PartListModel item, bool isFix) approveFix,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return changeKeyword(keyword);
   }
@@ -778,9 +851,13 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult? Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult? Function()? refresh,
     TResult? Function(String? keyword)? search,
     TResult? Function(String keyword)? changeKeyword,
@@ -789,7 +866,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
     TResult? Function(PartListModel item, bool isFix)? approveFix,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return changeKeyword?.call(keyword);
   }
@@ -797,9 +874,13 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult Function()? refresh,
     TResult Function(String? keyword)? search,
     TResult Function(String keyword)? changeKeyword,
@@ -808,7 +889,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
     TResult Function(PartListModel item, bool isFix)? approveFix,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
     required TResult orElse(),
   }) {
     if (changeKeyword != null) {
@@ -829,7 +910,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
     required TResult Function(_ApproveFix value) approveFix,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return changeKeyword(this);
   }
@@ -883,9 +964,10 @@ abstract class _ChangeKeyword implements MaterialCategoryEvent {
 
 /// @nodoc
 abstract class _$$CancelApproveNewImplCopyWith<$Res> {
-  factory _$$CancelApproveNewImplCopyWith(_$CancelApproveNewImpl value,
-          $Res Function(_$CancelApproveNewImpl) then) =
-      __$$CancelApproveNewImplCopyWithImpl<$Res>;
+  factory _$$CancelApproveNewImplCopyWith(
+    _$CancelApproveNewImpl value,
+    $Res Function(_$CancelApproveNewImpl) then,
+  ) = __$$CancelApproveNewImplCopyWithImpl<$Res>;
   @useResult
   $Res call({PartListModel item});
 
@@ -896,21 +978,22 @@ abstract class _$$CancelApproveNewImplCopyWith<$Res> {
 class __$$CancelApproveNewImplCopyWithImpl<$Res>
     extends _$MaterialCategoryEventCopyWithImpl<$Res, _$CancelApproveNewImpl>
     implements _$$CancelApproveNewImplCopyWith<$Res> {
-  __$$CancelApproveNewImplCopyWithImpl(_$CancelApproveNewImpl _value,
-      $Res Function(_$CancelApproveNewImpl) _then)
-      : super(_value, _then);
+  __$$CancelApproveNewImplCopyWithImpl(
+    _$CancelApproveNewImpl _value,
+    $Res Function(_$CancelApproveNewImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? item = null,
-  }) {
-    return _then(_$CancelApproveNewImpl(
-      item: null == item
-          ? _value.item
-          : item // ignore: cast_nullable_to_non_nullable
-              as PartListModel,
-    ));
+  $Res call({Object? item = null}) {
+    return _then(
+      _$CancelApproveNewImpl(
+        item: null == item
+            ? _value.item
+            : item // ignore: cast_nullable_to_non_nullable
+                  as PartListModel,
+      ),
+    );
   }
 
   @override
@@ -951,14 +1034,20 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
   @pragma('vm:prefer-inline')
   _$$CancelApproveNewImplCopyWith<_$CancelApproveNewImpl> get copyWith =>
       __$$CancelApproveNewImplCopyWithImpl<_$CancelApproveNewImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)
-        init,
+    required TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )
+    init,
     required TResult Function() refresh,
     required TResult Function(String? keyword) search,
     required TResult Function(String keyword) changeKeyword,
@@ -967,7 +1056,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
     required TResult Function(PartListModel item, bool isFix) approveFix,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return cancelApproveNew(item);
   }
@@ -975,9 +1064,13 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult? Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult? Function()? refresh,
     TResult? Function(String? keyword)? search,
     TResult? Function(String keyword)? changeKeyword,
@@ -986,7 +1079,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
     TResult? Function(PartListModel item, bool isFix)? approveFix,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return cancelApproveNew?.call(item);
   }
@@ -994,9 +1087,13 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult Function()? refresh,
     TResult Function(String? keyword)? search,
     TResult Function(String keyword)? changeKeyword,
@@ -1005,7 +1102,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
     TResult Function(PartListModel item, bool isFix)? approveFix,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
     required TResult orElse(),
   }) {
     if (cancelApproveNew != null) {
@@ -1026,7 +1123,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
     required TResult Function(_ApproveFix value) approveFix,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return cancelApproveNew(this);
   }
@@ -1081,8 +1178,9 @@ abstract class _CancelApproveNew implements MaterialCategoryEvent {
 /// @nodoc
 abstract class _$$ApproveNewImplCopyWith<$Res> {
   factory _$$ApproveNewImplCopyWith(
-          _$ApproveNewImpl value, $Res Function(_$ApproveNewImpl) then) =
-      __$$ApproveNewImplCopyWithImpl<$Res>;
+    _$ApproveNewImpl value,
+    $Res Function(_$ApproveNewImpl) then,
+  ) = __$$ApproveNewImplCopyWithImpl<$Res>;
   @useResult
   $Res call({PartListModel item});
 
@@ -1094,20 +1192,21 @@ class __$$ApproveNewImplCopyWithImpl<$Res>
     extends _$MaterialCategoryEventCopyWithImpl<$Res, _$ApproveNewImpl>
     implements _$$ApproveNewImplCopyWith<$Res> {
   __$$ApproveNewImplCopyWithImpl(
-      _$ApproveNewImpl _value, $Res Function(_$ApproveNewImpl) _then)
-      : super(_value, _then);
+    _$ApproveNewImpl _value,
+    $Res Function(_$ApproveNewImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? item = null,
-  }) {
-    return _then(_$ApproveNewImpl(
-      item: null == item
-          ? _value.item
-          : item // ignore: cast_nullable_to_non_nullable
-              as PartListModel,
-    ));
+  $Res call({Object? item = null}) {
+    return _then(
+      _$ApproveNewImpl(
+        item: null == item
+            ? _value.item
+            : item // ignore: cast_nullable_to_non_nullable
+                  as PartListModel,
+      ),
+    );
   }
 
   @override
@@ -1152,9 +1251,13 @@ class _$ApproveNewImpl implements _ApproveNew {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)
-        init,
+    required TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )
+    init,
     required TResult Function() refresh,
     required TResult Function(String? keyword) search,
     required TResult Function(String keyword) changeKeyword,
@@ -1163,7 +1266,7 @@ class _$ApproveNewImpl implements _ApproveNew {
     required TResult Function(PartListModel item, bool isFix) approveFix,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return approveNew(item);
   }
@@ -1171,9 +1274,13 @@ class _$ApproveNewImpl implements _ApproveNew {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult? Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult? Function()? refresh,
     TResult? Function(String? keyword)? search,
     TResult? Function(String keyword)? changeKeyword,
@@ -1182,7 +1289,7 @@ class _$ApproveNewImpl implements _ApproveNew {
     TResult? Function(PartListModel item, bool isFix)? approveFix,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return approveNew?.call(item);
   }
@@ -1190,9 +1297,13 @@ class _$ApproveNewImpl implements _ApproveNew {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult Function()? refresh,
     TResult Function(String? keyword)? search,
     TResult Function(String keyword)? changeKeyword,
@@ -1201,7 +1312,7 @@ class _$ApproveNewImpl implements _ApproveNew {
     TResult Function(PartListModel item, bool isFix)? approveFix,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
     required TResult orElse(),
   }) {
     if (approveNew != null) {
@@ -1222,7 +1333,7 @@ class _$ApproveNewImpl implements _ApproveNew {
     required TResult Function(_ApproveFix value) approveFix,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return approveNew(this);
   }
@@ -1277,8 +1388,9 @@ abstract class _ApproveNew implements MaterialCategoryEvent {
 /// @nodoc
 abstract class _$$ApproveFixImplCopyWith<$Res> {
   factory _$$ApproveFixImplCopyWith(
-          _$ApproveFixImpl value, $Res Function(_$ApproveFixImpl) then) =
-      __$$ApproveFixImplCopyWithImpl<$Res>;
+    _$ApproveFixImpl value,
+    $Res Function(_$ApproveFixImpl) then,
+  ) = __$$ApproveFixImplCopyWithImpl<$Res>;
   @useResult
   $Res call({PartListModel item, bool isFix});
 
@@ -1290,25 +1402,25 @@ class __$$ApproveFixImplCopyWithImpl<$Res>
     extends _$MaterialCategoryEventCopyWithImpl<$Res, _$ApproveFixImpl>
     implements _$$ApproveFixImplCopyWith<$Res> {
   __$$ApproveFixImplCopyWithImpl(
-      _$ApproveFixImpl _value, $Res Function(_$ApproveFixImpl) _then)
-      : super(_value, _then);
+    _$ApproveFixImpl _value,
+    $Res Function(_$ApproveFixImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? item = null,
-    Object? isFix = null,
-  }) {
-    return _then(_$ApproveFixImpl(
-      item: null == item
-          ? _value.item
-          : item // ignore: cast_nullable_to_non_nullable
-              as PartListModel,
-      isFix: null == isFix
-          ? _value.isFix
-          : isFix // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
+  $Res call({Object? item = null, Object? isFix = null}) {
+    return _then(
+      _$ApproveFixImpl(
+        item: null == item
+            ? _value.item
+            : item // ignore: cast_nullable_to_non_nullable
+                  as PartListModel,
+        isFix: null == isFix
+            ? _value.isFix
+            : isFix // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
   }
 
   @override
@@ -1356,9 +1468,13 @@ class _$ApproveFixImpl implements _ApproveFix {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)
-        init,
+    required TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )
+    init,
     required TResult Function() refresh,
     required TResult Function(String? keyword) search,
     required TResult Function(String keyword) changeKeyword,
@@ -1367,7 +1483,7 @@ class _$ApproveFixImpl implements _ApproveFix {
     required TResult Function(PartListModel item, bool isFix) approveFix,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return approveFix(item, isFix);
   }
@@ -1375,9 +1491,13 @@ class _$ApproveFixImpl implements _ApproveFix {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult? Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult? Function()? refresh,
     TResult? Function(String? keyword)? search,
     TResult? Function(String keyword)? changeKeyword,
@@ -1386,7 +1506,7 @@ class _$ApproveFixImpl implements _ApproveFix {
     TResult? Function(PartListModel item, bool isFix)? approveFix,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return approveFix?.call(item, isFix);
   }
@@ -1394,9 +1514,13 @@ class _$ApproveFixImpl implements _ApproveFix {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult Function()? refresh,
     TResult Function(String? keyword)? search,
     TResult Function(String keyword)? changeKeyword,
@@ -1405,7 +1529,7 @@ class _$ApproveFixImpl implements _ApproveFix {
     TResult Function(PartListModel item, bool isFix)? approveFix,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
     required TResult orElse(),
   }) {
     if (approveFix != null) {
@@ -1426,7 +1550,7 @@ class _$ApproveFixImpl implements _ApproveFix {
     required TResult Function(_ApproveFix value) approveFix,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return approveFix(this);
   }
@@ -1469,9 +1593,10 @@ class _$ApproveFixImpl implements _ApproveFix {
 }
 
 abstract class _ApproveFix implements MaterialCategoryEvent {
-  const factory _ApproveFix(
-      {required final PartListModel item,
-      required final bool isFix}) = _$ApproveFixImpl;
+  const factory _ApproveFix({
+    required final PartListModel item,
+    required final bool isFix,
+  }) = _$ApproveFixImpl;
 
   PartListModel get item;
   bool get isFix;
@@ -1482,9 +1607,10 @@ abstract class _ApproveFix implements MaterialCategoryEvent {
 
 /// @nodoc
 abstract class _$$RefreshAfterApproveImplCopyWith<$Res> {
-  factory _$$RefreshAfterApproveImplCopyWith(_$RefreshAfterApproveImpl value,
-          $Res Function(_$RefreshAfterApproveImpl) then) =
-      __$$RefreshAfterApproveImplCopyWithImpl<$Res>;
+  factory _$$RefreshAfterApproveImplCopyWith(
+    _$RefreshAfterApproveImpl value,
+    $Res Function(_$RefreshAfterApproveImpl) then,
+  ) = __$$RefreshAfterApproveImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
 }
@@ -1493,21 +1619,22 @@ abstract class _$$RefreshAfterApproveImplCopyWith<$Res> {
 class __$$RefreshAfterApproveImplCopyWithImpl<$Res>
     extends _$MaterialCategoryEventCopyWithImpl<$Res, _$RefreshAfterApproveImpl>
     implements _$$RefreshAfterApproveImplCopyWith<$Res> {
-  __$$RefreshAfterApproveImplCopyWithImpl(_$RefreshAfterApproveImpl _value,
-      $Res Function(_$RefreshAfterApproveImpl) _then)
-      : super(_value, _then);
+  __$$RefreshAfterApproveImplCopyWithImpl(
+    _$RefreshAfterApproveImpl _value,
+    $Res Function(_$RefreshAfterApproveImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$RefreshAfterApproveImpl(
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? message = null}) {
+    return _then(
+      _$RefreshAfterApproveImpl(
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -1540,14 +1667,20 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
   @pragma('vm:prefer-inline')
   _$$RefreshAfterApproveImplCopyWith<_$RefreshAfterApproveImpl> get copyWith =>
       __$$RefreshAfterApproveImplCopyWithImpl<_$RefreshAfterApproveImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)
-        init,
+    required TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )
+    init,
     required TResult Function() refresh,
     required TResult Function(String? keyword) search,
     required TResult Function(String keyword) changeKeyword,
@@ -1556,7 +1689,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
     required TResult Function(PartListModel item, bool isFix) approveFix,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return refreshAfterApprove(message);
   }
@@ -1564,9 +1697,13 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult? Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult? Function()? refresh,
     TResult? Function(String? keyword)? search,
     TResult? Function(String keyword)? changeKeyword,
@@ -1575,7 +1712,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
     TResult? Function(PartListModel item, bool isFix)? approveFix,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return refreshAfterApprove?.call(message);
   }
@@ -1583,9 +1720,13 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult Function()? refresh,
     TResult Function(String? keyword)? search,
     TResult Function(String keyword)? changeKeyword,
@@ -1594,7 +1735,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
     TResult Function(PartListModel item, bool isFix)? approveFix,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
     required TResult orElse(),
   }) {
     if (refreshAfterApprove != null) {
@@ -1615,7 +1756,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
     required TResult Function(_ApproveFix value) approveFix,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return refreshAfterApprove(this);
   }
@@ -1670,47 +1811,48 @@ abstract class _RefreshAfterApprove implements MaterialCategoryEvent {
 /// @nodoc
 abstract class _$$RequestExportTransferImplCopyWith<$Res> {
   factory _$$RequestExportTransferImplCopyWith(
-          _$RequestExportTransferImpl value,
-          $Res Function(_$RequestExportTransferImpl) then) =
-      __$$RequestExportTransferImplCopyWithImpl<$Res>;
+    _$RequestExportTransferImpl value,
+    $Res Function(_$RequestExportTransferImpl) then,
+  ) = __$$RequestExportTransferImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String warehouseCode, List<PartListModel> items});
 }
 
 /// @nodoc
 class __$$RequestExportTransferImplCopyWithImpl<$Res>
-    extends _$MaterialCategoryEventCopyWithImpl<$Res,
-        _$RequestExportTransferImpl>
+    extends
+        _$MaterialCategoryEventCopyWithImpl<$Res, _$RequestExportTransferImpl>
     implements _$$RequestExportTransferImplCopyWith<$Res> {
-  __$$RequestExportTransferImplCopyWithImpl(_$RequestExportTransferImpl _value,
-      $Res Function(_$RequestExportTransferImpl) _then)
-      : super(_value, _then);
+  __$$RequestExportTransferImplCopyWithImpl(
+    _$RequestExportTransferImpl _value,
+    $Res Function(_$RequestExportTransferImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? warehouseCode = null,
-    Object? items = null,
-  }) {
-    return _then(_$RequestExportTransferImpl(
-      warehouseCode: null == warehouseCode
-          ? _value.warehouseCode
-          : warehouseCode // ignore: cast_nullable_to_non_nullable
-              as String,
-      items: null == items
-          ? _value._items
-          : items // ignore: cast_nullable_to_non_nullable
-              as List<PartListModel>,
-    ));
+  $Res call({Object? warehouseCode = null, Object? items = null}) {
+    return _then(
+      _$RequestExportTransferImpl(
+        warehouseCode: null == warehouseCode
+            ? _value.warehouseCode
+            : warehouseCode // ignore: cast_nullable_to_non_nullable
+                  as String,
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<PartListModel>,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$RequestExportTransferImpl implements _RequestExportTransfer {
-  const _$RequestExportTransferImpl(
-      {required this.warehouseCode, required final List<PartListModel> items})
-      : _items = items;
+  const _$RequestExportTransferImpl({
+    required this.warehouseCode,
+    required final List<PartListModel> items,
+  }) : _items = items;
 
   @override
   final String warehouseCode;
@@ -1739,21 +1881,31 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, warehouseCode, const DeepCollectionEquality().hash(_items));
+    runtimeType,
+    warehouseCode,
+    const DeepCollectionEquality().hash(_items),
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$RequestExportTransferImplCopyWith<_$RequestExportTransferImpl>
-      get copyWith => __$$RequestExportTransferImplCopyWithImpl<
-          _$RequestExportTransferImpl>(this, _$identity);
+  get copyWith =>
+      __$$RequestExportTransferImplCopyWithImpl<_$RequestExportTransferImpl>(
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)
-        init,
+    required TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )
+    init,
     required TResult Function() refresh,
     required TResult Function(String? keyword) search,
     required TResult Function(String keyword) changeKeyword,
@@ -1762,7 +1914,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
     required TResult Function(PartListModel item, bool isFix) approveFix,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return requestExportTransfer(warehouseCode, items);
   }
@@ -1770,9 +1922,13 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult? Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult? Function()? refresh,
     TResult? Function(String? keyword)? search,
     TResult? Function(String keyword)? changeKeyword,
@@ -1781,7 +1937,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
     TResult? Function(PartListModel item, bool isFix)? approveFix,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return requestExportTransfer?.call(warehouseCode, items);
   }
@@ -1789,9 +1945,13 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(int projectId, int projectPartListVersionId,
-            int projectTypeId, String? keyword)?
-        init,
+    TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+    )?
+    init,
     TResult Function()? refresh,
     TResult Function(String? keyword)? search,
     TResult Function(String keyword)? changeKeyword,
@@ -1800,7 +1960,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
     TResult Function(PartListModel item, bool isFix)? approveFix,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
-        requestExportTransfer,
+    requestExportTransfer,
     required TResult orElse(),
   }) {
     if (requestExportTransfer != null) {
@@ -1821,7 +1981,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
     required TResult Function(_ApproveFix value) approveFix,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
-        requestExportTransfer,
+    requestExportTransfer,
   }) {
     return requestExportTransfer(this);
   }
@@ -1864,13 +2024,14 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
 }
 
 abstract class _RequestExportTransfer implements MaterialCategoryEvent {
-  const factory _RequestExportTransfer(
-      {required final String warehouseCode,
-      required final List<PartListModel> items}) = _$RequestExportTransferImpl;
+  const factory _RequestExportTransfer({
+    required final String warehouseCode,
+    required final List<PartListModel> items,
+  }) = _$RequestExportTransferImpl;
 
   String get warehouseCode;
   List<PartListModel> get items;
   @JsonKey(ignore: true)
   _$$RequestExportTransferImplCopyWith<_$RequestExportTransferImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  get copyWith => throw _privateConstructorUsedError;
 }
