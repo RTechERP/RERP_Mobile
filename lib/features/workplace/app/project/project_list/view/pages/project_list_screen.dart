@@ -24,11 +24,14 @@ class ProjectListScreen extends StatefulWidget {
   State<ProjectListScreen> createState() => _ProjectListScreenState();
 }
 
-class _ProjectListScreenState extends BaseState<
-    ProjectListScreen,
-    ProjectListEvent,
-    ProjectListState,
-    ProjectListBloc> {
+class _ProjectListScreenState
+    extends
+        BaseState<
+          ProjectListScreen,
+          ProjectListEvent,
+          ProjectListState,
+          ProjectListBloc
+        > {
   final _searchController = TextEditingController();
   bool _isSearchVisible = false;
 
@@ -67,106 +70,67 @@ class _ProjectListScreenState extends BaseState<
         child: const Icon(Icons.add, color: Colors.white),
       ),
       appBar: AppBarCommon(
-        title: Text('project.list'.tr(), style: AppStyles.headingTitle2),
-        actions: [
-          IconButton(
-            icon: Icon(_isSearchVisible ? Icons.close : Icons.search),
-            onPressed: _toggleSearch,
-          ),
-          BlocBuilder<ProjectListBloc, ProjectListState>(
-            bloc: bloc,
-            buildWhen: (prev, curr) => prev.filters != curr.filters,
-            builder: (context, state) {
-              final count = state.filters.activeCount;
-              return Stack(
-                alignment: Alignment.center,
-                children: [
-              IconButton(
-                icon: const Icon(Icons.tune),
-                onPressed: _openFilterSheet,
-              ),
-                  if (count > 0)
-                    Positioned(
-                      top: 8,
-                      right: 6,
-                      child: Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryERP,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white, width: 1.5),
+        title: _isSearchVisible
+            ? _buildSearchField()
+            : Text('project.list'.tr(), style: AppStyles.headingTitle2),
+        centerTitle: false,
+        actions: _isSearchVisible
+            ? null
+            : [
+                BlocBuilder<ProjectListBloc, ProjectListState>(
+                  bloc: bloc,
+                  buildWhen: (prev, curr) => prev.filters != curr.filters,
+                  builder: (context, state) {
+                    final count = state.filters.activeCount;
+                    return Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.tune),
+                          onPressed: _openFilterSheet,
                         ),
-                        child: Text(
-                          '$count',
-                          style: const TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                            height: 1,
+                        if (count > 0)
+                          Positioned(
+                            top: 8,
+                            right: 6,
+                            child: Container(
+                              padding: const EdgeInsets.all(4),
+                              decoration: BoxDecoration(
+                                color: AppColors.primaryERP,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: Text(
+                                '$count',
+                                style: const TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                  height: 1,
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    ),
-                ],
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.calendar_month),
-            onPressed: () => _openDateRangePicker(bloc.state),
-          ),
-          const SizedBox(width: 8),
-        ],
+                      ],
+                    );
+                  },
+                ),
+                IconButton(
+                  icon: const Icon(Icons.calendar_month),
+                  onPressed: () => _openDateRangePicker(bloc.state),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.search),
+                  onPressed: _toggleSearch,
+                ),
+              ],
         onBackTap: () => context.pop(),
       ),
       body: Column(
         children: [
-          // Search bar chỉ hiện khi bấm icon tìm kiếm
-          AnimatedSize(
-            duration: const Duration(milliseconds: 200),
-            child: _isSearchVisible
-                ? Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                    child: TextField(
-                      controller: _searchController,
-                      decoration: InputDecoration(
-                        hintText: 'Tìm theo từ khóa...',
-                        prefixIcon: const Icon(Icons.search),
-                        suffixIcon: _searchController.text.isNotEmpty
-                            ? IconButton(
-                                icon: const Icon(Icons.clear),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  bloc.add(
-                                    const ProjectListEvent.changeKeyword(
-                                        keyword: ''),
-                                  );
-                                },
-                              )
-                            : null,
-                        filled: true,
-                        fillColor: AppColors.bgCard,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide.none,
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 12,
-                        ),
-                      ),
-                      onChanged: (value) {
-                        bloc.add(
-                          ProjectListEvent.changeKeyword(keyword: value),
-                        );
-                      },
-                      onSubmitted: (value) {
-                        bloc.add(ProjectListEvent.search(keyword: value));
-                      },
-                    ),
-                  )
-                : const SizedBox.shrink(),
-          ),
           Expanded(
             child: BlocBuilder<ProjectListBloc, ProjectListState>(
               bloc: bloc,
@@ -175,6 +139,50 @@ class _ProjectListScreenState extends BaseState<
           ),
         ],
       ),
+    );
+  }
+
+  /// Ô tìm kiếm thay thế title trên AppBar khi bấm icon tìm kiếm.
+  Widget _buildSearchField() {
+    return TextField(
+      controller: _searchController,
+      autofocus: true,
+      textInputAction: TextInputAction.search,
+      style: const TextStyle(fontSize: 14, color: AppColors.heading),
+      decoration: InputDecoration(
+        hintText: 'Tìm theo từ khóa...',
+        hintStyle: const TextStyle(color: AppColors.hintText, fontSize: 14),
+        prefixIcon: const Icon(Icons.search, color: AppColors.gray, size: 20),
+        prefixIconConstraints: const BoxConstraints(
+          minWidth: 36,
+          minHeight: 36,
+        ),
+        suffixIcon: IconButton(
+          icon: const Icon(Icons.close, color: AppColors.gray, size: 18),
+          onPressed: _toggleSearch,
+          padding: EdgeInsets.zero,
+          constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+        ),
+        isDense: true,
+        filled: true,
+        fillColor: AppColors.background,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.borderColor),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.borderColor),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.primaryERP, width: 1.5),
+        ),
+      ),
+      onChanged: (value) =>
+          bloc.add(ProjectListEvent.changeKeyword(keyword: value)),
+      onSubmitted: (value) => bloc.add(ProjectListEvent.search(keyword: value)),
     );
   }
 
@@ -213,8 +221,7 @@ class _ProjectListScreenState extends BaseState<
             child: ProjectActiveFilters(
               entries: activeFilters,
               onRemove: (key) => _removeFilter(state, key),
-              onClearAll: () =>
-                  bloc.add(const ProjectListEvent.clearFilters()),
+              onClearAll: () => bloc.add(const ProjectListEvent.clearFilters()),
             ),
           ),
         Expanded(
@@ -278,9 +285,7 @@ class _ProjectListScreenState extends BaseState<
 
     final businessField = state.filteredBusinessFieldName;
     if (businessField != null) {
-      entries.add(
-        (key: ProjectFilterKey.businessField, value: businessField),
-      );
+      entries.add((key: ProjectFilterKey.businessField, value: businessField));
     }
 
     return entries;
@@ -352,10 +357,7 @@ class _ProjectListScreenState extends BaseState<
         initialEnd: state.dateEnd ?? todayStart,
         onApply: (start, end) {
           bloc.add(
-            ProjectListEvent.changeDateRange(
-              dateStart: start,
-              dateEnd: end,
-            ),
+            ProjectListEvent.changeDateRange(dateStart: start, dateEnd: end),
           );
         },
       ),

@@ -41,8 +41,12 @@ class _VersionTabState
   int _segmentIndex = 0;
 
   /// Tập id danh mục (ProjectTypeID) đang được mở rộng.
-  /// Danh mục đầu tiên luôn mở để user không thấy màn trống.
+  /// Tất cả danh mục mặc định mở sẵn để user thấy đủ danh sách phiên bản.
   final Set<int> _expandedCategories = <int>{};
+
+  /// Tập id danh mục của lần dựng gần nhất — dùng phát hiện danh sách
+  /// danh mục thay đổi để mở lại toàn bộ.
+  Set<int> _lastGroupIds = const <int>{};
 
   @override
   VersionBloc provideBloc(BuildContext context) =>
@@ -105,9 +109,14 @@ class _VersionTabState
 
         // Gom phiên bản theo danh mục (ProjectTypeID) để phân loại.
         final groups = _groupByCategory(current);
-        // Mở rộng danh mục đầu tiên nếu chưa có danh mục nào được mở.
-        if (_expandedCategories.isEmpty && groups.isNotEmpty) {
-          _expandedCategories.add(groups.keys.first);
+        // Mở sẵn toàn bộ danh mục. Khi danh sách danh mục thay đổi (đổi
+        // nhóm GP/PO hoặc reload dữ liệu) thì mở lại tất cả.
+        final groupIds = groups.keys.toSet();
+        if (!_sameIds(groupIds, _lastGroupIds)) {
+          _lastGroupIds = groupIds;
+          _expandedCategories
+            ..clear()
+            ..addAll(groupIds);
         }
 
         return Column(
@@ -216,6 +225,12 @@ class _VersionTabState
     );
   }
 
+  /// So sánh 2 tập id có giống nhau không (không quan tâm thứ tự).
+  bool _sameIds(Set<int> a, Set<int> b) {
+    if (a.length != b.length) return false;
+    return a.containsAll(b);
+  }
+
   /// Segmented control chia 2 mục con kèm badge số lượng.
   Widget _buildSegmentTabs(
     List<VersionItem> solutionVersions,
@@ -227,8 +242,9 @@ class _VersionTabState
         selectedIndex: _segmentIndex,
         onChanged: (i) => setState(() {
           _segmentIndex = i;
-          // Reset danh mục đang mở khi đổi nhóm phiên bản.
+          // Đổi nhóm phiên bản: danh mục của nhóm mới sẽ được mở toàn bộ.
           _expandedCategories.clear();
+          _lastGroupIds = const <int>{};
         }),
         items: [
           McSegmentItem(
@@ -392,6 +408,7 @@ class VersionCard extends StatelessWidget {
   });
 
   final int index;
+
   final VersionItem item;
   final VoidCallback? onTap;
   final Color accentColor;
