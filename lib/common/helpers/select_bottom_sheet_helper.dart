@@ -1,11 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 import '../app_theme/index.dart';
 
+/// Mở bottom sheet chọn 1 item trong danh sách.
+///
+/// Sheet mở ngay, không chờ dữ liệu. Nếu truyền [itemsStream] thì sheet tự
+/// subscribe và hiển thị danh sách ngay khi stream phát dữ liệu, đồng thời
+/// hiện loading cho tới lúc đó. Không cần chặn ở nơi gọi bằng snackbar.
 Future<void> openSelectBottomSheet<T>({
   required BuildContext context,
   required String title,
-  required List<T> items,
+  List<T> items = const [],
   required String Function(T item) displayText,
   required void Function(T value) onSelected,
   String? hintText,
@@ -13,6 +20,10 @@ Future<void> openSelectBottomSheet<T>({
   VoidCallback? onSecondaryAction,
   VoidCallback? onAdd,
   T? initialSelectedItem,
+
+  /// Stream dữ liệu cho sheet. Sheet hiển thị loading cho tới khi stream phát
+  /// danh sách đầu tiên (kể cả khi danh sách rỗng).
+  Stream<List<T>>? itemsStream,
 }) async {
   final parentFocusScope = FocusScope.of(context);
   final previousCanRequestFocus = parentFocusScope.canRequestFocus;
@@ -40,6 +51,7 @@ Future<void> openSelectBottomSheet<T>({
           onSecondaryAction: onSecondaryAction,
           onAdd: onAdd,
           initialSelectedItem: initialSelectedItem,
+          itemsStream: itemsStream,
         ),
       ),
     );
@@ -63,6 +75,9 @@ class _SelectSheet<T> extends StatefulWidget {
   final VoidCallback? onAdd;
   final T? initialSelectedItem;
 
+  /// Stream dữ liệu cho sheet - xem [openSelectBottomSheet].
+  final Stream<List<T>>? itemsStream;
+
   const _SelectSheet({
     required this.title,
     required this.items,
@@ -73,6 +88,7 @@ class _SelectSheet<T> extends StatefulWidget {
     this.onSecondaryAction,
     this.onAdd,
     this.initialSelectedItem,
+    this.itemsStream,
   });
 
   @override
@@ -80,43 +96,82 @@ class _SelectSheet<T> extends StatefulWidget {
 }
 
 class _SelectSheetState<T> extends State<_SelectSheet<T>> {
-  late List<T> _filtered;
+  /// Danh sách item đang hiển thị (đã gộp dữ liệu tải về nếu có).
+  late List<T> _items;
+
+  /// Từ khoá tìm kiếm hiện tại.
+  String _query = '';
+
   late final TextEditingController _searchController;
   late final FocusNode _searchFocusNode;
   late final FocusScopeNode _modalFocusScope;
   late final ScrollController _scrollController;
   int? _initialSelectedIndex;
 
+  /// Subscription dữ liệu từ [itemsStream].
+  StreamSubscription<List<T>>? _itemsSubscription;
+
+  /// Đã nhận được dữ liệu từ [itemsStream] ít nhất 1 lần (kể cả rỗng).
+  bool _hasLoaded = false;
+
   @override
   void initState() {
     super.initState();
 
-    _filtered = List.from(widget.items);
+    _items = List.from(widget.items);
     _searchController = TextEditingController();
     _searchFocusNode = FocusNode(debugLabel: 'BottomSheetSearchFocus');
     _modalFocusScope = FocusScopeNode();
     _scrollController = ScrollController();
 
     if (widget.initialSelectedItem != null) {
-      final idx = widget.items.indexOf(widget.initialSelectedItem as T);
+      final idx = _items.indexOf(widget.initialSelectedItem as T);
       if (idx >= 0) _initialSelectedIndex = idx;
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _requestFocusAndScroll();
     });
+
+    _subscribeItems();
+  }
+
+  /// Subscribe dữ liệu - sheet tự cập nhật khi stream phát, không cần chặn
+  /// mở sheet trong lúc chờ.
+  void _subscribeItems() {
+    final itemsStream = widget.itemsStream;
+    if (itemsStream == null) return;
+
+    _itemsSubscription = itemsStream.listen(
+      (items) {
+        if (!mounted) return;
+        setState(() {
+          _items = items;
+          _hasLoaded = true;
+        });
+      },
+      onError: (_) {
+        if (!mounted) return;
+        setState(() {
+          _items = const [];
+          _hasLoaded = true;
+        });
+      },
+      onDone: () {
+        if (!mounted) return;
+        setState(() => _hasLoaded = true);
+      },
+    );
   }
 
   void _requestFocusAndScroll() {
     if (!mounted) return;
-    if (!widget.items.isEmpty) {
+    if (_items.isNotEmpty) {
       // Tạm thời tắt auto-focus search vì ảnh hưởng scroll
       // _modalFocusScope.requestFocus(_searchFocusNode);
-      if (_initialSelectedIndex != null && _filtered.isNotEmpty) {
+      if (_initialSelectedIndex != null && _items.isNotEmpty) {
         final idx = _initialSelectedIndex!;
-        final actualIndex = (idx < _filtered.length)
-            ? idx
-            : _filtered.length - 1;
+        final actualIndex = (idx < _items.length) ? idx : _items.length - 1;
         if (actualIndex >= 0 && _scrollController.hasClients) {
           _scrollController.jumpTo(actualIndex * 56.0);
         }
@@ -127,6 +182,7 @@ class _SelectSheetState<T> extends State<_SelectSheet<T>> {
 
   @override
   void dispose() {
+    _itemsSubscription?.cancel();
     _searchController.dispose();
     _searchFocusNode.dispose();
     _modalFocusScope.dispose();
@@ -135,21 +191,27 @@ class _SelectSheetState<T> extends State<_SelectSheet<T>> {
   }
 
   void _onSearch(String query) {
-    final q = query.trim().toLowerCase();
+    setState(() => _query = query.trim().toLowerCase());
+  }
 
-    setState(() {
-      _filtered = widget.items.where((e) {
-        return widget.displayText(e).toLowerCase().contains(q);
-      }).toList();
-    });
+  /// Danh sách item đã lọc theo từ khoá tìm kiếm.
+  List<T> _filteredItems() {
+    if (_query.isEmpty) return _items;
+    return _items
+        .where((e) => widget.displayText(e).toLowerCase().contains(_query))
+        .toList();
   }
 
   @override
   Widget build(BuildContext context) {
     final sheetMaxHeight = MediaQuery.of(context).size.height * 0.65;
-    final isEmpty = widget.items.isEmpty;
     final hasSecondary =
         widget.secondaryActionLabel != null && widget.onSecondaryAction != null;
+
+    // Đang chờ stream phát dữ liệu đầu tiên.
+    final isLoading = widget.itemsStream != null && !_hasLoaded;
+    final filtered = _filteredItems();
+    final isEmpty = _items.isEmpty;
     final showSearch = !isEmpty;
 
     return FocusScope(
@@ -235,7 +297,14 @@ class _SelectSheetState<T> extends State<_SelectSheet<T>> {
               const Divider(height: 1),
 
               Expanded(
-                child: isEmpty && !hasSecondary
+                child: isLoading
+                    ? const SizedBox(
+                        height: 140,
+                        child: Center(
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      )
+                    : isEmpty && !hasSecondary
                     ? Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: const [
@@ -255,7 +324,7 @@ class _SelectSheetState<T> extends State<_SelectSheet<T>> {
                         keyboardDismissBehavior:
                             ScrollViewKeyboardDismissBehavior.onDrag,
                         padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
-                        itemCount: (hasSecondary ? 1 : 0) + _filtered.length,
+                        itemCount: (hasSecondary ? 1 : 0) + filtered.length,
                         separatorBuilder: (_, __) => const Divider(height: 1),
                         itemBuilder: (context, index) {
                           if (hasSecondary && index == 0) {
@@ -270,7 +339,7 @@ class _SelectSheetState<T> extends State<_SelectSheet<T>> {
                           }
 
                           final fi = index - (hasSecondary ? 1 : 0);
-                          final item = _filtered[fi];
+                          final item = filtered[fi];
 
                           return ListTile(
                             title: Text(widget.displayText(item)),
@@ -293,7 +362,7 @@ class _SelectSheetState<T> extends State<_SelectSheet<T>> {
 Future<void> openSelectBottomSheetGrouped<T>({
   required BuildContext context,
   required String title,
-  required List<T> items,
+  List<T> items = const [],
   required String Function(T item) displayText,
   required String Function(T item) groupBy,
   required void Function(T value) onSelected,
@@ -302,6 +371,9 @@ Future<void> openSelectBottomSheetGrouped<T>({
   VoidCallback? onSecondaryAction,
   VoidCallback? onAdd,
   T? initialSelectedItem,
+
+  /// Stream dữ liệu cho sheet - xem [openSelectBottomSheet].
+  Stream<List<T>>? itemsStream,
 }) async {
   final parentFocusScope = FocusScope.of(context);
   final previousCanRequestFocus = parentFocusScope.canRequestFocus;
@@ -329,6 +401,7 @@ Future<void> openSelectBottomSheetGrouped<T>({
           onSecondaryAction: onSecondaryAction,
           onAdd: onAdd,
           initialSelectedItem: initialSelectedItem,
+          itemsStream: itemsStream,
         ),
       ),
     );
@@ -352,6 +425,9 @@ class _SelectSheetGrouped<T> extends StatefulWidget {
   final VoidCallback? onAdd;
   final T? initialSelectedItem;
 
+  /// Stream dữ liệu cho sheet - xem [openSelectBottomSheet].
+  final Stream<List<T>>? itemsStream;
+
   const _SelectSheetGrouped({
     required this.title,
     required this.items,
@@ -363,6 +439,7 @@ class _SelectSheetGrouped<T> extends StatefulWidget {
     this.onSecondaryAction,
     this.onAdd,
     this.initialSelectedItem,
+    this.itemsStream,
   });
 
   @override
@@ -370,13 +447,24 @@ class _SelectSheetGrouped<T> extends StatefulWidget {
 }
 
 class _SelectSheetGroupedState<T> extends State<_SelectSheetGrouped<T>> {
-  late List<T> _filtered;
+  /// Danh sách item đang hiển thị (đã gộp dữ liệu tải về nếu có).
+  late List<T> _items;
+
+  /// Từ khoá tìm kiếm hiện tại.
+  String _query = '';
+
   late final TextEditingController _searchController;
   late final FocusNode _searchFocusNode;
   late final FocusScopeNode _modalFocusScope;
   late final ScrollController _scrollController;
   int? _initialSelectedIndex;
   late Map<String, List<T>> _groupedItems;
+
+  /// Subscription dữ liệu từ [itemsStream].
+  StreamSubscription<List<T>>? _itemsSubscription;
+
+  /// Đã nhận được dữ liệu từ [itemsStream] ít nhất 1 lần (kể cả rỗng).
+  bool _hasLoaded = false;
 
   @override
   void initState() {
@@ -386,22 +474,61 @@ class _SelectSheetGroupedState<T> extends State<_SelectSheetGrouped<T>> {
     _searchFocusNode = FocusNode(debugLabel: 'BottomSheetSearchFocus');
     _modalFocusScope = FocusScopeNode();
     _scrollController = ScrollController();
-    _filtered = List.from(widget.items);
+    _items = List.from(widget.items);
     _buildGroups();
 
     if (widget.initialSelectedItem != null) {
-      final idx = widget.items.indexOf(widget.initialSelectedItem as T);
+      final idx = _items.indexOf(widget.initialSelectedItem as T);
       if (idx >= 0) _initialSelectedIndex = idx;
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _requestFocusAndScroll();
     });
+
+    _subscribeItems();
+  }
+
+  /// Subscribe dữ liệu - sheet tự cập nhật khi stream phát, không cần chặn
+  /// mở sheet trong lúc chờ.
+  void _subscribeItems() {
+    final itemsStream = widget.itemsStream;
+    if (itemsStream == null) return;
+
+    _itemsSubscription = itemsStream.listen(
+      (items) {
+        if (!mounted) return;
+        setState(() {
+          _items = items;
+          _hasLoaded = true;
+          _buildGroups();
+        });
+      },
+      onError: (_) {
+        if (!mounted) return;
+        setState(() {
+          _items = const [];
+          _hasLoaded = true;
+          _buildGroups();
+        });
+      },
+      onDone: () {
+        if (!mounted) return;
+        setState(() => _hasLoaded = true);
+      },
+    );
   }
 
   void _buildGroups() {
     _groupedItems = {};
-    for (final item in _filtered) {
+    final q = _query;
+
+    for (final item in _items) {
+      if (q.isNotEmpty &&
+          !widget.displayText(item).toLowerCase().contains(q) &&
+          !widget.groupBy(item).toLowerCase().contains(q)) {
+        continue;
+      }
       final key = widget.groupBy(item).isEmpty ? 'Khác' : widget.groupBy(item);
       _groupedItems.putIfAbsent(key, () => []).add(item);
     }
@@ -409,14 +536,12 @@ class _SelectSheetGroupedState<T> extends State<_SelectSheetGrouped<T>> {
 
   void _requestFocusAndScroll() {
     if (!mounted) return;
-    if (!widget.items.isEmpty) {
+    if (_items.isNotEmpty) {
       // Tạm thời tắt auto-focus search vì ảnh hưởng scroll
       // _modalFocusScope.requestFocus(_searchFocusNode);
-      if (_initialSelectedIndex != null && _filtered.isNotEmpty) {
+      if (_initialSelectedIndex != null && _items.isNotEmpty) {
         final idx = _initialSelectedIndex!;
-        final actualIndex = (idx < _filtered.length)
-            ? idx
-            : _filtered.length - 1;
+        final actualIndex = (idx < _items.length) ? idx : _items.length - 1;
         if (actualIndex >= 0 && _scrollController.hasClients) {
           _scrollController.jumpTo(actualIndex * 56.0);
         }
@@ -427,6 +552,7 @@ class _SelectSheetGroupedState<T> extends State<_SelectSheetGrouped<T>> {
 
   @override
   void dispose() {
+    _itemsSubscription?.cancel();
     _searchController.dispose();
     _searchFocusNode.dispose();
     _modalFocusScope.dispose();
@@ -435,13 +561,8 @@ class _SelectSheetGroupedState<T> extends State<_SelectSheetGrouped<T>> {
   }
 
   void _onSearch(String query) {
-    final q = query.trim().toLowerCase();
-
     setState(() {
-      _filtered = widget.items.where((e) {
-        return widget.displayText(e).toLowerCase().contains(q) ||
-            widget.groupBy(e).toLowerCase().contains(q);
-      }).toList();
+      _query = query.trim().toLowerCase();
       _buildGroups();
     });
   }
@@ -470,7 +591,11 @@ class _SelectSheetGroupedState<T> extends State<_SelectSheetGrouped<T>> {
     return -1;
   }
 
-  String _resolveGroupKey(int index, bool hasSecondary, List<String> groupKeys) {
+  String _resolveGroupKey(
+    int index,
+    bool hasSecondary,
+    List<String> groupKeys,
+  ) {
     int offset = hasSecondary ? 1 : 0;
     for (final key in groupKeys) {
       if (index == offset) return key;
@@ -488,10 +613,12 @@ class _SelectSheetGroupedState<T> extends State<_SelectSheetGrouped<T>> {
   @override
   Widget build(BuildContext context) {
     final sheetMaxHeight = MediaQuery.of(context).size.height * 0.65;
-    final isEmpty = widget.items.isEmpty;
-    final hasSecondary = widget.secondaryActionLabel != null &&
-        widget.onSecondaryAction != null;
-    final showSearch = !isEmpty;
+    final isEmpty = _items.isEmpty;
+    final hasSecondary =
+        widget.secondaryActionLabel != null && widget.onSecondaryAction != null;
+    // Đang chờ stream phát dữ liệu đầu tiên.
+    final isLoading = widget.itemsStream != null && !_hasLoaded;
+    final showSearch = !isEmpty && !isLoading;
     final groupKeys = _groupedItems.keys.toList();
 
     return FocusScope(
@@ -569,7 +696,14 @@ class _SelectSheetGroupedState<T> extends State<_SelectSheetGrouped<T>> {
                 ),
               const Divider(height: 1),
               Expanded(
-                child: isEmpty && !hasSecondary
+                child: isLoading
+                    ? const SizedBox(
+                        height: 140,
+                        child: Center(
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      )
+                    : isEmpty && !hasSecondary
                     ? const Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -586,54 +720,61 @@ class _SelectSheetGroupedState<T> extends State<_SelectSheetGrouped<T>> {
                         ],
                       )
                     : groupKeys.isEmpty
-                        ? const SizedBox.shrink()
-                        : ListView.builder(
-                            keyboardDismissBehavior:
-                                ScrollViewKeyboardDismissBehavior.onDrag,
-                            padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
-                            controller: _scrollController,
-                            itemCount: _totalCount(hasSecondary, groupKeys),
-                            itemBuilder: (context, index) {
-                              if (hasSecondary && index == 0) {
-                                return ListTile(
-                                  leading: const Icon(Icons.edit_outlined),
-                                  title: Text(widget.secondaryActionLabel!),
-                                  onTap: () {
-                                    Navigator.pop(context);
-                                    widget.onSecondaryAction?.call();
-                                  },
-                                );
-                              }
+                    ? const SizedBox.shrink()
+                    : ListView.builder(
+                        keyboardDismissBehavior:
+                            ScrollViewKeyboardDismissBehavior.onDrag,
+                        padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
+                        controller: _scrollController,
+                        itemCount: _totalCount(hasSecondary, groupKeys),
+                        itemBuilder: (context, index) {
+                          if (hasSecondary && index == 0) {
+                            return ListTile(
+                              leading: const Icon(Icons.edit_outlined),
+                              title: Text(widget.secondaryActionLabel!),
+                              onTap: () {
+                                Navigator.pop(context);
+                                widget.onSecondaryAction?.call();
+                              },
+                            );
+                          }
 
-                              final itemIndex = _resolveItemIndex(
-                                  index, hasSecondary, groupKeys);
-                              final groupKey =
-                                  _resolveGroupKey(index, hasSecondary, groupKeys);
+                          final itemIndex = _resolveItemIndex(
+                            index,
+                            hasSecondary,
+                            groupKeys,
+                          );
+                          final groupKey = _resolveGroupKey(
+                            index,
+                            hasSecondary,
+                            groupKeys,
+                          );
 
-                              if (itemIndex == -1 && groupKey.isNotEmpty) {
-                                return _GroupHeader(title: groupKey);
-                              }
+                          if (itemIndex == -1 && groupKey.isNotEmpty) {
+                            return _GroupHeader(title: groupKey);
+                          }
 
-                              if (itemIndex == -1) {
-                                return const SizedBox.shrink();
-                              }
+                          if (itemIndex == -1) {
+                            return const SizedBox.shrink();
+                          }
 
-                              final groupItems = _groupedItems[groupKey];
-                              if (groupItems == null || itemIndex >= groupItems.length) {
-                                return const SizedBox.shrink();
-                              }
+                          final groupItems = _groupedItems[groupKey];
+                          if (groupItems == null ||
+                              itemIndex >= groupItems.length) {
+                            return const SizedBox.shrink();
+                          }
 
-                              final item = groupItems[itemIndex];
+                          final item = groupItems[itemIndex];
 
-                              return ListTile(
-                                title: Text(widget.displayText(item)),
-                                onTap: () {
-                                  Navigator.pop(context);
-                                  widget.onSelected(item);
-                                },
-                              );
+                          return ListTile(
+                            title: Text(widget.displayText(item)),
+                            onTap: () {
+                              Navigator.pop(context);
+                              widget.onSelected(item);
                             },
-                          ),
+                          );
+                        },
+                      ),
               ),
             ],
           ),

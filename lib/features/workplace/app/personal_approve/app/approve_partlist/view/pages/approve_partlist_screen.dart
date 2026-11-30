@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:rtc_erp/base/bloc/index.dart';
 import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/common/helpers/select_bottom_sheet_helper.dart';
-import 'package:rtc_erp/common/utils/snack_bar_helper.dart';
 import 'package:rtc_erp/di/injection.dart';
 import 'package:rtc_erp/features/workplace/app/project/project_list/app/material_category/view/bloc/material_category_bloc.dart';
 import 'package:rtc_erp/features/workplace/app/project/project_list/app/material_category/view/bloc/solution_bloc.dart';
@@ -71,19 +71,15 @@ class _ApprovePartListScreenState extends State<ApprovePartListScreen>
     super.dispose();
   }
 
-  /// Mở sheet chọn dự án. Khi chọn dự án khác, tạo lại bloc của 3 tab.
+  /// Mở sheet chọn dự án. Khi chọn dự án khác, tại lại bloc của 3 tab.
+  ///
+  /// Sheet mở ngay: danh sách dự án được bloc tải sẵn từ [initState] và đẩy
+  /// vào sheet qua stream, nên không phải chờ dữ liệu mới hiện.
   Future<void> _openProjectSheet() async {
-    final projects = _projectBloc.state.projects;
-
-    if (projects.isEmpty) {
-      getIt<SnackBarHelper>().showError(context, 'Chưa có dự án nào để chọn');
-      return;
-    }
-
     await openSelectBottomSheet<ProjectItem>(
       context: context,
       title: 'Chọn dự án',
-      items: projects,
+      itemsStream: _projectsStream(),
       displayText: (p) =>
           '${p.projectCode ?? ''} - ${p.projectName ?? ''}'.trim(),
       hintText: 'Tìm dự án...',
@@ -105,6 +101,23 @@ class _ApprovePartListScreenState extends State<ApprovePartListScreen>
         });
       },
     );
+  }
+
+  /// Stream danh sách dự án cho sheet chọn dự án.
+  ///
+  /// Phát cả dữ liệu đã tải sẵn trong bloc lẫn các lần tải sau, để sheet luôn
+  /// nhận được danh sách dù mở trước hay sau khi API trả về.
+  Stream<List<ProjectItem>> _projectsStream() async* {
+    final bloc = _projectBloc;
+
+    final current = bloc.state;
+    if (current.status == BaseStateStatus.success) {
+      yield current.projects;
+    }
+
+    yield* bloc.stream
+        .where((state) => state.status == BaseStateStatus.success)
+        .map((state) => state.projects);
   }
 
   /// Đóng các bloc của 3 tab trước khi tạo lại theo dự án mới.
