@@ -112,6 +112,23 @@ class MaterialCategoryService extends DioBaseApiService {
     _throwIfApiFailed(result);
   }
 
+  /// Duyệt / huỷ duyệt TBP cho nhiều vật tư.
+  /// Endpoint: POST /ProjectPartList/approvedTBP
+  /// Body: `{ "projectpartlistID": [id1, id2], "approved": true|false }`.
+  /// `approved = true` → duyệt, `false` → huỷ duyệt.
+  ///
+  /// Gọi 1 lần cho cả lô (backend nhận mảng id) thay vì gọi từng vật tư.
+  Future<void> approveTBP({
+    required List<int> partListIds,
+    required bool approved,
+  }) async {
+    final result = await post<dynamic>(
+      ApiEndPoint.approvedTBP,
+      body: {'projectpartlistID': partListIds, 'approved': approved},
+    );
+    _throwIfApiFailed(result);
+  }
+
   /// Build payload rút gọn cho API approved-fix.
   /// Backend DTO là `bool` non-nullable, nên phải default `false` thay vì gửi
   /// null — JSON `null` không thể convert sang System.Boolean.

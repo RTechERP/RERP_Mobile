@@ -297,6 +297,10 @@ class RouteNames {
   static const personalApproveBookingGnMenu =
       '/personal_approve/approve_booking_gn/menu';
 
+  /// Màn "Duyệt partlist" - duyệt danh mục vật tư của dự án.
+  /// Mở thẳng màn danh mục vật tư, chọn dự án ở góc phải AppBar.
+  static const personalApprovePartList = '/personal_approve/approve_partlist';
+
   // Warehouse
   static const warehouseArea = '/warehouse_area';
   static const warehouseSaleArea = '/warehouse_sale_area';
@@ -331,15 +335,4 @@ class RouteNames {
 
   // Celebration (Birthday / Seniority popup)
   static const celebration = '/celebration';
-
-  // Chatbot
-  static const chatbot = '/chatbot';
-
-  // Celebration (Birthday / Seniority popup)
-  static const celebration = '/celebration';
-
-  // Project
-  static const projectMenu = '/project/menu';
-  static const projectList = 'list';
-  static const materialCategory = 'material-category';
 }

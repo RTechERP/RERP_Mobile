@@ -8,6 +8,11 @@ class MaterialCategoryState extends BaseBlocState {
   final int? projectPartListVersionId;
   final int? projectTypeId;
 
+  /// Phiên bản đang xem có thuộc nhóm PO không.
+  ///
+  /// Quyết định menu bulk có hiện thêm cặp "TBP duyệt" / "TBP huỷ duyệt" hay không.
+  final bool isPo;
+
   const MaterialCategoryState({
     required super.status,
     super.message,
@@ -16,6 +21,7 @@ class MaterialCategoryState extends BaseBlocState {
     this.projectId,
     this.projectPartListVersionId,
     this.projectTypeId,
+    this.isPo = false,
   });
 
   factory MaterialCategoryState.init() => const MaterialCategoryState(
@@ -51,5 +57,6 @@ class MaterialCategoryState extends BaseBlocState {
     projectId,
     projectPartListVersionId,
     projectTypeId,
+    isPo,
   ];
 }

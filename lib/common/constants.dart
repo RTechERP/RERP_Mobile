@@ -740,6 +740,12 @@ class ApiEndPoint {
   /// Body: danh sách rút gọn các field của vật tư cần cập nhật.
   static const String approvedFix = '/ProjectPartList/approved-fix';
 
+  /// Duyệt / huỷ duyệt TBP cho nhiều vật tư cùng lúc.
+  /// POST /ProjectPartList/approvedTBP.
+  /// Body: `{ "projectpartlistID": [id1, id2], "approved": true|false }`.
+  /// `approved = true` → duyệt, `false` → huỷ duyệt.
+  static const String approvedTBP = '/ProjectPartList/approvedTBP';
+
   /// Yêu cầu chuyển kho cho vật tư.
   /// POST /ProjectPartList/request-export.
   /// Body: `{ "WarehouseCode": "HN|HCM|BN|HP|DP", "ListItem": [ ... ] }`.
@@ -758,51 +764,4 @@ class ApiEndPoint {
 
   // Celebration (Birthday/Seniority)
   static const String checkBirthdaySeniority = '/home/check-birthday-seniority';
-
-  // Rio Chat
-  /// Gửi tin nhắn tới Rio Chat. API: POST /Rio/chat, body `{ message }`.
-  static const String rioChat = '/Rio/chat';
-
-  /// Lấy lịch sử các session chat. API: GET /Rio/chat-history.
-  static const String rioChatHistory = '/Rio/chat-history';
-
-  /// Chi tiết 1 session chat kèm messages. API: GET /Rio/chat-history/{id}.
-  static String rioChatHistoryDetail(int sessionId) =>
-      '/Rio/chat-history/$sessionId';
-
-  // Celebration (Birthday/Seniority)
-  static const String checkBirthdaySeniority = '/home/check-birthday-seniority';
-
-  // Project Worker - Solution
-  static const String getSolution = '/projectworker/get-solution';
-
-  /// Phiên bản danh mục vật tư.
-  /// GET /ProjectPartListVersion/get-all?projectSolutionId={id}&isPO={bool}.
-  static const String getVersions = '/ProjectPartListVersion/get-all';
-
-  /// Danh sách vật tư theo phiên bản.
-  /// POST /ProjectPartList/get-all.
-  static const String getPartList = '/ProjectPartList/get-all';
-
-  /// Duyệt mới / huỷ duyệt mới cho 1 vật tư trong danh sách vật tư.
-  /// POST /ProjectPartList/approved-newcode?isApprovedNew={bool}.
-  /// Body: `PartListModel` của vật tư cần cập nhật.
-  static const String approvedNewCode = '/ProjectPartList/approved-newcode';
-
-  /// Check trước khi duyệt mới — backend validate điều kiện nghiệp vụ và
-  /// trả `{ status, message }`. Nếu `message == "Đã xử lý thành công!"`
-  /// thì mới được phép gọi tiếp [approvedNewCode].
-  /// POST /ProjectPartList/check-approve-newcode.
-  static const String checkApproveNewCode =
-      '/ProjectPartList/check-approve-newcode';
-
-  /// Duyệt tích xanh / huỷ duyệt tích xanh cho 1 vật tư.
-  /// POST /ProjectPartList/approved-fix?isFix={bool}.
-  /// Body: danh sách rút gọn các field của vật tư cần cập nhật.
-  static const String approvedFix = '/ProjectPartList/approved-fix';
-
-  /// Yêu cầu chuyển kho cho vật tư.
-  /// POST /ProjectPartList/request-export.
-  /// Body: `{ "WarehouseCode": "HN|HCM|BN|HP|DP", "ListItem": [ ... ] }`.
-  static const String requestExport = '/ProjectPartList/request-export';
 }

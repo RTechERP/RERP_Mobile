@@ -7,6 +7,12 @@ class MaterialCategoryEvent with _$MaterialCategoryEvent {
     required int projectPartListVersionId,
     required int projectTypeId,
     String? keyword,
+
+    /// Phiên bản đang xem có thuộc nhóm PO không.
+    ///
+    /// Vật tư lấy từ phiên bản PO có thêm 2 chức năng duyệt của TBP
+    /// (TBP duyệt / TBP huỷ duyệt) dùng API `/ProjectPartList/approvedTBP`.
+    @Default(false) bool isPo,
   }) = _Init;
   const factory MaterialCategoryEvent.refresh() = _Refresh;
   const factory MaterialCategoryEvent.search({String? keyword}) = _Search;
@@ -33,6 +39,16 @@ class MaterialCategoryEvent with _$MaterialCategoryEvent {
     required PartListModel item,
     required bool isFix,
   }) = _ApproveFix;
+
+  /// Duyệt / huỷ duyệt TBP cho nhiều vật tư cùng lúc.
+  ///
+  /// Dùng cho vật tư lấy từ phiên bản PO. Backend nhận mảng id nên gọi
+  /// 1 lần cho toàn bộ vật tư đã chọn.
+  /// [approved] = true → duyệt, false → huỷ duyệt.
+  const factory MaterialCategoryEvent.approveTBP({
+    required List<int> partListIds,
+    required bool approved,
+  }) = _ApproveTBP;
 
   /// Refresh ngầm sau khi duyệt/huỷ duyệt thành công — không emit loading,
   /// không đè message hiện tại.

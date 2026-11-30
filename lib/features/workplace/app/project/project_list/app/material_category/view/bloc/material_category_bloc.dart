@@ -21,13 +21,20 @@ class MaterialCategoryBloc
   MaterialCategoryBloc(this._repo) : super(MaterialCategoryState.init()) {
     on<MaterialCategoryEvent>((event, emit) async {
       await event.when(
-        init: (projectId, projectPartListVersionId, projectTypeId, keyword) =>
-            _onInit(
+        init:
+            (
+              projectId,
+              projectPartListVersionId,
+              projectTypeId,
+              keyword,
+              isPo,
+            ) => _onInit(
               emit,
               projectId,
               projectPartListVersionId,
               projectTypeId,
               keyword,
+              isPo,
             ),
         refresh: () => _onRefresh(emit),
         search: (keyword) => _onSearch(emit, keyword: keyword),
@@ -35,6 +42,8 @@ class MaterialCategoryBloc
         cancelApproveNew: (item) => _onCancelApproveNew(emit, item),
         approveNew: (item) => _onApproveNew(emit, item),
         approveFix: (item, isFix) => _onApproveFix(emit, item, isFix),
+        approveTBP: (partListIds, approved) =>
+            _onApproveTBP(emit, partListIds, approved),
         refreshAfterApprove: (message) => _onRefreshAfterApprove(emit, message),
         requestExportTransfer: (warehouseCode, items) =>
             _onRequestExportTransfer(emit, warehouseCode, items),
@@ -48,6 +57,7 @@ class MaterialCategoryBloc
     int projectPartListVersionId,
     int projectTypeId,
     String? keyword,
+    bool isPo,
   ) async {
     emit(
       state.copyWith(
@@ -56,6 +66,7 @@ class MaterialCategoryBloc
         projectPartListVersionId: projectPartListVersionId,
         projectTypeId: projectTypeId,
         searchKeyword: keyword ?? '',
+        isPo: isPo,
         // Dispose data cũ để hiển thị loading indicator khi user chọn
         // version khác ở tab Phiên bản.
         categories: [],
@@ -290,6 +301,70 @@ class MaterialCategoryBloc
 
     try {
       final result = await _repo.approveFix(item, isFix: isFix);
+      await result.fold(
+        (error) async => emit(
+          state.copyWith(
+            status: BaseStateStatus.failed,
+            message: error.getErrorMessage,
+          ),
+        ),
+        (_) async {
+          emit(
+            state.copyWith(
+              status: BaseStateStatus.success,
+              message: successMessage,
+            ),
+          );
+          add(
+            MaterialCategoryEvent.refreshAfterApprove(message: successMessage),
+          );
+        },
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(status: BaseStateStatus.failed, message: e.toString()),
+      );
+    }
+  }
+
+  /// Duyệt / huỷ duyệt TBP cho nhiều vật tư cùng lúc (vật tư từ phiên bản PO).
+  ///
+  /// Gọi 1 lần cho toàn bộ lô vì backend nhận mảng id. Cùng pattern với
+  /// [_onApproveFix]: emit success ngay khi API trả 200 để UI phản hồi tức thì,
+  /// đồng thời fire-and-forget refresh list để cập nhật cờ IsApprovedTBP.
+  Future<void> _onApproveTBP(
+    Emitter<MaterialCategoryState> emit,
+    List<int> partListIds,
+    bool approved,
+  ) async {
+    if (state.projectId == null || state.projectPartListVersionId == null) {
+      emit(
+        state.copyWith(
+          status: BaseStateStatus.failed,
+          message: 'Thiếu thông tin dự án để duyệt',
+        ),
+      );
+      return;
+    }
+    if (partListIds.isEmpty) {
+      emit(
+        state.copyWith(
+          status: BaseStateStatus.failed,
+          message: 'Không có vật tư nào để duyệt',
+        ),
+      );
+      return;
+    }
+
+    emit(state.copyWith(status: BaseStateStatus.loading));
+
+    final successMessage = approved ? 'Đã TBP duyệt' : 'Đã TBP huỷ duyệt';
+
+    try {
+      final result = await _repo.approveTBP(
+        partListIds: partListIds,
+        approved: approved,
+      );
       await result.fold(
         (error) async => emit(
           state.copyWith(

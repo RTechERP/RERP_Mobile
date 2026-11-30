@@ -29,6 +29,15 @@ abstract class MaterialCategoryRepo {
     required bool isFix,
   });
 
+  /// Duyệt / huỷ duyệt TBP cho nhiều vật tư cùng lúc.
+  ///
+  /// [approved] = true → duyệt, false → huỷ duyệt. Backend nhận mảng id nên
+  /// gọi 1 lần cho cả lô.
+  Future<Either<BaseError, Unit>> approveTBP({
+    required List<int> partListIds,
+    required bool approved,
+  });
+
   /// Yêu cầu chuyển kho cho nhiều vật tư sang kho [warehouseCode].
   /// Trả về [Unit] khi thành công, [BaseError] khi thất bại.
   Future<Either<BaseError, Unit>> requestExportTransfer({

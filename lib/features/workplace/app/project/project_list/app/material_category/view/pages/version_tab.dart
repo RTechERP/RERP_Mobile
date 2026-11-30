@@ -23,7 +23,15 @@ class VersionTab extends StatefulWidget {
   });
 
   /// Callback khi user tap vào một phiên bản - truyền projectId + versionId.
-  final void Function(int projectId, int versionId, int projectTypeId)
+  ///
+  /// [isPo] = true khi phiên bản thuộc nhóm PO, false khi thuộc nhóm GP.
+  /// Vật tư lấy từ phiên bản PO có thêm 2 chức năng duyệt của TBP.
+  final void Function(
+    int projectId,
+    int versionId,
+    int projectTypeId,
+    bool isPo,
+  )
   onVersionSelected;
 
   /// ID dự án (projectRequestId) - ưu tiên dùng làm projectId khi gọi API
@@ -202,6 +210,8 @@ class _VersionTabState
                                                         version.projectId!,
                                                     version.id,
                                                     version.projectTypeId ?? 0,
+                                                    version.type ==
+                                                        VersionType.poVersion,
                                                   );
                                                 }
                                               },

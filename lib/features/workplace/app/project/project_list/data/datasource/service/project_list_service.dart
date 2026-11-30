@@ -33,6 +33,26 @@ class ProjectListService extends DioBaseApiService {
     );
   }
 
+  /// GET /project/get-project-modal
+  ///
+  /// Trả về danh sách dự án dạng phẳng (`data` là list trực tiếp), dùng cho
+  /// các màn chỉ cần danh sách dự án đơn giản (duyệt partlist...).
+  Future<List<ProjectItem>> getProjectModal() async {
+    final result = await get<BaseData<List<ProjectItem>>>(
+      ApiEndPoint.getProject,
+      parser: (json) => BaseData<List<ProjectItem>>.fromJson(
+        json as Map<String, dynamic>,
+        (data) {
+          if (data is! List) return <ProjectItem>[];
+          return data
+              .map((e) => ProjectItem.fromJson(e as Map<String, dynamic>))
+              .toList();
+        },
+      ),
+    );
+    return result.data ?? <ProjectItem>[];
+  }
+
   /// GET /project/get-customers
   Future<List<CustomerItem>> getCustomers() {
     return _getList<CustomerItem>(

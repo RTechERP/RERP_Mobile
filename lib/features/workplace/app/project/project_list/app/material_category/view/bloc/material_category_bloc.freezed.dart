@@ -24,6 +24,7 @@ mixin _$MaterialCategoryEvent {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )
     init,
     required TResult Function() refresh,
@@ -32,6 +33,7 @@ mixin _$MaterialCategoryEvent {
     required TResult Function(PartListModel item) cancelApproveNew,
     required TResult Function(PartListModel item) approveNew,
     required TResult Function(PartListModel item, bool isFix) approveFix,
+    required TResult Function(List<int> partListIds, bool approved) approveTBP,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
     requestExportTransfer,
@@ -43,6 +45,7 @@ mixin _$MaterialCategoryEvent {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult? Function()? refresh,
@@ -51,6 +54,7 @@ mixin _$MaterialCategoryEvent {
     TResult? Function(PartListModel item)? cancelApproveNew,
     TResult? Function(PartListModel item)? approveNew,
     TResult? Function(PartListModel item, bool isFix)? approveFix,
+    TResult? Function(List<int> partListIds, bool approved)? approveTBP,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -62,6 +66,7 @@ mixin _$MaterialCategoryEvent {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult Function()? refresh,
@@ -70,6 +75,7 @@ mixin _$MaterialCategoryEvent {
     TResult Function(PartListModel item)? cancelApproveNew,
     TResult Function(PartListModel item)? approveNew,
     TResult Function(PartListModel item, bool isFix)? approveFix,
+    TResult Function(List<int> partListIds, bool approved)? approveTBP,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -84,6 +90,7 @@ mixin _$MaterialCategoryEvent {
     required TResult Function(_CancelApproveNew value) cancelApproveNew,
     required TResult Function(_ApproveNew value) approveNew,
     required TResult Function(_ApproveFix value) approveFix,
+    required TResult Function(_ApproveTBP value) approveTBP,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
     requestExportTransfer,
@@ -97,6 +104,7 @@ mixin _$MaterialCategoryEvent {
     TResult? Function(_CancelApproveNew value)? cancelApproveNew,
     TResult? Function(_ApproveNew value)? approveNew,
     TResult? Function(_ApproveFix value)? approveFix,
+    TResult? Function(_ApproveTBP value)? approveTBP,
     TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
   }) => throw _privateConstructorUsedError;
@@ -109,6 +117,7 @@ mixin _$MaterialCategoryEvent {
     TResult Function(_CancelApproveNew value)? cancelApproveNew,
     TResult Function(_ApproveNew value)? approveNew,
     TResult Function(_ApproveFix value)? approveFix,
+    TResult Function(_ApproveTBP value)? approveTBP,
     TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult Function(_RequestExportTransfer value)? requestExportTransfer,
     required TResult orElse(),
@@ -149,6 +158,7 @@ abstract class _$$InitImplCopyWith<$Res> {
     int projectPartListVersionId,
     int projectTypeId,
     String? keyword,
+    bool isPo,
   });
 }
 
@@ -166,6 +176,7 @@ class __$$InitImplCopyWithImpl<$Res>
     Object? projectPartListVersionId = null,
     Object? projectTypeId = null,
     Object? keyword = freezed,
+    Object? isPo = null,
   }) {
     return _then(
       _$InitImpl(
@@ -185,6 +196,10 @@ class __$$InitImplCopyWithImpl<$Res>
             ? _value.keyword
             : keyword // ignore: cast_nullable_to_non_nullable
                   as String?,
+        isPo: null == isPo
+            ? _value.isPo
+            : isPo // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -198,6 +213,7 @@ class _$InitImpl implements _Init {
     required this.projectPartListVersionId,
     required this.projectTypeId,
     this.keyword,
+    this.isPo = false,
   });
 
   @override
@@ -209,9 +225,17 @@ class _$InitImpl implements _Init {
   @override
   final String? keyword;
 
+  /// Phiên bản đang xem có thuộc nhóm PO không.
+  ///
+  /// Vật tư lấy từ phiên bản PO có thêm 2 chức năng duyệt của TBP
+  /// (TBP duyệt / TBP huỷ duyệt) dùng API `/ProjectPartList/approvedTBP`.
+  @override
+  @JsonKey()
+  final bool isPo;
+
   @override
   String toString() {
-    return 'MaterialCategoryEvent.init(projectId: $projectId, projectPartListVersionId: $projectPartListVersionId, projectTypeId: $projectTypeId, keyword: $keyword)';
+    return 'MaterialCategoryEvent.init(projectId: $projectId, projectPartListVersionId: $projectPartListVersionId, projectTypeId: $projectTypeId, keyword: $keyword, isPo: $isPo)';
   }
 
   @override
@@ -228,7 +252,8 @@ class _$InitImpl implements _Init {
                 other.projectPartListVersionId == projectPartListVersionId) &&
             (identical(other.projectTypeId, projectTypeId) ||
                 other.projectTypeId == projectTypeId) &&
-            (identical(other.keyword, keyword) || other.keyword == keyword));
+            (identical(other.keyword, keyword) || other.keyword == keyword) &&
+            (identical(other.isPo, isPo) || other.isPo == isPo));
   }
 
   @override
@@ -238,6 +263,7 @@ class _$InitImpl implements _Init {
     projectPartListVersionId,
     projectTypeId,
     keyword,
+    isPo,
   );
 
   @JsonKey(ignore: true)
@@ -254,6 +280,7 @@ class _$InitImpl implements _Init {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )
     init,
     required TResult Function() refresh,
@@ -262,11 +289,18 @@ class _$InitImpl implements _Init {
     required TResult Function(PartListModel item) cancelApproveNew,
     required TResult Function(PartListModel item) approveNew,
     required TResult Function(PartListModel item, bool isFix) approveFix,
+    required TResult Function(List<int> partListIds, bool approved) approveTBP,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
     requestExportTransfer,
   }) {
-    return init(projectId, projectPartListVersionId, projectTypeId, keyword);
+    return init(
+      projectId,
+      projectPartListVersionId,
+      projectTypeId,
+      keyword,
+      isPo,
+    );
   }
 
   @override
@@ -277,6 +311,7 @@ class _$InitImpl implements _Init {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult? Function()? refresh,
@@ -285,6 +320,7 @@ class _$InitImpl implements _Init {
     TResult? Function(PartListModel item)? cancelApproveNew,
     TResult? Function(PartListModel item)? approveNew,
     TResult? Function(PartListModel item, bool isFix)? approveFix,
+    TResult? Function(List<int> partListIds, bool approved)? approveTBP,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -294,6 +330,7 @@ class _$InitImpl implements _Init {
       projectPartListVersionId,
       projectTypeId,
       keyword,
+      isPo,
     );
   }
 
@@ -305,6 +342,7 @@ class _$InitImpl implements _Init {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult Function()? refresh,
@@ -313,13 +351,20 @@ class _$InitImpl implements _Init {
     TResult Function(PartListModel item)? cancelApproveNew,
     TResult Function(PartListModel item)? approveNew,
     TResult Function(PartListModel item, bool isFix)? approveFix,
+    TResult Function(List<int> partListIds, bool approved)? approveTBP,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
     required TResult orElse(),
   }) {
     if (init != null) {
-      return init(projectId, projectPartListVersionId, projectTypeId, keyword);
+      return init(
+        projectId,
+        projectPartListVersionId,
+        projectTypeId,
+        keyword,
+        isPo,
+      );
     }
     return orElse();
   }
@@ -334,6 +379,7 @@ class _$InitImpl implements _Init {
     required TResult Function(_CancelApproveNew value) cancelApproveNew,
     required TResult Function(_ApproveNew value) approveNew,
     required TResult Function(_ApproveFix value) approveFix,
+    required TResult Function(_ApproveTBP value) approveTBP,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
     requestExportTransfer,
@@ -351,6 +397,7 @@ class _$InitImpl implements _Init {
     TResult? Function(_CancelApproveNew value)? cancelApproveNew,
     TResult? Function(_ApproveNew value)? approveNew,
     TResult? Function(_ApproveFix value)? approveFix,
+    TResult? Function(_ApproveTBP value)? approveTBP,
     TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
   }) {
@@ -367,6 +414,7 @@ class _$InitImpl implements _Init {
     TResult Function(_CancelApproveNew value)? cancelApproveNew,
     TResult Function(_ApproveNew value)? approveNew,
     TResult Function(_ApproveFix value)? approveFix,
+    TResult Function(_ApproveTBP value)? approveTBP,
     TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult Function(_RequestExportTransfer value)? requestExportTransfer,
     required TResult orElse(),
@@ -384,12 +432,19 @@ abstract class _Init implements MaterialCategoryEvent {
     required final int projectPartListVersionId,
     required final int projectTypeId,
     final String? keyword,
+    final bool isPo,
   }) = _$InitImpl;
 
   int get projectId;
   int get projectPartListVersionId;
   int get projectTypeId;
   String? get keyword;
+
+  /// Phiên bản đang xem có thuộc nhóm PO không.
+  ///
+  /// Vật tư lấy từ phiên bản PO có thêm 2 chức năng duyệt của TBP
+  /// (TBP duyệt / TBP huỷ duyệt) dùng API `/ProjectPartList/approvedTBP`.
+  bool get isPo;
   @JsonKey(ignore: true)
   _$$InitImplCopyWith<_$InitImpl> get copyWith =>
       throw _privateConstructorUsedError;
@@ -440,6 +495,7 @@ class _$RefreshImpl implements _Refresh {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )
     init,
     required TResult Function() refresh,
@@ -448,6 +504,7 @@ class _$RefreshImpl implements _Refresh {
     required TResult Function(PartListModel item) cancelApproveNew,
     required TResult Function(PartListModel item) approveNew,
     required TResult Function(PartListModel item, bool isFix) approveFix,
+    required TResult Function(List<int> partListIds, bool approved) approveTBP,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
     requestExportTransfer,
@@ -463,6 +520,7 @@ class _$RefreshImpl implements _Refresh {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult? Function()? refresh,
@@ -471,6 +529,7 @@ class _$RefreshImpl implements _Refresh {
     TResult? Function(PartListModel item)? cancelApproveNew,
     TResult? Function(PartListModel item)? approveNew,
     TResult? Function(PartListModel item, bool isFix)? approveFix,
+    TResult? Function(List<int> partListIds, bool approved)? approveTBP,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -486,6 +545,7 @@ class _$RefreshImpl implements _Refresh {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult Function()? refresh,
@@ -494,6 +554,7 @@ class _$RefreshImpl implements _Refresh {
     TResult Function(PartListModel item)? cancelApproveNew,
     TResult Function(PartListModel item)? approveNew,
     TResult Function(PartListModel item, bool isFix)? approveFix,
+    TResult Function(List<int> partListIds, bool approved)? approveTBP,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -515,6 +576,7 @@ class _$RefreshImpl implements _Refresh {
     required TResult Function(_CancelApproveNew value) cancelApproveNew,
     required TResult Function(_ApproveNew value) approveNew,
     required TResult Function(_ApproveFix value) approveFix,
+    required TResult Function(_ApproveTBP value) approveTBP,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
     requestExportTransfer,
@@ -532,6 +594,7 @@ class _$RefreshImpl implements _Refresh {
     TResult? Function(_CancelApproveNew value)? cancelApproveNew,
     TResult? Function(_ApproveNew value)? approveNew,
     TResult? Function(_ApproveFix value)? approveFix,
+    TResult? Function(_ApproveTBP value)? approveTBP,
     TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
   }) {
@@ -548,6 +611,7 @@ class _$RefreshImpl implements _Refresh {
     TResult Function(_CancelApproveNew value)? cancelApproveNew,
     TResult Function(_ApproveNew value)? approveNew,
     TResult Function(_ApproveFix value)? approveFix,
+    TResult Function(_ApproveTBP value)? approveTBP,
     TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult Function(_RequestExportTransfer value)? requestExportTransfer,
     required TResult orElse(),
@@ -634,6 +698,7 @@ class _$SearchImpl implements _Search {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )
     init,
     required TResult Function() refresh,
@@ -642,6 +707,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(PartListModel item) cancelApproveNew,
     required TResult Function(PartListModel item) approveNew,
     required TResult Function(PartListModel item, bool isFix) approveFix,
+    required TResult Function(List<int> partListIds, bool approved) approveTBP,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
     requestExportTransfer,
@@ -657,6 +723,7 @@ class _$SearchImpl implements _Search {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult? Function()? refresh,
@@ -665,6 +732,7 @@ class _$SearchImpl implements _Search {
     TResult? Function(PartListModel item)? cancelApproveNew,
     TResult? Function(PartListModel item)? approveNew,
     TResult? Function(PartListModel item, bool isFix)? approveFix,
+    TResult? Function(List<int> partListIds, bool approved)? approveTBP,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -680,6 +748,7 @@ class _$SearchImpl implements _Search {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult Function()? refresh,
@@ -688,6 +757,7 @@ class _$SearchImpl implements _Search {
     TResult Function(PartListModel item)? cancelApproveNew,
     TResult Function(PartListModel item)? approveNew,
     TResult Function(PartListModel item, bool isFix)? approveFix,
+    TResult Function(List<int> partListIds, bool approved)? approveTBP,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -709,6 +779,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(_CancelApproveNew value) cancelApproveNew,
     required TResult Function(_ApproveNew value) approveNew,
     required TResult Function(_ApproveFix value) approveFix,
+    required TResult Function(_ApproveTBP value) approveTBP,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
     requestExportTransfer,
@@ -726,6 +797,7 @@ class _$SearchImpl implements _Search {
     TResult? Function(_CancelApproveNew value)? cancelApproveNew,
     TResult? Function(_ApproveNew value)? approveNew,
     TResult? Function(_ApproveFix value)? approveFix,
+    TResult? Function(_ApproveTBP value)? approveTBP,
     TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
   }) {
@@ -742,6 +814,7 @@ class _$SearchImpl implements _Search {
     TResult Function(_CancelApproveNew value)? cancelApproveNew,
     TResult Function(_ApproveNew value)? approveNew,
     TResult Function(_ApproveFix value)? approveFix,
+    TResult Function(_ApproveTBP value)? approveTBP,
     TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult Function(_RequestExportTransfer value)? requestExportTransfer,
     required TResult orElse(),
@@ -833,6 +906,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )
     init,
     required TResult Function() refresh,
@@ -841,6 +915,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
     required TResult Function(PartListModel item) cancelApproveNew,
     required TResult Function(PartListModel item) approveNew,
     required TResult Function(PartListModel item, bool isFix) approveFix,
+    required TResult Function(List<int> partListIds, bool approved) approveTBP,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
     requestExportTransfer,
@@ -856,6 +931,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult? Function()? refresh,
@@ -864,6 +940,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
     TResult? Function(PartListModel item)? cancelApproveNew,
     TResult? Function(PartListModel item)? approveNew,
     TResult? Function(PartListModel item, bool isFix)? approveFix,
+    TResult? Function(List<int> partListIds, bool approved)? approveTBP,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -879,6 +956,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult Function()? refresh,
@@ -887,6 +965,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
     TResult Function(PartListModel item)? cancelApproveNew,
     TResult Function(PartListModel item)? approveNew,
     TResult Function(PartListModel item, bool isFix)? approveFix,
+    TResult Function(List<int> partListIds, bool approved)? approveTBP,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -908,6 +987,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
     required TResult Function(_CancelApproveNew value) cancelApproveNew,
     required TResult Function(_ApproveNew value) approveNew,
     required TResult Function(_ApproveFix value) approveFix,
+    required TResult Function(_ApproveTBP value) approveTBP,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
     requestExportTransfer,
@@ -925,6 +1005,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
     TResult? Function(_CancelApproveNew value)? cancelApproveNew,
     TResult? Function(_ApproveNew value)? approveNew,
     TResult? Function(_ApproveFix value)? approveFix,
+    TResult? Function(_ApproveTBP value)? approveTBP,
     TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
   }) {
@@ -941,6 +1022,7 @@ class _$ChangeKeywordImpl implements _ChangeKeyword {
     TResult Function(_CancelApproveNew value)? cancelApproveNew,
     TResult Function(_ApproveNew value)? approveNew,
     TResult Function(_ApproveFix value)? approveFix,
+    TResult Function(_ApproveTBP value)? approveTBP,
     TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult Function(_RequestExportTransfer value)? requestExportTransfer,
     required TResult orElse(),
@@ -1046,6 +1128,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )
     init,
     required TResult Function() refresh,
@@ -1054,6 +1137,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
     required TResult Function(PartListModel item) cancelApproveNew,
     required TResult Function(PartListModel item) approveNew,
     required TResult Function(PartListModel item, bool isFix) approveFix,
+    required TResult Function(List<int> partListIds, bool approved) approveTBP,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
     requestExportTransfer,
@@ -1069,6 +1153,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult? Function()? refresh,
@@ -1077,6 +1162,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
     TResult? Function(PartListModel item)? cancelApproveNew,
     TResult? Function(PartListModel item)? approveNew,
     TResult? Function(PartListModel item, bool isFix)? approveFix,
+    TResult? Function(List<int> partListIds, bool approved)? approveTBP,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -1092,6 +1178,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult Function()? refresh,
@@ -1100,6 +1187,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
     TResult Function(PartListModel item)? cancelApproveNew,
     TResult Function(PartListModel item)? approveNew,
     TResult Function(PartListModel item, bool isFix)? approveFix,
+    TResult Function(List<int> partListIds, bool approved)? approveTBP,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -1121,6 +1209,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
     required TResult Function(_CancelApproveNew value) cancelApproveNew,
     required TResult Function(_ApproveNew value) approveNew,
     required TResult Function(_ApproveFix value) approveFix,
+    required TResult Function(_ApproveTBP value) approveTBP,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
     requestExportTransfer,
@@ -1138,6 +1227,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
     TResult? Function(_CancelApproveNew value)? cancelApproveNew,
     TResult? Function(_ApproveNew value)? approveNew,
     TResult? Function(_ApproveFix value)? approveFix,
+    TResult? Function(_ApproveTBP value)? approveTBP,
     TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
   }) {
@@ -1154,6 +1244,7 @@ class _$CancelApproveNewImpl implements _CancelApproveNew {
     TResult Function(_CancelApproveNew value)? cancelApproveNew,
     TResult Function(_ApproveNew value)? approveNew,
     TResult Function(_ApproveFix value)? approveFix,
+    TResult Function(_ApproveTBP value)? approveTBP,
     TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult Function(_RequestExportTransfer value)? requestExportTransfer,
     required TResult orElse(),
@@ -1256,6 +1347,7 @@ class _$ApproveNewImpl implements _ApproveNew {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )
     init,
     required TResult Function() refresh,
@@ -1264,6 +1356,7 @@ class _$ApproveNewImpl implements _ApproveNew {
     required TResult Function(PartListModel item) cancelApproveNew,
     required TResult Function(PartListModel item) approveNew,
     required TResult Function(PartListModel item, bool isFix) approveFix,
+    required TResult Function(List<int> partListIds, bool approved) approveTBP,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
     requestExportTransfer,
@@ -1279,6 +1372,7 @@ class _$ApproveNewImpl implements _ApproveNew {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult? Function()? refresh,
@@ -1287,6 +1381,7 @@ class _$ApproveNewImpl implements _ApproveNew {
     TResult? Function(PartListModel item)? cancelApproveNew,
     TResult? Function(PartListModel item)? approveNew,
     TResult? Function(PartListModel item, bool isFix)? approveFix,
+    TResult? Function(List<int> partListIds, bool approved)? approveTBP,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -1302,6 +1397,7 @@ class _$ApproveNewImpl implements _ApproveNew {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult Function()? refresh,
@@ -1310,6 +1406,7 @@ class _$ApproveNewImpl implements _ApproveNew {
     TResult Function(PartListModel item)? cancelApproveNew,
     TResult Function(PartListModel item)? approveNew,
     TResult Function(PartListModel item, bool isFix)? approveFix,
+    TResult Function(List<int> partListIds, bool approved)? approveTBP,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -1331,6 +1428,7 @@ class _$ApproveNewImpl implements _ApproveNew {
     required TResult Function(_CancelApproveNew value) cancelApproveNew,
     required TResult Function(_ApproveNew value) approveNew,
     required TResult Function(_ApproveFix value) approveFix,
+    required TResult Function(_ApproveTBP value) approveTBP,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
     requestExportTransfer,
@@ -1348,6 +1446,7 @@ class _$ApproveNewImpl implements _ApproveNew {
     TResult? Function(_CancelApproveNew value)? cancelApproveNew,
     TResult? Function(_ApproveNew value)? approveNew,
     TResult? Function(_ApproveFix value)? approveFix,
+    TResult? Function(_ApproveTBP value)? approveTBP,
     TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
   }) {
@@ -1364,6 +1463,7 @@ class _$ApproveNewImpl implements _ApproveNew {
     TResult Function(_CancelApproveNew value)? cancelApproveNew,
     TResult Function(_ApproveNew value)? approveNew,
     TResult Function(_ApproveFix value)? approveFix,
+    TResult Function(_ApproveTBP value)? approveTBP,
     TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult Function(_RequestExportTransfer value)? requestExportTransfer,
     required TResult orElse(),
@@ -1473,6 +1573,7 @@ class _$ApproveFixImpl implements _ApproveFix {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )
     init,
     required TResult Function() refresh,
@@ -1481,6 +1582,7 @@ class _$ApproveFixImpl implements _ApproveFix {
     required TResult Function(PartListModel item) cancelApproveNew,
     required TResult Function(PartListModel item) approveNew,
     required TResult Function(PartListModel item, bool isFix) approveFix,
+    required TResult Function(List<int> partListIds, bool approved) approveTBP,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
     requestExportTransfer,
@@ -1496,6 +1598,7 @@ class _$ApproveFixImpl implements _ApproveFix {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult? Function()? refresh,
@@ -1504,6 +1607,7 @@ class _$ApproveFixImpl implements _ApproveFix {
     TResult? Function(PartListModel item)? cancelApproveNew,
     TResult? Function(PartListModel item)? approveNew,
     TResult? Function(PartListModel item, bool isFix)? approveFix,
+    TResult? Function(List<int> partListIds, bool approved)? approveTBP,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -1519,6 +1623,7 @@ class _$ApproveFixImpl implements _ApproveFix {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult Function()? refresh,
@@ -1527,6 +1632,7 @@ class _$ApproveFixImpl implements _ApproveFix {
     TResult Function(PartListModel item)? cancelApproveNew,
     TResult Function(PartListModel item)? approveNew,
     TResult Function(PartListModel item, bool isFix)? approveFix,
+    TResult Function(List<int> partListIds, bool approved)? approveTBP,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -1548,6 +1654,7 @@ class _$ApproveFixImpl implements _ApproveFix {
     required TResult Function(_CancelApproveNew value) cancelApproveNew,
     required TResult Function(_ApproveNew value) approveNew,
     required TResult Function(_ApproveFix value) approveFix,
+    required TResult Function(_ApproveTBP value) approveTBP,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
     requestExportTransfer,
@@ -1565,6 +1672,7 @@ class _$ApproveFixImpl implements _ApproveFix {
     TResult? Function(_CancelApproveNew value)? cancelApproveNew,
     TResult? Function(_ApproveNew value)? approveNew,
     TResult? Function(_ApproveFix value)? approveFix,
+    TResult? Function(_ApproveTBP value)? approveTBP,
     TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
   }) {
@@ -1581,6 +1689,7 @@ class _$ApproveFixImpl implements _ApproveFix {
     TResult Function(_CancelApproveNew value)? cancelApproveNew,
     TResult Function(_ApproveNew value)? approveNew,
     TResult Function(_ApproveFix value)? approveFix,
+    TResult Function(_ApproveTBP value)? approveTBP,
     TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult Function(_RequestExportTransfer value)? requestExportTransfer,
     required TResult orElse(),
@@ -1602,6 +1711,242 @@ abstract class _ApproveFix implements MaterialCategoryEvent {
   bool get isFix;
   @JsonKey(ignore: true)
   _$$ApproveFixImplCopyWith<_$ApproveFixImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ApproveTBPImplCopyWith<$Res> {
+  factory _$$ApproveTBPImplCopyWith(
+    _$ApproveTBPImpl value,
+    $Res Function(_$ApproveTBPImpl) then,
+  ) = __$$ApproveTBPImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({List<int> partListIds, bool approved});
+}
+
+/// @nodoc
+class __$$ApproveTBPImplCopyWithImpl<$Res>
+    extends _$MaterialCategoryEventCopyWithImpl<$Res, _$ApproveTBPImpl>
+    implements _$$ApproveTBPImplCopyWith<$Res> {
+  __$$ApproveTBPImplCopyWithImpl(
+    _$ApproveTBPImpl _value,
+    $Res Function(_$ApproveTBPImpl) _then,
+  ) : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? partListIds = null, Object? approved = null}) {
+    return _then(
+      _$ApproveTBPImpl(
+        partListIds: null == partListIds
+            ? _value._partListIds
+            : partListIds // ignore: cast_nullable_to_non_nullable
+                  as List<int>,
+        approved: null == approved
+            ? _value.approved
+            : approved // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+class _$ApproveTBPImpl implements _ApproveTBP {
+  const _$ApproveTBPImpl({
+    required final List<int> partListIds,
+    required this.approved,
+  }) : _partListIds = partListIds;
+
+  final List<int> _partListIds;
+  @override
+  List<int> get partListIds {
+    if (_partListIds is EqualUnmodifiableListView) return _partListIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_partListIds);
+  }
+
+  @override
+  final bool approved;
+
+  @override
+  String toString() {
+    return 'MaterialCategoryEvent.approveTBP(partListIds: $partListIds, approved: $approved)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ApproveTBPImpl &&
+            const DeepCollectionEquality().equals(
+              other._partListIds,
+              _partListIds,
+            ) &&
+            (identical(other.approved, approved) ||
+                other.approved == approved));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_partListIds),
+    approved,
+  );
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ApproveTBPImplCopyWith<_$ApproveTBPImpl> get copyWith =>
+      __$$ApproveTBPImplCopyWithImpl<_$ApproveTBPImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+      bool isPo,
+    )
+    init,
+    required TResult Function() refresh,
+    required TResult Function(String? keyword) search,
+    required TResult Function(String keyword) changeKeyword,
+    required TResult Function(PartListModel item) cancelApproveNew,
+    required TResult Function(PartListModel item) approveNew,
+    required TResult Function(PartListModel item, bool isFix) approveFix,
+    required TResult Function(List<int> partListIds, bool approved) approveTBP,
+    required TResult Function(String message) refreshAfterApprove,
+    required TResult Function(String warehouseCode, List<PartListModel> items)
+    requestExportTransfer,
+  }) {
+    return approveTBP(partListIds, approved);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+      bool isPo,
+    )?
+    init,
+    TResult? Function()? refresh,
+    TResult? Function(String? keyword)? search,
+    TResult? Function(String keyword)? changeKeyword,
+    TResult? Function(PartListModel item)? cancelApproveNew,
+    TResult? Function(PartListModel item)? approveNew,
+    TResult? Function(PartListModel item, bool isFix)? approveFix,
+    TResult? Function(List<int> partListIds, bool approved)? approveTBP,
+    TResult? Function(String message)? refreshAfterApprove,
+    TResult? Function(String warehouseCode, List<PartListModel> items)?
+    requestExportTransfer,
+  }) {
+    return approveTBP?.call(partListIds, approved);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(
+      int projectId,
+      int projectPartListVersionId,
+      int projectTypeId,
+      String? keyword,
+      bool isPo,
+    )?
+    init,
+    TResult Function()? refresh,
+    TResult Function(String? keyword)? search,
+    TResult Function(String keyword)? changeKeyword,
+    TResult Function(PartListModel item)? cancelApproveNew,
+    TResult Function(PartListModel item)? approveNew,
+    TResult Function(PartListModel item, bool isFix)? approveFix,
+    TResult Function(List<int> partListIds, bool approved)? approveTBP,
+    TResult Function(String message)? refreshAfterApprove,
+    TResult Function(String warehouseCode, List<PartListModel> items)?
+    requestExportTransfer,
+    required TResult orElse(),
+  }) {
+    if (approveTBP != null) {
+      return approveTBP(partListIds, approved);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Init value) init,
+    required TResult Function(_Refresh value) refresh,
+    required TResult Function(_Search value) search,
+    required TResult Function(_ChangeKeyword value) changeKeyword,
+    required TResult Function(_CancelApproveNew value) cancelApproveNew,
+    required TResult Function(_ApproveNew value) approveNew,
+    required TResult Function(_ApproveFix value) approveFix,
+    required TResult Function(_ApproveTBP value) approveTBP,
+    required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
+    required TResult Function(_RequestExportTransfer value)
+    requestExportTransfer,
+  }) {
+    return approveTBP(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Init value)? init,
+    TResult? Function(_Refresh value)? refresh,
+    TResult? Function(_Search value)? search,
+    TResult? Function(_ChangeKeyword value)? changeKeyword,
+    TResult? Function(_CancelApproveNew value)? cancelApproveNew,
+    TResult? Function(_ApproveNew value)? approveNew,
+    TResult? Function(_ApproveFix value)? approveFix,
+    TResult? Function(_ApproveTBP value)? approveTBP,
+    TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
+    TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
+  }) {
+    return approveTBP?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Init value)? init,
+    TResult Function(_Refresh value)? refresh,
+    TResult Function(_Search value)? search,
+    TResult Function(_ChangeKeyword value)? changeKeyword,
+    TResult Function(_CancelApproveNew value)? cancelApproveNew,
+    TResult Function(_ApproveNew value)? approveNew,
+    TResult Function(_ApproveFix value)? approveFix,
+    TResult Function(_ApproveTBP value)? approveTBP,
+    TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
+    TResult Function(_RequestExportTransfer value)? requestExportTransfer,
+    required TResult orElse(),
+  }) {
+    if (approveTBP != null) {
+      return approveTBP(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ApproveTBP implements MaterialCategoryEvent {
+  const factory _ApproveTBP({
+    required final List<int> partListIds,
+    required final bool approved,
+  }) = _$ApproveTBPImpl;
+
+  List<int> get partListIds;
+  bool get approved;
+  @JsonKey(ignore: true)
+  _$$ApproveTBPImplCopyWith<_$ApproveTBPImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -1679,6 +2024,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )
     init,
     required TResult Function() refresh,
@@ -1687,6 +2033,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
     required TResult Function(PartListModel item) cancelApproveNew,
     required TResult Function(PartListModel item) approveNew,
     required TResult Function(PartListModel item, bool isFix) approveFix,
+    required TResult Function(List<int> partListIds, bool approved) approveTBP,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
     requestExportTransfer,
@@ -1702,6 +2049,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult? Function()? refresh,
@@ -1710,6 +2058,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
     TResult? Function(PartListModel item)? cancelApproveNew,
     TResult? Function(PartListModel item)? approveNew,
     TResult? Function(PartListModel item, bool isFix)? approveFix,
+    TResult? Function(List<int> partListIds, bool approved)? approveTBP,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -1725,6 +2074,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult Function()? refresh,
@@ -1733,6 +2083,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
     TResult Function(PartListModel item)? cancelApproveNew,
     TResult Function(PartListModel item)? approveNew,
     TResult Function(PartListModel item, bool isFix)? approveFix,
+    TResult Function(List<int> partListIds, bool approved)? approveTBP,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -1754,6 +2105,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
     required TResult Function(_CancelApproveNew value) cancelApproveNew,
     required TResult Function(_ApproveNew value) approveNew,
     required TResult Function(_ApproveFix value) approveFix,
+    required TResult Function(_ApproveTBP value) approveTBP,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
     requestExportTransfer,
@@ -1771,6 +2123,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
     TResult? Function(_CancelApproveNew value)? cancelApproveNew,
     TResult? Function(_ApproveNew value)? approveNew,
     TResult? Function(_ApproveFix value)? approveFix,
+    TResult? Function(_ApproveTBP value)? approveTBP,
     TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
   }) {
@@ -1787,6 +2140,7 @@ class _$RefreshAfterApproveImpl implements _RefreshAfterApprove {
     TResult Function(_CancelApproveNew value)? cancelApproveNew,
     TResult Function(_ApproveNew value)? approveNew,
     TResult Function(_ApproveFix value)? approveFix,
+    TResult Function(_ApproveTBP value)? approveTBP,
     TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult Function(_RequestExportTransfer value)? requestExportTransfer,
     required TResult orElse(),
@@ -1904,6 +2258,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )
     init,
     required TResult Function() refresh,
@@ -1912,6 +2267,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
     required TResult Function(PartListModel item) cancelApproveNew,
     required TResult Function(PartListModel item) approveNew,
     required TResult Function(PartListModel item, bool isFix) approveFix,
+    required TResult Function(List<int> partListIds, bool approved) approveTBP,
     required TResult Function(String message) refreshAfterApprove,
     required TResult Function(String warehouseCode, List<PartListModel> items)
     requestExportTransfer,
@@ -1927,6 +2283,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult? Function()? refresh,
@@ -1935,6 +2292,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
     TResult? Function(PartListModel item)? cancelApproveNew,
     TResult? Function(PartListModel item)? approveNew,
     TResult? Function(PartListModel item, bool isFix)? approveFix,
+    TResult? Function(List<int> partListIds, bool approved)? approveTBP,
     TResult? Function(String message)? refreshAfterApprove,
     TResult? Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -1950,6 +2308,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
       int projectPartListVersionId,
       int projectTypeId,
       String? keyword,
+      bool isPo,
     )?
     init,
     TResult Function()? refresh,
@@ -1958,6 +2317,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
     TResult Function(PartListModel item)? cancelApproveNew,
     TResult Function(PartListModel item)? approveNew,
     TResult Function(PartListModel item, bool isFix)? approveFix,
+    TResult Function(List<int> partListIds, bool approved)? approveTBP,
     TResult Function(String message)? refreshAfterApprove,
     TResult Function(String warehouseCode, List<PartListModel> items)?
     requestExportTransfer,
@@ -1979,6 +2339,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
     required TResult Function(_CancelApproveNew value) cancelApproveNew,
     required TResult Function(_ApproveNew value) approveNew,
     required TResult Function(_ApproveFix value) approveFix,
+    required TResult Function(_ApproveTBP value) approveTBP,
     required TResult Function(_RefreshAfterApprove value) refreshAfterApprove,
     required TResult Function(_RequestExportTransfer value)
     requestExportTransfer,
@@ -1996,6 +2357,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
     TResult? Function(_CancelApproveNew value)? cancelApproveNew,
     TResult? Function(_ApproveNew value)? approveNew,
     TResult? Function(_ApproveFix value)? approveFix,
+    TResult? Function(_ApproveTBP value)? approveTBP,
     TResult? Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult? Function(_RequestExportTransfer value)? requestExportTransfer,
   }) {
@@ -2012,6 +2374,7 @@ class _$RequestExportTransferImpl implements _RequestExportTransfer {
     TResult Function(_CancelApproveNew value)? cancelApproveNew,
     TResult Function(_ApproveNew value)? approveNew,
     TResult Function(_ApproveFix value)? approveFix,
+    TResult Function(_ApproveTBP value)? approveTBP,
     TResult Function(_RefreshAfterApprove value)? refreshAfterApprove,
     TResult Function(_RequestExportTransfer value)? requestExportTransfer,
     required TResult orElse(),

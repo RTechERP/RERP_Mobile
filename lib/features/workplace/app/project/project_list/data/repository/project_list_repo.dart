@@ -13,6 +13,12 @@ abstract class ProjectListRepo {
     required ProjectListParams params,
   });
 
+  /// Lấy danh sách dự án từ API `/project/get-project-modal`.
+  ///
+  /// API này trả về danh sách phẳng, không lọc theo khoảng ngày - phù hợp
+  /// cho các màn chỉ cần chọn dự án (vd: duyệt partlist).
+  Future<Either<BaseError, List<ProjectItem>>> getProjectModal();
+
   /// Lấy danh sách khách hàng.
   Future<Either<BaseError, List<CustomerItem>>> getCustomers();
 

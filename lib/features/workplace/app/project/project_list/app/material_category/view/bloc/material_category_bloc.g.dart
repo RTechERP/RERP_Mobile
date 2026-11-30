@@ -21,6 +21,8 @@ abstract class _$MaterialCategoryStateCWProxy {
 
   MaterialCategoryState projectTypeId(int? projectTypeId);
 
+  MaterialCategoryState isPo(bool isPo);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MaterialCategoryState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -35,6 +37,7 @@ abstract class _$MaterialCategoryStateCWProxy {
     int? projectId,
     int? projectPartListVersionId,
     int? projectTypeId,
+    bool? isPo,
   });
 }
 
@@ -72,6 +75,9 @@ class _$MaterialCategoryStateCWProxyImpl
       this(projectTypeId: projectTypeId);
 
   @override
+  MaterialCategoryState isPo(bool isPo) => this(isPo: isPo);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MaterialCategoryState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -86,6 +92,7 @@ class _$MaterialCategoryStateCWProxyImpl
     Object? projectId = const $CopyWithPlaceholder(),
     Object? projectPartListVersionId = const $CopyWithPlaceholder(),
     Object? projectTypeId = const $CopyWithPlaceholder(),
+    Object? isPo = const $CopyWithPlaceholder(),
   }) {
     return MaterialCategoryState(
       status: status == const $CopyWithPlaceholder() || status == null
@@ -119,6 +126,10 @@ class _$MaterialCategoryStateCWProxyImpl
           ? _value.projectTypeId
           // ignore: cast_nullable_to_non_nullable
           : projectTypeId as int?,
+      isPo: isPo == const $CopyWithPlaceholder() || isPo == null
+          ? _value.isPo
+          // ignore: cast_nullable_to_non_nullable
+          : isPo as bool,
     );
   }
 }

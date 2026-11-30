@@ -82,6 +82,19 @@ class MaterialCategoryRepoImpl implements MaterialCategoryRepo {
   }
 
   @override
+  Future<Either<BaseError, Unit>> approveTBP({
+    required List<int> partListIds,
+    required bool approved,
+  }) async {
+    try {
+      await _service.approveTBP(partListIds: partListIds, approved: approved);
+      return right(unit);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(_extractMessage(e)));
+    }
+  }
+
+  @override
   Future<Either<BaseError, Unit>> requestExportTransfer({
     required String warehouseCode,
     required List<PartListModel> items,

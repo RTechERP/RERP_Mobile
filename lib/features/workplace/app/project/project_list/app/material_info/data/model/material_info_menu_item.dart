@@ -203,4 +203,38 @@ class MaterialInfoMenuItem {
       ],
     ),
   ];
+
+  /// Menu bulk theo loại phiên bản đang xem.
+  ///
+  /// - [isPo] = false (phiên bản GP): dùng nguyên [bulkMenuItems].
+  /// - [isPo] = true (phiên bản PO): thêm cặp "TBP duyệt" / "TBP huỷ duyệt"
+  ///   vào nhóm TBP — 2 chức năng này chỉ có ở vật tư lấy từ phiên bản PO
+  ///   và dùng chung 1 API `/ProjectPartList/approvedTBP`.
+  static List<MaterialInfoMenuItem> bulkMenuItemsFor({required bool isPo}) {
+    if (!isPo) return bulkMenuItems;
+    return bulkMenuItems.map((item) {
+      if (item.id != 'bulk.tbp') return item;
+      return MaterialInfoMenuItem(
+        id: item.id,
+        name: item.name,
+        icon: item.icon,
+        color: item.color,
+        children: [
+          ...item.children,
+          const MaterialInfoMenuItem(
+            id: 'bulk.tbp.approve_po',
+            name: 'TBP duyệt',
+            icon: Icons.thumb_up_outlined,
+            color: Color(0xFF2E7D32),
+          ),
+          const MaterialInfoMenuItem(
+            id: 'bulk.tbp.cancel_approve_po',
+            name: 'TBP huỷ duyệt',
+            icon: Icons.thumb_down_outlined,
+            color: Color(0xFFC62828),
+          ),
+        ],
+      );
+    }).toList();
+  }
 }

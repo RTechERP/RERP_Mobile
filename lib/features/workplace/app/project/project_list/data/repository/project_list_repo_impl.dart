@@ -35,6 +35,18 @@ class ProjectListRepoImpl implements ProjectListRepo {
   }
 
   @override
+  Future<Either<BaseError, List<ProjectItem>>> getProjectModal() async {
+    try {
+      final projects = await _service.getProjectModal();
+      return right(projects);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
+
+  @override
   Future<Either<BaseError, List<CustomerItem>>> getCustomers() =>
       _call(_service.getCustomers);
 

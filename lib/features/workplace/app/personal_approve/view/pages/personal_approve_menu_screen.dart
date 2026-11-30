@@ -176,6 +176,11 @@ final _kPersonalApproveGroups = <_ApproveGroup>[
         icon: Icons.hotel_outlined,
         route: RouteNames.personalApproveBookingGnMenu,
       ),
+      _ApproveGroupItem(
+        title: 'Duyệt partlist',
+        icon: Icons.category_outlined,
+        route: RouteNames.personalApprovePartList,
+      ),
     ],
   ),
 ];

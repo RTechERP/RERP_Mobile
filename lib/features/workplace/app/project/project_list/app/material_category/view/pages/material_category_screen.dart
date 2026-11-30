@@ -52,13 +52,19 @@ class _MaterialCategoryScreenState extends State<MaterialCategoryScreen>
     super.dispose();
   }
 
-  void _onVersionSelected(int projectId, int versionId, int projectTypeId) {
+  void _onVersionSelected(
+    int projectId,
+    int versionId,
+    int projectTypeId,
+    bool isPo,
+  ) {
     // Chuyển sang tab Vật tư và load data.
     context.read<MaterialCategoryBloc>().add(
       MaterialCategoryEvent.init(
         projectId: projectId,
         projectPartListVersionId: versionId,
         projectTypeId: projectTypeId,
+        isPo: isPo,
       ),
     );
     _tabController.animateTo(2);

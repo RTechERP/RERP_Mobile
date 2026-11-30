@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:rtc_erp/base/bloc/index.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
@@ -82,7 +83,7 @@ class _MaterialCategoryTabState extends State<MaterialCategoryTab>
           children: [
             ListView.builder(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 86),
               itemCount: tree.length,
               itemBuilder: (context, index) =>
                   _buildNode(context, tree[index], 0),
@@ -129,7 +130,17 @@ class _MaterialCategoryTabState extends State<MaterialCategoryTab>
     }
 
     _sortRecursive(roots);
+    _assignIndexPath(roots, const []);
     return roots;
+  }
+
+  /// Gán chỉ số phân cấp (1 -> 1.1 -> 1.1.1) theo thứ tự hiển thị.
+  void _assignIndexPath(List<_PartListNode> nodes, List<int> parentPath) {
+    for (int i = 0; i < nodes.length; i++) {
+      final node = nodes[i];
+      node.indexPath = [...parentPath, i + 1];
+      _assignIndexPath(node.children, node.indexPath);
+    }
   }
 
   void _sortRecursive(List<_PartListNode> nodes) {
@@ -152,6 +163,7 @@ class _MaterialCategoryTabState extends State<MaterialCategoryTab>
         children: [
           _PartListCard(
             item: node.item,
+            indexLabel: node.displayIndex,
             depth: depth,
             isLastChild: node.isLastChild,
             hasChildren: hasChildren,
@@ -253,13 +265,16 @@ class _MaterialCategoryTabState extends State<MaterialCategoryTab>
   /// Mở bottom sheet [MaterialInfoMenuSheet] với 4 nhóm thao tác bulk.
   /// Gọi từ action bar khi user bấm "Thao tác". Không truyền vật tư nên sheet
   /// không hiện header, chỉ có lưới 4 nhóm. Mỗi nhóm mở tiếp sheet con.
+  ///
+  /// Vật tư từ phiên bản PO có thêm cặp "TBP duyệt" / "TBP huỷ duyệt".
   Future<void> _openBulkMenu() async {
     final pickedCount = _selectedIds.length;
     if (pickedCount == 0) return;
 
+    final isPo = context.read<MaterialCategoryBloc>().state.isPo;
     final actionId = await MaterialInfoMenuSheet.show(
       context,
-      menuItems: MaterialInfoMenuItem.bulkMenuItems,
+      menuItems: MaterialInfoMenuItem.bulkMenuItemsFor(isPo: isPo),
     );
     if (!mounted || actionId == null) return;
 
@@ -290,6 +305,18 @@ class _MaterialCategoryTabState extends State<MaterialCategoryTab>
     // Huỷ duyệt tích xanh (TBP).
     if (actionId == 'bulk.tbp.cancel_approve_stock') {
       await _approveFixBulk(isFix: false);
+      return;
+    }
+
+    // TBP duyệt — chỉ có ở vật tư lấy từ phiên bản PO.
+    if (actionId == 'bulk.tbp.approve_po') {
+      await _approveTbpBulk(approved: true);
+      return;
+    }
+
+    // TBP huỷ duyệt — chỉ có ở vật tư lấy từ phiên bản PO.
+    if (actionId == 'bulk.tbp.cancel_approve_po') {
+      await _approveTbpBulk(approved: false);
       return;
     }
 
@@ -512,6 +539,61 @@ class _MaterialCategoryTabState extends State<MaterialCategoryTab>
     setState(() => _selectedIds.clear());
   }
 
+  /// TBP duyệt / TBP huỷ duyệt cho toàn bộ vật tư đang được chọn.
+  ///
+  /// Khác với các lệnh duyệt khác: API `/ProjectPartList/approvedTBP` nhận
+  /// mảng id nên gọi **1 lần duy nhất** cho cả lô thay vì gọi tuần tự từng phiếu.
+  Future<void> _approveTbpBulk({required bool approved}) async {
+    final selectedItems = _resolveSelectedItems();
+    if (selectedItems.isEmpty) {
+      showMessage(
+        context,
+        'Không có vật tư nào để ${approved ? "duyệt" : "huỷ duyệt"}',
+        type: SnackBarType.error,
+      );
+      return;
+    }
+
+    final ids = selectedItems
+        .map((e) => e.id)
+        .whereType<int>()
+        .toList(growable: false);
+    if (ids.isEmpty) {
+      showMessage(
+        context,
+        'Không có vật tư hợp lệ để duyệt',
+        type: SnackBarType.error,
+      );
+      return;
+    }
+
+    final bloc = context.read<MaterialCategoryBloc>();
+    bloc.add(
+      MaterialCategoryEvent.approveTBP(partListIds: ids, approved: approved),
+    );
+
+    // Đợi bloc emit success/failed để có message mới nhất.
+    await bloc.stream.firstWhere(
+      (s) =>
+          s.status == BaseStateStatus.success ||
+          s.status == BaseStateStatus.failed,
+    );
+
+    if (!mounted) return;
+    final latest = bloc.state;
+    final actionLabel = approved ? 'TBP duyệt' : 'TBP huỷ duyệt';
+    if (latest.status == BaseStateStatus.failed) {
+      showMessage(
+        context,
+        '$actionLabel thất bại: ${latest.message ?? "lỗi"}',
+        type: SnackBarType.error,
+      );
+    } else {
+      showMessage(context, '$actionLabel ${ids.length} phiếu');
+    }
+    setState(() => _selectedIds.clear());
+  }
+
   /// Mở trang tạo yêu cầu báo giá với danh sách vật tư đã chọn.
   /// Chuẩn hoá: với mỗi id được chọn, nếu là node cha có con → lấy toàn bộ
   /// con cháu; nếu là lá → lấy chính nó. Trùng id thì bỏ.
@@ -627,6 +709,18 @@ class _PartListNode {
   final PartListModel item;
   final List<_PartListNode> children = [];
   bool isLastChild = false;
+
+  /// Đường dẫn chỉ số phân cấp, ví dụ [1, 2, 3] -> "1.2.3".
+  List<int> indexPath = const [];
+
+  /// Chỉ số hiển thị — lấy nguyên giá trị `TT` mà API trả về.
+  ///
+  /// Khi API không có `TT` thì fallback sang số thứ tự tự tính theo cây.
+  String get displayIndex {
+    final tt = (item.tt ?? '').trim();
+    if (tt.isNotEmpty) return tt;
+    return indexPath.join('.');
+  }
 }
 
 /// Đường kẻ dọc + nhánh ngang nối parent → child theo phong cách tree-view.
@@ -718,6 +812,7 @@ class _GuidePainter extends CustomPainter {
 class _PartListCard extends StatelessWidget {
   const _PartListCard({
     required this.item,
+    required this.indexLabel,
     required this.depth,
     required this.isLastChild,
     required this.hasChildren,
@@ -730,13 +825,19 @@ class _PartListCard extends StatelessWidget {
   });
 
   final PartListModel item;
+
+  /// Nhãn phân cấp dạng "1", "1.1", "1.1.1" — hiển thị bên trái tên vật tư.
+  final String indexLabel;
+
   final int depth;
   final bool isLastChild;
   final bool hasChildren;
   final int childCount;
   final bool expanded;
   final bool selected;
+
   final VoidCallback? onToggleExpand;
+
   final VoidCallback? onTap;
   final VoidCallback? onToggleSelect;
 
@@ -750,14 +851,14 @@ class _PartListCard extends StatelessWidget {
     final deviceCode = (item.productCode ?? '').isNotEmpty
         ? item.productCode!
         : null;
-    final unitPrice = item.unitPriceQuote != null && item.unitPriceQuote! > 0
-        ? _formatCurrency(item.unitPriceQuote!)
+    final unitPrice = item.unitPriceQuote != null
+        ? _formatAmount(item.unitPriceQuote!)
         : null;
-    final totalPrice = item.totalPriceQuote != null && item.totalPriceQuote! > 0
-        ? _formatCurrency(item.totalPriceQuote!)
+    final totalPrice = item.totalPriceQuote != null
+        ? _formatAmount(item.totalPriceQuote!)
         : null;
 
-    // Tầng 5: thông tin chi tiết vật tư — chỉ hiện ô có dữ liệu.
+    // Tầng 5 (chỉ khi bung): lưới thông tin chi tiết.
     final infoItems = <McInfoEntry>[
       if ((item.unit ?? '').isNotEmpty)
         McInfoEntry(
@@ -765,22 +866,68 @@ class _PartListCard extends StatelessWidget {
           value: item.unit!,
           icon: Icons.straighten_rounded,
         ),
-      if ((item.manufacturer ?? '').isNotEmpty)
-        McInfoEntry(
-          label: 'Nhà SX',
-          value: item.manufacturer!,
-          icon: Icons.factory_outlined,
-        ),
       if ((item.model ?? '').isNotEmpty)
         McInfoEntry(
           label: 'Model',
           value: item.model!,
           icon: Icons.label_outline_rounded,
         ),
-      if (item.remainQuantity != null && item.remainQuantity! > 0)
+      if ((item.specialCode ?? '').isNotEmpty)
         McInfoEntry(
-          label: 'Tồn kho',
-          value: item.remainQuantity!.toStringAsFixed(0),
+          label: 'Mã đặc biệt',
+          value: item.specialCode!,
+          icon: Icons.star_outline_rounded,
+        ),
+      if ((item.statusPriceRequestText ?? '').isNotEmpty)
+        McInfoEntry(
+          label: 'Báo giá',
+          value: item.statusPriceRequestText!,
+          icon: Icons.request_quote_outlined,
+        ),
+      if ((item.billExportCode ?? '').isNotEmpty)
+        McInfoEntry(
+          label: 'Bill xuất',
+          value: item.billExportCode!,
+          icon: Icons.receipt_long_outlined,
+        ),
+    ];
+
+    // Tồn kho theo 6 kho — hiển thị đầy đủ khi bung card.
+    final stockItems = <McInfoEntry>[
+      if ((item.totalHn ?? 0) > 0)
+        McInfoEntry(
+          label: 'Kho HN',
+          value: item.totalHn!.toStringAsFixed(0),
+          icon: Icons.warehouse_outlined,
+        ),
+      if ((item.totalHcm ?? 0) > 0)
+        McInfoEntry(
+          label: 'Kho HCM',
+          value: item.totalHcm!.toStringAsFixed(0),
+          icon: Icons.warehouse_outlined,
+        ),
+      if ((item.totalHp ?? 0) > 0)
+        McInfoEntry(
+          label: 'Kho HP',
+          value: item.totalHp!.toStringAsFixed(0),
+          icon: Icons.warehouse_outlined,
+        ),
+      if ((item.totalBn ?? 0) > 0)
+        McInfoEntry(
+          label: 'Kho BN',
+          value: item.totalBn!.toStringAsFixed(0),
+          icon: Icons.warehouse_outlined,
+        ),
+      if ((item.totalBh ?? 0) > 0)
+        McInfoEntry(
+          label: 'Kho BH',
+          value: item.totalBh!.toStringAsFixed(0),
+          icon: Icons.warehouse_outlined,
+        ),
+      if ((item.totalDp ?? 0) > 0)
+        McInfoEntry(
+          label: 'Kho DP',
+          value: item.totalDp!.toStringAsFixed(0),
           icon: Icons.warehouse_outlined,
         ),
     ];
@@ -792,33 +939,48 @@ class _PartListCard extends StatelessWidget {
           : Colors.white,
       radius: 16,
       padding: const EdgeInsets.fromLTRB(13, 12, 13, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
         children: [
-          _buildTitle(groupName: groupName, deviceCode: deviceCode),
-          _buildApprovalRow(),
-          const SizedBox(height: 11),
-          _buildQuantityRow(),
-          if (unitPrice != null || totalPrice != null) ...[
-            const SizedBox(height: 10),
-            _buildPriceRow(unitPrice: unitPrice, totalPrice: totalPrice),
-          ],
-          if (infoItems.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            McInfoGrid(items: infoItems, columns: 2),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildTitle(groupName: groupName, deviceCode: deviceCode),
+              _buildApprovalRow(),
+              const SizedBox(height: 11),
+              _buildQuantityRow(),
+              if (unitPrice != null || totalPrice != null) ...[
+                const SizedBox(height: 10),
+                _buildPriceRow(unitPrice: unitPrice, totalPrice: totalPrice),
+              ],
+              if (infoItems.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                McInfoGrid(items: infoItems, columns: 2),
+              ],
+              if (stockItems.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                _buildStockBlock(stockItems),
+              ],
+            ],
+          ),
+          if (_hasApproval) ...[
+            Positioned(
+              top: 6,
+              right: 6,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: const Color(0xFF16A34A),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                padding: const EdgeInsets.all(4),
+                child: const Icon(
+                  Icons.check_rounded,
+                  size: 16,
+                  color: Colors.white,
+                ),
+              ),
+            ),
           ],
         ],
-      ),
-    );
-
-    final checkbox = Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: Center(
-        child: _SelectCircle(
-          selected: selected,
-          isParent: _isParent,
-          onTap: onToggleSelect,
-        ),
       ),
     );
 
@@ -832,34 +994,64 @@ class _PartListCard extends StatelessWidget {
               hasChildren: hasChildren,
               isLastChild: isLastChild,
             ),
-          checkbox,
           Expanded(child: card),
         ],
       ),
     );
   }
 
-  /// Tầng 1: icon vật tư + tên nhóm (đậm) + mã sản phẩm + badge số con.
+  /// Tầng 1: ô chọn + tên nhóm (đậm) + mã sản phẩm + badge số con.
   Widget _buildTitle({required String groupName, required String? deviceCode}) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _MaterialIconBox(isParent: _isParent),
+        _SelectBox(
+          key: ValueKey('selectBox_${item.id}'),
+          selected: selected,
+          isParent: _isParent,
+          onTap: onToggleSelect,
+        ),
         const SizedBox(width: 10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                groupName,
-                style: TextStyle(
-                  fontSize: _isParent ? 15 : 14,
-                  fontWeight: _isParent ? FontWeight.w700 : FontWeight.w600,
-                  color: McSurface.textMain,
-                  height: 1.25,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Nhãn phân cấp "1", "1.1", "1.1.1" — neo theo quan hệ cha - con.
+                  Padding(
+                    padding: const EdgeInsets.only(top: 1),
+                    child: Text(
+                      indexLabel,
+                      key: ValueKey('indexLabel_$indexLabel'),
+                      style: TextStyle(
+                        fontSize: _isParent ? 13 : 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: _isParent
+                            ? AppColors.tealA700
+                            : McSurface.textSub,
+                        height: 1.3,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      groupName,
+                      style: TextStyle(
+                        fontSize: _isParent ? 15 : 14,
+                        fontWeight: _isParent
+                            ? FontWeight.w700
+                            : FontWeight.w600,
+                        color: McSurface.textMain,
+                        height: 1.25,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
               ),
               if (deviceCode != null) ...[
                 const SizedBox(height: 3),
@@ -871,7 +1063,7 @@ class _PartListCard extends StatelessWidget {
                       color: McSurface.textSub,
                     ),
                     const SizedBox(width: 4),
-                    Flexible(
+                    Expanded(
                       child: Text(
                         deviceCode,
                         style: const TextStyle(
@@ -896,6 +1088,36 @@ class _PartListCard extends StatelessWidget {
           const SizedBox(width: 6),
           _ChildCountBadge(count: childCount),
         ],
+      ],
+    );
+  }
+
+  /// Khoi tinh kho — hien thi du 6 kho theo luoi 3 cot.
+  Widget _buildStockBlock(List<McInfoEntry> stockItems) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Icon(
+              Icons.warehouse_outlined,
+              size: 12,
+              color: McSurface.textSub,
+            ),
+            const SizedBox(width: 5),
+            Text(
+              'Tồn kho theo kho',
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: McSurface.textSub,
+                letterSpacing: 0.3,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 7),
+        McInfoGrid(items: stockItems, columns: 3),
       ],
     );
   }
@@ -958,51 +1180,38 @@ class _PartListCard extends StatelessWidget {
     );
   }
 
-  /// Tầng 4: đơn giá + thành tiền — chỉ hiện khi có giá.
+  /// Tầng 4: đơn giá + thành tiền — mỗi ô một nửa hàng, giá trị co lại khi quá dài.
   Widget _buildPriceRow({
     required String? unitPrice,
     required String? totalPrice,
   }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
       decoration: BoxDecoration(
         color: McSurface.accent.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.price_change_outlined,
-            size: 13,
-            color: McSurface.accent.withValues(alpha: 0.8),
-          ),
-          const SizedBox(width: 6),
-          Text(
-            unitPrice ?? '--',
-            style: const TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w600,
-              color: McSurface.textSub,
-              height: 1.2,
+          Expanded(
+            child: _PriceCell(
+              label: 'Đơn giá',
+              value: unitPrice ?? '--',
+              valueColor: McSurface.textMain,
             ),
           ),
-          const Spacer(),
-          Text(
-            'Tổng ',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: McSurface.textSub.withValues(alpha: 0.9),
-              height: 1.2,
-            ),
+          Container(
+            width: 1,
+            height: 28,
+            margin: const EdgeInsets.symmetric(horizontal: 10),
+            color: McSurface.border,
           ),
-          Text(
-            totalPrice ?? '--',
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-              color: McSurface.accent,
-              height: 1.2,
+          Expanded(
+            child: _PriceCell(
+              label: 'Thành tiền',
+              value: totalPrice ?? '--',
+              valueColor: McSurface.accent,
             ),
           ),
         ],
@@ -1029,15 +1238,65 @@ class _PartListCard extends StatelessWidget {
     );
   }
 
-  String _formatCurrency(double value) {
-    if (value >= 1000000000) {
-      return '${(value / 1000000000).toStringAsFixed(1)} tỷ';
-    } else if (value >= 1000000) {
-      return '${(value / 1000000).toStringAsFixed(1)} tr';
-    } else if (value >= 1000) {
-      return '${(value / 1000).toStringAsFixed(0)}K';
-    }
-    return value.toStringAsFixed(0);
+  /// Kiểm tra xem item có được duyệt TBP hoặc Mua không.
+  bool get _hasApproval {
+    final tbpApproved = item.isApprovedTbp == true;
+    final purchaseApproved = item.isApprovedPurchase == true;
+    return tbpApproved || purchaseApproved;
+  }
+
+  /// Hiển thị tiền VND: 1.500.000,00 (theo chuẩn European format).
+  String _formatAmount(double value) {
+    final formatter = NumberFormat('#,##0.00', 'vi_VN');
+    return formatter.format(value);
+  }
+}
+
+/// Ô giá: nhãn nhỏ phía trên, giá trị phía dưới. Giá trị co theo chiều ngang
+/// (không cắt số) khi số tiền dài như hàng trăm triệu.
+class _PriceCell extends StatelessWidget {
+  const _PriceCell({
+    required this.label,
+    required this.value,
+    required this.valueColor,
+  });
+
+  final String label;
+  final String value;
+  final Color valueColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 11,
+            color: McSurface.textSub,
+            fontWeight: FontWeight.w500,
+            height: 1.2,
+          ),
+        ),
+        const SizedBox(height: 3),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            value,
+            maxLines: 1,
+            style: TextStyle(
+              fontSize: 13.5,
+              fontWeight: FontWeight.w700,
+              color: valueColor,
+              height: 1.2,
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -1073,30 +1332,41 @@ class _SelectionActionBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: AppColors.tealA700.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.check_circle_rounded,
-                    size: 18,
-                    color: AppColors.tealA700,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    '$count phiếu',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+            // Badge số phiếu — giữ kích thước tự nhiên, tự co lại khi màn hình hẹp.
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 132),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.tealA700.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.check_circle_rounded,
+                      size: 18,
                       color: AppColors.tealA700,
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        '$count phiếu',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.tealA700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             const Spacer(),
@@ -1106,40 +1376,39 @@ class _SelectionActionBar extends StatelessWidget {
                 onTap: onClear,
                 borderRadius: BorderRadius.circular(10),
                 child: Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(6),
                   child: const Icon(
                     Icons.close_rounded,
-                    size: 20,
+                    size: 18,
                     color: McSurface.textSub,
                   ),
                 ),
               ),
             ),
-            const SizedBox(width: 4),
-            Material(
-              color: AppColors.tealA700,
-              borderRadius: BorderRadius.circular(12),
-              child: InkWell(
-                onTap: onAction,
+            const SizedBox(width: 6),
+            // Nút chính — nhãn co lại khi màn hình hẹp để không tràn.
+            Flexible(
+              child: Material(
+                color: AppColors.tealA700,
                 borderRadius: BorderRadius.circular(12),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 10,
-                  ),
-                  child: Row(
-                    children: const [
-                      Icon(Icons.tune_rounded, size: 18, color: Colors.white),
-                      SizedBox(width: 6),
-                      Text(
-                        'Thao tác',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
+                child: InkWell(
+                  onTap: onAction,
+                  borderRadius: BorderRadius.circular(12),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 8,
+                    ),
+                    child: Text(
+                      'Thao tác',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -1151,50 +1420,66 @@ class _SelectionActionBar extends StatelessWidget {
   }
 }
 
-/// Dấu tròn (checkbox) chọn/bỏ chọn phiếu. Tap độc lập với onTap của card.
-class _SelectCircle extends StatelessWidget {
-  const _SelectCircle({
+/// Ô chọn vuông nhỏ — đặt ngay trong card để không chiếm chiều ngang.
+///
+/// Tap độc lập với onTap của card nên không vô tình mở menu thao tác.
+class _SelectBox extends StatelessWidget {
+  const _SelectBox({
+    super.key,
     required this.selected,
     required this.isParent,
     this.onTap,
   });
 
   final bool selected;
+
+  /// Node cha — viền ô chọn dùng màu nhấn để phân biệt với node lá.
   final bool isParent;
+
   final VoidCallback? onTap;
+
+  /// Kích thước cạnh của ô chọn.
+  static const double _size = 17;
 
   @override
   Widget build(BuildContext context) {
-    final double size = isParent ? 26 : 22;
     return Material(
       color: Colors.transparent,
-      shape: const CircleBorder(),
       child: InkWell(
         onTap: onTap,
-        customBorder: const CircleBorder(),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: selected ? AppColors.tealA700 : Colors.white,
-            border: Border.all(
-              color: selected
-                  ? AppColors.tealA700
-                  : McSurface.textSub.withValues(alpha: 0.5),
-              width: 1.6,
+        borderRadius: BorderRadius.circular(9),
+        splashColor: AppColors.tealA700.withValues(alpha: 0.12),
+        highlightColor: AppColors.tealA700.withValues(alpha: 0.05),
+        child: Padding(
+          // Padding tạo vùng chạm rộng hơn ô hiển thị để dễ bấm.
+          padding: const EdgeInsets.all(6),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
+            curve: Curves.easeOut,
+            width: _size,
+            height: _size,
+            decoration: BoxDecoration(
+              color: selected ? AppColors.tealA700 : Colors.white,
+              borderRadius: BorderRadius.circular(5),
+              border: Border.all(
+                color: selected
+                    ? AppColors.tealA700
+                    : isParent
+                    ? McSurface.accent.withValues(alpha: 0.55)
+                    : McSurface.textSub.withValues(alpha: 0.45),
+                width: 1.4,
+              ),
             ),
-          ),
-          alignment: Alignment.center,
-          child: AnimatedScale(
-            scale: selected ? 1 : 0,
-            duration: const Duration(milliseconds: 140),
-            curve: Curves.easeOutBack,
-            child: Icon(
-              Icons.check_rounded,
-              size: size * 0.68,
-              color: Colors.white,
+            alignment: Alignment.center,
+            child: AnimatedScale(
+              scale: selected ? 1 : 0,
+              duration: const Duration(milliseconds: 140),
+              curve: Curves.easeOutBack,
+              child: const Icon(
+                Icons.check_rounded,
+                size: 12,
+                color: Colors.white,
+              ),
             ),
           ),
         ),
@@ -1233,31 +1518,6 @@ class _ExpandButton extends StatelessWidget {
             color: McSurface.accent,
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Ô icon vuông bo tròn ở đầu card — phân biệt nhóm cha (cam) và lá (xanh).
-class _MaterialIconBox extends StatelessWidget {
-  const _MaterialIconBox({required this.isParent});
-
-  final bool isParent;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = isParent ? McSurface.accent : const Color(0xFF1E88E5);
-    return Container(
-      width: 38,
-      height: 38,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Icon(
-        isParent ? Icons.category_rounded : Icons.inventory_2_rounded,
-        size: 19,
-        color: color,
       ),
     );
   }
@@ -1327,13 +1587,27 @@ class _ApproveChip extends StatelessWidget {
     return const Color(0xFF16A34A);
   }
 
+  /// Icon theo trạng thái: đã duyệt có dấu tích, đang chờ là đồng hồ.
+  IconData get _icon {
+    final t = label.toLowerCase();
+    if (t.contains('huỷ') ||
+        t.contains('hủy') ||
+        t.contains('từ chối') ||
+        t.contains('không duyệt') ||
+        t.contains('reject')) {
+      return Icons.cancel_rounded;
+    }
+    if (t.contains('chờ') ||
+        t.contains('đang') ||
+        t.contains('pending') ||
+        t.contains('chưa')) {
+      return Icons.schedule_rounded;
+    }
+    return Icons.check_circle_rounded;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return McStatusPill(
-      label: label,
-      color: _color,
-      icon: Icons.verified_outlined,
-      dense: true,
-    );
+    return McStatusPill(label: label, color: _color, icon: _icon, dense: true);
   }
 }

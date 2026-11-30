@@ -40,6 +40,7 @@ import '../features/workplace/app/personal_approve/app/approve_booking_guest_hou
 import '../features/workplace/app/personal_approve/app/approve_booking_guest_house/data/repository/approve_booking_guest_house_repo.dart';
 import '../features/workplace/app/personal_approve/app/approve_booking_guest_house/data/repository/approve_booking_guest_house_repo_impl.dart';
 import '../features/workplace/app/personal_approve/app/approve_booking_guest_house/view/bloc/approve_booking_guest_house_bloc.dart';
+import '../features/workplace/app/personal_approve/app/approve_partlist/view/bloc/approve_partlist_project_bloc.dart';
 import '../features/workplace/app/personal_approve/view/bloc/personal_approve_menu_bloc.dart';
 import '../features/version/data/datasource/service/app_version_service.dart';
 import '../features/version/data/repository/app_version_repo.dart';
@@ -688,6 +689,10 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
 
   getIt.registerFactory<ProjectListBloc>(
     () => ProjectListBloc(getIt<ProjectListRepo>(), getIt<LogUtils>()),
+  );
+
+  getIt.registerFactory<ApprovePartListProjectBloc>(
+    () => ApprovePartListProjectBloc(getIt<ProjectListRepo>()),
   );
 
   getIt.registerFactory<MaterialCategoryBloc>(

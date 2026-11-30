@@ -58,6 +58,7 @@ import '../features/workplace/app/personal_approve/app/approve_booking_guest_hou
 import '../features/workplace/app/personal_approve/app/approve_booking_guest_house/view/pages/approve_booking_guest_house_screen.dart';
 import '../features/workplace/app/personal_approve/app/approve_timesheet/view/pages/approve_timesheet_tbp_screen.dart';
 import '../features/workplace/app/personal_approve/app/approve_timesheet/data/datasource/models/approve_timesheet_model.dart';
+import '../features/workplace/app/personal_approve/app/approve_partlist/view/pages/approve_partlist_screen.dart';
 import '../features/workplace/app/personal_approve/view/bloc/personal_approve_menu_bloc.dart';
 import '../features/workplace/app/personal_approve/view/pages/personal_approve_booking_menu_screen.dart';
 import '../features/workplace/app/personal_approve/view/pages/personal_approve_menu_screen.dart';
@@ -1724,6 +1725,12 @@ class AppRouter {
             path: RouteNames.personalApproveBookingGnMenu,
             builder: (context, state) =>
                 const PersonalApproveBookingGnMenuScreen(),
+          ),
+          // Màn "Duyệt partlist" - duyệt danh mục vật tư của dự án.
+          // Bloc dùng chung với màn Danh mục vật tư, lấy từ getIt.
+          GoRoute(
+            path: RouteNames.personalApprovePartList,
+            builder: (context, state) => const ApprovePartListScreen(),
           ),
           ShellRoute(
             builder: (context, state, child) {
