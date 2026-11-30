@@ -189,6 +189,7 @@ class ApiEndPoint {
       '/vehiclebookingmanagement/upload-file';
 
   // Rental Vehicle
+  static const String projectVehicleRental = '/project/get-project-modal';
   /// Tìm kiếm yêu cầu thuê xe tải.
   /// API: POST /VehicleRentalRequest/search
   static const String searchVehicleRental = '/VehicleRentalRequest/search';

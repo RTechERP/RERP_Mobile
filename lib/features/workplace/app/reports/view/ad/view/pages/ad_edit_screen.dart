@@ -191,12 +191,14 @@ class _AdEditScreenState
                                 children: [
                                   GestureDetector(
                                     onTap: () {
-                                      if (state.projects.isEmpty) return;
-
                                       openSelectBottomSheet(
                                         context: context,
                                         title: 'Chọn dự án',
-                                        items: state.projects,
+                                        itemsStream: projectItemsStream(
+                                          bloc,
+                                          selectItems: (state) =>
+                                              state.projects,
+                                        ),
                                         displayText: (v) =>
                                         '${v.projectCode} - ${v.projectName}',
                                         onSelected: (item) {

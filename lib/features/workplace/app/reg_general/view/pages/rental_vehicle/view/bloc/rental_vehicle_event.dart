@@ -49,6 +49,9 @@ class RentalVehicleEvent with _$RentalVehicleEvent {
   /// Init add screen: tải employee + project + vehicle types + tính STT kế tiếp.
   const factory RentalVehicleEvent.initAdd() = _InitAdd;
 
+  /// Tải danh sách dự án (dùng cho sheet chọn dự án ở màn add/update).
+  const factory RentalVehicleEvent.loadProjects() = _LoadProjects;
+
   /// Chọn người yêu cầu trên màn add (để hiện departmentName).
   const factory RentalVehicleEvent.selectRequesterOnAdd(int employeeId) =
       _SelectRequesterOnAdd;

@@ -14,6 +14,7 @@ class TypeFormPassengerGo extends StatefulWidget {
   const TypeFormPassengerGo({
     super.key,
     required this.projects,
+    required this.projectsStream,
     required this.departureProvinces,
     required this.arrivalProvinces,
     required this.formKey,
@@ -22,6 +23,9 @@ class TypeFormPassengerGo extends StatefulWidget {
   });
 
   final List<BookingVehicleProjectItem> projects;
+
+  /// Stream danh sách dự án - sheet chọn dự án tự cập nhật khi bloc tải xong.
+  final Stream<List<BookingVehicleProjectItem>> projectsStream;
   final List<ProvinceDepartureItem> departureProvinces;
   final List<ProvinceArrivesItem> arrivalProvinces;
   final GlobalKey<FormBuilderState> formKey;
@@ -84,7 +88,7 @@ class _TypeFormPassengerGoState extends State<TypeFormPassengerGo> {
     await openSelectBottomSheet<BookingVehicleProjectItem>(
       context: context,
       title: 'Chọn dự án',
-      items: _projects,
+      itemsStream: widget.projectsStream,
       displayText: (v) => '${v.projectCode ?? ''} - ${v.projectName ?? ''}',
       onSelected: (item) {
         final val = '${item.projectCode ?? ''} - ${item.projectName ?? ''}'.trim();

@@ -255,7 +255,10 @@ class _SaleStaffAddItemState extends State<SaleStaffAddItem> {
                       openSelectBottomSheet(
                         context: context,
                         title: 'Chọn dự án',
-                        items: state.projects,
+                        itemsStream: projectItemsStream(
+                          context.read<SaleBloc>(),
+                          selectItems: (state) => state.projects,
+                        ),
                         displayText: (v) =>
                             '${v.projectCode} - ${v.projectName}',
                         onSelected: (item) {
@@ -336,7 +339,10 @@ class _SaleStaffAddItemState extends State<SaleStaffAddItem> {
                       openSelectBottomSheet(
                         context: context,
                         title: 'Chọn loại dự án',
-                        items: state.typeProjectBases,
+                        itemsStream: projectItemsStream(
+                          context.read<SaleBloc>(),
+                          selectItems: (state) => state.typeProjectBases,
+                        ),
                         displayText: (v) => v.projectTypeName,
                         onSelected: (item) {
                           typeProjectField?.didChange(item.projectTypeName);
@@ -373,7 +379,10 @@ class _SaleStaffAddItemState extends State<SaleStaffAddItem> {
                       openSelectBottomSheet(
                         context: context,
                         title: 'Chọn trạng thái dự án',
-                        items: state.statusProjects,
+                        itemsStream: projectItemsStream(
+                          context.read<SaleBloc>(),
+                          selectItems: (state) => state.statusProjects,
+                        ),
                         displayText: (v) => v.statusName ?? '',
                         onSelected: (item) {
                           statusProjectField?.didChange(item.statusName);

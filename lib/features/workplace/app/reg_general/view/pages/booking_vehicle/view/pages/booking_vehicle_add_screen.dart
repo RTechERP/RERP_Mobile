@@ -894,6 +894,11 @@ class _BookingVehicleAddScreenState
                                           _BookingVehicleTypeGroup.selfVehicle)
                                     TypeFormPassengerGo(
                                       projects: state.projects,
+                                      projectsStream: projectItemsStream(
+                                        bloc,
+                                        selectItems: (state) =>
+                                            state.projects,
+                                      ),
                                       departureProvinces:
                                           state.provinceDeparture,
                                       arrivalProvinces: state.provinceArrives,
@@ -1063,6 +1068,11 @@ class _BookingVehicleAddScreenState
                                       _BookingVehicleTypeGroup.passengerReturn)
                                     TypeFormPassengerReturn(
                                       projects: state.projects,
+                                      projectsStream: projectItemsStream(
+                                        bloc,
+                                        selectItems: (state) =>
+                                            state.projects,
+                                      ),
                                       departureProvinces:
                                           state.provinceDeparture,
                                       arrivalProvinces: state.provinceArrives,
@@ -1215,6 +1225,11 @@ class _BookingVehicleAddScreenState
                                           .commercialDelivery)
                                     TypeFormCommercialDelivery(
                                       projects: state.projects,
+                                      projectsStream: projectItemsStream(
+                                        bloc,
+                                        selectItems: (state) =>
+                                            state.projects,
+                                      ),
                                       departureProvinces:
                                           state.provinceDeparture,
                                       arrivalProvinces: state.provinceArrives,
@@ -1367,6 +1382,11 @@ class _BookingVehicleAddScreenState
                                           .commercialPickupAndDemoPickup)
                                     TypeFormReceiver(
                                       projects: state.projects,
+                                      projectsStream: projectItemsStream(
+                                        bloc,
+                                        selectItems: (state) =>
+                                            state.projects,
+                                      ),
                                       arrivalProvinces: state.provinceArrives,
                                       formKey: _formKey,
                                       typeTransportKey: _typeTransportKey,

@@ -249,12 +249,16 @@ class _TestTableAddScreenState extends BaseShareState<TestTableAddScreen,
   }
 
   Future<void> _pickProject() async {
-    final items = bloc.state.project;
-    if (items.isEmpty) return;
     await openSelectBottomSheet<ProjectItem>(
       context: context,
       title: 'Chọn dự án',
-      items: items,
+      itemsStream: projectItemsStream(
+        bloc,
+        selectItems: (state) => state.project,
+        // Danh sách dự án nằm trong nhóm lookup - chỉ tải xong khi đã fetch
+        // xong toàn bộ lookup.
+        isLoaded: (state) => state.lookupFetched,
+      ),
       displayText: (e) =>
           '${e.projectCode ?? ''} - ${e.projectName ?? ''}'.trim(),
       hintText: 'Tìm dự án...',

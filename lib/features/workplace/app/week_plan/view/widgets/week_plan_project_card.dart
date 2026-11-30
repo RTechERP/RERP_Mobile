@@ -9,11 +9,15 @@ class WeekPlanProjectCard extends StatelessWidget {
     super.key,
     required this.selectedId,
     required this.projects,
+    required this.projectsStream,
     required this.onChanged,
   });
 
   final int? selectedId;
   final List<ProjectTaskItem> projects;
+
+  /// Stream danh sách dự án - sheet chọn dự án tự cập nhật khi bloc tải xong.
+  final Stream<List<ProjectTaskItem>> projectsStream;
   final ValueChanged<ProjectTaskItem> onChanged;
 
   ProjectTaskItem? get _selected =>
@@ -23,11 +27,10 @@ class WeekPlanProjectCard extends StatelessWidget {
           );
 
   void _openProjectSheet(BuildContext context) {
-    if (projects.isEmpty) return;
     openSelectBottomSheet<ProjectTaskItem>(
       context: context,
       title: 'Chọn dự án',
-      items: projects,
+      itemsStream: projectsStream,
       initialSelectedItem: _selected,
       displayText: (p) =>
           '${p.projectCode ?? ''} - ${p.projectName ?? ''}',

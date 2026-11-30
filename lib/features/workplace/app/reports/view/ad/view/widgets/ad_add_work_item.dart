@@ -233,7 +233,11 @@ class _AdAddWorkItemState extends State<AdAddWorkItem> {
                 openSelectBottomSheet(
                   context: context,
                   title: 'Chọn dự án',
-                  items: state.projects,
+                  itemsStream: projectItemsStream(
+                    context.read<AdBloc>(),
+                    selectItems: (state) => state.projects,
+                    // thay vì loading.
+                  ),
                   displayText: (v) =>
                   '${v.projectCode} - ${v.projectName}',
                   onSelected: (item) {

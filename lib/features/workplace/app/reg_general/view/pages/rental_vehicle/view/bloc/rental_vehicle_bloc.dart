@@ -41,6 +41,7 @@ class RentalVehicleBloc
             _onSelectRequester(employeeId, emit),
         selectBooker: (employeeId) => _onSelectBooker(employeeId, emit),
         initAdd: () => _onInitAdd(emit),
+        loadProjects: () => _onLoadProjects(emit),
         selectRequesterOnAdd: (employeeId) =>
             _onSelectRequesterOnAdd(employeeId, emit),
         submitAdd: (formValues) => _onSubmitAdd(formValues, emit),
@@ -370,12 +371,25 @@ class RentalVehicleBloc
   }) async {
     final res = await _rentalVehicleRepo.getProjects();
     await res.fold(
-      (err) async => _log.logE('❌ getProjects failed: $err'),
+      (err) async {
+        _log.logE('❌ getProjects failed: $err');
+        // Vẫn gán list rỗng để stream phát ra → sheet tắt loading và hiện
+        // empty state thay vì kẹt loading vĩnh viễn.
+        emit(state.copyWith(projects: const []));
+      },
       (r) async {
         _log.logI('✅ getProjects success: ${r.length} items');
         emit(state.copyWith(projects: r));
       },
     );
+  }
+
+  /// Tải danh sách dự án cho sheet chọn dự án ở màn add/update.
+  ///
+  /// Màn add/update dùng bloc riêng (không dùng bloc của màn list), nên phải
+  /// tự gọi API thay vì chờ màn list truyền dữ liệu sang.
+  Future<void> _onLoadProjects(Emitter<RentalVehicleState> emit) async {
+    await _fetchProjects(emit: emit);
   }
 
   Future<void> _onSelectRequesterOnAdd(

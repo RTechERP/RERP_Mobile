@@ -283,8 +283,12 @@ class _TechEditScreenState
                                             openSelectBottomSheet(
                                               context: context,
                                               title: 'Chọn dự án',
-                                              items: state
-                                                  .rtcProject, // List<Project>
+                                              itemsStream: projectItemsStream(
+                                                bloc,
+                                                selectItems: (state) =>
+                                                    state.rtcProject,
+                                                // mới hiện danh sách thay vì
+                                              ),
                                               displayText: (v) =>
                                                   '${v.projectCode} - ${v.projectName}',
                                               onSelected: (v) {
