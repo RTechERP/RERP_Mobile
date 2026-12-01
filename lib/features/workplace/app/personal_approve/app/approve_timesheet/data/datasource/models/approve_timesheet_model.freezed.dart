@@ -2222,3 +2222,201 @@ abstract class _SeniorInfoItem implements SeniorInfoItem {
   _$$SeniorInfoItemImplCopyWith<_$SeniorInfoItemImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+ApproveTimesheetQuantity _$ApproveTimesheetQuantityFromJson(
+    Map<String, dynamic> json) {
+  return _ApproveTimesheetQuantity.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ApproveTimesheetQuantity {
+  @JsonKey(name: 'TType')
+  int? get tType => throw _privateConstructorUsedError;
+  @JsonKey(name: 'TypeText')
+  String? get typeText => throw _privateConstructorUsedError;
+  @JsonKey(name: 'Quantity')
+  int? get quantity => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $ApproveTimesheetQuantityCopyWith<ApproveTimesheetQuantity> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ApproveTimesheetQuantityCopyWith<$Res> {
+  factory $ApproveTimesheetQuantityCopyWith(ApproveTimesheetQuantity value,
+          $Res Function(ApproveTimesheetQuantity) then) =
+      _$ApproveTimesheetQuantityCopyWithImpl<$Res, ApproveTimesheetQuantity>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'TType') int? tType,
+      @JsonKey(name: 'TypeText') String? typeText,
+      @JsonKey(name: 'Quantity') int? quantity});
+}
+
+/// @nodoc
+class _$ApproveTimesheetQuantityCopyWithImpl<$Res,
+        $Val extends ApproveTimesheetQuantity>
+    implements $ApproveTimesheetQuantityCopyWith<$Res> {
+  _$ApproveTimesheetQuantityCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? tType = freezed,
+    Object? typeText = freezed,
+    Object? quantity = freezed,
+  }) {
+    return _then(_value.copyWith(
+      tType: freezed == tType
+          ? _value.tType
+          : tType // ignore: cast_nullable_to_non_nullable
+              as int?,
+      typeText: freezed == typeText
+          ? _value.typeText
+          : typeText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      quantity: freezed == quantity
+          ? _value.quantity
+          : quantity // ignore: cast_nullable_to_non_nullable
+              as int?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$ApproveTimesheetQuantityImplCopyWith<$Res>
+    implements $ApproveTimesheetQuantityCopyWith<$Res> {
+  factory _$$ApproveTimesheetQuantityImplCopyWith(
+          _$ApproveTimesheetQuantityImpl value,
+          $Res Function(_$ApproveTimesheetQuantityImpl) then) =
+      __$$ApproveTimesheetQuantityImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'TType') int? tType,
+      @JsonKey(name: 'TypeText') String? typeText,
+      @JsonKey(name: 'Quantity') int? quantity});
+}
+
+/// @nodoc
+class __$$ApproveTimesheetQuantityImplCopyWithImpl<$Res>
+    extends _$ApproveTimesheetQuantityCopyWithImpl<$Res,
+        _$ApproveTimesheetQuantityImpl>
+    implements _$$ApproveTimesheetQuantityImplCopyWith<$Res> {
+  __$$ApproveTimesheetQuantityImplCopyWithImpl(
+      _$ApproveTimesheetQuantityImpl _value,
+      $Res Function(_$ApproveTimesheetQuantityImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? tType = freezed,
+    Object? typeText = freezed,
+    Object? quantity = freezed,
+  }) {
+    return _then(_$ApproveTimesheetQuantityImpl(
+      tType: freezed == tType
+          ? _value.tType
+          : tType // ignore: cast_nullable_to_non_nullable
+              as int?,
+      typeText: freezed == typeText
+          ? _value.typeText
+          : typeText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      quantity: freezed == quantity
+          ? _value.quantity
+          : quantity // ignore: cast_nullable_to_non_nullable
+              as int?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ApproveTimesheetQuantityImpl implements _ApproveTimesheetQuantity {
+  const _$ApproveTimesheetQuantityImpl(
+      {@JsonKey(name: 'TType') this.tType,
+      @JsonKey(name: 'TypeText') this.typeText,
+      @JsonKey(name: 'Quantity') this.quantity});
+
+  factory _$ApproveTimesheetQuantityImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ApproveTimesheetQuantityImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'TType')
+  final int? tType;
+  @override
+  @JsonKey(name: 'TypeText')
+  final String? typeText;
+  @override
+  @JsonKey(name: 'Quantity')
+  final int? quantity;
+
+  @override
+  String toString() {
+    return 'ApproveTimesheetQuantity(tType: $tType, typeText: $typeText, quantity: $quantity)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ApproveTimesheetQuantityImpl &&
+            (identical(other.tType, tType) || other.tType == tType) &&
+            (identical(other.typeText, typeText) ||
+                other.typeText == typeText) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, tType, typeText, quantity);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ApproveTimesheetQuantityImplCopyWith<_$ApproveTimesheetQuantityImpl>
+      get copyWith => __$$ApproveTimesheetQuantityImplCopyWithImpl<
+          _$ApproveTimesheetQuantityImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ApproveTimesheetQuantityImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ApproveTimesheetQuantity implements ApproveTimesheetQuantity {
+  const factory _ApproveTimesheetQuantity(
+          {@JsonKey(name: 'TType') final int? tType,
+          @JsonKey(name: 'TypeText') final String? typeText,
+          @JsonKey(name: 'Quantity') final int? quantity}) =
+      _$ApproveTimesheetQuantityImpl;
+
+  factory _ApproveTimesheetQuantity.fromJson(Map<String, dynamic> json) =
+      _$ApproveTimesheetQuantityImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'TType')
+  int? get tType;
+  @override
+  @JsonKey(name: 'TypeText')
+  String? get typeText;
+  @override
+  @JsonKey(name: 'Quantity')
+  int? get quantity;
+  @override
+  @JsonKey(ignore: true)
+  _$$ApproveTimesheetQuantityImplCopyWith<_$ApproveTimesheetQuantityImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}

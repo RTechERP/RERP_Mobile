@@ -486,6 +486,9 @@ class ApiEndPoint {
   static const String getApproveUserTeam = '/home/get-user-team';
   static const String getApproveSeniorInfo =
       '/home/get-user-team-link-by-leader-id';
+  /// Số lượng phiếu chờ duyệt theo từng loại (TType) — dùng cho badge.
+  static const String getApproveQuantityByType =
+      '/home/get-approve-quantity-by-type';
   // Senior approve/reject
   static const String approveSeniorNew = '/Approve/approve-senior-new';
   // TBP approve/reject

@@ -902,7 +902,7 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
   );
 
   getIt.registerFactory<PersonalApproveMenuBloc>(
-    () => PersonalApproveMenuBloc(getIt<AuthRepo>(), getIt<LogUtils>()),
+    () => PersonalApproveMenuBloc(getIt<ApproveTimesheetRepo>(), getIt<LogUtils>()),
   );
 
   getIt.registerFactory<GeneralFormBloc>(

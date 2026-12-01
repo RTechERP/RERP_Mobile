@@ -14,6 +14,10 @@ class AppImages {
 
   static const app_sum_personal = 'assets/images/icons/apps/reg_work/01.png';
 
+  static const app_vehicle = 'assets/images/icons/apps/reg_general/13.png';
+
+  static const app_salary_advance = 'assets/images/icons/apps/reg_general/14.png';
+
   static const error = 'assets/images/states/error.png';
   static const success = 'assets/images/states/success.png';
 
