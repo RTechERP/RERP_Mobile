@@ -10,6 +10,7 @@ import '../../../../../../../../base/network/errors/extension.dart';
 import '../../../../../../../../common/logger/index.dart';
 import '../../data/datasource/models/approve_timesheet_model.dart';
 import '../../data/repository/approve_timesheet_repo.dart';
+import '../widgets/approve_timesheet_tbp_status.dart';
 
 part 'approve_timesheet_event.dart';
 part 'approve_timesheet_state.dart';
@@ -55,7 +56,7 @@ class ApproveTimesheetBloc
     Emitter<ApproveTimesheetState> emit,
     ApproveTimesheetRole role,
     int? employeeId,
-    int? status,
+    ApproveTbpStatus? status,
     int? tType,
   ) async {
     emit(state.copyWith(
@@ -72,7 +73,7 @@ class ApproveTimesheetBloc
         : state.initialTType;
 
     if (role == ApproveTimesheetRole.tbp) {
-      await _initTbp(emit, employeeId, effectiveTType);
+      await _initTbp(emit, employeeId, effectiveTType, status);
     } else {
       await _initSenior(emit);
     }
@@ -130,6 +131,7 @@ class ApproveTimesheetBloc
     Emitter<ApproveTimesheetState> emit,
     int? employeeId,
     int? tType,
+    ApproveTbpStatus? status,
   ) async {
     if (employeeId == null) {
       emit(
@@ -155,6 +157,7 @@ class ApproveTimesheetBloc
       seniorId: seniorId ?? 0,
       approvedTpEmployeeId: employeeId,
       tType: tType,
+      status: status,
     );
 
     final result = await _approveTimesheetRepo.getApproveTimesheet(
@@ -173,7 +176,9 @@ class ApproveTimesheetBloc
       (items) => emit(
         state.copyWith(
           status: BaseStateStatus.success,
-          items: items,
+          // Lọc thêm client-side theo trạng thái TBP — API có thể trả về
+          // rộng hơn trạng thái đã yêu cầu.
+          items: filterItemsByTbpStatus(items, status),
           tbpApproverEmployeeId: employeeId,
           seniorId: seniorId,
         ),
@@ -186,12 +191,15 @@ class ApproveTimesheetBloc
   /// `tType` (optional): filter API theo một loại phiếu cụ thể (1..9).
   /// `null` / `0` → lấy tất cả các loại.
   ///
+  /// `status`: trạng thái duyệt TBP cần lọc (chỉ TBP dùng). `null` → không
+  /// lọc (`-1` = tất cả).
+  ///
   /// `dateStart` / `dateEnd`: khoảng ngày lọc dữ liệu. Lấy từ state nếu
   /// user đã chọn qua `DateRangePicker`; fallback về tháng hiện tại.
   Map<String, dynamic> _buildApprovePayload({
     required int seniorId,
     required int approvedTpEmployeeId,
-    int? status,
+    ApproveTbpStatus? status,
     int? tType,
   }) {
     final startOfMonth = ApproveTimesheetState.defaultDateStart();
@@ -213,7 +221,7 @@ class ApproveTimesheetBloc
       "DateStart": dateStart.toUtc().toIso8601String(),
       "DateEnd": dateEnd.toUtc().toIso8601String(),
       "IDApprovedTP": approvedTpEmployeeId,
-      "Status": status ?? -1,
+      "Status": status?.value ?? -1,
       "DeleteFlag": 0,
       "EmployeeID": 0,
       "TType": tType ?? 0,
@@ -384,6 +392,8 @@ class ApproveTimesheetBloc
         add(ApproveTimesheetEvent.init(
           role: state.role,
           employeeId: state.tbpApproverEmployeeId,
+          status: state.filteredStatus,
+          tType: state.initialTType,
         ));
       },
     );
@@ -488,7 +498,7 @@ class ApproveTimesheetBloc
 
   Future<void> _onSetFilterStatus(
     Emitter<ApproveTimesheetState> emit,
-    int? status,
+    ApproveTbpStatus? status,
   ) async {
     emit(state.copyWith(filteredStatus: status));
     add(ApproveTimesheetEvent.init(

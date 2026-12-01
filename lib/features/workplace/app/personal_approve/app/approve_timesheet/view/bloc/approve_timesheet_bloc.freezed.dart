@@ -18,8 +18,8 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$ApproveTimesheetEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -27,7 +27,7 @@ mixin _$ApproveTimesheetEvent {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -43,8 +43,8 @@ mixin _$ApproveTimesheetEvent {
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -52,7 +52,7 @@ mixin _$ApproveTimesheetEvent {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -67,8 +67,8 @@ mixin _$ApproveTimesheetEvent {
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -76,7 +76,7 @@ mixin _$ApproveTimesheetEvent {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -183,7 +183,10 @@ abstract class _$$InitImplCopyWith<$Res> {
       __$$InitImplCopyWithImpl<$Res>;
   @useResult
   $Res call(
-      {ApproveTimesheetRole role, int? employeeId, int? status, int? tType});
+      {ApproveTimesheetRole role,
+      int? employeeId,
+      ApproveTbpStatus? status,
+      int? tType});
 }
 
 /// @nodoc
@@ -213,7 +216,7 @@ class __$$InitImplCopyWithImpl<$Res>
       status: freezed == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as ApproveTbpStatus?,
       tType: freezed == tType
           ? _value.tType
           : tType // ignore: cast_nullable_to_non_nullable
@@ -228,7 +231,7 @@ class _$InitImpl implements _Init {
   const _$InitImpl(
       {this.role = ApproveTimesheetRole.senior,
       this.employeeId,
-      this.status = 0,
+      this.status,
       this.tType});
 
   @override
@@ -237,8 +240,7 @@ class _$InitImpl implements _Init {
   @override
   final int? employeeId;
   @override
-  @JsonKey()
-  final int? status;
+  final ApproveTbpStatus? status;
   @override
   final int? tType;
 
@@ -271,8 +273,8 @@ class _$InitImpl implements _Init {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -280,7 +282,7 @@ class _$InitImpl implements _Init {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -299,8 +301,8 @@ class _$InitImpl implements _Init {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -308,7 +310,7 @@ class _$InitImpl implements _Init {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -326,8 +328,8 @@ class _$InitImpl implements _Init {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -335,7 +337,7 @@ class _$InitImpl implements _Init {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -436,12 +438,12 @@ abstract class _Init implements ApproveTimesheetEvent {
   const factory _Init(
       {final ApproveTimesheetRole role,
       final int? employeeId,
-      final int? status,
+      final ApproveTbpStatus? status,
       final int? tType}) = _$InitImpl;
 
   ApproveTimesheetRole get role;
   int? get employeeId;
-  int? get status;
+  ApproveTbpStatus? get status;
   int? get tType;
   @JsonKey(ignore: true)
   _$$InitImplCopyWith<_$InitImpl> get copyWith =>
@@ -487,8 +489,8 @@ class _$ToggleSelectionModeImpl implements _ToggleSelectionMode {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -496,7 +498,7 @@ class _$ToggleSelectionModeImpl implements _ToggleSelectionMode {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -515,8 +517,8 @@ class _$ToggleSelectionModeImpl implements _ToggleSelectionMode {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -524,7 +526,7 @@ class _$ToggleSelectionModeImpl implements _ToggleSelectionMode {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -542,8 +544,8 @@ class _$ToggleSelectionModeImpl implements _ToggleSelectionMode {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -551,7 +553,7 @@ class _$ToggleSelectionModeImpl implements _ToggleSelectionMode {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -717,8 +719,8 @@ class _$ToggleSelectionImpl implements _ToggleSelection {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -726,7 +728,7 @@ class _$ToggleSelectionImpl implements _ToggleSelection {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -745,8 +747,8 @@ class _$ToggleSelectionImpl implements _ToggleSelection {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -754,7 +756,7 @@ class _$ToggleSelectionImpl implements _ToggleSelection {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -772,8 +774,8 @@ class _$ToggleSelectionImpl implements _ToggleSelection {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -781,7 +783,7 @@ class _$ToggleSelectionImpl implements _ToggleSelection {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -952,8 +954,8 @@ class _$ToggleSelectGroupImpl implements _ToggleSelectGroup {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -961,7 +963,7 @@ class _$ToggleSelectGroupImpl implements _ToggleSelectGroup {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -980,8 +982,8 @@ class _$ToggleSelectGroupImpl implements _ToggleSelectGroup {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -989,7 +991,7 @@ class _$ToggleSelectGroupImpl implements _ToggleSelectGroup {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -1007,8 +1009,8 @@ class _$ToggleSelectGroupImpl implements _ToggleSelectGroup {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -1016,7 +1018,7 @@ class _$ToggleSelectGroupImpl implements _ToggleSelectGroup {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -1160,8 +1162,8 @@ class _$ToggleSelectAllImpl implements _ToggleSelectAll {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -1169,7 +1171,7 @@ class _$ToggleSelectAllImpl implements _ToggleSelectAll {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -1188,8 +1190,8 @@ class _$ToggleSelectAllImpl implements _ToggleSelectAll {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -1197,7 +1199,7 @@ class _$ToggleSelectAllImpl implements _ToggleSelectAll {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -1215,8 +1217,8 @@ class _$ToggleSelectAllImpl implements _ToggleSelectAll {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -1224,7 +1226,7 @@ class _$ToggleSelectAllImpl implements _ToggleSelectAll {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -1396,8 +1398,8 @@ class _$SetSelectionByTypesImpl implements _SetSelectionByTypes {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -1405,7 +1407,7 @@ class _$SetSelectionByTypesImpl implements _SetSelectionByTypes {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -1424,8 +1426,8 @@ class _$SetSelectionByTypesImpl implements _SetSelectionByTypes {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -1433,7 +1435,7 @@ class _$SetSelectionByTypesImpl implements _SetSelectionByTypes {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -1451,8 +1453,8 @@ class _$SetSelectionByTypesImpl implements _SetSelectionByTypes {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -1460,7 +1462,7 @@ class _$SetSelectionByTypesImpl implements _SetSelectionByTypes {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -1638,8 +1640,8 @@ class _$SetFilterTTypesImpl implements _SetFilterTTypes {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -1647,7 +1649,7 @@ class _$SetFilterTTypesImpl implements _SetFilterTTypes {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -1666,8 +1668,8 @@ class _$SetFilterTTypesImpl implements _SetFilterTTypes {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -1675,7 +1677,7 @@ class _$SetFilterTTypesImpl implements _SetFilterTTypes {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -1693,8 +1695,8 @@ class _$SetFilterTTypesImpl implements _SetFilterTTypes {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -1702,7 +1704,7 @@ class _$SetFilterTTypesImpl implements _SetFilterTTypes {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -1814,7 +1816,7 @@ abstract class _$$SetFilterStatusImplCopyWith<$Res> {
           $Res Function(_$SetFilterStatusImpl) then) =
       __$$SetFilterStatusImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({int? status});
+  $Res call({ApproveTbpStatus? status});
 }
 
 /// @nodoc
@@ -1834,7 +1836,7 @@ class __$$SetFilterStatusImplCopyWithImpl<$Res>
       freezed == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as ApproveTbpStatus?,
     ));
   }
 }
@@ -1845,7 +1847,7 @@ class _$SetFilterStatusImpl implements _SetFilterStatus {
   const _$SetFilterStatusImpl(this.status);
 
   @override
-  final int? status;
+  final ApproveTbpStatus? status;
 
   @override
   String toString() {
@@ -1873,8 +1875,8 @@ class _$SetFilterStatusImpl implements _SetFilterStatus {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -1882,7 +1884,7 @@ class _$SetFilterStatusImpl implements _SetFilterStatus {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -1901,8 +1903,8 @@ class _$SetFilterStatusImpl implements _SetFilterStatus {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -1910,7 +1912,7 @@ class _$SetFilterStatusImpl implements _SetFilterStatus {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -1928,8 +1930,8 @@ class _$SetFilterStatusImpl implements _SetFilterStatus {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -1937,7 +1939,7 @@ class _$SetFilterStatusImpl implements _SetFilterStatus {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -2035,9 +2037,10 @@ class _$SetFilterStatusImpl implements _SetFilterStatus {
 }
 
 abstract class _SetFilterStatus implements ApproveTimesheetEvent {
-  const factory _SetFilterStatus(final int? status) = _$SetFilterStatusImpl;
+  const factory _SetFilterStatus(final ApproveTbpStatus? status) =
+      _$SetFilterStatusImpl;
 
-  int? get status;
+  ApproveTbpStatus? get status;
   @JsonKey(ignore: true)
   _$$SetFilterStatusImplCopyWith<_$SetFilterStatusImpl> get copyWith =>
       throw _privateConstructorUsedError;
@@ -2116,8 +2119,8 @@ class _$SetDateRangeImpl implements _SetDateRange {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -2125,7 +2128,7 @@ class _$SetDateRangeImpl implements _SetDateRange {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -2144,8 +2147,8 @@ class _$SetDateRangeImpl implements _SetDateRange {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -2153,7 +2156,7 @@ class _$SetDateRangeImpl implements _SetDateRange {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -2171,8 +2174,8 @@ class _$SetDateRangeImpl implements _SetDateRange {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -2180,7 +2183,7 @@ class _$SetDateRangeImpl implements _SetDateRange {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -2327,8 +2330,8 @@ class _$ClearSelectionImpl implements _ClearSelection {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -2336,7 +2339,7 @@ class _$ClearSelectionImpl implements _ClearSelection {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -2355,8 +2358,8 @@ class _$ClearSelectionImpl implements _ClearSelection {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -2364,7 +2367,7 @@ class _$ClearSelectionImpl implements _ClearSelection {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -2382,8 +2385,8 @@ class _$ClearSelectionImpl implements _ClearSelection {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -2391,7 +2394,7 @@ class _$ClearSelectionImpl implements _ClearSelection {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -2530,8 +2533,8 @@ class _$SeniorApproveImpl implements _SeniorApprove {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -2539,7 +2542,7 @@ class _$SeniorApproveImpl implements _SeniorApprove {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -2558,8 +2561,8 @@ class _$SeniorApproveImpl implements _SeniorApprove {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -2567,7 +2570,7 @@ class _$SeniorApproveImpl implements _SeniorApprove {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -2585,8 +2588,8 @@ class _$SeniorApproveImpl implements _SeniorApprove {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -2594,7 +2597,7 @@ class _$SeniorApproveImpl implements _SeniorApprove {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -2733,8 +2736,8 @@ class _$SeniorUnapproveImpl implements _SeniorUnapprove {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -2742,7 +2745,7 @@ class _$SeniorUnapproveImpl implements _SeniorUnapprove {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -2761,8 +2764,8 @@ class _$SeniorUnapproveImpl implements _SeniorUnapprove {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -2770,7 +2773,7 @@ class _$SeniorUnapproveImpl implements _SeniorUnapprove {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -2788,8 +2791,8 @@ class _$SeniorUnapproveImpl implements _SeniorUnapprove {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -2797,7 +2800,7 @@ class _$SeniorUnapproveImpl implements _SeniorUnapprove {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -2962,8 +2965,8 @@ class _$SeniorDeclineImpl implements _SeniorDecline {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -2971,7 +2974,7 @@ class _$SeniorDeclineImpl implements _SeniorDecline {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -2990,8 +2993,8 @@ class _$SeniorDeclineImpl implements _SeniorDecline {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -2999,7 +3002,7 @@ class _$SeniorDeclineImpl implements _SeniorDecline {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -3017,8 +3020,8 @@ class _$SeniorDeclineImpl implements _SeniorDecline {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -3026,7 +3029,7 @@ class _$SeniorDeclineImpl implements _SeniorDecline {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -3170,8 +3173,8 @@ class _$TbpApproveImpl implements _TbpApprove {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -3179,7 +3182,7 @@ class _$TbpApproveImpl implements _TbpApprove {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -3198,8 +3201,8 @@ class _$TbpApproveImpl implements _TbpApprove {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -3207,7 +3210,7 @@ class _$TbpApproveImpl implements _TbpApprove {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -3225,8 +3228,8 @@ class _$TbpApproveImpl implements _TbpApprove {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -3234,7 +3237,7 @@ class _$TbpApproveImpl implements _TbpApprove {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -3373,8 +3376,8 @@ class _$TbpUnapproveImpl implements _TbpUnapprove {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -3382,7 +3385,7 @@ class _$TbpUnapproveImpl implements _TbpUnapprove {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -3401,8 +3404,8 @@ class _$TbpUnapproveImpl implements _TbpUnapprove {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -3410,7 +3413,7 @@ class _$TbpUnapproveImpl implements _TbpUnapprove {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -3428,8 +3431,8 @@ class _$TbpUnapproveImpl implements _TbpUnapprove {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -3437,7 +3440,7 @@ class _$TbpUnapproveImpl implements _TbpUnapprove {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -3602,8 +3605,8 @@ class _$TbpDeclineImpl implements _TbpDecline {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -3611,7 +3614,7 @@ class _$TbpDeclineImpl implements _TbpDecline {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -3630,8 +3633,8 @@ class _$TbpDeclineImpl implements _TbpDecline {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -3639,7 +3642,7 @@ class _$TbpDeclineImpl implements _TbpDecline {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -3657,8 +3660,8 @@ class _$TbpDeclineImpl implements _TbpDecline {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -3666,7 +3669,7 @@ class _$TbpDeclineImpl implements _TbpDecline {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,
@@ -3858,8 +3861,8 @@ class _$TbpSeniorBypassApproveImpl implements _TbpSeniorBypassApprove {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(
-            ApproveTimesheetRole role, int? employeeId, int? status, int? tType)
+    required TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)
         init,
     required TResult Function() toggleSelectionMode,
     required TResult Function(int id) toggleSelection,
@@ -3867,7 +3870,7 @@ class _$TbpSeniorBypassApproveImpl implements _TbpSeniorBypassApprove {
     required TResult Function() toggleSelectAll,
     required TResult Function(Set<int> tTypes) setSelectionByTypes,
     required TResult Function(Set<int> tTypes) setFilterTTypes,
-    required TResult Function(int? status) setFilterStatus,
+    required TResult Function(ApproveTbpStatus? status) setFilterStatus,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         setDateRange,
     required TResult Function() clearSelection,
@@ -3886,8 +3889,8 @@ class _$TbpSeniorBypassApproveImpl implements _TbpSeniorBypassApprove {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult? Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult? Function()? toggleSelectionMode,
     TResult? Function(int id)? toggleSelection,
@@ -3895,7 +3898,7 @@ class _$TbpSeniorBypassApproveImpl implements _TbpSeniorBypassApprove {
     TResult? Function()? toggleSelectAll,
     TResult? Function(Set<int> tTypes)? setSelectionByTypes,
     TResult? Function(Set<int> tTypes)? setFilterTTypes,
-    TResult? Function(int? status)? setFilterStatus,
+    TResult? Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult? Function()? clearSelection,
     TResult? Function()? seniorApprove,
@@ -3913,8 +3916,8 @@ class _$TbpSeniorBypassApproveImpl implements _TbpSeniorBypassApprove {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(ApproveTimesheetRole role, int? employeeId, int? status,
-            int? tType)?
+    TResult Function(ApproveTimesheetRole role, int? employeeId,
+            ApproveTbpStatus? status, int? tType)?
         init,
     TResult Function()? toggleSelectionMode,
     TResult Function(int id)? toggleSelection,
@@ -3922,7 +3925,7 @@ class _$TbpSeniorBypassApproveImpl implements _TbpSeniorBypassApprove {
     TResult Function()? toggleSelectAll,
     TResult Function(Set<int> tTypes)? setSelectionByTypes,
     TResult Function(Set<int> tTypes)? setFilterTTypes,
-    TResult Function(int? status)? setFilterStatus,
+    TResult Function(ApproveTbpStatus? status)? setFilterStatus,
     TResult Function(DateTime dateStart, DateTime dateEnd)? setDateRange,
     TResult Function()? clearSelection,
     TResult Function()? seniorApprove,

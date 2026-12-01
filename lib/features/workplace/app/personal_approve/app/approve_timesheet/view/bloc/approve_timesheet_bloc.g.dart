@@ -31,7 +31,7 @@ abstract class _$ApproveTimesheetStateCWProxy {
 
   ApproveTimesheetState isTbpApproving(bool isTbpApproving);
 
-  ApproveTimesheetState filteredStatus(int? filteredStatus);
+  ApproveTimesheetState filteredStatus(ApproveTbpStatus? filteredStatus);
 
   ApproveTimesheetState initialTType(int? initialTType);
 
@@ -58,7 +58,7 @@ abstract class _$ApproveTimesheetStateCWProxy {
     bool? isSeniorApproving,
     int? tbpApproverEmployeeId,
     bool? isTbpApproving,
-    int? filteredStatus,
+    ApproveTbpStatus? filteredStatus,
     int? initialTType,
     DateTime? dateStart,
     DateTime? dateEnd,
@@ -117,7 +117,7 @@ class _$ApproveTimesheetStateCWProxyImpl
       this(isTbpApproving: isTbpApproving);
 
   @override
-  ApproveTimesheetState filteredStatus(int? filteredStatus) =>
+  ApproveTimesheetState filteredStatus(ApproveTbpStatus? filteredStatus) =>
       this(filteredStatus: filteredStatus);
 
   @override
@@ -215,7 +215,7 @@ class _$ApproveTimesheetStateCWProxyImpl
       filteredStatus: filteredStatus == const $CopyWithPlaceholder()
           ? _value.filteredStatus
           // ignore: cast_nullable_to_non_nullable
-          : filteredStatus as int?,
+          : filteredStatus as ApproveTbpStatus?,
       initialTType: initialTType == const $CopyWithPlaceholder()
           ? _value.initialTType
           // ignore: cast_nullable_to_non_nullable

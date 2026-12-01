@@ -15,6 +15,7 @@ import '../../data/datasource/models/approve_timesheet_model.dart';
 import '../bloc/approve_timesheet_bloc.dart';
 import '../widgets/approve_timesheet_section.dart';
 import '../widgets/approve_timesheet_selection_bar.dart';
+import '../widgets/approve_timesheet_tbp_status.dart';
 
 /// Màn hình TBP duyệt phiếu.
 ///
@@ -109,7 +110,7 @@ class _ApproveTimesheetTbpScreenState
     bloc.add(ApproveTimesheetEvent.init(
       role: ApproveTimesheetRole.tbp,
       employeeId: empId,
-      status: 0,
+      status: ApproveTbpStatus.waiting,
       tType: widget.initialTType,
     ));
   }
@@ -137,8 +138,10 @@ class _ApproveTimesheetTbpScreenState
             onPressed: () => _openFilterSheet(context, bloc.state),
             icon: Icon(
               Icons.filter_list_alt,
-              color: (bloc.state.filteredStatus != null ||
-                      bloc.state.filteredTTypes.isNotEmpty)
+              // Màn TBP mặc định lọc "Chờ duyệt" → chỉ highlight icon khi
+              // user đổi sang trạng thái khác.
+              color: (bloc.state.filteredStatus != null &&
+                      bloc.state.filteredStatus != ApproveTbpStatus.waiting)
                   ? AppColors.primaryERP
                   : Colors.grey,
             ),
@@ -488,13 +491,6 @@ class _ApproveTimesheetTbpScreenState
     BuildContext context,
     ApproveTimesheetState state,
   ) async {
-    final items = state.items ?? const <ApproveTimesheetItem>[];
-    final groups = _groupByType(items);
-    final initialTTypes = {
-      for (final g in groups)
-        if (state.filteredTTypes.contains(g.tType)) g.tType,
-    };
-
     final result = await showModalBottomSheet<_FilterResult>(
       context: context,
       backgroundColor: Colors.white,
@@ -502,27 +498,14 @@ class _ApproveTimesheetTbpScreenState
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (sheetContext) {
-        final summary = [
-          for (final g in groups)
-            (typeText: g.typeText, tType: g.tType, count: g.count),
-        ];
-        return _FilterSheet(
-          groups: summary,
-          initialTTypes: initialTTypes.isEmpty && groups.isNotEmpty
-              ? {for (final g in groups) g.tType}
-              : initialTTypes,
-          initialStatus: state.filteredStatus ?? 0,
-        );
+        return _FilterSheet(initialStatus: state.filteredStatus);
       },
     );
 
     if (result == null) return;
 
-    if (result.statusChanged && result.status != (state.filteredStatus ?? 0)) {
+    if (result.statusChanged && result.status != state.filteredStatus) {
       bloc.add(ApproveTimesheetEvent.setFilterStatus(result.status));
-    }
-    if (result.ttypesChanged && result.ttypes != state.filteredTTypes) {
-      bloc.add(ApproveTimesheetEvent.setFilterTTypes(result.ttypes));
     }
   }
 }
@@ -533,87 +516,43 @@ enum TbpAction { approve, unapprove }
 /// hiển thị thông báo phù hợp khi bloc trả về `success` / `failed`.
 enum _TbpBulkAction { approve, unapprove, decline, bypass }
 
-// ===== Filter sheet (status + type) =====
+// ===== Filter sheet (trạng thái TBP) =====
 
 class _FilterResult {
-  final int? status;
-  final Set<int> ttypes;
+  final ApproveTbpStatus? status;
   final bool statusChanged;
-  final bool ttypesChanged;
 
   _FilterResult({
     required this.status,
-    required this.ttypes,
     required this.statusChanged,
-    required this.ttypesChanged,
   });
 }
 
 class _FilterSheet extends StatefulWidget {
-  const _FilterSheet({
-    required this.groups,
-    required this.initialTTypes,
-    required this.initialStatus,
-  });
+  const _FilterSheet({required this.initialStatus});
 
-  final List<({String typeText, int tType, int count})> groups;
-  final Set<int> initialTTypes;
-  final int initialStatus;
+  final ApproveTbpStatus? initialStatus;
 
   @override
   State<_FilterSheet> createState() => _FilterSheetState();
 }
 
 class _FilterSheetState extends State<_FilterSheet> {
-  late int _status;
-  late Set<int> _picked;
+  /// Trạng thái TBP đang chọn. `null` → không lọc (tất cả).
+  late ApproveTbpStatus? _status;
 
   static const _statusOptions = [
-    (value: 0, label: 'Chờ duyệt'),
-    (value: 1, label: 'Đã duyệt'),
-    (value: 2, label: 'Từ chối'),
-    (value: 3, label: 'Chờ huỷ'),
-    (value: 4, label: 'Đã duyệt huỷ'),
+    (value: ApproveTbpStatus.waiting, label: 'Chờ duyệt'),
+    (value: ApproveTbpStatus.approved, label: 'Đã duyệt'),
+    (value: ApproveTbpStatus.declined, label: 'Từ chối'),
+    (value: ApproveTbpStatus.waitingCancel, label: 'Chờ huỷ'),
+    (value: ApproveTbpStatus.approvedCanceled, label: 'Đã duyệt huỷ'),
   ];
 
   @override
   void initState() {
     super.initState();
     _status = widget.initialStatus;
-    _picked = {...widget.initialTTypes};
-  }
-
-  void _toggleType(int key) {
-    setState(() {
-      if (_picked.contains(key)) {
-        _picked.remove(key);
-      } else {
-        _picked.add(key);
-      }
-    });
-  }
-
-  void _toggleAllTypes() {
-    setState(() {
-      final allKeys = {for (final g in widget.groups) g.tType};
-      if (_picked.containsAll(allKeys)) {
-        _picked.clear();
-      } else {
-        _picked.addAll(allKeys);
-      }
-    });
-  }
-
-  bool get _hasChanges =>
-      _status != widget.initialStatus ||
-      !_setEquals(_picked, widget.initialTTypes);
-
-  static bool _setEquals<T>(Set<T> a, Set<T> b) {
-    if (a.length != b.length) return false;
-    for (final e in a) {
-      if (!b.contains(e)) return false;
-    }
-    return true;
   }
 
   @override
@@ -665,6 +604,11 @@ class _FilterSheetState extends State<_FilterSheet> {
               spacing: 8,
               runSpacing: 8,
               children: [
+                _StatusChip(
+                  label: 'Tất cả',
+                  selected: _status == null,
+                  onTap: () => setState(() => _status = null),
+                ),
                 for (final opt in _statusOptions)
                   _StatusChip(
                     label: opt.label,
@@ -674,48 +618,13 @@ class _FilterSheetState extends State<_FilterSheet> {
               ],
             ),
             const SizedBox(height: 16),
-            // Loại phiếu
-            Text(
-              'Loại phiếu',
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: Colors.grey.shade600,
-              ),
-            ),
-            const SizedBox(height: 4),
-            _SelectAllRow(
-              pickedCount: _picked.length,
-              totalCount: widget.groups.length,
-              onTap: _toggleAllTypes,
-            ),
-            const SizedBox(height: 6),
-            const Divider(height: 1),
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                children: [
-                  for (final g in widget.groups)
-                    _FilterRow(
-                      label: g.typeText,
-                      count: g.count,
-                      selected: _picked.contains(g.tType),
-                      onTap: () => _toggleType(g.tType),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () => Navigator.of(context).pop(
                   _FilterResult(
                     status: _status,
-                    ttypes: _picked,
                     statusChanged: _status != widget.initialStatus,
-                    ttypesChanged: !_setEquals(_picked, widget.initialTTypes),
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -772,121 +681,6 @@ class _StatusChip extends StatelessWidget {
   }
 }
 
-class _SelectAllRow extends StatelessWidget {
-  const _SelectAllRow({
-    required this.pickedCount,
-    required this.totalCount,
-    required this.onTap,
-  });
-
-  final int pickedCount;
-  final int totalCount;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final allPicked = totalCount > 0 && pickedCount == totalCount;
-    final nonePicked = pickedCount == 0;
-    final isIndeterminate = !allPicked && !nonePicked;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-        child: Row(
-          children: [
-            Icon(
-              isIndeterminate
-                  ? Icons.indeterminate_check_box
-                  : (allPicked ? Icons.check_box : Icons.check_box_outline_blank),
-              color: allPicked || isIndeterminate
-                  ? AppColors.primaryERP
-                  : Colors.grey,
-              size: 22,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                nonePicked
-                    ? 'Chọn tất cả'
-                    : (allPicked
-                        ? 'Bỏ chọn tất cả'
-                        : 'Chọn tất cả ($pickedCount/$totalCount)'),
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: allPicked || isIndeterminate
-                      ? AppColors.primaryERP
-                      : Colors.black87,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _FilterRow extends StatelessWidget {
-  const _FilterRow({
-    required this.label,
-    required this.count,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final int count;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
-        child: Row(
-          children: [
-            Icon(
-              selected ? Icons.check_box : Icons.check_box_outline_blank,
-              color: selected ? AppColors.primaryERP : Colors.grey,
-              size: 22,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                  color: selected ? AppColors.primaryERP : Colors.black87,
-                ),
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-              decoration: BoxDecoration(
-                color: AppColors.primaryERP.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                '$count',
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primaryERP,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 // ===== Senior bypass sheet =====
 

@@ -6,13 +6,16 @@ class ApproveTimesheetEvent with _$ApproveTimesheetEvent {
   /// TBP truyền `role: ApproveTimesheetRole.tbp` + `employeeId` để filter API
   /// theo `IDApprovedTP` và lưu lại employeeId dùng khi submit approve.
   ///
+  /// `status` (optional): trạng thái duyệt TBP cần lọc (chỉ dùng cho TBP).
+  /// Giá trị map sang field `Status` của API. `null` → không lọc.
+  ///
   /// `tType` (optional): khi user vào từ menu Phê duyệt → 1 loại phiếu cụ thể
   /// → API filter theo `TType` trong payload (chỉ trả về nhóm phiếu đó).
   /// `null` / `0` → lấy tất cả.
   const factory ApproveTimesheetEvent.init({
     @Default(ApproveTimesheetRole.senior) ApproveTimesheetRole role,
     int? employeeId,
-    @Default(0) int? status,
+    ApproveTbpStatus? status,
     int? tType,
   }) = _Init;
 
@@ -41,8 +44,8 @@ class ApproveTimesheetEvent with _$ApproveTimesheetEvent {
       _SetFilterTTypes;
 
   /// Lọc theo trạng thái duyệt (chỉ dùng cho TBP).
-  /// -1 = tất cả, 0 = chưa duyệt, 1 = đã duyệt.
-  const factory ApproveTimesheetEvent.setFilterStatus(int? status) =
+  /// `null` → tất cả. Giá trị map sang field `Status` của API.
+  const factory ApproveTimesheetEvent.setFilterStatus(ApproveTbpStatus? status) =
       _SetFilterStatus;
 
   /// Lọc dữ liệu theo khoảng ngày (gửi kèm `DateStart` / `DateEnd` lên API).
