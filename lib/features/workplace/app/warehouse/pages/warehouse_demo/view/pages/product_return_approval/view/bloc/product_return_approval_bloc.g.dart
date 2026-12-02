@@ -136,6 +136,7 @@ class _$ProductReturnApprovalStateCWProxyImpl
       this(approveRound: approveRound);
 
   @override
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ProductReturnApprovalState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -179,9 +180,9 @@ class _$ProductReturnApprovalStateCWProxyImpl
           : employees as List<ProductReturnEmployee>,
       searchKeyword:
           searchKeyword == const $CopyWithPlaceholder() || searchKeyword == null
-          ? _value.searchKeyword
-          // ignore: cast_nullable_to_non_nullable
-          : searchKeyword as String,
+              ? _value.searchKeyword
+              // ignore: cast_nullable_to_non_nullable
+              : searchKeyword as String,
       employeeId: employeeId == const $CopyWithPlaceholder()
           ? _value.employeeId
           // ignore: cast_nullable_to_non_nullable
@@ -200,39 +201,39 @@ class _$ProductReturnApprovalStateCWProxyImpl
           : dateEnd as DateTime?,
       selectedIds:
           selectedIds == const $CopyWithPlaceholder() || selectedIds == null
-          ? _value.selectedIds
-          // ignore: cast_nullable_to_non_nullable
-          : selectedIds as Set<int>,
+              ? _value.selectedIds
+              // ignore: cast_nullable_to_non_nullable
+              : selectedIds as Set<int>,
       isApproving:
           isApproving == const $CopyWithPlaceholder() || isApproving == null
-          ? _value.isApproving
-          // ignore: cast_nullable_to_non_nullable
-          : isApproving as bool,
+              ? _value.isApproving
+              // ignore: cast_nullable_to_non_nullable
+              : isApproving as bool,
       approveTotal:
           approveTotal == const $CopyWithPlaceholder() || approveTotal == null
-          ? _value.approveTotal
-          // ignore: cast_nullable_to_non_nullable
-          : approveTotal as int,
+              ? _value.approveTotal
+              // ignore: cast_nullable_to_non_nullable
+              : approveTotal as int,
       approvedCount:
           approvedCount == const $CopyWithPlaceholder() || approvedCount == null
-          ? _value.approvedCount
-          // ignore: cast_nullable_to_non_nullable
-          : approvedCount as int,
+              ? _value.approvedCount
+              // ignore: cast_nullable_to_non_nullable
+              : approvedCount as int,
       failedCount:
           failedCount == const $CopyWithPlaceholder() || failedCount == null
-          ? _value.failedCount
-          // ignore: cast_nullable_to_non_nullable
-          : failedCount as int,
+              ? _value.failedCount
+              // ignore: cast_nullable_to_non_nullable
+              : failedCount as int,
       isRefreshing:
           isRefreshing == const $CopyWithPlaceholder() || isRefreshing == null
-          ? _value.isRefreshing
-          // ignore: cast_nullable_to_non_nullable
-          : isRefreshing as bool,
+              ? _value.isRefreshing
+              // ignore: cast_nullable_to_non_nullable
+              : isRefreshing as bool,
       approveRound:
           approveRound == const $CopyWithPlaceholder() || approveRound == null
-          ? _value.approveRound
-          // ignore: cast_nullable_to_non_nullable
-          : approveRound as int,
+              ? _value.approveRound
+              // ignore: cast_nullable_to_non_nullable
+              : approveRound as int,
     );
   }
 }

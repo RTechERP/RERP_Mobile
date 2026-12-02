@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rtc_erp/base/bloc/bloc_status.dart';
@@ -7,8 +5,10 @@ import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/common/utils/navigation/navigation_utils.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/datasource/models/product_lookup_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/widgets/product_lookup_card.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/widgets/product_lookup_filter_sheet.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/widgets/product_lookup_location_drawer.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/widgets/product_lookup_skeleton.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/widgets/sale_gdn_empty_view.dart';
@@ -31,18 +31,12 @@ class _ProductLookupScreenState
           ProductLookupState,
           ProductLookupBloc
         > {
-  late final TextEditingController _searchController;
-
   /// Key của Scaffold — dùng để mở drawer vị trí tự động khi vào màn.
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-
-  /// Timer debounce tìm kiếm — tránh dựng lại list ở mỗi ký tự gõ.
-  Timer? _searchDebounce;
 
   @override
   void initState() {
     super.initState();
-    _searchController = TextEditingController();
     bloc.add(const ProductLookupEvent.fetch());
 
     // Mở drawer sơ đồ vị trí ngay khi vào màn để người dùng chọn vị trí trước.
@@ -55,11 +49,35 @@ class _ProductLookupScreenState
     _scaffoldKey.currentState?.openEndDrawer();
   }
 
-  @override
-  void dispose() {
-    _searchDebounce?.cancel();
-    _searchController.dispose();
-    super.dispose();
+  /// Mở bottom sheet bộ lọc (Kệ / Giá / Vị trí / từ khoá).
+  Future<void> _openFilterSheet() async {
+    final state = bloc.state;
+
+    await ProductLookupFilterSheet.show(
+      context,
+      racks: state.racks,
+      shelves: state.allShelves,
+      locations: state.allLocations,
+      selectedRackId: state.selectedRackId,
+      selectedShelfId: state.selectedShelfId,
+      selectedLocationId: state.selectedLocationId,
+      initialKeyword: state.keyword,
+      onApply: ({
+        required int? rackId,
+        required int? shelfId,
+        required int? locationId,
+        required String keyword,
+      }) {
+        bloc.add(
+          ProductLookupEvent.applyFilter(
+            rackId: rackId,
+            shelfId: shelfId,
+            locationId: locationId,
+            keyword: keyword,
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -82,6 +100,22 @@ class _ProductLookupScreenState
               ),
               tooltip: 'Sơ đồ vị trí kho',
               onPressed: _openDrawer,
+            ),
+          ),
+          BlocBuilder<ProductLookupBloc, ProductLookupState>(
+            bloc: bloc,
+            buildWhen: (prev, curr) =>
+                prev.hasLocationFilter != curr.hasLocationFilter ||
+                prev.keyword != curr.keyword,
+            builder: (context, state) => IconButton(
+              icon: Icon(
+                Icons.filter_alt_outlined,
+                color: state.hasLocationFilter || state.keyword.trim().isNotEmpty
+                    ? AppColors.primaryERP
+                    : null,
+              ),
+              tooltip: 'Bộ lọc',
+              onPressed: _openFilterSheet,
             ),
           ),
         ],
@@ -148,12 +182,7 @@ class _ProductLookupScreenState
   Widget _buildContent() {
     return blocBuilder((context, state) {
       if (state.status == BaseStateStatus.loading) {
-        return const Column(
-          children: [
-            SizedBox(height: 62),
-            Expanded(child: ProductLookupSkeletonList()),
-          ],
-        );
+        return const ProductLookupSkeletonList();
       }
       if (state.status == BaseStateStatus.failed && state.allProducts.isEmpty) {
         return SaleGdnErrorView(
@@ -164,10 +193,9 @@ class _ProductLookupScreenState
 
       return Column(
         children: [
-          _buildSearchBar(context, state),
           _buildLocationFilterBar(context, state),
-          /// Danh sách sản phẩm tách riêng `BlocBuilder` để đổi từ khoá /
-          /// bộ lọc không dựng lại thanh filter & ô tìm kiếm.
+          /// Danh sách sản phẩm tách riêng `BlocBuilder` để đổi bộ lọc
+          /// không dựng lại thanh filter.
           Expanded(
             child: BlocBuilder<ProductLookupBloc, ProductLookupState>(
               bloc: bloc,
@@ -182,86 +210,26 @@ class _ProductLookupScreenState
     });
   }
 
-  /// Ô tìm kiếm theo từ khoá.
-  Widget _buildSearchBar(BuildContext context, ProductLookupState state) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
-      child: TextField(
-        controller: _searchController,
-        textInputAction: TextInputAction.search,
-        onChanged: _onSearchChanged,
-        onSubmitted: (value) => bloc.add(ProductLookupEvent.search(value)),
-        style: const TextStyle(fontSize: 14),
-        decoration: InputDecoration(
-          hintText: 'Mã SP, tên SP, serial, mã QR, mã vị trí...',
-          hintStyle: const TextStyle(color: AppColors.hintText, fontSize: 14),
-          prefixIcon: const Icon(Icons.search, color: AppColors.gray, size: 20),
-          prefixIconConstraints: const BoxConstraints(
-            minWidth: 36,
-            minHeight: 36,
-          ),
-          suffixIcon: state.keyword.isEmpty
-              ? const SizedBox.shrink()
-              : IconButton(
-                  icon: const Icon(
-                    Icons.close,
-                    color: AppColors.gray,
-                    size: 18,
-                  ),
-                  onPressed: () {
-                    _searchDebounce?.cancel();
-                    _searchController.clear();
-                    bloc.add(const ProductLookupEvent.search(''));
-                  },
-                ),
-          isDense: true,
-          filled: true,
-          fillColor: AppColors.white,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: AppColors.borderColor),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: AppColors.borderColor),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: AppColors.primaryERP, width: 1.5),
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Gõ tìm kiếm — debounce 300ms trước khi áp dụng bộ lọc.
-  void _onSearchChanged(String value) {
-    _searchDebounce?.cancel();
-    _searchDebounce = Timer(const Duration(milliseconds: 300), () {
-      if (!mounted) return;
-      bloc.add(ProductLookupEvent.search(value));
-    });
-  }
-
   /// Thanh hiển thị bộ lọc vị trí đang áp dụng.
   Widget _buildLocationFilterBar(
     BuildContext context,
     ProductLookupState state,
   ) {
-    if (!state.hasLocationFilter) return const SizedBox.shrink();
+    if (!state.hasLocationFilter && state.keyword.trim().isEmpty) {
+      return const SizedBox.shrink();
+    }
 
     final parts = <String>[
       if (state.onlyUnassigned)
         'Vị trí chưa gán'
       else ...[
-        if (state.selectedRack != null)
-          'Kệ: ${state.selectedRack!.name ?? state.selectedRack!.code ?? '--'}',
+        if (state.selectedRack != null) 'Kệ: ${state.selectedRack!.displayLabel}',
         if (state.selectedShelf != null)
-          'Giá: ${state.selectedShelf!.code ?? state.selectedShelf!.name ?? '--'}',
+          'Giá: ${state.selectedShelf!.displayLabel}',
         if (state.selectedLocation != null)
-          'Vị trí: ${state.selectedLocation!.locationCode ?? '--'}',
+          'Vị trí: ${state.selectedLocation!.displayLabel}',
       ],
+      if (state.keyword.trim().isNotEmpty) '"${state.keyword.trim()}"',
     ];
 
     return Padding(
@@ -301,13 +269,16 @@ class _ProductLookupScreenState
                 ),
               ),
               InkWell(
-                onTap: () => bloc.add(
-                  const ProductLookupEvent.applyLocationFilter(
-                    rackId: null,
-                    shelfId: null,
-                    locationId: null,
-                  ),
-                ),
+                onTap: () {
+                  bloc.add(
+                    const ProductLookupEvent.applyFilter(
+                      rackId: null,
+                      shelfId: null,
+                      locationId: null,
+                      keyword: '',
+                    ),
+                  );
+                },
                 borderRadius: BorderRadius.circular(20),
                 child: const Padding(
                   padding: EdgeInsets.all(4),

@@ -38,6 +38,14 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
               locationId: locationId,
               onlyUnassigned: onlyUnassigned,
             ),
+        applyFilter: (rackId, shelfId, locationId, keyword) async =>
+            _onApplyFilter(
+              emit,
+              rackId: rackId,
+              shelfId: shelfId,
+              locationId: locationId,
+              keyword: keyword,
+            ),
       );
     });
   }
@@ -180,6 +188,38 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
           selectedShelfId: shelfId,
           selectedLocationId: locationId,
           onlyUnassigned: onlyUnassigned,
+        ),
+      ),
+    );
+  }
+
+  /// Áp dụng bộ lọc từ bottom sheet (Kệ / Giá / Vị trí / từ khoá).
+  ///
+  /// Từ khoá được áp dụng độc lập với sơ đồ vị trí.
+  void _onApplyFilter(
+    Emitter<ProductLookupState> emit, {
+    required int? rackId,
+    required int? shelfId,
+    required int? locationId,
+    required String keyword,
+  }) {
+    final trimmed = keyword.trim();
+    emit(
+      state.copyWith(
+        selectedRackId: rackId,
+        selectedShelfId: shelfId,
+        selectedLocationId: locationId,
+        onlyUnassigned: false,
+        keyword: trimmed,
+        visibleItems: _filterItems(
+          products: state.allProducts,
+          searchIndex: state.productSearchIndex,
+          keyword: trimmed,
+          unassignedLocationIds: state.unassignedLocationIdSet,
+          selectedRackId: rackId,
+          selectedShelfId: shelfId,
+          selectedLocationId: locationId,
+          onlyUnassigned: false,
         ),
       ),
     );

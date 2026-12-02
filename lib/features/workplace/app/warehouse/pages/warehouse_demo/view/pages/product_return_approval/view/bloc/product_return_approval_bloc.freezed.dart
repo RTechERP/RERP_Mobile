@@ -12,8 +12,7 @@ part of 'product_return_approval_bloc.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$ProductReturnApprovalEvent {
@@ -25,13 +24,14 @@ mixin _$ProductReturnApprovalEvent {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
     required TResult Function() approveSelected,
     required TResult Function(int id) approveSingle,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? fetch,
@@ -45,7 +45,8 @@ mixin _$ProductReturnApprovalEvent {
     TResult? Function()? clearSelection,
     TResult? Function()? approveSelected,
     TResult? Function(int id)? approveSingle,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? fetch,
@@ -60,7 +61,8 @@ mixin _$ProductReturnApprovalEvent {
     TResult Function()? approveSelected,
     TResult Function(int id)? approveSingle,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Fetch value) fetch,
@@ -68,14 +70,15 @@ mixin _$ProductReturnApprovalEvent {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,
     required TResult Function(_ClearSelection value) clearSelection,
     required TResult Function(_ApproveSelected value) approveSelected,
     required TResult Function(_ApproveSingle value) approveSingle,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Fetch value)? fetch,
@@ -89,7 +92,8 @@ mixin _$ProductReturnApprovalEvent {
     TResult? Function(_ClearSelection value)? clearSelection,
     TResult? Function(_ApproveSelected value)? approveSelected,
     TResult? Function(_ApproveSingle value)? approveSingle,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Fetch value)? fetch,
@@ -104,26 +108,21 @@ mixin _$ProductReturnApprovalEvent {
     TResult Function(_ApproveSelected value)? approveSelected,
     TResult Function(_ApproveSingle value)? approveSingle,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $ProductReturnApprovalEventCopyWith<$Res> {
-  factory $ProductReturnApprovalEventCopyWith(
-    ProductReturnApprovalEvent value,
-    $Res Function(ProductReturnApprovalEvent) then,
-  ) =
-      _$ProductReturnApprovalEventCopyWithImpl<
-        $Res,
-        ProductReturnApprovalEvent
-      >;
+  factory $ProductReturnApprovalEventCopyWith(ProductReturnApprovalEvent value,
+          $Res Function(ProductReturnApprovalEvent) then) =
+      _$ProductReturnApprovalEventCopyWithImpl<$Res,
+          ProductReturnApprovalEvent>;
 }
 
 /// @nodoc
-class _$ProductReturnApprovalEventCopyWithImpl<
-  $Res,
-  $Val extends ProductReturnApprovalEvent
->
+class _$ProductReturnApprovalEventCopyWithImpl<$Res,
+        $Val extends ProductReturnApprovalEvent>
     implements $ProductReturnApprovalEventCopyWith<$Res> {
   _$ProductReturnApprovalEventCopyWithImpl(this._value, this._then);
 
@@ -136,9 +135,8 @@ class _$ProductReturnApprovalEventCopyWithImpl<
 /// @nodoc
 abstract class _$$FetchImplCopyWith<$Res> {
   factory _$$FetchImplCopyWith(
-    _$FetchImpl value,
-    $Res Function(_$FetchImpl) then,
-  ) = __$$FetchImplCopyWithImpl<$Res>;
+          _$FetchImpl value, $Res Function(_$FetchImpl) then) =
+      __$$FetchImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -146,9 +144,8 @@ class __$$FetchImplCopyWithImpl<$Res>
     extends _$ProductReturnApprovalEventCopyWithImpl<$Res, _$FetchImpl>
     implements _$$FetchImplCopyWith<$Res> {
   __$$FetchImplCopyWithImpl(
-    _$FetchImpl _value,
-    $Res Function(_$FetchImpl) _then,
-  ) : super(_value, _then);
+      _$FetchImpl _value, $Res Function(_$FetchImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -179,7 +176,7 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
@@ -237,7 +234,7 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,
@@ -295,10 +292,9 @@ abstract class _Fetch implements ProductReturnApprovalEvent {
 
 /// @nodoc
 abstract class _$$FetchEmployeesImplCopyWith<$Res> {
-  factory _$$FetchEmployeesImplCopyWith(
-    _$FetchEmployeesImpl value,
-    $Res Function(_$FetchEmployeesImpl) then,
-  ) = __$$FetchEmployeesImplCopyWithImpl<$Res>;
+  factory _$$FetchEmployeesImplCopyWith(_$FetchEmployeesImpl value,
+          $Res Function(_$FetchEmployeesImpl) then) =
+      __$$FetchEmployeesImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -306,9 +302,8 @@ class __$$FetchEmployeesImplCopyWithImpl<$Res>
     extends _$ProductReturnApprovalEventCopyWithImpl<$Res, _$FetchEmployeesImpl>
     implements _$$FetchEmployeesImplCopyWith<$Res> {
   __$$FetchEmployeesImplCopyWithImpl(
-    _$FetchEmployeesImpl _value,
-    $Res Function(_$FetchEmployeesImpl) _then,
-  ) : super(_value, _then);
+      _$FetchEmployeesImpl _value, $Res Function(_$FetchEmployeesImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -339,7 +334,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
@@ -397,7 +392,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,
@@ -456,9 +451,8 @@ abstract class _FetchEmployees implements ProductReturnApprovalEvent {
 /// @nodoc
 abstract class _$$SearchImplCopyWith<$Res> {
   factory _$$SearchImplCopyWith(
-    _$SearchImpl value,
-    $Res Function(_$SearchImpl) then,
-  ) = __$$SearchImplCopyWithImpl<$Res>;
+          _$SearchImpl value, $Res Function(_$SearchImpl) then) =
+      __$$SearchImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String keyword});
 }
@@ -468,21 +462,20 @@ class __$$SearchImplCopyWithImpl<$Res>
     extends _$ProductReturnApprovalEventCopyWithImpl<$Res, _$SearchImpl>
     implements _$$SearchImplCopyWith<$Res> {
   __$$SearchImplCopyWithImpl(
-    _$SearchImpl _value,
-    $Res Function(_$SearchImpl) _then,
-  ) : super(_value, _then);
+      _$SearchImpl _value, $Res Function(_$SearchImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? keyword = null}) {
-    return _then(
-      _$SearchImpl(
-        null == keyword
-            ? _value.keyword
-            : keyword // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+  $Res call({
+    Object? keyword = null,
+  }) {
+    return _then(_$SearchImpl(
+      null == keyword
+          ? _value.keyword
+          : keyword // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
@@ -525,7 +518,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
@@ -583,7 +576,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,
@@ -646,10 +639,9 @@ abstract class _Search implements ProductReturnApprovalEvent {
 
 /// @nodoc
 abstract class _$$SelectEmployeeImplCopyWith<$Res> {
-  factory _$$SelectEmployeeImplCopyWith(
-    _$SelectEmployeeImpl value,
-    $Res Function(_$SelectEmployeeImpl) then,
-  ) = __$$SelectEmployeeImplCopyWithImpl<$Res>;
+  factory _$$SelectEmployeeImplCopyWith(_$SelectEmployeeImpl value,
+          $Res Function(_$SelectEmployeeImpl) then) =
+      __$$SelectEmployeeImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int? employeeId});
 }
@@ -659,21 +651,20 @@ class __$$SelectEmployeeImplCopyWithImpl<$Res>
     extends _$ProductReturnApprovalEventCopyWithImpl<$Res, _$SelectEmployeeImpl>
     implements _$$SelectEmployeeImplCopyWith<$Res> {
   __$$SelectEmployeeImplCopyWithImpl(
-    _$SelectEmployeeImpl _value,
-    $Res Function(_$SelectEmployeeImpl) _then,
-  ) : super(_value, _then);
+      _$SelectEmployeeImpl _value, $Res Function(_$SelectEmployeeImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? employeeId = freezed}) {
-    return _then(
-      _$SelectEmployeeImpl(
-        freezed == employeeId
-            ? _value.employeeId
-            : employeeId // ignore: cast_nullable_to_non_nullable
-                  as int?,
-      ),
-    );
+  $Res call({
+    Object? employeeId = freezed,
+  }) {
+    return _then(_$SelectEmployeeImpl(
+      freezed == employeeId
+          ? _value.employeeId
+          : employeeId // ignore: cast_nullable_to_non_nullable
+              as int?,
+    ));
   }
 }
 
@@ -707,9 +698,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
   @pragma('vm:prefer-inline')
   _$$SelectEmployeeImplCopyWith<_$SelectEmployeeImpl> get copyWith =>
       __$$SelectEmployeeImplCopyWithImpl<_$SelectEmployeeImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -720,7 +709,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
@@ -778,7 +767,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,
@@ -842,37 +831,33 @@ abstract class _SelectEmployee implements ProductReturnApprovalEvent {
 /// @nodoc
 abstract class _$$ChangeWarehouseFilterImplCopyWith<$Res> {
   factory _$$ChangeWarehouseFilterImplCopyWith(
-    _$ChangeWarehouseFilterImpl value,
-    $Res Function(_$ChangeWarehouseFilterImpl) then,
-  ) = __$$ChangeWarehouseFilterImplCopyWithImpl<$Res>;
+          _$ChangeWarehouseFilterImpl value,
+          $Res Function(_$ChangeWarehouseFilterImpl) then) =
+      __$$ChangeWarehouseFilterImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int? warehouseId});
 }
 
 /// @nodoc
 class __$$ChangeWarehouseFilterImplCopyWithImpl<$Res>
-    extends
-        _$ProductReturnApprovalEventCopyWithImpl<
-          $Res,
-          _$ChangeWarehouseFilterImpl
-        >
+    extends _$ProductReturnApprovalEventCopyWithImpl<$Res,
+        _$ChangeWarehouseFilterImpl>
     implements _$$ChangeWarehouseFilterImplCopyWith<$Res> {
-  __$$ChangeWarehouseFilterImplCopyWithImpl(
-    _$ChangeWarehouseFilterImpl _value,
-    $Res Function(_$ChangeWarehouseFilterImpl) _then,
-  ) : super(_value, _then);
+  __$$ChangeWarehouseFilterImplCopyWithImpl(_$ChangeWarehouseFilterImpl _value,
+      $Res Function(_$ChangeWarehouseFilterImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? warehouseId = freezed}) {
-    return _then(
-      _$ChangeWarehouseFilterImpl(
-        freezed == warehouseId
-            ? _value.warehouseId
-            : warehouseId // ignore: cast_nullable_to_non_nullable
-                  as int?,
-      ),
-    );
+  $Res call({
+    Object? warehouseId = freezed,
+  }) {
+    return _then(_$ChangeWarehouseFilterImpl(
+      freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+    ));
   }
 }
 
@@ -905,11 +890,8 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
   @override
   @pragma('vm:prefer-inline')
   _$$ChangeWarehouseFilterImplCopyWith<_$ChangeWarehouseFilterImpl>
-  get copyWith =>
-      __$$ChangeWarehouseFilterImplCopyWithImpl<_$ChangeWarehouseFilterImpl>(
-        this,
-        _$identity,
-      );
+      get copyWith => __$$ChangeWarehouseFilterImplCopyWithImpl<
+          _$ChangeWarehouseFilterImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -920,7 +902,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
@@ -978,7 +960,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,
@@ -1037,44 +1019,42 @@ abstract class _ChangeWarehouseFilter implements ProductReturnApprovalEvent {
   int? get warehouseId;
   @JsonKey(ignore: true)
   _$$ChangeWarehouseFilterImplCopyWith<_$ChangeWarehouseFilterImpl>
-  get copyWith => throw _privateConstructorUsedError;
+      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$ChangeDateRangeImplCopyWith<$Res> {
-  factory _$$ChangeDateRangeImplCopyWith(
-    _$ChangeDateRangeImpl value,
-    $Res Function(_$ChangeDateRangeImpl) then,
-  ) = __$$ChangeDateRangeImplCopyWithImpl<$Res>;
+  factory _$$ChangeDateRangeImplCopyWith(_$ChangeDateRangeImpl value,
+          $Res Function(_$ChangeDateRangeImpl) then) =
+      __$$ChangeDateRangeImplCopyWithImpl<$Res>;
   @useResult
   $Res call({DateTime dateStart, DateTime dateEnd});
 }
 
 /// @nodoc
 class __$$ChangeDateRangeImplCopyWithImpl<$Res>
-    extends
-        _$ProductReturnApprovalEventCopyWithImpl<$Res, _$ChangeDateRangeImpl>
-    implements _$$ChangeDateRangeImplCopyWith<$Res> {
+    extends _$ProductReturnApprovalEventCopyWithImpl<$Res,
+        _$ChangeDateRangeImpl> implements _$$ChangeDateRangeImplCopyWith<$Res> {
   __$$ChangeDateRangeImplCopyWithImpl(
-    _$ChangeDateRangeImpl _value,
-    $Res Function(_$ChangeDateRangeImpl) _then,
-  ) : super(_value, _then);
+      _$ChangeDateRangeImpl _value, $Res Function(_$ChangeDateRangeImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? dateStart = null, Object? dateEnd = null}) {
-    return _then(
-      _$ChangeDateRangeImpl(
-        dateStart: null == dateStart
-            ? _value.dateStart
-            : dateStart // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        dateEnd: null == dateEnd
-            ? _value.dateEnd
-            : dateEnd // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-      ),
-    );
+  $Res call({
+    Object? dateStart = null,
+    Object? dateEnd = null,
+  }) {
+    return _then(_$ChangeDateRangeImpl(
+      dateStart: null == dateStart
+          ? _value.dateStart
+          : dateStart // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      dateEnd: null == dateEnd
+          ? _value.dateEnd
+          : dateEnd // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+    ));
   }
 }
 
@@ -1111,9 +1091,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
   @pragma('vm:prefer-inline')
   _$$ChangeDateRangeImplCopyWith<_$ChangeDateRangeImpl> get copyWith =>
       __$$ChangeDateRangeImplCopyWithImpl<_$ChangeDateRangeImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -1124,7 +1102,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
@@ -1182,7 +1160,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,
@@ -1235,10 +1213,9 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
 }
 
 abstract class _ChangeDateRange implements ProductReturnApprovalEvent {
-  const factory _ChangeDateRange({
-    required final DateTime dateStart,
-    required final DateTime dateEnd,
-  }) = _$ChangeDateRangeImpl;
+  const factory _ChangeDateRange(
+      {required final DateTime dateStart,
+      required final DateTime dateEnd}) = _$ChangeDateRangeImpl;
 
   DateTime get dateStart;
   DateTime get dateEnd;
@@ -1249,35 +1226,32 @@ abstract class _ChangeDateRange implements ProductReturnApprovalEvent {
 
 /// @nodoc
 abstract class _$$ToggleSelectionImplCopyWith<$Res> {
-  factory _$$ToggleSelectionImplCopyWith(
-    _$ToggleSelectionImpl value,
-    $Res Function(_$ToggleSelectionImpl) then,
-  ) = __$$ToggleSelectionImplCopyWithImpl<$Res>;
+  factory _$$ToggleSelectionImplCopyWith(_$ToggleSelectionImpl value,
+          $Res Function(_$ToggleSelectionImpl) then) =
+      __$$ToggleSelectionImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int id});
 }
 
 /// @nodoc
 class __$$ToggleSelectionImplCopyWithImpl<$Res>
-    extends
-        _$ProductReturnApprovalEventCopyWithImpl<$Res, _$ToggleSelectionImpl>
-    implements _$$ToggleSelectionImplCopyWith<$Res> {
+    extends _$ProductReturnApprovalEventCopyWithImpl<$Res,
+        _$ToggleSelectionImpl> implements _$$ToggleSelectionImplCopyWith<$Res> {
   __$$ToggleSelectionImplCopyWithImpl(
-    _$ToggleSelectionImpl _value,
-    $Res Function(_$ToggleSelectionImpl) _then,
-  ) : super(_value, _then);
+      _$ToggleSelectionImpl _value, $Res Function(_$ToggleSelectionImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = null}) {
-    return _then(
-      _$ToggleSelectionImpl(
-        null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
+  $Res call({
+    Object? id = null,
+  }) {
+    return _then(_$ToggleSelectionImpl(
+      null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
   }
 }
 
@@ -1310,9 +1284,7 @@ class _$ToggleSelectionImpl implements _ToggleSelection {
   @pragma('vm:prefer-inline')
   _$$ToggleSelectionImplCopyWith<_$ToggleSelectionImpl> get copyWith =>
       __$$ToggleSelectionImplCopyWithImpl<_$ToggleSelectionImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -1323,7 +1295,7 @@ class _$ToggleSelectionImpl implements _ToggleSelection {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
@@ -1381,7 +1353,7 @@ class _$ToggleSelectionImpl implements _ToggleSelection {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,
@@ -1445,9 +1417,8 @@ abstract class _ToggleSelection implements ProductReturnApprovalEvent {
 /// @nodoc
 abstract class _$$SelectAllImplCopyWith<$Res> {
   factory _$$SelectAllImplCopyWith(
-    _$SelectAllImpl value,
-    $Res Function(_$SelectAllImpl) then,
-  ) = __$$SelectAllImplCopyWithImpl<$Res>;
+          _$SelectAllImpl value, $Res Function(_$SelectAllImpl) then) =
+      __$$SelectAllImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -1455,9 +1426,8 @@ class __$$SelectAllImplCopyWithImpl<$Res>
     extends _$ProductReturnApprovalEventCopyWithImpl<$Res, _$SelectAllImpl>
     implements _$$SelectAllImplCopyWith<$Res> {
   __$$SelectAllImplCopyWithImpl(
-    _$SelectAllImpl _value,
-    $Res Function(_$SelectAllImpl) _then,
-  ) : super(_value, _then);
+      _$SelectAllImpl _value, $Res Function(_$SelectAllImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -1488,7 +1458,7 @@ class _$SelectAllImpl implements _SelectAll {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
@@ -1546,7 +1516,7 @@ class _$SelectAllImpl implements _SelectAll {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,
@@ -1604,10 +1574,9 @@ abstract class _SelectAll implements ProductReturnApprovalEvent {
 
 /// @nodoc
 abstract class _$$ClearSelectionImplCopyWith<$Res> {
-  factory _$$ClearSelectionImplCopyWith(
-    _$ClearSelectionImpl value,
-    $Res Function(_$ClearSelectionImpl) then,
-  ) = __$$ClearSelectionImplCopyWithImpl<$Res>;
+  factory _$$ClearSelectionImplCopyWith(_$ClearSelectionImpl value,
+          $Res Function(_$ClearSelectionImpl) then) =
+      __$$ClearSelectionImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -1615,9 +1584,8 @@ class __$$ClearSelectionImplCopyWithImpl<$Res>
     extends _$ProductReturnApprovalEventCopyWithImpl<$Res, _$ClearSelectionImpl>
     implements _$$ClearSelectionImplCopyWith<$Res> {
   __$$ClearSelectionImplCopyWithImpl(
-    _$ClearSelectionImpl _value,
-    $Res Function(_$ClearSelectionImpl) _then,
-  ) : super(_value, _then);
+      _$ClearSelectionImpl _value, $Res Function(_$ClearSelectionImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -1648,7 +1616,7 @@ class _$ClearSelectionImpl implements _ClearSelection {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
@@ -1706,7 +1674,7 @@ class _$ClearSelectionImpl implements _ClearSelection {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,
@@ -1764,21 +1732,18 @@ abstract class _ClearSelection implements ProductReturnApprovalEvent {
 
 /// @nodoc
 abstract class _$$ApproveSelectedImplCopyWith<$Res> {
-  factory _$$ApproveSelectedImplCopyWith(
-    _$ApproveSelectedImpl value,
-    $Res Function(_$ApproveSelectedImpl) then,
-  ) = __$$ApproveSelectedImplCopyWithImpl<$Res>;
+  factory _$$ApproveSelectedImplCopyWith(_$ApproveSelectedImpl value,
+          $Res Function(_$ApproveSelectedImpl) then) =
+      __$$ApproveSelectedImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$ApproveSelectedImplCopyWithImpl<$Res>
-    extends
-        _$ProductReturnApprovalEventCopyWithImpl<$Res, _$ApproveSelectedImpl>
-    implements _$$ApproveSelectedImplCopyWith<$Res> {
+    extends _$ProductReturnApprovalEventCopyWithImpl<$Res,
+        _$ApproveSelectedImpl> implements _$$ApproveSelectedImplCopyWith<$Res> {
   __$$ApproveSelectedImplCopyWithImpl(
-    _$ApproveSelectedImpl _value,
-    $Res Function(_$ApproveSelectedImpl) _then,
-  ) : super(_value, _then);
+      _$ApproveSelectedImpl _value, $Res Function(_$ApproveSelectedImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -1809,7 +1774,7 @@ class _$ApproveSelectedImpl implements _ApproveSelected {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
@@ -1867,7 +1832,7 @@ class _$ApproveSelectedImpl implements _ApproveSelected {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,
@@ -1926,9 +1891,8 @@ abstract class _ApproveSelected implements ProductReturnApprovalEvent {
 /// @nodoc
 abstract class _$$ApproveSingleImplCopyWith<$Res> {
   factory _$$ApproveSingleImplCopyWith(
-    _$ApproveSingleImpl value,
-    $Res Function(_$ApproveSingleImpl) then,
-  ) = __$$ApproveSingleImplCopyWithImpl<$Res>;
+          _$ApproveSingleImpl value, $Res Function(_$ApproveSingleImpl) then) =
+      __$$ApproveSingleImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int id});
 }
@@ -1938,21 +1902,20 @@ class __$$ApproveSingleImplCopyWithImpl<$Res>
     extends _$ProductReturnApprovalEventCopyWithImpl<$Res, _$ApproveSingleImpl>
     implements _$$ApproveSingleImplCopyWith<$Res> {
   __$$ApproveSingleImplCopyWithImpl(
-    _$ApproveSingleImpl _value,
-    $Res Function(_$ApproveSingleImpl) _then,
-  ) : super(_value, _then);
+      _$ApproveSingleImpl _value, $Res Function(_$ApproveSingleImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = null}) {
-    return _then(
-      _$ApproveSingleImpl(
-        null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
+  $Res call({
+    Object? id = null,
+  }) {
+    return _then(_$ApproveSingleImpl(
+      null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
   }
 }
 
@@ -1995,7 +1958,7 @@ class _$ApproveSingleImpl implements _ApproveSingle {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-    changeDateRange,
+        changeDateRange,
     required TResult Function(int id) toggleSelection,
     required TResult Function() selectAll,
     required TResult Function() clearSelection,
@@ -2053,7 +2016,7 @@ class _$ApproveSingleImpl implements _ApproveSingle {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-    changeWarehouseFilter,
+        changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ToggleSelection value) toggleSelection,
     required TResult Function(_SelectAll value) selectAll,

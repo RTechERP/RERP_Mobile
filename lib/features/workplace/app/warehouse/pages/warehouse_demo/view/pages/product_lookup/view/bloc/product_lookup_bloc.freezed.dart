@@ -23,6 +23,9 @@ mixin _$ProductLookupEvent {
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
         applyLocationFilter,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)
+        applyFilter,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -32,6 +35,9 @@ mixin _$ProductLookupEvent {
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
         applyLocationFilter,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -41,6 +47,9 @@ mixin _$ProductLookupEvent {
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
         applyLocationFilter,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -49,6 +58,7 @@ mixin _$ProductLookupEvent {
     required TResult Function(_Fetch value) fetch,
     required TResult Function(_Search value) search,
     required TResult Function(_ApplyLocationFilter value) applyLocationFilter,
+    required TResult Function(_ApplyFilter value) applyFilter,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -56,6 +66,7 @@ mixin _$ProductLookupEvent {
     TResult? Function(_Fetch value)? fetch,
     TResult? Function(_Search value)? search,
     TResult? Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult? Function(_ApplyFilter value)? applyFilter,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -63,6 +74,7 @@ mixin _$ProductLookupEvent {
     TResult Function(_Fetch value)? fetch,
     TResult Function(_Search value)? search,
     TResult Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult Function(_ApplyFilter value)? applyFilter,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -129,6 +141,9 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
         applyLocationFilter,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)
+        applyFilter,
   }) {
     return fetch();
   }
@@ -141,6 +156,9 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
         applyLocationFilter,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
   }) {
     return fetch?.call();
   }
@@ -153,6 +171,9 @@ class _$FetchImpl implements _Fetch {
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
         applyLocationFilter,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
     required TResult orElse(),
   }) {
     if (fetch != null) {
@@ -167,6 +188,7 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(_Fetch value) fetch,
     required TResult Function(_Search value) search,
     required TResult Function(_ApplyLocationFilter value) applyLocationFilter,
+    required TResult Function(_ApplyFilter value) applyFilter,
   }) {
     return fetch(this);
   }
@@ -177,6 +199,7 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(_Fetch value)? fetch,
     TResult? Function(_Search value)? search,
     TResult? Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult? Function(_ApplyFilter value)? applyFilter,
   }) {
     return fetch?.call(this);
   }
@@ -187,6 +210,7 @@ class _$FetchImpl implements _Fetch {
     TResult Function(_Fetch value)? fetch,
     TResult Function(_Search value)? search,
     TResult Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult Function(_ApplyFilter value)? applyFilter,
     required TResult orElse(),
   }) {
     if (fetch != null) {
@@ -269,6 +293,9 @@ class _$SearchImpl implements _Search {
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
         applyLocationFilter,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)
+        applyFilter,
   }) {
     return search(keyword);
   }
@@ -281,6 +308,9 @@ class _$SearchImpl implements _Search {
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
         applyLocationFilter,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
   }) {
     return search?.call(keyword);
   }
@@ -293,6 +323,9 @@ class _$SearchImpl implements _Search {
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
         applyLocationFilter,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
     required TResult orElse(),
   }) {
     if (search != null) {
@@ -307,6 +340,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(_Fetch value) fetch,
     required TResult Function(_Search value) search,
     required TResult Function(_ApplyLocationFilter value) applyLocationFilter,
+    required TResult Function(_ApplyFilter value) applyFilter,
   }) {
     return search(this);
   }
@@ -317,6 +351,7 @@ class _$SearchImpl implements _Search {
     TResult? Function(_Fetch value)? fetch,
     TResult? Function(_Search value)? search,
     TResult? Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult? Function(_ApplyFilter value)? applyFilter,
   }) {
     return search?.call(this);
   }
@@ -327,6 +362,7 @@ class _$SearchImpl implements _Search {
     TResult Function(_Fetch value)? fetch,
     TResult Function(_Search value)? search,
     TResult Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult Function(_ApplyFilter value)? applyFilter,
     required TResult orElse(),
   }) {
     if (search != null) {
@@ -447,6 +483,9 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
         applyLocationFilter,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)
+        applyFilter,
   }) {
     return applyLocationFilter(rackId, shelfId, locationId, onlyUnassigned);
   }
@@ -459,6 +498,9 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
         applyLocationFilter,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
   }) {
     return applyLocationFilter?.call(
         rackId, shelfId, locationId, onlyUnassigned);
@@ -472,6 +514,9 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
         applyLocationFilter,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
     required TResult orElse(),
   }) {
     if (applyLocationFilter != null) {
@@ -486,6 +531,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     required TResult Function(_Fetch value) fetch,
     required TResult Function(_Search value) search,
     required TResult Function(_ApplyLocationFilter value) applyLocationFilter,
+    required TResult Function(_ApplyFilter value) applyFilter,
   }) {
     return applyLocationFilter(this);
   }
@@ -496,6 +542,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     TResult? Function(_Fetch value)? fetch,
     TResult? Function(_Search value)? search,
     TResult? Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult? Function(_ApplyFilter value)? applyFilter,
   }) {
     return applyLocationFilter?.call(this);
   }
@@ -506,6 +553,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     TResult Function(_Fetch value)? fetch,
     TResult Function(_Search value)? search,
     TResult Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult Function(_ApplyFilter value)? applyFilter,
     required TResult orElse(),
   }) {
     if (applyLocationFilter != null) {
@@ -528,5 +576,199 @@ abstract class _ApplyLocationFilter implements ProductLookupEvent {
   bool get onlyUnassigned;
   @JsonKey(ignore: true)
   _$$ApplyLocationFilterImplCopyWith<_$ApplyLocationFilterImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ApplyFilterImplCopyWith<$Res> {
+  factory _$$ApplyFilterImplCopyWith(
+          _$ApplyFilterImpl value, $Res Function(_$ApplyFilterImpl) then) =
+      __$$ApplyFilterImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int? rackId, int? shelfId, int? locationId, String keyword});
+}
+
+/// @nodoc
+class __$$ApplyFilterImplCopyWithImpl<$Res>
+    extends _$ProductLookupEventCopyWithImpl<$Res, _$ApplyFilterImpl>
+    implements _$$ApplyFilterImplCopyWith<$Res> {
+  __$$ApplyFilterImplCopyWithImpl(
+      _$ApplyFilterImpl _value, $Res Function(_$ApplyFilterImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? rackId = freezed,
+    Object? shelfId = freezed,
+    Object? locationId = freezed,
+    Object? keyword = null,
+  }) {
+    return _then(_$ApplyFilterImpl(
+      rackId: freezed == rackId
+          ? _value.rackId
+          : rackId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      shelfId: freezed == shelfId
+          ? _value.shelfId
+          : shelfId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationId: freezed == locationId
+          ? _value.locationId
+          : locationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      keyword: null == keyword
+          ? _value.keyword
+          : keyword // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$ApplyFilterImpl implements _ApplyFilter {
+  const _$ApplyFilterImpl(
+      {required this.rackId,
+      required this.shelfId,
+      required this.locationId,
+      required this.keyword});
+
+  @override
+  final int? rackId;
+  @override
+  final int? shelfId;
+  @override
+  final int? locationId;
+  @override
+  final String keyword;
+
+  @override
+  String toString() {
+    return 'ProductLookupEvent.applyFilter(rackId: $rackId, shelfId: $shelfId, locationId: $locationId, keyword: $keyword)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ApplyFilterImpl &&
+            (identical(other.rackId, rackId) || other.rackId == rackId) &&
+            (identical(other.shelfId, shelfId) || other.shelfId == shelfId) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.keyword, keyword) || other.keyword == keyword));
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, rackId, shelfId, locationId, keyword);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ApplyFilterImplCopyWith<_$ApplyFilterImpl> get copyWith =>
+      __$$ApplyFilterImplCopyWithImpl<_$ApplyFilterImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetch,
+    required TResult Function(String keyword) search,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
+        applyLocationFilter,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)
+        applyFilter,
+  }) {
+    return applyFilter(rackId, shelfId, locationId, keyword);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetch,
+    TResult? Function(String keyword)? search,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
+        applyLocationFilter,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
+  }) {
+    return applyFilter?.call(rackId, shelfId, locationId, keyword);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetch,
+    TResult Function(String keyword)? search,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
+        applyLocationFilter,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
+    required TResult orElse(),
+  }) {
+    if (applyFilter != null) {
+      return applyFilter(rackId, shelfId, locationId, keyword);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_Search value) search,
+    required TResult Function(_ApplyLocationFilter value) applyLocationFilter,
+    required TResult Function(_ApplyFilter value) applyFilter,
+  }) {
+    return applyFilter(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_Search value)? search,
+    TResult? Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+  }) {
+    return applyFilter?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_Search value)? search,
+    TResult Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    required TResult orElse(),
+  }) {
+    if (applyFilter != null) {
+      return applyFilter(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ApplyFilter implements ProductLookupEvent {
+  const factory _ApplyFilter(
+      {required final int? rackId,
+      required final int? shelfId,
+      required final int? locationId,
+      required final String keyword}) = _$ApplyFilterImpl;
+
+  int? get rackId;
+  int? get shelfId;
+  int? get locationId;
+  String get keyword;
+  @JsonKey(ignore: true)
+  _$$ApplyFilterImplCopyWith<_$ApplyFilterImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

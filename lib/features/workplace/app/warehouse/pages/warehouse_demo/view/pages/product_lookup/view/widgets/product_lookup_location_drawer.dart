@@ -492,7 +492,7 @@ class _ProductLookupLocationDrawerState
                     for (final location in widget.unassignedLocations)
                       _TreeRow(
                         label: _locationLabel(location),
-                        subtitle: location.locationName,
+                        subtitle: location.secondaryLabel,
                         count: widget.productCountOfLocation(location.id),
                         depth: 1,
                         icon: Icons.square_foot_outlined,
@@ -554,8 +554,8 @@ class _ProductLookupLocationDrawerState
           if (index <= racks.length) {
             final rack = racks[index - 1];
             return _TreeRow(
-              label: rack.name ?? rack.code ?? '--',
-              subtitle: rack.code,
+              label: rack.primaryLabel,
+              subtitle: rack.secondaryLabel,
               count: widget.productCountOfRack(rack.id),
               depth: 0,
               icon: Icons.warehouse_outlined,
@@ -583,7 +583,7 @@ class _ProductLookupLocationDrawerState
             final shelf = shelves[index - 1];
             return _TreeRow(
               label: _shelfLabel(shelf),
-              subtitle: shelf.name,
+              subtitle: shelf.secondaryLabel,
               count: widget.productCountOfShelf(shelf.id),
               depth: 0,
               icon: Icons.shelves,
@@ -610,7 +610,7 @@ class _ProductLookupLocationDrawerState
           final location = locations[index - 1];
           return _TreeRow(
             label: _locationLabel(location),
-            subtitle: location.locationName,
+            subtitle: location.secondaryLabel,
             count: widget.productCountOfLocation(location.id),
             depth: 0,
             icon: Icons.square_foot_outlined,
@@ -650,24 +650,14 @@ class _ProductLookupLocationDrawerState
 
   /// Nhãn hiển thị của node vị trí: mã vị trí (`K9.T4.VT3`) là định danh
   /// duy nhất, còn `LocationName` là mô tả tường minh nên hiển thị ở dòng phụ.
-  String _locationLabel(ProductLookupLocation location) {
-    final code = (location.locationCode ?? '').trim();
-    if (code.isNotEmpty) return code;
-    final display = (location.locationCodeDisplay ?? '').trim();
-    if (display.isNotEmpty) return display;
-    final name = (location.locationName ?? '').trim();
-    return name.isEmpty ? '--' : name;
-  }
+  String _locationLabel(ProductLookupLocation location) =>
+      location.primaryLabel;
 
   /// Nhãn hiển thị của node giá để đồ: `Giá K9.T4`.
   ///
   /// Mã giá (`Code`) là định danh duy nhất (`K9.T4`), còn `Name` là mô tả
   /// tường minh (`Tầng 3`) nên hiển thị ở dòng phụ.
-  String _shelfLabel(ProductLookupRackShelf shelf) {
-    final code = (shelf.code ?? '').trim();
-    if (code.isNotEmpty) return 'Giá $code';
-    return (shelf.name ?? '').trim().isEmpty ? '--' : shelf.name!.trim();
-  }
+  String _shelfLabel(ProductLookupRackShelf shelf) => shelf.primaryLabel;
 
   /// Node kệ — bấm để xổ xuống danh sách giá bên dưới.
   Widget _buildRackNode(ProductLookupRackShelf rack) {
@@ -681,8 +671,8 @@ class _ProductLookupLocationDrawerState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _TreeRow(
-          label: rack.name ?? rack.code ?? '--',
-          subtitle: rack.code,
+          label: rack.primaryLabel,
+          subtitle: rack.secondaryLabel,
           count: count,
           depth: 0,
           icon: Icons.warehouse_outlined,
@@ -727,7 +717,7 @@ class _ProductLookupLocationDrawerState
       children: [
         _TreeRow(
           label: _shelfLabel(shelf),
-          subtitle: shelf.name,
+          subtitle: shelf.secondaryLabel,
           count: count,
           depth: 1,
           icon: Icons.shelves,
@@ -755,7 +745,7 @@ class _ProductLookupLocationDrawerState
               for (final location in locations)
                 _TreeRow(
                   label: _locationLabel(location),
-                  subtitle: location.locationName,
+                  subtitle: location.secondaryLabel,
                   count: widget.productCountOfLocation(location.id),
                   depth: 2,
                   icon: Icons.square_foot_outlined,

@@ -18,4 +18,14 @@ class ProductLookupEvent with _$ProductLookupEvent {
     required int? locationId,
     @Default(false) bool onlyUnassigned,
   }) = _ApplyLocationFilter;
+
+  /// Áp dụng bộ lọc từ bottom sheet (Kệ / Giá / Vị trí / từ khoá).
+  ///
+  /// Giá trị `null` ở mỗi cấp nghĩa là "không lọc ở cấp đó".
+  const factory ProductLookupEvent.applyFilter({
+    required int? rackId,
+    required int? shelfId,
+    required int? locationId,
+    required String keyword,
+  }) = _ApplyFilter;
 }

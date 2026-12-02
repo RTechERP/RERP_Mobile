@@ -64,6 +64,55 @@ extension ProductLookupRackShelfX on ProductLookupRackShelf {
 
   /// Bản ghi đã bị xoá hay chưa.
   bool get deleted => isDeleted == true || isDeleted == 1;
+
+  /// Nhãn chính hiển thị trên 1 dòng.
+  ///
+  /// - Kệ: tên kệ (`Kệ 9`).
+  /// - Giá để đồ: mã giá kèm tiền tố (`Giá K9.T4`).
+  String get primaryLabel {
+    final displayName = (name ?? '').trim();
+    final displayCode = (code ?? '').trim();
+
+    if (isRack) {
+      if (displayName.isNotEmpty) return displayName;
+      return displayCode.isEmpty ? '--' : displayCode;
+    }
+
+    if (displayCode.isNotEmpty) return 'Giá $displayCode';
+    return displayName.isEmpty ? '--' : displayName;
+  }
+
+  /// Nhãn phụ hiển thị dưới [primaryLabel].
+  ///
+  /// - Kệ: mã kệ (`K9`).
+  /// - Giá để đồ: tên giá (`Tầng 3`).
+  String get secondaryLabel {
+    final displayName = (name ?? '').trim();
+    final displayCode = (code ?? '').trim();
+
+    if (isRack) return displayCode.isEmpty ? '' : displayCode;
+
+    if (displayName.isNotEmpty) return displayName;
+    final parentDisplayName = (parentName ?? '').trim();
+    return parentDisplayName.isEmpty ? '' : parentDisplayName;
+  }
+
+  /// Tên hiển thị gộp 1 dòng ngang.
+  ///
+  /// - Kệ: `Kệ 9 (K9)`.
+  /// - Giá để đồ: `Giá K9.T4 (Tầng 3)`.
+  ///
+  /// Phần trong ngoặc là nhãn phụ, bị bỏ qua nếu rỗng.
+  String get displayLabel {
+    final secondary = secondaryLabel;
+    if (secondary.isEmpty) return primaryLabel;
+    return '$primaryLabel ($secondary)';
+  }
+
+  /// Chuỗi tìm kiếm gộp mã + tên + tên cha.
+  String get searchText =>
+      '${(code ?? '').trim()} ${(name ?? '').trim()} ${(parentName ?? '').trim()} '
+          '${(parentCode ?? '').trim()}';
 }
 
 /// Vị trí / hộp chứa sản phẩm trong kho.
@@ -161,6 +210,52 @@ extension ProductLookupLocationX on ProductLookupLocation {
   ///
   /// Đây là nhóm "Vị trí chưa gán giá" mà bản Web hiển thị dưới gốc cây.
   bool get isShelfUnassigned => (shelfId ?? 0) <= 0;
+
+  /// Nhãn chính hiển thị trên 1 dòng.
+  ///
+  /// Mã vị trí là định danh duy nhất nên được ưu tiên (`K9.T4.VT3`).
+  String get primaryLabel {
+    final code = (locationCode ?? '').trim();
+    if (code.isNotEmpty) return code;
+
+    final display = (locationCodeDisplay ?? '').trim();
+    if (display.isNotEmpty) return display;
+
+    final name = (locationName ?? '').trim();
+    return name.isEmpty ? '--' : name;
+  }
+
+  /// Nhãn phụ hiển thị dưới [primaryLabel] — tên vị trí đầy đủ
+  /// (`Kệ 9 - Tầng 3 - Vị trí 3`).
+  String get secondaryLabel {
+    final name = (locationName ?? '').trim();
+    if (name.isNotEmpty) return name;
+
+    final shelf = (shelfName ?? '').trim();
+    final rack = (rackName ?? '').trim();
+    if (shelf.isNotEmpty && rack.isNotEmpty) return '$rack - $shelf';
+    if (shelf.isNotEmpty) return shelf;
+    return rack;
+  }
+
+  /// Tên hiển thị gộp 1 dòng ngang.
+  ///
+  /// Mã vị trí kèm tên vị trí trong ngoặc:
+  /// `K9.T4.VT3 (Kệ 9 - Tầng 3 - Vị trí 3)`.
+  ///
+  /// Phần trong ngoặc bị bỏ qua nếu rỗng.
+  String get displayLabel {
+    final secondary = secondaryLabel;
+    final primary = primaryLabel;
+    if (secondary.isEmpty || secondary == primary) return primary;
+    return '$primary ($secondary)';
+  }
+
+  /// Chuỗi tìm kiếm gộp mã + tên + tên kệ / giá.
+  String get searchText =>
+      '${(locationCode ?? '').trim()} ${(locationCodeDisplay ?? '').trim()} '
+      '${(rawLocationCode ?? '').trim()} ${(locationName ?? '').trim()} '
+      '${(rackName ?? '').trim()} ${(shelfName ?? '').trim()}';
 }
 
 /// Một dòng sản phẩm tra cứu theo vị trí.
