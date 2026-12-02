@@ -548,6 +548,14 @@ class AppItemRegistry {
       tab: 'warehouse',
       route: RouteNames.warehouseDemoProductReturnApproval,
     ),
+    AppItemModel(
+      id: 'warehouse_demo:product_lookup',
+      name: 'warehouse_demo.product_lookup'.tr(),
+      iconCodePoint: Icons.search_outlined.codePoint,
+      iconFontFamily: 'MaterialIcons',
+      tab: 'warehouse',
+      route: RouteNames.warehouseDemoProductLookup,
+    ),
   ];
 
   static final List<AppItemModel> all = [

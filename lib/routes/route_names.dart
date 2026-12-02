@@ -323,6 +323,9 @@ class RouteNames {
   static const warehouseDemoProductReturnApproval =
       '/warehouse_demo_product_return_approval';
 
+  /// Tra cứu tồn kho kho demo (danh sách sản phẩm + số lượng tồn).
+  static const warehouseDemoProductLookup = '/warehouse_demo_product_lookup';
+
   // Summary Work
   static const summaryWorkLeaving = '/summary-work/leaving';
   static const summaryWorkInOut = '/summary-work/in-out';

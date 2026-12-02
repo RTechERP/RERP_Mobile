@@ -599,6 +599,21 @@ class ApiEndPoint {
   /// API: POST /borrow/return-productrtc
   static const String returnBorrowProductRtc = '/borrow/return-productrtc';
 
+  /// Tra cứu vị trí kho — danh sách kệ & giá để đồ.
+  /// API: GET /ProductLocationtechnical/get-rack-shelves?warehouseID=&warehouseType=
+  static const String getProductLocationRackShelves =
+      '/ProductLocationtechnical/get-rack-shelves';
+
+  /// Tra cứu vị trí kho — danh sách toàn bộ vị trí / hộp trong kho.
+  /// API: GET /ProductLocationtechnical/get-all?warehouseID=&warehouseType=
+  static const String getProductLocationAll =
+      '/ProductLocationtechnical/get-all';
+
+  /// Tra cứu vị trí kho — tìm sản phẩm theo kệ / giá / vị trí / từ khoá.
+  /// API: GET /ProductLocationtechnical/search-products-by-location
+  static const String searchProductsByLocation =
+      '/ProductLocationtechnical/search-products-by-location';
+
   // Material Category
   static const String getMaterialCategories = '/MaterialCategory/get-material-categories';
 

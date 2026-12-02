@@ -1,0 +1,2284 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'product_lookup_model.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+
+ProductLookupRackShelf _$ProductLookupRackShelfFromJson(
+    Map<String, dynamic> json) {
+  return _ProductLookupRackShelf.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ProductLookupRackShelf {
+  /// Id kệ / giá.
+  @JsonKey(name: 'ID')
+  int? get id => throw _privateConstructorUsedError;
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId => throw _privateConstructorUsedError;
+
+  /// Loại kho (1 = kho demo, 2 = kho AGV).
+  @JsonKey(name: 'WarehouseType')
+  int? get warehouseType => throw _privateConstructorUsedError;
+
+  /// Id kệ cha — `null` hoặc `<= 0` nghĩa là bản ghi này là kệ.
+  @JsonKey(name: 'ParentID')
+  int? get parentId => throw _privateConstructorUsedError;
+
+  /// Mã kệ / giá.
+  @JsonKey(name: 'Code')
+  String? get code => throw _privateConstructorUsedError;
+
+  /// Tên kệ / giá.
+  @JsonKey(name: 'Name')
+  String? get name => throw _privateConstructorUsedError;
+
+  /// Mã kệ cha.
+  @JsonKey(name: 'ParentCode')
+  String? get parentCode => throw _privateConstructorUsedError;
+
+  /// Tên kệ cha.
+  @JsonKey(name: 'ParentName')
+  String? get parentName => throw _privateConstructorUsedError;
+
+  /// Số giá con của kệ.
+  @JsonKey(name: 'ChildCount')
+  int? get childCount => throw _privateConstructorUsedError;
+
+  /// Số vị trí thuộc kệ / giá.
+  @JsonKey(name: 'LocationCount')
+  int? get locationCount => throw _privateConstructorUsedError;
+
+  /// Số sản phẩm đang được gán tại kệ / giá.
+  @JsonKey(name: 'AssignedProductCount')
+  int? get assignedProductCount => throw _privateConstructorUsedError;
+
+  /// Thứ tự hiển thị.
+  @JsonKey(name: 'STT')
+  int? get stt => throw _privateConstructorUsedError;
+
+  /// Đã bị xoá hay chưo (server có thể trả `true` hoặc `1`).
+  @JsonKey(name: 'IsDeleted')
+  Object? get isDeleted => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $ProductLookupRackShelfCopyWith<ProductLookupRackShelf> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ProductLookupRackShelfCopyWith<$Res> {
+  factory $ProductLookupRackShelfCopyWith(ProductLookupRackShelf value,
+          $Res Function(ProductLookupRackShelf) then) =
+      _$ProductLookupRackShelfCopyWithImpl<$Res, ProductLookupRackShelf>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'WarehouseID') int? warehouseId,
+      @JsonKey(name: 'WarehouseType') int? warehouseType,
+      @JsonKey(name: 'ParentID') int? parentId,
+      @JsonKey(name: 'Code') String? code,
+      @JsonKey(name: 'Name') String? name,
+      @JsonKey(name: 'ParentCode') String? parentCode,
+      @JsonKey(name: 'ParentName') String? parentName,
+      @JsonKey(name: 'ChildCount') int? childCount,
+      @JsonKey(name: 'LocationCount') int? locationCount,
+      @JsonKey(name: 'AssignedProductCount') int? assignedProductCount,
+      @JsonKey(name: 'STT') int? stt,
+      @JsonKey(name: 'IsDeleted') Object? isDeleted});
+}
+
+/// @nodoc
+class _$ProductLookupRackShelfCopyWithImpl<$Res,
+        $Val extends ProductLookupRackShelf>
+    implements $ProductLookupRackShelfCopyWith<$Res> {
+  _$ProductLookupRackShelfCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? warehouseId = freezed,
+    Object? warehouseType = freezed,
+    Object? parentId = freezed,
+    Object? code = freezed,
+    Object? name = freezed,
+    Object? parentCode = freezed,
+    Object? parentName = freezed,
+    Object? childCount = freezed,
+    Object? locationCount = freezed,
+    Object? assignedProductCount = freezed,
+    Object? stt = freezed,
+    Object? isDeleted = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      warehouseType: freezed == warehouseType
+          ? _value.warehouseType
+          : warehouseType // ignore: cast_nullable_to_non_nullable
+              as int?,
+      parentId: freezed == parentId
+          ? _value.parentId
+          : parentId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      code: freezed == code
+          ? _value.code
+          : code // ignore: cast_nullable_to_non_nullable
+              as String?,
+      name: freezed == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      parentCode: freezed == parentCode
+          ? _value.parentCode
+          : parentCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      parentName: freezed == parentName
+          ? _value.parentName
+          : parentName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      childCount: freezed == childCount
+          ? _value.childCount
+          : childCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationCount: freezed == locationCount
+          ? _value.locationCount
+          : locationCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      assignedProductCount: freezed == assignedProductCount
+          ? _value.assignedProductCount
+          : assignedProductCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      stt: freezed == stt
+          ? _value.stt
+          : stt // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isDeleted: freezed == isDeleted ? _value.isDeleted : isDeleted,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$ProductLookupRackShelfImplCopyWith<$Res>
+    implements $ProductLookupRackShelfCopyWith<$Res> {
+  factory _$$ProductLookupRackShelfImplCopyWith(
+          _$ProductLookupRackShelfImpl value,
+          $Res Function(_$ProductLookupRackShelfImpl) then) =
+      __$$ProductLookupRackShelfImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'WarehouseID') int? warehouseId,
+      @JsonKey(name: 'WarehouseType') int? warehouseType,
+      @JsonKey(name: 'ParentID') int? parentId,
+      @JsonKey(name: 'Code') String? code,
+      @JsonKey(name: 'Name') String? name,
+      @JsonKey(name: 'ParentCode') String? parentCode,
+      @JsonKey(name: 'ParentName') String? parentName,
+      @JsonKey(name: 'ChildCount') int? childCount,
+      @JsonKey(name: 'LocationCount') int? locationCount,
+      @JsonKey(name: 'AssignedProductCount') int? assignedProductCount,
+      @JsonKey(name: 'STT') int? stt,
+      @JsonKey(name: 'IsDeleted') Object? isDeleted});
+}
+
+/// @nodoc
+class __$$ProductLookupRackShelfImplCopyWithImpl<$Res>
+    extends _$ProductLookupRackShelfCopyWithImpl<$Res,
+        _$ProductLookupRackShelfImpl>
+    implements _$$ProductLookupRackShelfImplCopyWith<$Res> {
+  __$$ProductLookupRackShelfImplCopyWithImpl(
+      _$ProductLookupRackShelfImpl _value,
+      $Res Function(_$ProductLookupRackShelfImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? warehouseId = freezed,
+    Object? warehouseType = freezed,
+    Object? parentId = freezed,
+    Object? code = freezed,
+    Object? name = freezed,
+    Object? parentCode = freezed,
+    Object? parentName = freezed,
+    Object? childCount = freezed,
+    Object? locationCount = freezed,
+    Object? assignedProductCount = freezed,
+    Object? stt = freezed,
+    Object? isDeleted = freezed,
+  }) {
+    return _then(_$ProductLookupRackShelfImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      warehouseType: freezed == warehouseType
+          ? _value.warehouseType
+          : warehouseType // ignore: cast_nullable_to_non_nullable
+              as int?,
+      parentId: freezed == parentId
+          ? _value.parentId
+          : parentId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      code: freezed == code
+          ? _value.code
+          : code // ignore: cast_nullable_to_non_nullable
+              as String?,
+      name: freezed == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      parentCode: freezed == parentCode
+          ? _value.parentCode
+          : parentCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      parentName: freezed == parentName
+          ? _value.parentName
+          : parentName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      childCount: freezed == childCount
+          ? _value.childCount
+          : childCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationCount: freezed == locationCount
+          ? _value.locationCount
+          : locationCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      assignedProductCount: freezed == assignedProductCount
+          ? _value.assignedProductCount
+          : assignedProductCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      stt: freezed == stt
+          ? _value.stt
+          : stt // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isDeleted: freezed == isDeleted ? _value.isDeleted : isDeleted,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ProductLookupRackShelfImpl implements _ProductLookupRackShelf {
+  const _$ProductLookupRackShelfImpl(
+      {@JsonKey(name: 'ID') this.id,
+      @JsonKey(name: 'WarehouseID') this.warehouseId,
+      @JsonKey(name: 'WarehouseType') this.warehouseType,
+      @JsonKey(name: 'ParentID') this.parentId,
+      @JsonKey(name: 'Code') this.code,
+      @JsonKey(name: 'Name') this.name,
+      @JsonKey(name: 'ParentCode') this.parentCode,
+      @JsonKey(name: 'ParentName') this.parentName,
+      @JsonKey(name: 'ChildCount') this.childCount,
+      @JsonKey(name: 'LocationCount') this.locationCount,
+      @JsonKey(name: 'AssignedProductCount') this.assignedProductCount,
+      @JsonKey(name: 'STT') this.stt,
+      @JsonKey(name: 'IsDeleted') this.isDeleted});
+
+  factory _$ProductLookupRackShelfImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ProductLookupRackShelfImplFromJson(json);
+
+  /// Id kệ / giá.
+  @override
+  @JsonKey(name: 'ID')
+  final int? id;
+
+  /// Id kho.
+  @override
+  @JsonKey(name: 'WarehouseID')
+  final int? warehouseId;
+
+  /// Loại kho (1 = kho demo, 2 = kho AGV).
+  @override
+  @JsonKey(name: 'WarehouseType')
+  final int? warehouseType;
+
+  /// Id kệ cha — `null` hoặc `<= 0` nghĩa là bản ghi này là kệ.
+  @override
+  @JsonKey(name: 'ParentID')
+  final int? parentId;
+
+  /// Mã kệ / giá.
+  @override
+  @JsonKey(name: 'Code')
+  final String? code;
+
+  /// Tên kệ / giá.
+  @override
+  @JsonKey(name: 'Name')
+  final String? name;
+
+  /// Mã kệ cha.
+  @override
+  @JsonKey(name: 'ParentCode')
+  final String? parentCode;
+
+  /// Tên kệ cha.
+  @override
+  @JsonKey(name: 'ParentName')
+  final String? parentName;
+
+  /// Số giá con của kệ.
+  @override
+  @JsonKey(name: 'ChildCount')
+  final int? childCount;
+
+  /// Số vị trí thuộc kệ / giá.
+  @override
+  @JsonKey(name: 'LocationCount')
+  final int? locationCount;
+
+  /// Số sản phẩm đang được gán tại kệ / giá.
+  @override
+  @JsonKey(name: 'AssignedProductCount')
+  final int? assignedProductCount;
+
+  /// Thứ tự hiển thị.
+  @override
+  @JsonKey(name: 'STT')
+  final int? stt;
+
+  /// Đã bị xoá hay chưo (server có thể trả `true` hoặc `1`).
+  @override
+  @JsonKey(name: 'IsDeleted')
+  final Object? isDeleted;
+
+  @override
+  String toString() {
+    return 'ProductLookupRackShelf(id: $id, warehouseId: $warehouseId, warehouseType: $warehouseType, parentId: $parentId, code: $code, name: $name, parentCode: $parentCode, parentName: $parentName, childCount: $childCount, locationCount: $locationCount, assignedProductCount: $assignedProductCount, stt: $stt, isDeleted: $isDeleted)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductLookupRackShelfImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.warehouseId, warehouseId) ||
+                other.warehouseId == warehouseId) &&
+            (identical(other.warehouseType, warehouseType) ||
+                other.warehouseType == warehouseType) &&
+            (identical(other.parentId, parentId) ||
+                other.parentId == parentId) &&
+            (identical(other.code, code) || other.code == code) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.parentCode, parentCode) ||
+                other.parentCode == parentCode) &&
+            (identical(other.parentName, parentName) ||
+                other.parentName == parentName) &&
+            (identical(other.childCount, childCount) ||
+                other.childCount == childCount) &&
+            (identical(other.locationCount, locationCount) ||
+                other.locationCount == locationCount) &&
+            (identical(other.assignedProductCount, assignedProductCount) ||
+                other.assignedProductCount == assignedProductCount) &&
+            (identical(other.stt, stt) || other.stt == stt) &&
+            const DeepCollectionEquality().equals(other.isDeleted, isDeleted));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      warehouseId,
+      warehouseType,
+      parentId,
+      code,
+      name,
+      parentCode,
+      parentName,
+      childCount,
+      locationCount,
+      assignedProductCount,
+      stt,
+      const DeepCollectionEquality().hash(isDeleted));
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProductLookupRackShelfImplCopyWith<_$ProductLookupRackShelfImpl>
+      get copyWith => __$$ProductLookupRackShelfImplCopyWithImpl<
+          _$ProductLookupRackShelfImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ProductLookupRackShelfImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ProductLookupRackShelf implements ProductLookupRackShelf {
+  const factory _ProductLookupRackShelf(
+      {@JsonKey(name: 'ID') final int? id,
+      @JsonKey(name: 'WarehouseID') final int? warehouseId,
+      @JsonKey(name: 'WarehouseType') final int? warehouseType,
+      @JsonKey(name: 'ParentID') final int? parentId,
+      @JsonKey(name: 'Code') final String? code,
+      @JsonKey(name: 'Name') final String? name,
+      @JsonKey(name: 'ParentCode') final String? parentCode,
+      @JsonKey(name: 'ParentName') final String? parentName,
+      @JsonKey(name: 'ChildCount') final int? childCount,
+      @JsonKey(name: 'LocationCount') final int? locationCount,
+      @JsonKey(name: 'AssignedProductCount') final int? assignedProductCount,
+      @JsonKey(name: 'STT') final int? stt,
+      @JsonKey(name: 'IsDeleted')
+      final Object? isDeleted}) = _$ProductLookupRackShelfImpl;
+
+  factory _ProductLookupRackShelf.fromJson(Map<String, dynamic> json) =
+      _$ProductLookupRackShelfImpl.fromJson;
+
+  @override
+
+  /// Id kệ / giá.
+  @JsonKey(name: 'ID')
+  int? get id;
+  @override
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId;
+  @override
+
+  /// Loại kho (1 = kho demo, 2 = kho AGV).
+  @JsonKey(name: 'WarehouseType')
+  int? get warehouseType;
+  @override
+
+  /// Id kệ cha — `null` hoặc `<= 0` nghĩa là bản ghi này là kệ.
+  @JsonKey(name: 'ParentID')
+  int? get parentId;
+  @override
+
+  /// Mã kệ / giá.
+  @JsonKey(name: 'Code')
+  String? get code;
+  @override
+
+  /// Tên kệ / giá.
+  @JsonKey(name: 'Name')
+  String? get name;
+  @override
+
+  /// Mã kệ cha.
+  @JsonKey(name: 'ParentCode')
+  String? get parentCode;
+  @override
+
+  /// Tên kệ cha.
+  @JsonKey(name: 'ParentName')
+  String? get parentName;
+  @override
+
+  /// Số giá con của kệ.
+  @JsonKey(name: 'ChildCount')
+  int? get childCount;
+  @override
+
+  /// Số vị trí thuộc kệ / giá.
+  @JsonKey(name: 'LocationCount')
+  int? get locationCount;
+  @override
+
+  /// Số sản phẩm đang được gán tại kệ / giá.
+  @JsonKey(name: 'AssignedProductCount')
+  int? get assignedProductCount;
+  @override
+
+  /// Thứ tự hiển thị.
+  @JsonKey(name: 'STT')
+  int? get stt;
+  @override
+
+  /// Đã bị xoá hay chưo (server có thể trả `true` hoặc `1`).
+  @JsonKey(name: 'IsDeleted')
+  Object? get isDeleted;
+  @override
+  @JsonKey(ignore: true)
+  _$$ProductLookupRackShelfImplCopyWith<_$ProductLookupRackShelfImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+ProductLookupLocation _$ProductLookupLocationFromJson(
+    Map<String, dynamic> json) {
+  return _ProductLookupLocation.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ProductLookupLocation {
+  /// Id vị trí.
+  @JsonKey(name: 'ID')
+  int? get id => throw _privateConstructorUsedError;
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId => throw _privateConstructorUsedError;
+
+  /// Loại kho (1 = kho demo, 2 = kho AGV).
+  @JsonKey(name: 'WarehouseType')
+  int? get warehouseType => throw _privateConstructorUsedError;
+
+  /// Id kệ chứa vị trí.
+  @JsonKey(name: 'RackID')
+  int? get rackId => throw _privateConstructorUsedError;
+
+  /// Mã kệ chứa vị trí.
+  @JsonKey(name: 'RackCode')
+  String? get rackCode => throw _privateConstructorUsedError;
+
+  /// Tên kệ chứa vị trí.
+  @JsonKey(name: 'RackName')
+  String? get rackName => throw _privateConstructorUsedError;
+
+  /// Id giá chứa vị trí.
+  @JsonKey(name: 'ShelfID')
+  int? get shelfId => throw _privateConstructorUsedError;
+
+  /// Mã giá chứa vị trí.
+  @JsonKey(name: 'ShelfCode')
+  String? get shelfCode => throw _privateConstructorUsedError;
+
+  /// Tên giá chứa vị trí.
+  @JsonKey(name: 'ShelfName')
+  String? get shelfName => throw _privateConstructorUsedError;
+
+  /// Mã vị trí (vd. `K9.T3.VT3`).
+  @JsonKey(name: 'LocationCode')
+  String? get locationCode => throw _privateConstructorUsedError;
+
+  /// Tên vị trí đầy đủ (vd. `Kệ 9 - Tầng 3 - Vị trí 3`).
+  @JsonKey(name: 'LocationName')
+  String? get locationName => throw _privateConstructorUsedError;
+
+  /// Tên vị trí cũ (trước khi đổi mã vị trí).
+  @JsonKey(name: 'OldLocationName')
+  String? get oldLocationName => throw _privateConstructorUsedError;
+
+  /// Đường dẫn phân cấp (vd. `K9 > K9.T3 > K9.T3.VT3`).
+  @JsonKey(name: 'FullPathText')
+  String? get fullPathText => throw _privateConstructorUsedError;
+
+  /// Mã vị trị hiển thị.
+  @JsonKey(name: 'LocationCodeDisplay')
+  String? get locationCodeDisplay => throw _privateConstructorUsedError;
+
+  /// Mã vị trí gốc (chưa qua xử lý chuẩn hoá).
+  @JsonKey(name: 'RawLocationCode')
+  String? get rawLocationCode => throw _privateConstructorUsedError;
+
+  /// Loại vị trí (số).
+  @JsonKey(name: 'LocationType')
+  int? get locationType => throw _privateConstructorUsedError;
+
+  /// Loại vị trị (nhãn).
+  @JsonKey(name: 'LocationTypeText')
+  String? get locationTypeText => throw _privateConstructorUsedError;
+
+  /// Tọa độ X trên sơ đồ kho.
+  @JsonKey(name: 'CoordinatesX')
+  double? get coordinatesX => throw _privateConstructorUsedError;
+
+  /// Tọa độ Y trên sơ đồ kho.
+  @JsonKey(name: 'CoordinatesY')
+  double? get coordinatesY => throw _privateConstructorUsedError;
+
+  /// Ngày tạo bản ghi.
+  @JsonKey(name: 'CreatedDate')
+  DateTime? get createdDate => throw _privateConstructorUsedError;
+
+  /// Người tạo bản ghi.
+  @JsonKey(name: 'CreatedBy')
+  String? get createdBy => throw _privateConstructorUsedError;
+
+  /// Ngày cập nhật bản ghi.
+  @JsonKey(name: 'UpdatedDate')
+  DateTime? get updatedDate => throw _privateConstructorUsedError;
+
+  /// Người cập nhật bản ghi.
+  @JsonKey(name: 'UpdatedBy')
+  String? get updatedBy => throw _privateConstructorUsedError;
+
+  /// Thứ tự hiển thị.
+  @JsonKey(name: 'STT')
+  int? get stt => throw _privateConstructorUsedError;
+
+  /// Đã bị xoá hay chưa (server có thể trả `true` hoặc `1`).
+  @JsonKey(name: 'IsDeleted')
+  Object? get isDeleted => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $ProductLookupLocationCopyWith<ProductLookupLocation> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ProductLookupLocationCopyWith<$Res> {
+  factory $ProductLookupLocationCopyWith(ProductLookupLocation value,
+          $Res Function(ProductLookupLocation) then) =
+      _$ProductLookupLocationCopyWithImpl<$Res, ProductLookupLocation>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'WarehouseID') int? warehouseId,
+      @JsonKey(name: 'WarehouseType') int? warehouseType,
+      @JsonKey(name: 'RackID') int? rackId,
+      @JsonKey(name: 'RackCode') String? rackCode,
+      @JsonKey(name: 'RackName') String? rackName,
+      @JsonKey(name: 'ShelfID') int? shelfId,
+      @JsonKey(name: 'ShelfCode') String? shelfCode,
+      @JsonKey(name: 'ShelfName') String? shelfName,
+      @JsonKey(name: 'LocationCode') String? locationCode,
+      @JsonKey(name: 'LocationName') String? locationName,
+      @JsonKey(name: 'OldLocationName') String? oldLocationName,
+      @JsonKey(name: 'FullPathText') String? fullPathText,
+      @JsonKey(name: 'LocationCodeDisplay') String? locationCodeDisplay,
+      @JsonKey(name: 'RawLocationCode') String? rawLocationCode,
+      @JsonKey(name: 'LocationType') int? locationType,
+      @JsonKey(name: 'LocationTypeText') String? locationTypeText,
+      @JsonKey(name: 'CoordinatesX') double? coordinatesX,
+      @JsonKey(name: 'CoordinatesY') double? coordinatesY,
+      @JsonKey(name: 'CreatedDate') DateTime? createdDate,
+      @JsonKey(name: 'CreatedBy') String? createdBy,
+      @JsonKey(name: 'UpdatedDate') DateTime? updatedDate,
+      @JsonKey(name: 'UpdatedBy') String? updatedBy,
+      @JsonKey(name: 'STT') int? stt,
+      @JsonKey(name: 'IsDeleted') Object? isDeleted});
+}
+
+/// @nodoc
+class _$ProductLookupLocationCopyWithImpl<$Res,
+        $Val extends ProductLookupLocation>
+    implements $ProductLookupLocationCopyWith<$Res> {
+  _$ProductLookupLocationCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? warehouseId = freezed,
+    Object? warehouseType = freezed,
+    Object? rackId = freezed,
+    Object? rackCode = freezed,
+    Object? rackName = freezed,
+    Object? shelfId = freezed,
+    Object? shelfCode = freezed,
+    Object? shelfName = freezed,
+    Object? locationCode = freezed,
+    Object? locationName = freezed,
+    Object? oldLocationName = freezed,
+    Object? fullPathText = freezed,
+    Object? locationCodeDisplay = freezed,
+    Object? rawLocationCode = freezed,
+    Object? locationType = freezed,
+    Object? locationTypeText = freezed,
+    Object? coordinatesX = freezed,
+    Object? coordinatesY = freezed,
+    Object? createdDate = freezed,
+    Object? createdBy = freezed,
+    Object? updatedDate = freezed,
+    Object? updatedBy = freezed,
+    Object? stt = freezed,
+    Object? isDeleted = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      warehouseType: freezed == warehouseType
+          ? _value.warehouseType
+          : warehouseType // ignore: cast_nullable_to_non_nullable
+              as int?,
+      rackId: freezed == rackId
+          ? _value.rackId
+          : rackId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      rackCode: freezed == rackCode
+          ? _value.rackCode
+          : rackCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      rackName: freezed == rackName
+          ? _value.rackName
+          : rackName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      shelfId: freezed == shelfId
+          ? _value.shelfId
+          : shelfId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      shelfCode: freezed == shelfCode
+          ? _value.shelfCode
+          : shelfCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      shelfName: freezed == shelfName
+          ? _value.shelfName
+          : shelfName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationCode: freezed == locationCode
+          ? _value.locationCode
+          : locationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationName: freezed == locationName
+          ? _value.locationName
+          : locationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      oldLocationName: freezed == oldLocationName
+          ? _value.oldLocationName
+          : oldLocationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fullPathText: freezed == fullPathText
+          ? _value.fullPathText
+          : fullPathText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationCodeDisplay: freezed == locationCodeDisplay
+          ? _value.locationCodeDisplay
+          : locationCodeDisplay // ignore: cast_nullable_to_non_nullable
+              as String?,
+      rawLocationCode: freezed == rawLocationCode
+          ? _value.rawLocationCode
+          : rawLocationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationType: freezed == locationType
+          ? _value.locationType
+          : locationType // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationTypeText: freezed == locationTypeText
+          ? _value.locationTypeText
+          : locationTypeText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      coordinatesX: freezed == coordinatesX
+          ? _value.coordinatesX
+          : coordinatesX // ignore: cast_nullable_to_non_nullable
+              as double?,
+      coordinatesY: freezed == coordinatesY
+          ? _value.coordinatesY
+          : coordinatesY // ignore: cast_nullable_to_non_nullable
+              as double?,
+      createdDate: freezed == createdDate
+          ? _value.createdDate
+          : createdDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      createdBy: freezed == createdBy
+          ? _value.createdBy
+          : createdBy // ignore: cast_nullable_to_non_nullable
+              as String?,
+      updatedDate: freezed == updatedDate
+          ? _value.updatedDate
+          : updatedDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedBy: freezed == updatedBy
+          ? _value.updatedBy
+          : updatedBy // ignore: cast_nullable_to_non_nullable
+              as String?,
+      stt: freezed == stt
+          ? _value.stt
+          : stt // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isDeleted: freezed == isDeleted ? _value.isDeleted : isDeleted,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$ProductLookupLocationImplCopyWith<$Res>
+    implements $ProductLookupLocationCopyWith<$Res> {
+  factory _$$ProductLookupLocationImplCopyWith(
+          _$ProductLookupLocationImpl value,
+          $Res Function(_$ProductLookupLocationImpl) then) =
+      __$$ProductLookupLocationImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'WarehouseID') int? warehouseId,
+      @JsonKey(name: 'WarehouseType') int? warehouseType,
+      @JsonKey(name: 'RackID') int? rackId,
+      @JsonKey(name: 'RackCode') String? rackCode,
+      @JsonKey(name: 'RackName') String? rackName,
+      @JsonKey(name: 'ShelfID') int? shelfId,
+      @JsonKey(name: 'ShelfCode') String? shelfCode,
+      @JsonKey(name: 'ShelfName') String? shelfName,
+      @JsonKey(name: 'LocationCode') String? locationCode,
+      @JsonKey(name: 'LocationName') String? locationName,
+      @JsonKey(name: 'OldLocationName') String? oldLocationName,
+      @JsonKey(name: 'FullPathText') String? fullPathText,
+      @JsonKey(name: 'LocationCodeDisplay') String? locationCodeDisplay,
+      @JsonKey(name: 'RawLocationCode') String? rawLocationCode,
+      @JsonKey(name: 'LocationType') int? locationType,
+      @JsonKey(name: 'LocationTypeText') String? locationTypeText,
+      @JsonKey(name: 'CoordinatesX') double? coordinatesX,
+      @JsonKey(name: 'CoordinatesY') double? coordinatesY,
+      @JsonKey(name: 'CreatedDate') DateTime? createdDate,
+      @JsonKey(name: 'CreatedBy') String? createdBy,
+      @JsonKey(name: 'UpdatedDate') DateTime? updatedDate,
+      @JsonKey(name: 'UpdatedBy') String? updatedBy,
+      @JsonKey(name: 'STT') int? stt,
+      @JsonKey(name: 'IsDeleted') Object? isDeleted});
+}
+
+/// @nodoc
+class __$$ProductLookupLocationImplCopyWithImpl<$Res>
+    extends _$ProductLookupLocationCopyWithImpl<$Res,
+        _$ProductLookupLocationImpl>
+    implements _$$ProductLookupLocationImplCopyWith<$Res> {
+  __$$ProductLookupLocationImplCopyWithImpl(_$ProductLookupLocationImpl _value,
+      $Res Function(_$ProductLookupLocationImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? warehouseId = freezed,
+    Object? warehouseType = freezed,
+    Object? rackId = freezed,
+    Object? rackCode = freezed,
+    Object? rackName = freezed,
+    Object? shelfId = freezed,
+    Object? shelfCode = freezed,
+    Object? shelfName = freezed,
+    Object? locationCode = freezed,
+    Object? locationName = freezed,
+    Object? oldLocationName = freezed,
+    Object? fullPathText = freezed,
+    Object? locationCodeDisplay = freezed,
+    Object? rawLocationCode = freezed,
+    Object? locationType = freezed,
+    Object? locationTypeText = freezed,
+    Object? coordinatesX = freezed,
+    Object? coordinatesY = freezed,
+    Object? createdDate = freezed,
+    Object? createdBy = freezed,
+    Object? updatedDate = freezed,
+    Object? updatedBy = freezed,
+    Object? stt = freezed,
+    Object? isDeleted = freezed,
+  }) {
+    return _then(_$ProductLookupLocationImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      warehouseType: freezed == warehouseType
+          ? _value.warehouseType
+          : warehouseType // ignore: cast_nullable_to_non_nullable
+              as int?,
+      rackId: freezed == rackId
+          ? _value.rackId
+          : rackId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      rackCode: freezed == rackCode
+          ? _value.rackCode
+          : rackCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      rackName: freezed == rackName
+          ? _value.rackName
+          : rackName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      shelfId: freezed == shelfId
+          ? _value.shelfId
+          : shelfId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      shelfCode: freezed == shelfCode
+          ? _value.shelfCode
+          : shelfCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      shelfName: freezed == shelfName
+          ? _value.shelfName
+          : shelfName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationCode: freezed == locationCode
+          ? _value.locationCode
+          : locationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationName: freezed == locationName
+          ? _value.locationName
+          : locationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      oldLocationName: freezed == oldLocationName
+          ? _value.oldLocationName
+          : oldLocationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fullPathText: freezed == fullPathText
+          ? _value.fullPathText
+          : fullPathText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationCodeDisplay: freezed == locationCodeDisplay
+          ? _value.locationCodeDisplay
+          : locationCodeDisplay // ignore: cast_nullable_to_non_nullable
+              as String?,
+      rawLocationCode: freezed == rawLocationCode
+          ? _value.rawLocationCode
+          : rawLocationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationType: freezed == locationType
+          ? _value.locationType
+          : locationType // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationTypeText: freezed == locationTypeText
+          ? _value.locationTypeText
+          : locationTypeText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      coordinatesX: freezed == coordinatesX
+          ? _value.coordinatesX
+          : coordinatesX // ignore: cast_nullable_to_non_nullable
+              as double?,
+      coordinatesY: freezed == coordinatesY
+          ? _value.coordinatesY
+          : coordinatesY // ignore: cast_nullable_to_non_nullable
+              as double?,
+      createdDate: freezed == createdDate
+          ? _value.createdDate
+          : createdDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      createdBy: freezed == createdBy
+          ? _value.createdBy
+          : createdBy // ignore: cast_nullable_to_non_nullable
+              as String?,
+      updatedDate: freezed == updatedDate
+          ? _value.updatedDate
+          : updatedDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedBy: freezed == updatedBy
+          ? _value.updatedBy
+          : updatedBy // ignore: cast_nullable_to_non_nullable
+              as String?,
+      stt: freezed == stt
+          ? _value.stt
+          : stt // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isDeleted: freezed == isDeleted ? _value.isDeleted : isDeleted,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ProductLookupLocationImpl implements _ProductLookupLocation {
+  const _$ProductLookupLocationImpl(
+      {@JsonKey(name: 'ID') this.id,
+      @JsonKey(name: 'WarehouseID') this.warehouseId,
+      @JsonKey(name: 'WarehouseType') this.warehouseType,
+      @JsonKey(name: 'RackID') this.rackId,
+      @JsonKey(name: 'RackCode') this.rackCode,
+      @JsonKey(name: 'RackName') this.rackName,
+      @JsonKey(name: 'ShelfID') this.shelfId,
+      @JsonKey(name: 'ShelfCode') this.shelfCode,
+      @JsonKey(name: 'ShelfName') this.shelfName,
+      @JsonKey(name: 'LocationCode') this.locationCode,
+      @JsonKey(name: 'LocationName') this.locationName,
+      @JsonKey(name: 'OldLocationName') this.oldLocationName,
+      @JsonKey(name: 'FullPathText') this.fullPathText,
+      @JsonKey(name: 'LocationCodeDisplay') this.locationCodeDisplay,
+      @JsonKey(name: 'RawLocationCode') this.rawLocationCode,
+      @JsonKey(name: 'LocationType') this.locationType,
+      @JsonKey(name: 'LocationTypeText') this.locationTypeText,
+      @JsonKey(name: 'CoordinatesX') this.coordinatesX,
+      @JsonKey(name: 'CoordinatesY') this.coordinatesY,
+      @JsonKey(name: 'CreatedDate') this.createdDate,
+      @JsonKey(name: 'CreatedBy') this.createdBy,
+      @JsonKey(name: 'UpdatedDate') this.updatedDate,
+      @JsonKey(name: 'UpdatedBy') this.updatedBy,
+      @JsonKey(name: 'STT') this.stt,
+      @JsonKey(name: 'IsDeleted') this.isDeleted});
+
+  factory _$ProductLookupLocationImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ProductLookupLocationImplFromJson(json);
+
+  /// Id vị trí.
+  @override
+  @JsonKey(name: 'ID')
+  final int? id;
+
+  /// Id kho.
+  @override
+  @JsonKey(name: 'WarehouseID')
+  final int? warehouseId;
+
+  /// Loại kho (1 = kho demo, 2 = kho AGV).
+  @override
+  @JsonKey(name: 'WarehouseType')
+  final int? warehouseType;
+
+  /// Id kệ chứa vị trí.
+  @override
+  @JsonKey(name: 'RackID')
+  final int? rackId;
+
+  /// Mã kệ chứa vị trí.
+  @override
+  @JsonKey(name: 'RackCode')
+  final String? rackCode;
+
+  /// Tên kệ chứa vị trí.
+  @override
+  @JsonKey(name: 'RackName')
+  final String? rackName;
+
+  /// Id giá chứa vị trí.
+  @override
+  @JsonKey(name: 'ShelfID')
+  final int? shelfId;
+
+  /// Mã giá chứa vị trí.
+  @override
+  @JsonKey(name: 'ShelfCode')
+  final String? shelfCode;
+
+  /// Tên giá chứa vị trí.
+  @override
+  @JsonKey(name: 'ShelfName')
+  final String? shelfName;
+
+  /// Mã vị trí (vd. `K9.T3.VT3`).
+  @override
+  @JsonKey(name: 'LocationCode')
+  final String? locationCode;
+
+  /// Tên vị trí đầy đủ (vd. `Kệ 9 - Tầng 3 - Vị trí 3`).
+  @override
+  @JsonKey(name: 'LocationName')
+  final String? locationName;
+
+  /// Tên vị trí cũ (trước khi đổi mã vị trí).
+  @override
+  @JsonKey(name: 'OldLocationName')
+  final String? oldLocationName;
+
+  /// Đường dẫn phân cấp (vd. `K9 > K9.T3 > K9.T3.VT3`).
+  @override
+  @JsonKey(name: 'FullPathText')
+  final String? fullPathText;
+
+  /// Mã vị trị hiển thị.
+  @override
+  @JsonKey(name: 'LocationCodeDisplay')
+  final String? locationCodeDisplay;
+
+  /// Mã vị trí gốc (chưa qua xử lý chuẩn hoá).
+  @override
+  @JsonKey(name: 'RawLocationCode')
+  final String? rawLocationCode;
+
+  /// Loại vị trí (số).
+  @override
+  @JsonKey(name: 'LocationType')
+  final int? locationType;
+
+  /// Loại vị trị (nhãn).
+  @override
+  @JsonKey(name: 'LocationTypeText')
+  final String? locationTypeText;
+
+  /// Tọa độ X trên sơ đồ kho.
+  @override
+  @JsonKey(name: 'CoordinatesX')
+  final double? coordinatesX;
+
+  /// Tọa độ Y trên sơ đồ kho.
+  @override
+  @JsonKey(name: 'CoordinatesY')
+  final double? coordinatesY;
+
+  /// Ngày tạo bản ghi.
+  @override
+  @JsonKey(name: 'CreatedDate')
+  final DateTime? createdDate;
+
+  /// Người tạo bản ghi.
+  @override
+  @JsonKey(name: 'CreatedBy')
+  final String? createdBy;
+
+  /// Ngày cập nhật bản ghi.
+  @override
+  @JsonKey(name: 'UpdatedDate')
+  final DateTime? updatedDate;
+
+  /// Người cập nhật bản ghi.
+  @override
+  @JsonKey(name: 'UpdatedBy')
+  final String? updatedBy;
+
+  /// Thứ tự hiển thị.
+  @override
+  @JsonKey(name: 'STT')
+  final int? stt;
+
+  /// Đã bị xoá hay chưa (server có thể trả `true` hoặc `1`).
+  @override
+  @JsonKey(name: 'IsDeleted')
+  final Object? isDeleted;
+
+  @override
+  String toString() {
+    return 'ProductLookupLocation(id: $id, warehouseId: $warehouseId, warehouseType: $warehouseType, rackId: $rackId, rackCode: $rackCode, rackName: $rackName, shelfId: $shelfId, shelfCode: $shelfCode, shelfName: $shelfName, locationCode: $locationCode, locationName: $locationName, oldLocationName: $oldLocationName, fullPathText: $fullPathText, locationCodeDisplay: $locationCodeDisplay, rawLocationCode: $rawLocationCode, locationType: $locationType, locationTypeText: $locationTypeText, coordinatesX: $coordinatesX, coordinatesY: $coordinatesY, createdDate: $createdDate, createdBy: $createdBy, updatedDate: $updatedDate, updatedBy: $updatedBy, stt: $stt, isDeleted: $isDeleted)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductLookupLocationImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.warehouseId, warehouseId) ||
+                other.warehouseId == warehouseId) &&
+            (identical(other.warehouseType, warehouseType) ||
+                other.warehouseType == warehouseType) &&
+            (identical(other.rackId, rackId) || other.rackId == rackId) &&
+            (identical(other.rackCode, rackCode) ||
+                other.rackCode == rackCode) &&
+            (identical(other.rackName, rackName) ||
+                other.rackName == rackName) &&
+            (identical(other.shelfId, shelfId) || other.shelfId == shelfId) &&
+            (identical(other.shelfCode, shelfCode) ||
+                other.shelfCode == shelfCode) &&
+            (identical(other.shelfName, shelfName) ||
+                other.shelfName == shelfName) &&
+            (identical(other.locationCode, locationCode) ||
+                other.locationCode == locationCode) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName) &&
+            (identical(other.oldLocationName, oldLocationName) ||
+                other.oldLocationName == oldLocationName) &&
+            (identical(other.fullPathText, fullPathText) ||
+                other.fullPathText == fullPathText) &&
+            (identical(other.locationCodeDisplay, locationCodeDisplay) ||
+                other.locationCodeDisplay == locationCodeDisplay) &&
+            (identical(other.rawLocationCode, rawLocationCode) ||
+                other.rawLocationCode == rawLocationCode) &&
+            (identical(other.locationType, locationType) ||
+                other.locationType == locationType) &&
+            (identical(other.locationTypeText, locationTypeText) ||
+                other.locationTypeText == locationTypeText) &&
+            (identical(other.coordinatesX, coordinatesX) ||
+                other.coordinatesX == coordinatesX) &&
+            (identical(other.coordinatesY, coordinatesY) ||
+                other.coordinatesY == coordinatesY) &&
+            (identical(other.createdDate, createdDate) ||
+                other.createdDate == createdDate) &&
+            (identical(other.createdBy, createdBy) ||
+                other.createdBy == createdBy) &&
+            (identical(other.updatedDate, updatedDate) ||
+                other.updatedDate == updatedDate) &&
+            (identical(other.updatedBy, updatedBy) ||
+                other.updatedBy == updatedBy) &&
+            (identical(other.stt, stt) || other.stt == stt) &&
+            const DeepCollectionEquality().equals(other.isDeleted, isDeleted));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hashAll([
+        runtimeType,
+        id,
+        warehouseId,
+        warehouseType,
+        rackId,
+        rackCode,
+        rackName,
+        shelfId,
+        shelfCode,
+        shelfName,
+        locationCode,
+        locationName,
+        oldLocationName,
+        fullPathText,
+        locationCodeDisplay,
+        rawLocationCode,
+        locationType,
+        locationTypeText,
+        coordinatesX,
+        coordinatesY,
+        createdDate,
+        createdBy,
+        updatedDate,
+        updatedBy,
+        stt,
+        const DeepCollectionEquality().hash(isDeleted)
+      ]);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProductLookupLocationImplCopyWith<_$ProductLookupLocationImpl>
+      get copyWith => __$$ProductLookupLocationImplCopyWithImpl<
+          _$ProductLookupLocationImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ProductLookupLocationImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ProductLookupLocation implements ProductLookupLocation {
+  const factory _ProductLookupLocation(
+      {@JsonKey(name: 'ID') final int? id,
+      @JsonKey(name: 'WarehouseID') final int? warehouseId,
+      @JsonKey(name: 'WarehouseType') final int? warehouseType,
+      @JsonKey(name: 'RackID') final int? rackId,
+      @JsonKey(name: 'RackCode') final String? rackCode,
+      @JsonKey(name: 'RackName') final String? rackName,
+      @JsonKey(name: 'ShelfID') final int? shelfId,
+      @JsonKey(name: 'ShelfCode') final String? shelfCode,
+      @JsonKey(name: 'ShelfName') final String? shelfName,
+      @JsonKey(name: 'LocationCode') final String? locationCode,
+      @JsonKey(name: 'LocationName') final String? locationName,
+      @JsonKey(name: 'OldLocationName') final String? oldLocationName,
+      @JsonKey(name: 'FullPathText') final String? fullPathText,
+      @JsonKey(name: 'LocationCodeDisplay') final String? locationCodeDisplay,
+      @JsonKey(name: 'RawLocationCode') final String? rawLocationCode,
+      @JsonKey(name: 'LocationType') final int? locationType,
+      @JsonKey(name: 'LocationTypeText') final String? locationTypeText,
+      @JsonKey(name: 'CoordinatesX') final double? coordinatesX,
+      @JsonKey(name: 'CoordinatesY') final double? coordinatesY,
+      @JsonKey(name: 'CreatedDate') final DateTime? createdDate,
+      @JsonKey(name: 'CreatedBy') final String? createdBy,
+      @JsonKey(name: 'UpdatedDate') final DateTime? updatedDate,
+      @JsonKey(name: 'UpdatedBy') final String? updatedBy,
+      @JsonKey(name: 'STT') final int? stt,
+      @JsonKey(name: 'IsDeleted')
+      final Object? isDeleted}) = _$ProductLookupLocationImpl;
+
+  factory _ProductLookupLocation.fromJson(Map<String, dynamic> json) =
+      _$ProductLookupLocationImpl.fromJson;
+
+  @override
+
+  /// Id vị trí.
+  @JsonKey(name: 'ID')
+  int? get id;
+  @override
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId;
+  @override
+
+  /// Loại kho (1 = kho demo, 2 = kho AGV).
+  @JsonKey(name: 'WarehouseType')
+  int? get warehouseType;
+  @override
+
+  /// Id kệ chứa vị trí.
+  @JsonKey(name: 'RackID')
+  int? get rackId;
+  @override
+
+  /// Mã kệ chứa vị trí.
+  @JsonKey(name: 'RackCode')
+  String? get rackCode;
+  @override
+
+  /// Tên kệ chứa vị trí.
+  @JsonKey(name: 'RackName')
+  String? get rackName;
+  @override
+
+  /// Id giá chứa vị trí.
+  @JsonKey(name: 'ShelfID')
+  int? get shelfId;
+  @override
+
+  /// Mã giá chứa vị trí.
+  @JsonKey(name: 'ShelfCode')
+  String? get shelfCode;
+  @override
+
+  /// Tên giá chứa vị trí.
+  @JsonKey(name: 'ShelfName')
+  String? get shelfName;
+  @override
+
+  /// Mã vị trí (vd. `K9.T3.VT3`).
+  @JsonKey(name: 'LocationCode')
+  String? get locationCode;
+  @override
+
+  /// Tên vị trí đầy đủ (vd. `Kệ 9 - Tầng 3 - Vị trí 3`).
+  @JsonKey(name: 'LocationName')
+  String? get locationName;
+  @override
+
+  /// Tên vị trí cũ (trước khi đổi mã vị trí).
+  @JsonKey(name: 'OldLocationName')
+  String? get oldLocationName;
+  @override
+
+  /// Đường dẫn phân cấp (vd. `K9 > K9.T3 > K9.T3.VT3`).
+  @JsonKey(name: 'FullPathText')
+  String? get fullPathText;
+  @override
+
+  /// Mã vị trị hiển thị.
+  @JsonKey(name: 'LocationCodeDisplay')
+  String? get locationCodeDisplay;
+  @override
+
+  /// Mã vị trí gốc (chưa qua xử lý chuẩn hoá).
+  @JsonKey(name: 'RawLocationCode')
+  String? get rawLocationCode;
+  @override
+
+  /// Loại vị trí (số).
+  @JsonKey(name: 'LocationType')
+  int? get locationType;
+  @override
+
+  /// Loại vị trị (nhãn).
+  @JsonKey(name: 'LocationTypeText')
+  String? get locationTypeText;
+  @override
+
+  /// Tọa độ X trên sơ đồ kho.
+  @JsonKey(name: 'CoordinatesX')
+  double? get coordinatesX;
+  @override
+
+  /// Tọa độ Y trên sơ đồ kho.
+  @JsonKey(name: 'CoordinatesY')
+  double? get coordinatesY;
+  @override
+
+  /// Ngày tạo bản ghi.
+  @JsonKey(name: 'CreatedDate')
+  DateTime? get createdDate;
+  @override
+
+  /// Người tạo bản ghi.
+  @JsonKey(name: 'CreatedBy')
+  String? get createdBy;
+  @override
+
+  /// Ngày cập nhật bản ghi.
+  @JsonKey(name: 'UpdatedDate')
+  DateTime? get updatedDate;
+  @override
+
+  /// Người cập nhật bản ghi.
+  @JsonKey(name: 'UpdatedBy')
+  String? get updatedBy;
+  @override
+
+  /// Thứ tự hiển thị.
+  @JsonKey(name: 'STT')
+  int? get stt;
+  @override
+
+  /// Đã bị xoá hay chưa (server có thể trả `true` hoặc `1`).
+  @JsonKey(name: 'IsDeleted')
+  Object? get isDeleted;
+  @override
+  @JsonKey(ignore: true)
+  _$$ProductLookupLocationImplCopyWith<_$ProductLookupLocationImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+ProductLookupItem _$ProductLookupItemFromJson(Map<String, dynamic> json) {
+  return _ProductLookupItem.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ProductLookupItem {
+  /// Id bản ghi liên kết sản phẩm ↔ vị trí.
+  @JsonKey(name: 'LinkID')
+  int? get linkId => throw _privateConstructorUsedError;
+
+  /// Id sản phẩm RTC.
+  @JsonKey(name: 'ID')
+  int? get id => throw _privateConstructorUsedError;
+
+  /// Id mã QR sản phẩm.
+  @JsonKey(name: 'ProductRTCQRCodeID')
+  int? get productRtcQrCodeId => throw _privateConstructorUsedError;
+
+  /// Mã QR sản phẩm.
+  @JsonKey(name: 'ProductQRCode')
+  String? get productQrCode => throw _privateConstructorUsedError;
+
+  /// Trạng thái mã QR (1 = trong kho).
+  @JsonKey(name: 'QRStatus')
+  int? get qrStatus => throw _privateConstructorUsedError;
+
+  /// Nhãn trạng thái mã QR (vd. `Trong kho`).
+  @JsonKey(name: 'QRStatusText')
+  String? get qrStatusText => throw _privateConstructorUsedError;
+
+  /// Mã sản phẩm.
+  @JsonKey(name: 'ProductCode')
+  String? get productCode => throw _privateConstructorUsedError;
+
+  /// Tên sản phẩm.
+  @JsonKey(name: 'ProductName')
+  String? get productName => throw _privateConstructorUsedError;
+
+  /// Mã nội bộ sản phẩm.
+  @JsonKey(name: 'ProductCodeRTC')
+  String? get productCodeRtc => throw _privateConstructorUsedError;
+
+  /// Tên nhóm sản phẩm.
+  @JsonKey(name: 'ProductGroupName')
+  String? get productGroupName => throw _privateConstructorUsedError;
+
+  /// Nhà sản xuất.
+  @JsonKey(name: 'Maker')
+  String? get maker => throw _privateConstructorUsedError;
+
+  /// Số serial.
+  @JsonKey(name: 'SerialNumber')
+  String? get serialNumber => throw _privateConstructorUsedError;
+
+  /// Part number.
+  @JsonKey(name: 'PartNumber')
+  String? get partNumber => throw _privateConstructorUsedError;
+
+  /// Id kệ.
+  @JsonKey(name: 'RackID')
+  int? get rackId => throw _privateConstructorUsedError;
+
+  /// Mã kệ.
+  @JsonKey(name: 'RackCode')
+  String? get rackCode => throw _privateConstructorUsedError;
+
+  /// Tên kệ.
+  @JsonKey(name: 'RackName')
+  String? get rackName => throw _privateConstructorUsedError;
+
+  /// Id giá.
+  @JsonKey(name: 'ShelfID')
+  int? get shelfId => throw _privateConstructorUsedError;
+
+  /// Mã giá.
+  @JsonKey(name: 'ShelfCode')
+  String? get shelfCode => throw _privateConstructorUsedError;
+
+  /// Tên giá.
+  @JsonKey(name: 'ShelfName')
+  String? get shelfName => throw _privateConstructorUsedError;
+
+  /// Id vị trí.
+  @JsonKey(name: 'ProductLocationID')
+  int? get productLocationId => throw _privateConstructorUsedError;
+
+  /// Mã vị trí.
+  @JsonKey(name: 'LocationCode')
+  String? get locationCode => throw _privateConstructorUsedError;
+
+  /// Tên vị trí.
+  @JsonKey(name: 'LocationName')
+  String? get locationName => throw _privateConstructorUsedError;
+
+  /// Địa chỉ lưu kho (ô lưu trữ).
+  @JsonKey(name: 'AddressBox')
+  String? get addressBox => throw _privateConstructorUsedError;
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $ProductLookupItemCopyWith<ProductLookupItem> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ProductLookupItemCopyWith<$Res> {
+  factory $ProductLookupItemCopyWith(
+          ProductLookupItem value, $Res Function(ProductLookupItem) then) =
+      _$ProductLookupItemCopyWithImpl<$Res, ProductLookupItem>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'LinkID') int? linkId,
+      @JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'ProductRTCQRCodeID') int? productRtcQrCodeId,
+      @JsonKey(name: 'ProductQRCode') String? productQrCode,
+      @JsonKey(name: 'QRStatus') int? qrStatus,
+      @JsonKey(name: 'QRStatusText') String? qrStatusText,
+      @JsonKey(name: 'ProductCode') String? productCode,
+      @JsonKey(name: 'ProductName') String? productName,
+      @JsonKey(name: 'ProductCodeRTC') String? productCodeRtc,
+      @JsonKey(name: 'ProductGroupName') String? productGroupName,
+      @JsonKey(name: 'Maker') String? maker,
+      @JsonKey(name: 'SerialNumber') String? serialNumber,
+      @JsonKey(name: 'PartNumber') String? partNumber,
+      @JsonKey(name: 'RackID') int? rackId,
+      @JsonKey(name: 'RackCode') String? rackCode,
+      @JsonKey(name: 'RackName') String? rackName,
+      @JsonKey(name: 'ShelfID') int? shelfId,
+      @JsonKey(name: 'ShelfCode') String? shelfCode,
+      @JsonKey(name: 'ShelfName') String? shelfName,
+      @JsonKey(name: 'ProductLocationID') int? productLocationId,
+      @JsonKey(name: 'LocationCode') String? locationCode,
+      @JsonKey(name: 'LocationName') String? locationName,
+      @JsonKey(name: 'AddressBox') String? addressBox,
+      @JsonKey(name: 'WarehouseID') int? warehouseId});
+}
+
+/// @nodoc
+class _$ProductLookupItemCopyWithImpl<$Res, $Val extends ProductLookupItem>
+    implements $ProductLookupItemCopyWith<$Res> {
+  _$ProductLookupItemCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? linkId = freezed,
+    Object? id = freezed,
+    Object? productRtcQrCodeId = freezed,
+    Object? productQrCode = freezed,
+    Object? qrStatus = freezed,
+    Object? qrStatusText = freezed,
+    Object? productCode = freezed,
+    Object? productName = freezed,
+    Object? productCodeRtc = freezed,
+    Object? productGroupName = freezed,
+    Object? maker = freezed,
+    Object? serialNumber = freezed,
+    Object? partNumber = freezed,
+    Object? rackId = freezed,
+    Object? rackCode = freezed,
+    Object? rackName = freezed,
+    Object? shelfId = freezed,
+    Object? shelfCode = freezed,
+    Object? shelfName = freezed,
+    Object? productLocationId = freezed,
+    Object? locationCode = freezed,
+    Object? locationName = freezed,
+    Object? addressBox = freezed,
+    Object? warehouseId = freezed,
+  }) {
+    return _then(_value.copyWith(
+      linkId: freezed == linkId
+          ? _value.linkId
+          : linkId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productRtcQrCodeId: freezed == productRtcQrCodeId
+          ? _value.productRtcQrCodeId
+          : productRtcQrCodeId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productQrCode: freezed == productQrCode
+          ? _value.productQrCode
+          : productQrCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      qrStatus: freezed == qrStatus
+          ? _value.qrStatus
+          : qrStatus // ignore: cast_nullable_to_non_nullable
+              as int?,
+      qrStatusText: freezed == qrStatusText
+          ? _value.qrStatusText
+          : qrStatusText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productCode: freezed == productCode
+          ? _value.productCode
+          : productCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productName: freezed == productName
+          ? _value.productName
+          : productName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productCodeRtc: freezed == productCodeRtc
+          ? _value.productCodeRtc
+          : productCodeRtc // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productGroupName: freezed == productGroupName
+          ? _value.productGroupName
+          : productGroupName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      maker: freezed == maker
+          ? _value.maker
+          : maker // ignore: cast_nullable_to_non_nullable
+              as String?,
+      serialNumber: freezed == serialNumber
+          ? _value.serialNumber
+          : serialNumber // ignore: cast_nullable_to_non_nullable
+              as String?,
+      partNumber: freezed == partNumber
+          ? _value.partNumber
+          : partNumber // ignore: cast_nullable_to_non_nullable
+              as String?,
+      rackId: freezed == rackId
+          ? _value.rackId
+          : rackId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      rackCode: freezed == rackCode
+          ? _value.rackCode
+          : rackCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      rackName: freezed == rackName
+          ? _value.rackName
+          : rackName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      shelfId: freezed == shelfId
+          ? _value.shelfId
+          : shelfId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      shelfCode: freezed == shelfCode
+          ? _value.shelfCode
+          : shelfCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      shelfName: freezed == shelfName
+          ? _value.shelfName
+          : shelfName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productLocationId: freezed == productLocationId
+          ? _value.productLocationId
+          : productLocationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationCode: freezed == locationCode
+          ? _value.locationCode
+          : locationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationName: freezed == locationName
+          ? _value.locationName
+          : locationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      addressBox: freezed == addressBox
+          ? _value.addressBox
+          : addressBox // ignore: cast_nullable_to_non_nullable
+              as String?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$ProductLookupItemImplCopyWith<$Res>
+    implements $ProductLookupItemCopyWith<$Res> {
+  factory _$$ProductLookupItemImplCopyWith(_$ProductLookupItemImpl value,
+          $Res Function(_$ProductLookupItemImpl) then) =
+      __$$ProductLookupItemImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'LinkID') int? linkId,
+      @JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'ProductRTCQRCodeID') int? productRtcQrCodeId,
+      @JsonKey(name: 'ProductQRCode') String? productQrCode,
+      @JsonKey(name: 'QRStatus') int? qrStatus,
+      @JsonKey(name: 'QRStatusText') String? qrStatusText,
+      @JsonKey(name: 'ProductCode') String? productCode,
+      @JsonKey(name: 'ProductName') String? productName,
+      @JsonKey(name: 'ProductCodeRTC') String? productCodeRtc,
+      @JsonKey(name: 'ProductGroupName') String? productGroupName,
+      @JsonKey(name: 'Maker') String? maker,
+      @JsonKey(name: 'SerialNumber') String? serialNumber,
+      @JsonKey(name: 'PartNumber') String? partNumber,
+      @JsonKey(name: 'RackID') int? rackId,
+      @JsonKey(name: 'RackCode') String? rackCode,
+      @JsonKey(name: 'RackName') String? rackName,
+      @JsonKey(name: 'ShelfID') int? shelfId,
+      @JsonKey(name: 'ShelfCode') String? shelfCode,
+      @JsonKey(name: 'ShelfName') String? shelfName,
+      @JsonKey(name: 'ProductLocationID') int? productLocationId,
+      @JsonKey(name: 'LocationCode') String? locationCode,
+      @JsonKey(name: 'LocationName') String? locationName,
+      @JsonKey(name: 'AddressBox') String? addressBox,
+      @JsonKey(name: 'WarehouseID') int? warehouseId});
+}
+
+/// @nodoc
+class __$$ProductLookupItemImplCopyWithImpl<$Res>
+    extends _$ProductLookupItemCopyWithImpl<$Res, _$ProductLookupItemImpl>
+    implements _$$ProductLookupItemImplCopyWith<$Res> {
+  __$$ProductLookupItemImplCopyWithImpl(_$ProductLookupItemImpl _value,
+      $Res Function(_$ProductLookupItemImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? linkId = freezed,
+    Object? id = freezed,
+    Object? productRtcQrCodeId = freezed,
+    Object? productQrCode = freezed,
+    Object? qrStatus = freezed,
+    Object? qrStatusText = freezed,
+    Object? productCode = freezed,
+    Object? productName = freezed,
+    Object? productCodeRtc = freezed,
+    Object? productGroupName = freezed,
+    Object? maker = freezed,
+    Object? serialNumber = freezed,
+    Object? partNumber = freezed,
+    Object? rackId = freezed,
+    Object? rackCode = freezed,
+    Object? rackName = freezed,
+    Object? shelfId = freezed,
+    Object? shelfCode = freezed,
+    Object? shelfName = freezed,
+    Object? productLocationId = freezed,
+    Object? locationCode = freezed,
+    Object? locationName = freezed,
+    Object? addressBox = freezed,
+    Object? warehouseId = freezed,
+  }) {
+    return _then(_$ProductLookupItemImpl(
+      linkId: freezed == linkId
+          ? _value.linkId
+          : linkId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productRtcQrCodeId: freezed == productRtcQrCodeId
+          ? _value.productRtcQrCodeId
+          : productRtcQrCodeId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productQrCode: freezed == productQrCode
+          ? _value.productQrCode
+          : productQrCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      qrStatus: freezed == qrStatus
+          ? _value.qrStatus
+          : qrStatus // ignore: cast_nullable_to_non_nullable
+              as int?,
+      qrStatusText: freezed == qrStatusText
+          ? _value.qrStatusText
+          : qrStatusText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productCode: freezed == productCode
+          ? _value.productCode
+          : productCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productName: freezed == productName
+          ? _value.productName
+          : productName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productCodeRtc: freezed == productCodeRtc
+          ? _value.productCodeRtc
+          : productCodeRtc // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productGroupName: freezed == productGroupName
+          ? _value.productGroupName
+          : productGroupName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      maker: freezed == maker
+          ? _value.maker
+          : maker // ignore: cast_nullable_to_non_nullable
+              as String?,
+      serialNumber: freezed == serialNumber
+          ? _value.serialNumber
+          : serialNumber // ignore: cast_nullable_to_non_nullable
+              as String?,
+      partNumber: freezed == partNumber
+          ? _value.partNumber
+          : partNumber // ignore: cast_nullable_to_non_nullable
+              as String?,
+      rackId: freezed == rackId
+          ? _value.rackId
+          : rackId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      rackCode: freezed == rackCode
+          ? _value.rackCode
+          : rackCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      rackName: freezed == rackName
+          ? _value.rackName
+          : rackName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      shelfId: freezed == shelfId
+          ? _value.shelfId
+          : shelfId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      shelfCode: freezed == shelfCode
+          ? _value.shelfCode
+          : shelfCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      shelfName: freezed == shelfName
+          ? _value.shelfName
+          : shelfName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productLocationId: freezed == productLocationId
+          ? _value.productLocationId
+          : productLocationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationCode: freezed == locationCode
+          ? _value.locationCode
+          : locationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationName: freezed == locationName
+          ? _value.locationName
+          : locationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      addressBox: freezed == addressBox
+          ? _value.addressBox
+          : addressBox // ignore: cast_nullable_to_non_nullable
+              as String?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ProductLookupItemImpl implements _ProductLookupItem {
+  const _$ProductLookupItemImpl(
+      {@JsonKey(name: 'LinkID') this.linkId,
+      @JsonKey(name: 'ID') this.id,
+      @JsonKey(name: 'ProductRTCQRCodeID') this.productRtcQrCodeId,
+      @JsonKey(name: 'ProductQRCode') this.productQrCode,
+      @JsonKey(name: 'QRStatus') this.qrStatus,
+      @JsonKey(name: 'QRStatusText') this.qrStatusText,
+      @JsonKey(name: 'ProductCode') this.productCode,
+      @JsonKey(name: 'ProductName') this.productName,
+      @JsonKey(name: 'ProductCodeRTC') this.productCodeRtc,
+      @JsonKey(name: 'ProductGroupName') this.productGroupName,
+      @JsonKey(name: 'Maker') this.maker,
+      @JsonKey(name: 'SerialNumber') this.serialNumber,
+      @JsonKey(name: 'PartNumber') this.partNumber,
+      @JsonKey(name: 'RackID') this.rackId,
+      @JsonKey(name: 'RackCode') this.rackCode,
+      @JsonKey(name: 'RackName') this.rackName,
+      @JsonKey(name: 'ShelfID') this.shelfId,
+      @JsonKey(name: 'ShelfCode') this.shelfCode,
+      @JsonKey(name: 'ShelfName') this.shelfName,
+      @JsonKey(name: 'ProductLocationID') this.productLocationId,
+      @JsonKey(name: 'LocationCode') this.locationCode,
+      @JsonKey(name: 'LocationName') this.locationName,
+      @JsonKey(name: 'AddressBox') this.addressBox,
+      @JsonKey(name: 'WarehouseID') this.warehouseId});
+
+  factory _$ProductLookupItemImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ProductLookupItemImplFromJson(json);
+
+  /// Id bản ghi liên kết sản phẩm ↔ vị trí.
+  @override
+  @JsonKey(name: 'LinkID')
+  final int? linkId;
+
+  /// Id sản phẩm RTC.
+  @override
+  @JsonKey(name: 'ID')
+  final int? id;
+
+  /// Id mã QR sản phẩm.
+  @override
+  @JsonKey(name: 'ProductRTCQRCodeID')
+  final int? productRtcQrCodeId;
+
+  /// Mã QR sản phẩm.
+  @override
+  @JsonKey(name: 'ProductQRCode')
+  final String? productQrCode;
+
+  /// Trạng thái mã QR (1 = trong kho).
+  @override
+  @JsonKey(name: 'QRStatus')
+  final int? qrStatus;
+
+  /// Nhãn trạng thái mã QR (vd. `Trong kho`).
+  @override
+  @JsonKey(name: 'QRStatusText')
+  final String? qrStatusText;
+
+  /// Mã sản phẩm.
+  @override
+  @JsonKey(name: 'ProductCode')
+  final String? productCode;
+
+  /// Tên sản phẩm.
+  @override
+  @JsonKey(name: 'ProductName')
+  final String? productName;
+
+  /// Mã nội bộ sản phẩm.
+  @override
+  @JsonKey(name: 'ProductCodeRTC')
+  final String? productCodeRtc;
+
+  /// Tên nhóm sản phẩm.
+  @override
+  @JsonKey(name: 'ProductGroupName')
+  final String? productGroupName;
+
+  /// Nhà sản xuất.
+  @override
+  @JsonKey(name: 'Maker')
+  final String? maker;
+
+  /// Số serial.
+  @override
+  @JsonKey(name: 'SerialNumber')
+  final String? serialNumber;
+
+  /// Part number.
+  @override
+  @JsonKey(name: 'PartNumber')
+  final String? partNumber;
+
+  /// Id kệ.
+  @override
+  @JsonKey(name: 'RackID')
+  final int? rackId;
+
+  /// Mã kệ.
+  @override
+  @JsonKey(name: 'RackCode')
+  final String? rackCode;
+
+  /// Tên kệ.
+  @override
+  @JsonKey(name: 'RackName')
+  final String? rackName;
+
+  /// Id giá.
+  @override
+  @JsonKey(name: 'ShelfID')
+  final int? shelfId;
+
+  /// Mã giá.
+  @override
+  @JsonKey(name: 'ShelfCode')
+  final String? shelfCode;
+
+  /// Tên giá.
+  @override
+  @JsonKey(name: 'ShelfName')
+  final String? shelfName;
+
+  /// Id vị trí.
+  @override
+  @JsonKey(name: 'ProductLocationID')
+  final int? productLocationId;
+
+  /// Mã vị trí.
+  @override
+  @JsonKey(name: 'LocationCode')
+  final String? locationCode;
+
+  /// Tên vị trí.
+  @override
+  @JsonKey(name: 'LocationName')
+  final String? locationName;
+
+  /// Địa chỉ lưu kho (ô lưu trữ).
+  @override
+  @JsonKey(name: 'AddressBox')
+  final String? addressBox;
+
+  /// Id kho.
+  @override
+  @JsonKey(name: 'WarehouseID')
+  final int? warehouseId;
+
+  @override
+  String toString() {
+    return 'ProductLookupItem(linkId: $linkId, id: $id, productRtcQrCodeId: $productRtcQrCodeId, productQrCode: $productQrCode, qrStatus: $qrStatus, qrStatusText: $qrStatusText, productCode: $productCode, productName: $productName, productCodeRtc: $productCodeRtc, productGroupName: $productGroupName, maker: $maker, serialNumber: $serialNumber, partNumber: $partNumber, rackId: $rackId, rackCode: $rackCode, rackName: $rackName, shelfId: $shelfId, shelfCode: $shelfCode, shelfName: $shelfName, productLocationId: $productLocationId, locationCode: $locationCode, locationName: $locationName, addressBox: $addressBox, warehouseId: $warehouseId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductLookupItemImpl &&
+            (identical(other.linkId, linkId) || other.linkId == linkId) &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.productRtcQrCodeId, productRtcQrCodeId) ||
+                other.productRtcQrCodeId == productRtcQrCodeId) &&
+            (identical(other.productQrCode, productQrCode) ||
+                other.productQrCode == productQrCode) &&
+            (identical(other.qrStatus, qrStatus) ||
+                other.qrStatus == qrStatus) &&
+            (identical(other.qrStatusText, qrStatusText) ||
+                other.qrStatusText == qrStatusText) &&
+            (identical(other.productCode, productCode) ||
+                other.productCode == productCode) &&
+            (identical(other.productName, productName) ||
+                other.productName == productName) &&
+            (identical(other.productCodeRtc, productCodeRtc) ||
+                other.productCodeRtc == productCodeRtc) &&
+            (identical(other.productGroupName, productGroupName) ||
+                other.productGroupName == productGroupName) &&
+            (identical(other.maker, maker) || other.maker == maker) &&
+            (identical(other.serialNumber, serialNumber) ||
+                other.serialNumber == serialNumber) &&
+            (identical(other.partNumber, partNumber) ||
+                other.partNumber == partNumber) &&
+            (identical(other.rackId, rackId) || other.rackId == rackId) &&
+            (identical(other.rackCode, rackCode) ||
+                other.rackCode == rackCode) &&
+            (identical(other.rackName, rackName) ||
+                other.rackName == rackName) &&
+            (identical(other.shelfId, shelfId) || other.shelfId == shelfId) &&
+            (identical(other.shelfCode, shelfCode) ||
+                other.shelfCode == shelfCode) &&
+            (identical(other.shelfName, shelfName) ||
+                other.shelfName == shelfName) &&
+            (identical(other.productLocationId, productLocationId) ||
+                other.productLocationId == productLocationId) &&
+            (identical(other.locationCode, locationCode) ||
+                other.locationCode == locationCode) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName) &&
+            (identical(other.addressBox, addressBox) ||
+                other.addressBox == addressBox) &&
+            (identical(other.warehouseId, warehouseId) ||
+                other.warehouseId == warehouseId));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hashAll([
+        runtimeType,
+        linkId,
+        id,
+        productRtcQrCodeId,
+        productQrCode,
+        qrStatus,
+        qrStatusText,
+        productCode,
+        productName,
+        productCodeRtc,
+        productGroupName,
+        maker,
+        serialNumber,
+        partNumber,
+        rackId,
+        rackCode,
+        rackName,
+        shelfId,
+        shelfCode,
+        shelfName,
+        productLocationId,
+        locationCode,
+        locationName,
+        addressBox,
+        warehouseId
+      ]);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProductLookupItemImplCopyWith<_$ProductLookupItemImpl> get copyWith =>
+      __$$ProductLookupItemImplCopyWithImpl<_$ProductLookupItemImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ProductLookupItemImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ProductLookupItem implements ProductLookupItem {
+  const factory _ProductLookupItem(
+          {@JsonKey(name: 'LinkID') final int? linkId,
+          @JsonKey(name: 'ID') final int? id,
+          @JsonKey(name: 'ProductRTCQRCodeID') final int? productRtcQrCodeId,
+          @JsonKey(name: 'ProductQRCode') final String? productQrCode,
+          @JsonKey(name: 'QRStatus') final int? qrStatus,
+          @JsonKey(name: 'QRStatusText') final String? qrStatusText,
+          @JsonKey(name: 'ProductCode') final String? productCode,
+          @JsonKey(name: 'ProductName') final String? productName,
+          @JsonKey(name: 'ProductCodeRTC') final String? productCodeRtc,
+          @JsonKey(name: 'ProductGroupName') final String? productGroupName,
+          @JsonKey(name: 'Maker') final String? maker,
+          @JsonKey(name: 'SerialNumber') final String? serialNumber,
+          @JsonKey(name: 'PartNumber') final String? partNumber,
+          @JsonKey(name: 'RackID') final int? rackId,
+          @JsonKey(name: 'RackCode') final String? rackCode,
+          @JsonKey(name: 'RackName') final String? rackName,
+          @JsonKey(name: 'ShelfID') final int? shelfId,
+          @JsonKey(name: 'ShelfCode') final String? shelfCode,
+          @JsonKey(name: 'ShelfName') final String? shelfName,
+          @JsonKey(name: 'ProductLocationID') final int? productLocationId,
+          @JsonKey(name: 'LocationCode') final String? locationCode,
+          @JsonKey(name: 'LocationName') final String? locationName,
+          @JsonKey(name: 'AddressBox') final String? addressBox,
+          @JsonKey(name: 'WarehouseID') final int? warehouseId}) =
+      _$ProductLookupItemImpl;
+
+  factory _ProductLookupItem.fromJson(Map<String, dynamic> json) =
+      _$ProductLookupItemImpl.fromJson;
+
+  @override
+
+  /// Id bản ghi liên kết sản phẩm ↔ vị trí.
+  @JsonKey(name: 'LinkID')
+  int? get linkId;
+  @override
+
+  /// Id sản phẩm RTC.
+  @JsonKey(name: 'ID')
+  int? get id;
+  @override
+
+  /// Id mã QR sản phẩm.
+  @JsonKey(name: 'ProductRTCQRCodeID')
+  int? get productRtcQrCodeId;
+  @override
+
+  /// Mã QR sản phẩm.
+  @JsonKey(name: 'ProductQRCode')
+  String? get productQrCode;
+  @override
+
+  /// Trạng thái mã QR (1 = trong kho).
+  @JsonKey(name: 'QRStatus')
+  int? get qrStatus;
+  @override
+
+  /// Nhãn trạng thái mã QR (vd. `Trong kho`).
+  @JsonKey(name: 'QRStatusText')
+  String? get qrStatusText;
+  @override
+
+  /// Mã sản phẩm.
+  @JsonKey(name: 'ProductCode')
+  String? get productCode;
+  @override
+
+  /// Tên sản phẩm.
+  @JsonKey(name: 'ProductName')
+  String? get productName;
+  @override
+
+  /// Mã nội bộ sản phẩm.
+  @JsonKey(name: 'ProductCodeRTC')
+  String? get productCodeRtc;
+  @override
+
+  /// Tên nhóm sản phẩm.
+  @JsonKey(name: 'ProductGroupName')
+  String? get productGroupName;
+  @override
+
+  /// Nhà sản xuất.
+  @JsonKey(name: 'Maker')
+  String? get maker;
+  @override
+
+  /// Số serial.
+  @JsonKey(name: 'SerialNumber')
+  String? get serialNumber;
+  @override
+
+  /// Part number.
+  @JsonKey(name: 'PartNumber')
+  String? get partNumber;
+  @override
+
+  /// Id kệ.
+  @JsonKey(name: 'RackID')
+  int? get rackId;
+  @override
+
+  /// Mã kệ.
+  @JsonKey(name: 'RackCode')
+  String? get rackCode;
+  @override
+
+  /// Tên kệ.
+  @JsonKey(name: 'RackName')
+  String? get rackName;
+  @override
+
+  /// Id giá.
+  @JsonKey(name: 'ShelfID')
+  int? get shelfId;
+  @override
+
+  /// Mã giá.
+  @JsonKey(name: 'ShelfCode')
+  String? get shelfCode;
+  @override
+
+  /// Tên giá.
+  @JsonKey(name: 'ShelfName')
+  String? get shelfName;
+  @override
+
+  /// Id vị trí.
+  @JsonKey(name: 'ProductLocationID')
+  int? get productLocationId;
+  @override
+
+  /// Mã vị trí.
+  @JsonKey(name: 'LocationCode')
+  String? get locationCode;
+  @override
+
+  /// Tên vị trí.
+  @JsonKey(name: 'LocationName')
+  String? get locationName;
+  @override
+
+  /// Địa chỉ lưu kho (ô lưu trữ).
+  @JsonKey(name: 'AddressBox')
+  String? get addressBox;
+  @override
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId;
+  @override
+  @JsonKey(ignore: true)
+  _$$ProductLookupItemImplCopyWith<_$ProductLookupItemImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
