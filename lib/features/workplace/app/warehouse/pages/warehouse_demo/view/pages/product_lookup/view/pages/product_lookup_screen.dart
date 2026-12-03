@@ -5,6 +5,7 @@ import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/common/utils/navigation/navigation_utils.dart';
+import 'package:rtc_erp/features/workplace/app/reg_general/view/pages/rental_vehicle/view/widgets/list_header.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/datasource/models/product_lookup_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/widgets/product_lookup_card.dart';
@@ -86,7 +87,7 @@ class _ProductLookupScreenState
       scaffoldKey: _scaffoldKey,
       appBar: AppBarCommon(
         centerTitle: false,
-        title: const Text('Tra cứu sản phẩm'),
+        title: const Text('Vị trí sản phẩm'),
         onBackTap: () => onBack(context),
         actions: [
           BlocBuilder<ProductLookupBloc, ProductLookupState>(
@@ -191,109 +192,30 @@ class _ProductLookupScreenState
         );
       }
 
-      return Column(
-        children: [
-          _buildLocationFilterBar(context, state),
-          /// Danh sách sản phẩm tách riêng `BlocBuilder` để đổi bộ lọc
-          /// không dựng lại thanh filter.
-          Expanded(
-            child: BlocBuilder<ProductLookupBloc, ProductLookupState>(
-              bloc: bloc,
-              buildWhen: (prev, curr) =>
-                  prev.visibleItems != curr.visibleItems ||
-                  prev.unassignedLocationIdSet != curr.unassignedLocationIdSet,
-              builder: (context, state) => _buildList(context, state),
-            ),
-          ),
-        ],
+      return BlocBuilder<ProductLookupBloc, ProductLookupState>(
+        bloc: bloc,
+        builder: (context, state) => _buildList(context, state),
       );
     });
   }
 
-  /// Thanh hiển thị bộ lọc vị trí đang áp dụng.
-  Widget _buildLocationFilterBar(
-    BuildContext context,
-    ProductLookupState state,
-  ) {
-    if (!state.hasLocationFilter && state.keyword.trim().isEmpty) {
-      return const SizedBox.shrink();
-    }
-
+  /// Đường dẫn vị trí đang áp dụng, hiển thị trong [ListHeader].
+  ///
+  /// Trả về null khi không có bộ lọc vị trí nào.
+  String? _buildLocationLabel(ProductLookupState state) {
     final parts = <String>[
       if (state.onlyUnassigned)
         'Vị trí chưa gán'
       else ...[
-        if (state.selectedRack != null) 'Kệ: ${state.selectedRack!.displayLabel}',
-        if (state.selectedShelf != null)
-          'Giá: ${state.selectedShelf!.displayLabel}',
-        if (state.selectedLocation != null)
-          'Vị trí: ${state.selectedLocation!.displayLabel}',
+        if (state.selectedRack != null) state.selectedRack!.nameLabel,
+        if (state.selectedShelf != null) state.selectedShelf!.nameLabel,
+        if (state.selectedLocation != null) state.selectedLocation!.nameLabel,
       ],
       if (state.keyword.trim().isNotEmpty) '"${state.keyword.trim()}"',
     ];
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-      child: AnimatedSize(
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOutCubic,
-        alignment: Alignment.topCenter,
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),
-          decoration: BoxDecoration(
-            color: AppColors.colorMainSecondary,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Row(
-            children: [
-              const Icon(
-                Icons.place_outlined,
-                size: 15,
-                color: AppColors.secondaryERP,
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 180),
-                  child: Text(
-                    parts.join(' › '),
-                    key: ValueKey(parts.join(' › ')),
-                    style: const TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.secondaryERP,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ),
-              InkWell(
-                onTap: () {
-                  bloc.add(
-                    const ProductLookupEvent.applyFilter(
-                      rackId: null,
-                      shelfId: null,
-                      locationId: null,
-                      keyword: '',
-                    ),
-                  );
-                },
-                borderRadius: BorderRadius.circular(20),
-                child: const Padding(
-                  padding: EdgeInsets.all(4),
-                  child: Icon(
-                    Icons.close,
-                    size: 15,
-                    color: AppColors.secondaryERP,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    if (parts.isEmpty) return null;
+    return parts.join(' › ');
   }
 
   /// Danh sách sản phẩm tra cứu được.
@@ -308,41 +230,71 @@ class _ProductLookupScreenState
       );
     }
 
-    return RefreshIndicator(
-      onRefresh: () async => bloc.add(const ProductLookupEvent.fetch()),
-      child: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 16),
-        itemCount: items.length + 1,
-        separatorBuilder: (_, _) => const SizedBox(height: 10),
-        itemBuilder: (context, index) {
-          if (index == 0) {
-            return _ResultHeader(total: items.length);
-          }
-          return ProductLookupCard(
-            item: items[index - 1],
-            unassignedLocationIds: state.unassignedLocationIds,
-          );
-        },
-      ),
+    return Column(
+      children: [
+        ListHeader(
+          total: items.length,
+          dateStart: null,
+          dateEnd: null,
+          isSearching: state.keyword.trim().isNotEmpty,
+          unitLabel: 'sản phẩm',
+          trailing: _buildQrChip(state.visibleQrCount),
+          locationLabel: _buildLocationLabel(state),
+          onClearLocation: () {
+            bloc.add(
+              const ProductLookupEvent.applyFilter(
+                rackId: null,
+                shelfId: null,
+                locationId: null,
+                keyword: '',
+              ),
+            );
+          },
+        ),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: () async => bloc.add(const ProductLookupEvent.fetch()),
+            child: ListView.separated(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 16),
+              itemCount: items.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (context, index) => ProductLookupCard(
+                item: items[index],
+                unassignedLocationIds: state.unassignedLocationIds,
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
-}
 
-/// Header kết quả: tổng số sản phẩm tìm được.
-class _ResultHeader extends StatelessWidget {
-  const _ResultHeader({required this.total});
-
-  /// Tổng số sản phẩm tìm được.
-  final int total;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      'Tìm thấy $total sản phẩm',
-      style: const TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.w700,
-        color: AppColors.heading,
+  /// Chip tổng số mã QR đang hiển thị — nằm bên phải trong [ListHeader].
+  Widget _buildQrChip(int qrCount) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.qr_code_2_outlined,
+            size: 14,
+            color: AppColors.primaryERP,
+          ),
+          const SizedBox(width: 6),
+          Text(
+            '$qrCount mã QR',
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.primaryERP,
+            ),
+          ),
+        ],
       ),
     );
   }

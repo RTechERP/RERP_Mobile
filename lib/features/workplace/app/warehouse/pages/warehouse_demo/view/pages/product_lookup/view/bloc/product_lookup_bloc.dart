@@ -103,6 +103,17 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
 
     final index = _LookupIndex.build(racks, locations, products);
 
+    final visible = _filterItems(
+      products: products,
+      searchIndex: index.searchIndex,
+      keyword: state.keyword,
+      unassignedLocationIds: index.unassignedLocationIds,
+      selectedRackId: state.selectedRackId,
+      selectedShelfId: state.selectedShelfId,
+      selectedLocationId: state.selectedLocationId,
+      onlyUnassigned: state.onlyUnassigned,
+    );
+
     emit(
       state.copyWith(
         status: BaseStateStatus.success,
@@ -126,16 +137,8 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
         shelfCounts: index.shelfCounts,
         unassignedProductCount: index.unassignedProductCount,
         unassignedLocationCount: index.unassignedLocations.length,
-        visibleItems: _filterItems(
-          products: products,
-          searchIndex: index.searchIndex,
-          keyword: state.keyword,
-          unassignedLocationIds: index.unassignedLocationIds,
-          selectedRackId: state.selectedRackId,
-          selectedShelfId: state.selectedShelfId,
-          selectedLocationId: state.selectedLocationId,
-          onlyUnassigned: state.onlyUnassigned,
-        ),
+        visibleItems: visible,
+        visibleQrCount: _countDistinctQr(visible),
       ),
     );
   }
@@ -146,19 +149,22 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
     required String keyword,
   }) {
     final trimmed = keyword.trim();
+    final visible = _filterItems(
+      products: state.allProducts,
+      searchIndex: state.productSearchIndex,
+      keyword: trimmed,
+      unassignedLocationIds: state.unassignedLocationIdSet,
+      selectedRackId: state.selectedRackId,
+      selectedShelfId: state.selectedShelfId,
+      selectedLocationId: state.selectedLocationId,
+      onlyUnassigned: state.onlyUnassigned,
+    );
+
     emit(
       state.copyWith(
         keyword: trimmed,
-        visibleItems: _filterItems(
-          products: state.allProducts,
-          searchIndex: state.productSearchIndex,
-          keyword: trimmed,
-          unassignedLocationIds: state.unassignedLocationIdSet,
-          selectedRackId: state.selectedRackId,
-          selectedShelfId: state.selectedShelfId,
-          selectedLocationId: state.selectedLocationId,
-          onlyUnassigned: state.onlyUnassigned,
-        ),
+        visibleItems: visible,
+        visibleQrCount: _countDistinctQr(visible),
       ),
     );
   }
@@ -173,22 +179,25 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
     required int? locationId,
     required bool onlyUnassigned,
   }) {
+    final visible = _filterItems(
+      products: state.allProducts,
+      searchIndex: state.productSearchIndex,
+      keyword: state.keyword,
+      unassignedLocationIds: state.unassignedLocationIdSet,
+      selectedRackId: rackId,
+      selectedShelfId: shelfId,
+      selectedLocationId: locationId,
+      onlyUnassigned: onlyUnassigned,
+    );
+
     emit(
       state.copyWith(
         selectedRackId: rackId,
         selectedShelfId: shelfId,
         selectedLocationId: locationId,
         onlyUnassigned: onlyUnassigned,
-        visibleItems: _filterItems(
-          products: state.allProducts,
-          searchIndex: state.productSearchIndex,
-          keyword: state.keyword,
-          unassignedLocationIds: state.unassignedLocationIdSet,
-          selectedRackId: rackId,
-          selectedShelfId: shelfId,
-          selectedLocationId: locationId,
-          onlyUnassigned: onlyUnassigned,
-        ),
+        visibleItems: visible,
+        visibleQrCount: _countDistinctQr(visible),
       ),
     );
   }
@@ -204,6 +213,17 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
     required String keyword,
   }) {
     final trimmed = keyword.trim();
+    final visible = _filterItems(
+      products: state.allProducts,
+      searchIndex: state.productSearchIndex,
+      keyword: trimmed,
+      unassignedLocationIds: state.unassignedLocationIdSet,
+      selectedRackId: rackId,
+      selectedShelfId: shelfId,
+      selectedLocationId: locationId,
+      onlyUnassigned: false,
+    );
+
     emit(
       state.copyWith(
         selectedRackId: rackId,
@@ -211,18 +231,22 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
         selectedLocationId: locationId,
         onlyUnassigned: false,
         keyword: trimmed,
-        visibleItems: _filterItems(
-          products: state.allProducts,
-          searchIndex: state.productSearchIndex,
-          keyword: trimmed,
-          unassignedLocationIds: state.unassignedLocationIdSet,
-          selectedRackId: rackId,
-          selectedShelfId: shelfId,
-          selectedLocationId: locationId,
-          onlyUnassigned: false,
-        ),
+        visibleItems: visible,
+        visibleQrCount: _countDistinctQr(visible),
       ),
     );
+  }
+
+  /// Đếm số mã QR khác nhau trong 1 danh sách sản phẩm.
+  ///
+  /// Dùng cho list header để biết tổng số mã QR đang hiển thị.
+  static int _countDistinctQr(List<ProductLookupItem> items) {
+    final ids = <int>{};
+    for (final item in items) {
+      final qrCodeId = item.productRtcQrCodeId;
+      if (qrCodeId != null) ids.add(qrCodeId);
+    }
+    return ids.length;
   }
 
   /// Lọc danh sách sản phẩm theo bộ lọc vị trí + từ khoá.

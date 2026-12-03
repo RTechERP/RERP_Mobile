@@ -58,6 +58,9 @@ class ProductLookupState extends BaseBlocState {
   /// Danh sách sản phẩm đã lọc theo vị trí + từ khoá (tính trong bloc).
   final List<ProductLookupItem> visibleItems;
 
+  /// Số mã QR khác nhau trong danh sách đang hiển thị.
+  final int visibleQrCount;
+
   /// Từ khoá đang tìm kiếm.
   final String keyword;
 
@@ -113,6 +116,7 @@ class ProductLookupState extends BaseBlocState {
     this.locationById = const {},
     this.productSearchIndex = const [],
     this.visibleItems = const [],
+    this.visibleQrCount = 0,
     this.keyword = '',
     this.selectedRackId,
     this.selectedShelfId,
@@ -214,6 +218,7 @@ class ProductLookupState extends BaseBlocState {
     locationById,
     productSearchIndex,
     visibleItems,
+    visibleQrCount,
     keyword,
     selectedRackId,
     selectedShelfId,

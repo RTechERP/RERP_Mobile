@@ -82,6 +82,18 @@ extension ProductLookupRackShelfX on ProductLookupRackShelf {
     return displayName.isEmpty ? '--' : displayName;
   }
 
+  /// Nhãn tên đầy đủ của node — ưu tiên tên, không dùng mã viết tắt.
+  ///
+  /// - Kệ: tên kệ (`Kệ 9`).
+  /// - Giá để đồ: tên giá (`Tầng 3`).
+  String get nameLabel {
+    final displayName = (name ?? '').trim();
+    if (displayName.isNotEmpty) return displayName;
+
+    final displayCode = (code ?? '').trim();
+    return displayCode.isEmpty ? '--' : displayCode;
+  }
+
   /// Nhãn phụ hiển thị dưới [primaryLabel].
   ///
   /// - Kệ: mã kệ (`K9`).
@@ -225,6 +237,26 @@ extension ProductLookupLocationX on ProductLookupLocation {
     return name.isEmpty ? '--' : name;
   }
 
+  /// Nhãn tên của vị trí — chỉ phần tên cuối cùng, không dùng mã viết tắt.
+  ///
+  /// `LocationName` trả về đường dẫn đầy đủ (`Kệ 9 - Tầng 3 - Vị trí 3`)
+  /// nên chỉ giữ lại phần cuối (`Vị trí 3`).
+  ///
+  /// Nếu tên không theo định dạng trên thì giữ nguyên văn.
+  String get nameLabel {
+    final name = (locationName ?? '').trim();
+    if (name.isEmpty) {
+      final shelf = (shelfName ?? '').trim();
+      final rack = (rackName ?? '').trim();
+      if (shelf.isNotEmpty && rack.isNotEmpty) return '$rack - $shelf';
+      if (shelf.isNotEmpty) return shelf;
+      return rack.isEmpty ? '--' : rack;
+    }
+
+    final parts = name.split(' - ');
+    return parts.last.trim();
+  }
+
   /// Nhãn phụ hiển thị dưới [primaryLabel] — tên vị trí đầy đủ
   /// (`Kệ 9 - Tầng 3 - Vị trí 3`).
   String get secondaryLabel {
@@ -290,14 +322,59 @@ class ProductLookupItem with _$ProductLookupItem {  const factory ProductLookupI
     /// Mã nội bộ sản phẩm.
     @JsonKey(name: 'ProductCodeRTC') String? productCodeRtc,
 
+    /// Mã nhóm sản phẩm (vd. `N9`).
+    @JsonKey(name: 'ProductGroupNo') String? productGroupNo,
+
     /// Tên nhóm sản phẩm.
     @JsonKey(name: 'ProductGroupName') String? productGroupName,
 
     /// Nhà sản xuất.
     @JsonKey(name: 'Maker') String? maker,
 
+    /// Tên hãng / đơn vị sản xuất (fallback cho [maker]).
+    @JsonKey(name: 'FirmName') String? firmName,
+
+    /// Mã serial hệ thống (vd. `313200124`).
+    @JsonKey(name: 'Serial') String? serial,
+
     /// Số serial.
     @JsonKey(name: 'SerialNumber') String? serialNumber,
+
+    /// Đơn vị tính (vd. `PCS`).
+    @JsonKey(name: 'UnitCountName') String? unitCountName,
+
+    /// Ghi chú của sản phẩm.
+    @JsonKey(name: 'Note') String? note,
+
+    /// Số lượng tổng của bản ghi.
+    @JsonKey(name: 'Number') double? number,
+
+    /// Số lượng đang có trong kho.
+    @JsonKey(name: 'NumberInStore') double? numberInStore,
+
+    /// Đang được khách mượn hay không.
+    @JsonKey(name: 'BorrowCustomer') bool? borrowCustomer,
+
+    /// Ngày tạo bản ghi (ISO).
+    @JsonKey(name: 'CreateDate') DateTime? createDate,
+
+    /// Id nhóm sản phẩm.
+    @JsonKey(name: 'ProductGroupRTCID') int? productGroupRtcId,
+
+    /// Id hãng / đơn vị sản xuất.
+    @JsonKey(name: 'FirmID') int? firmId,
+
+    /// Id đơn vị tính.
+    @JsonKey(name: 'UnitCountID') int? unitCountId,
+
+    /// Toàn bộ vị trí đang gán cho mã QR này.
+    @JsonKey(name: 'AllLocations') String? allLocations,
+
+    /// Tên vị trí cũ (trước khi đổi mã vị trí).
+    @JsonKey(name: 'OldLocationName') String? oldLocationName,
+
+    /// Loại vị trí (số).
+    @JsonKey(name: 'LocationType') int? locationType,
 
     /// Part number.
     @JsonKey(name: 'PartNumber') String? partNumber,
@@ -358,6 +435,94 @@ extension ProductLookupItemX on ProductLookupItem {
   int? get assignedRackId {
     final id = rackId ?? 0;
     return id > 0 ? id : null;
+  }
+
+  /// Hãng sản xuất — ưu tiên `Maker`, fallback `FirmName`.
+  String get manufacturerName {
+    final makerText = (maker ?? '').trim();
+    if (makerText.isNotEmpty) return makerText;
+    return (firmName ?? '').trim();
+  }
+
+  /// Nhãn trạng thái mã QR — fallback theo mã trạng thái khi thiếu nhãn.
+  ///
+  /// `1` = trong kho, `3` = đã xuất kho.
+  String get qrStatusLabel {
+    final text = (qrStatusText ?? '').trim();
+    if (text.isNotEmpty) return text;
+    return switch (qrStatus ?? 0) {
+      1 => 'Trong kho',
+      2 => 'Đang mượn',
+      3 => 'Đã xuất kho',
+      _ => '',
+    };
+  }
+
+  /// Sản phẩm đang trong kho hay không (theo trạng thái mã QR).
+  bool get isInStock => qrStatus == 1;
+
+  /// Nội dung ghi chú đã cắt gọn (bỏ khoảng trắng thừa ở đầu / cuối).
+  String get noteText => (note ?? '').trim();
+
+  /// Ghi chú đã chuẩn hoá xuống dòng (mỗi dòng ghi chú 1 dòng).
+  String get noteLines => noteText.replaceAll('\r\n', '\n').replaceAll('\r', '\n').trim();
+
+  /// Số lượng đang có trong kho (0 nếu không có).
+  double get inStoreQuantity => numberInStore ?? 0;
+
+  /// Sản phẩm đang được khách mượn hay không.
+  bool get isBorrowed => borrowCustomer == true;
+
+  /// Đường dẫn vị trí đầy đủ: `Kệ 9 › Tầng 3 › K9.T3.VT3`.
+  ///
+  /// Cấp nào thiếu thì bỏ qua; nếu không có cấp nào thì trả về `--`.
+  String get locationPath {
+    final parts = <String>[
+      if ((rackName ?? '').trim().isNotEmpty) (rackName ?? '').trim(),
+      if ((shelfName ?? '').trim().isNotEmpty) (shelfName ?? '').trim(),
+    ];
+
+    final code = (locationCode ?? '').trim();
+    if (parts.isEmpty) return code.isEmpty ? '--' : code;
+    if (code.isNotEmpty) parts.add(code);
+    return parts.join(' › ');
+  }
+
+  /// Tên kệ hiển thị (fallback sang mã kệ).
+  String get rackDisplayName {
+    final name = (rackName ?? '').trim();
+    if (name.isNotEmpty) return name;
+    final code = (rackCode ?? '').trim();
+    return code.isEmpty ? '--' : code;
+  }
+
+  /// Tên giá để đồ hiển thị (fallback sang mã giá).
+  String get shelfDisplayName {
+    final name = (shelfName ?? '').trim();
+    if (name.isNotEmpty) return name;
+    final code = (shelfCode ?? '').trim();
+    return code.isEmpty ? '--' : code;
+  }
+
+  /// Tên vị trí (hộp) hiển thị (fallback sang mã vị trí).
+  String get locationDisplayName {
+    final name = (locationName ?? '').trim();
+    if (name.isNotEmpty) return name;
+    final code = (locationCode ?? '').trim();
+    return code.isEmpty ? '--' : code;
+  }
+
+  /// Danh sách vị trí của mã QR này — tách theo dấu phẩy.
+  ///
+  /// `AllLocations` của API có thể chứa nhiều vị trí, phân tách bằng `,`.
+  List<String> get allLocationList {
+    final text = (allLocations ?? '').trim();
+    if (text.isEmpty) return const [];
+    return text
+        .split(',')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
   }
 }
 

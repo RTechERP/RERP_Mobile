@@ -464,9 +464,6 @@ class _ProductLookupLocationDrawerState
               _RootNode(
                 label: 'Vị trí chưa gán',
                 count: widget.unassignedLocationCount,
-                subtitle: widget.unassignedProductCount == 0
-                    ? null
-                    : '${widget.unassignedProductCount} sản phẩm chưa gán',
                 icon: Icons.help_outline,
                 hasChildren: widget.unassignedLocations.isNotEmpty,
                 isExpanded: _unassignedExpanded,
@@ -492,7 +489,6 @@ class _ProductLookupLocationDrawerState
                     for (final location in widget.unassignedLocations)
                       _TreeRow(
                         label: _locationLabel(location),
-                        subtitle: location.secondaryLabel,
                         count: widget.productCountOfLocation(location.id),
                         depth: 1,
                         icon: Icons.square_foot_outlined,
@@ -554,8 +550,7 @@ class _ProductLookupLocationDrawerState
           if (index <= racks.length) {
             final rack = racks[index - 1];
             return _TreeRow(
-              label: rack.primaryLabel,
-              subtitle: rack.secondaryLabel,
+              label: rack.nameLabel,
               count: widget.productCountOfRack(rack.id),
               depth: 0,
               icon: Icons.warehouse_outlined,
@@ -583,7 +578,6 @@ class _ProductLookupLocationDrawerState
             final shelf = shelves[index - 1];
             return _TreeRow(
               label: _shelfLabel(shelf),
-              subtitle: shelf.secondaryLabel,
               count: widget.productCountOfShelf(shelf.id),
               depth: 0,
               icon: Icons.shelves,
@@ -610,7 +604,6 @@ class _ProductLookupLocationDrawerState
           final location = locations[index - 1];
           return _TreeRow(
             label: _locationLabel(location),
-            subtitle: location.secondaryLabel,
             count: widget.productCountOfLocation(location.id),
             depth: 0,
             icon: Icons.square_foot_outlined,
@@ -648,16 +641,13 @@ class _ProductLookupLocationDrawerState
     );
   }
 
-  /// Nhãn hiển thị của node vị trí: mã vị trí (`K9.T4.VT3`) là định danh
-  /// duy nhất, còn `LocationName` là mô tả tường minh nên hiển thị ở dòng phụ.
-  String _locationLabel(ProductLookupLocation location) =>
-      location.primaryLabel;
+  /// Nhãn hiển thị của node vị trí — dùng tên vị trí đầy đủ (`Vị trí 8`),
+  /// không dùng mã viết tắt.
+  String _locationLabel(ProductLookupLocation location) => location.nameLabel;
 
-  /// Nhãn hiển thị của node giá để đồ: `Giá K9.T4`.
-  ///
-  /// Mã giá (`Code`) là định danh duy nhất (`K9.T4`), còn `Name` là mô tả
-  /// tường minh (`Tầng 3`) nên hiển thị ở dòng phụ.
-  String _shelfLabel(ProductLookupRackShelf shelf) => shelf.primaryLabel;
+  /// Nhãn hiển thị của node giá để đồ — dùng tên giá (`Tầng 3`),
+  /// không dùng mã viết tắt (`K9.T4`).
+  String _shelfLabel(ProductLookupRackShelf shelf) => shelf.nameLabel;
 
   /// Node kệ — bấm để xổ xuống danh sách giá bên dưới.
   Widget _buildRackNode(ProductLookupRackShelf rack) {
@@ -671,8 +661,7 @@ class _ProductLookupLocationDrawerState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _TreeRow(
-          label: rack.primaryLabel,
-          subtitle: rack.secondaryLabel,
+          label: rack.nameLabel,
           count: count,
           depth: 0,
           icon: Icons.warehouse_outlined,
@@ -717,7 +706,6 @@ class _ProductLookupLocationDrawerState
       children: [
         _TreeRow(
           label: _shelfLabel(shelf),
-          subtitle: shelf.secondaryLabel,
           count: count,
           depth: 1,
           icon: Icons.shelves,
@@ -745,7 +733,6 @@ class _ProductLookupLocationDrawerState
               for (final location in locations)
                 _TreeRow(
                   label: _locationLabel(location),
-                  subtitle: location.secondaryLabel,
                   count: widget.productCountOfLocation(location.id),
                   depth: 2,
                   icon: Icons.square_foot_outlined,
@@ -838,13 +825,9 @@ class _RootNode extends StatelessWidget {
     this.icon = Icons.inventory_2_outlined,
     this.hasChildren = false,
     this.isExpanded = false,
-    this.subtitle,
   });
 
   final String label;
-
-  /// Mô tả phụ (vd. số sản phẩm chưa gán vị trí).
-  final String? subtitle;
 
   final int count;
   final bool selected;
@@ -861,7 +844,6 @@ class _RootNode extends StatelessWidget {
   Widget build(BuildContext context) {
     return _TreeRow(
       label: label,
-      subtitle: subtitle,
       count: count,
       depth: 0,
       icon: icon,
@@ -882,7 +864,6 @@ class _TreeRow extends StatelessWidget {
     required this.depth,
     required this.isSelected,
     required this.onTap,
-    this.subtitle,
     this.icon = Icons.place_outlined,
     this.hasChildren = false,
     this.isExpanded = false,
@@ -891,9 +872,6 @@ class _TreeRow extends StatelessWidget {
 
   /// Tên node.
   final String label;
-
-  /// Mã node hiển thị phụ.
-  final String? subtitle;
 
   /// Số lượng sản phẩm (badge).
   final int count;
@@ -1006,42 +984,22 @@ class _TreeRow extends StatelessWidget {
                 ),
                 const SizedBox(width: 9),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        label,
-                        style: TextStyle(
-                          fontSize: isBold ? 13.5 : 13,
-                          fontWeight: isBold
-                              ? FontWeight.w700
-                              : (isSelected
-                                    ? FontWeight.w700
-                                    : FontWeight.w500),
-                          color: isSelected
-                              ? AppColors.primaryERP
-                              : AppColors.enableText,
-                          height: 1.2,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      if ((subtitle ?? '').trim().isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 1),
-                          child: Text(
-                            subtitle!.trim(),
-                            style: const TextStyle(
-                              fontSize: 10.5,
-                              color: AppColors.gray,
-                              height: 1.25,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                    ],
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: isBold ? 13.5 : 13,
+                      fontWeight: isBold
+                          ? FontWeight.w700
+                          : (isSelected
+                                ? FontWeight.w700
+                                : FontWeight.w500),
+                      color: isSelected
+                          ? AppColors.primaryERP
+                          : AppColors.enableText,
+                      height: 1.2,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 const SizedBox(width: 8),

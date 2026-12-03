@@ -46,6 +46,8 @@ abstract class _$ProductLookupStateCWProxy {
 
   ProductLookupState visibleItems(List<ProductLookupItem> visibleItems);
 
+  ProductLookupState visibleQrCount(int visibleQrCount);
+
   ProductLookupState keyword(String keyword);
 
   ProductLookupState selectedRackId(int? selectedRackId);
@@ -91,6 +93,7 @@ abstract class _$ProductLookupStateCWProxy {
     Map<int, ProductLookupLocation>? locationById,
     List<String>? productSearchIndex,
     List<ProductLookupItem>? visibleItems,
+    int? visibleQrCount,
     String? keyword,
     int? selectedRackId,
     int? selectedShelfId,
@@ -186,6 +189,10 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
       this(visibleItems: visibleItems);
 
   @override
+  ProductLookupState visibleQrCount(int visibleQrCount) =>
+      this(visibleQrCount: visibleQrCount);
+
+  @override
   ProductLookupState keyword(String keyword) => this(keyword: keyword);
 
   @override
@@ -251,6 +258,7 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
     Object? locationById = const $CopyWithPlaceholder(),
     Object? productSearchIndex = const $CopyWithPlaceholder(),
     Object? visibleItems = const $CopyWithPlaceholder(),
+    Object? visibleQrCount = const $CopyWithPlaceholder(),
     Object? keyword = const $CopyWithPlaceholder(),
     Object? selectedRackId = const $CopyWithPlaceholder(),
     Object? selectedShelfId = const $CopyWithPlaceholder(),
@@ -348,6 +356,11 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
               ? _value.visibleItems
               // ignore: cast_nullable_to_non_nullable
               : visibleItems as List<ProductLookupItem>,
+      visibleQrCount: visibleQrCount == const $CopyWithPlaceholder() ||
+              visibleQrCount == null
+          ? _value.visibleQrCount
+          // ignore: cast_nullable_to_non_nullable
+          : visibleQrCount as int,
       keyword: keyword == const $CopyWithPlaceholder() || keyword == null
           ? _value.keyword
           // ignore: cast_nullable_to_non_nullable

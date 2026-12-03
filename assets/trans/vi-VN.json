@@ -165,7 +165,7 @@
   "warehouse_demo": {
     "inventory_check": "Kiểm kê",
     "product_return_approval": "Duyệt trả SP",
-    "product_lookup": "Tra cứu"
+    "product_lookup": "Vị trí"
   },
   "warehouse_sale": {
     "grn": "Phiếu nhập",

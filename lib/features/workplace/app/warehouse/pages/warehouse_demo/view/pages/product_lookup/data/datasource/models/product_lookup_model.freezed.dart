@@ -1464,6 +1464,10 @@ mixin _$ProductLookupItem {
   @JsonKey(name: 'ProductCodeRTC')
   String? get productCodeRtc => throw _privateConstructorUsedError;
 
+  /// Mã nhóm sản phẩm (vd. `N9`).
+  @JsonKey(name: 'ProductGroupNo')
+  String? get productGroupNo => throw _privateConstructorUsedError;
+
   /// Tên nhóm sản phẩm.
   @JsonKey(name: 'ProductGroupName')
   String? get productGroupName => throw _privateConstructorUsedError;
@@ -1472,9 +1476,65 @@ mixin _$ProductLookupItem {
   @JsonKey(name: 'Maker')
   String? get maker => throw _privateConstructorUsedError;
 
+  /// Tên hãng / đơn vị sản xuất (fallback cho [maker]).
+  @JsonKey(name: 'FirmName')
+  String? get firmName => throw _privateConstructorUsedError;
+
+  /// Mã serial hệ thống (vd. `313200124`).
+  @JsonKey(name: 'Serial')
+  String? get serial => throw _privateConstructorUsedError;
+
   /// Số serial.
   @JsonKey(name: 'SerialNumber')
   String? get serialNumber => throw _privateConstructorUsedError;
+
+  /// Đơn vị tính (vd. `PCS`).
+  @JsonKey(name: 'UnitCountName')
+  String? get unitCountName => throw _privateConstructorUsedError;
+
+  /// Ghi chú của sản phẩm.
+  @JsonKey(name: 'Note')
+  String? get note => throw _privateConstructorUsedError;
+
+  /// Số lượng tổng của bản ghi.
+  @JsonKey(name: 'Number')
+  double? get number => throw _privateConstructorUsedError;
+
+  /// Số lượng đang có trong kho.
+  @JsonKey(name: 'NumberInStore')
+  double? get numberInStore => throw _privateConstructorUsedError;
+
+  /// Đang được khách mượn hay không.
+  @JsonKey(name: 'BorrowCustomer')
+  bool? get borrowCustomer => throw _privateConstructorUsedError;
+
+  /// Ngày tạo bản ghi (ISO).
+  @JsonKey(name: 'CreateDate')
+  DateTime? get createDate => throw _privateConstructorUsedError;
+
+  /// Id nhóm sản phẩm.
+  @JsonKey(name: 'ProductGroupRTCID')
+  int? get productGroupRtcId => throw _privateConstructorUsedError;
+
+  /// Id hãng / đơn vị sản xuất.
+  @JsonKey(name: 'FirmID')
+  int? get firmId => throw _privateConstructorUsedError;
+
+  /// Id đơn vị tính.
+  @JsonKey(name: 'UnitCountID')
+  int? get unitCountId => throw _privateConstructorUsedError;
+
+  /// Toàn bộ vị trí đang gán cho mã QR này.
+  @JsonKey(name: 'AllLocations')
+  String? get allLocations => throw _privateConstructorUsedError;
+
+  /// Tên vị trí cũ (trước khi đổi mã vị trí).
+  @JsonKey(name: 'OldLocationName')
+  String? get oldLocationName => throw _privateConstructorUsedError;
+
+  /// Loại vị trí (số).
+  @JsonKey(name: 'LocationType')
+  int? get locationType => throw _privateConstructorUsedError;
 
   /// Part number.
   @JsonKey(name: 'PartNumber')
@@ -1546,9 +1606,24 @@ abstract class $ProductLookupItemCopyWith<$Res> {
       @JsonKey(name: 'ProductCode') String? productCode,
       @JsonKey(name: 'ProductName') String? productName,
       @JsonKey(name: 'ProductCodeRTC') String? productCodeRtc,
+      @JsonKey(name: 'ProductGroupNo') String? productGroupNo,
       @JsonKey(name: 'ProductGroupName') String? productGroupName,
       @JsonKey(name: 'Maker') String? maker,
+      @JsonKey(name: 'FirmName') String? firmName,
+      @JsonKey(name: 'Serial') String? serial,
       @JsonKey(name: 'SerialNumber') String? serialNumber,
+      @JsonKey(name: 'UnitCountName') String? unitCountName,
+      @JsonKey(name: 'Note') String? note,
+      @JsonKey(name: 'Number') double? number,
+      @JsonKey(name: 'NumberInStore') double? numberInStore,
+      @JsonKey(name: 'BorrowCustomer') bool? borrowCustomer,
+      @JsonKey(name: 'CreateDate') DateTime? createDate,
+      @JsonKey(name: 'ProductGroupRTCID') int? productGroupRtcId,
+      @JsonKey(name: 'FirmID') int? firmId,
+      @JsonKey(name: 'UnitCountID') int? unitCountId,
+      @JsonKey(name: 'AllLocations') String? allLocations,
+      @JsonKey(name: 'OldLocationName') String? oldLocationName,
+      @JsonKey(name: 'LocationType') int? locationType,
       @JsonKey(name: 'PartNumber') String? partNumber,
       @JsonKey(name: 'RackID') int? rackId,
       @JsonKey(name: 'RackCode') String? rackCode,
@@ -1585,9 +1660,24 @@ class _$ProductLookupItemCopyWithImpl<$Res, $Val extends ProductLookupItem>
     Object? productCode = freezed,
     Object? productName = freezed,
     Object? productCodeRtc = freezed,
+    Object? productGroupNo = freezed,
     Object? productGroupName = freezed,
     Object? maker = freezed,
+    Object? firmName = freezed,
+    Object? serial = freezed,
     Object? serialNumber = freezed,
+    Object? unitCountName = freezed,
+    Object? note = freezed,
+    Object? number = freezed,
+    Object? numberInStore = freezed,
+    Object? borrowCustomer = freezed,
+    Object? createDate = freezed,
+    Object? productGroupRtcId = freezed,
+    Object? firmId = freezed,
+    Object? unitCountId = freezed,
+    Object? allLocations = freezed,
+    Object? oldLocationName = freezed,
+    Object? locationType = freezed,
     Object? partNumber = freezed,
     Object? rackId = freezed,
     Object? rackCode = freezed,
@@ -1638,6 +1728,10 @@ class _$ProductLookupItemCopyWithImpl<$Res, $Val extends ProductLookupItem>
           ? _value.productCodeRtc
           : productCodeRtc // ignore: cast_nullable_to_non_nullable
               as String?,
+      productGroupNo: freezed == productGroupNo
+          ? _value.productGroupNo
+          : productGroupNo // ignore: cast_nullable_to_non_nullable
+              as String?,
       productGroupName: freezed == productGroupName
           ? _value.productGroupName
           : productGroupName // ignore: cast_nullable_to_non_nullable
@@ -1646,10 +1740,66 @@ class _$ProductLookupItemCopyWithImpl<$Res, $Val extends ProductLookupItem>
           ? _value.maker
           : maker // ignore: cast_nullable_to_non_nullable
               as String?,
+      firmName: freezed == firmName
+          ? _value.firmName
+          : firmName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      serial: freezed == serial
+          ? _value.serial
+          : serial // ignore: cast_nullable_to_non_nullable
+              as String?,
       serialNumber: freezed == serialNumber
           ? _value.serialNumber
           : serialNumber // ignore: cast_nullable_to_non_nullable
               as String?,
+      unitCountName: freezed == unitCountName
+          ? _value.unitCountName
+          : unitCountName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      note: freezed == note
+          ? _value.note
+          : note // ignore: cast_nullable_to_non_nullable
+              as String?,
+      number: freezed == number
+          ? _value.number
+          : number // ignore: cast_nullable_to_non_nullable
+              as double?,
+      numberInStore: freezed == numberInStore
+          ? _value.numberInStore
+          : numberInStore // ignore: cast_nullable_to_non_nullable
+              as double?,
+      borrowCustomer: freezed == borrowCustomer
+          ? _value.borrowCustomer
+          : borrowCustomer // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      createDate: freezed == createDate
+          ? _value.createDate
+          : createDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      productGroupRtcId: freezed == productGroupRtcId
+          ? _value.productGroupRtcId
+          : productGroupRtcId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      firmId: freezed == firmId
+          ? _value.firmId
+          : firmId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      unitCountId: freezed == unitCountId
+          ? _value.unitCountId
+          : unitCountId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      allLocations: freezed == allLocations
+          ? _value.allLocations
+          : allLocations // ignore: cast_nullable_to_non_nullable
+              as String?,
+      oldLocationName: freezed == oldLocationName
+          ? _value.oldLocationName
+          : oldLocationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationType: freezed == locationType
+          ? _value.locationType
+          : locationType // ignore: cast_nullable_to_non_nullable
+              as int?,
       partNumber: freezed == partNumber
           ? _value.partNumber
           : partNumber // ignore: cast_nullable_to_non_nullable
@@ -1720,9 +1870,24 @@ abstract class _$$ProductLookupItemImplCopyWith<$Res>
       @JsonKey(name: 'ProductCode') String? productCode,
       @JsonKey(name: 'ProductName') String? productName,
       @JsonKey(name: 'ProductCodeRTC') String? productCodeRtc,
+      @JsonKey(name: 'ProductGroupNo') String? productGroupNo,
       @JsonKey(name: 'ProductGroupName') String? productGroupName,
       @JsonKey(name: 'Maker') String? maker,
+      @JsonKey(name: 'FirmName') String? firmName,
+      @JsonKey(name: 'Serial') String? serial,
       @JsonKey(name: 'SerialNumber') String? serialNumber,
+      @JsonKey(name: 'UnitCountName') String? unitCountName,
+      @JsonKey(name: 'Note') String? note,
+      @JsonKey(name: 'Number') double? number,
+      @JsonKey(name: 'NumberInStore') double? numberInStore,
+      @JsonKey(name: 'BorrowCustomer') bool? borrowCustomer,
+      @JsonKey(name: 'CreateDate') DateTime? createDate,
+      @JsonKey(name: 'ProductGroupRTCID') int? productGroupRtcId,
+      @JsonKey(name: 'FirmID') int? firmId,
+      @JsonKey(name: 'UnitCountID') int? unitCountId,
+      @JsonKey(name: 'AllLocations') String? allLocations,
+      @JsonKey(name: 'OldLocationName') String? oldLocationName,
+      @JsonKey(name: 'LocationType') int? locationType,
       @JsonKey(name: 'PartNumber') String? partNumber,
       @JsonKey(name: 'RackID') int? rackId,
       @JsonKey(name: 'RackCode') String? rackCode,
@@ -1757,9 +1922,24 @@ class __$$ProductLookupItemImplCopyWithImpl<$Res>
     Object? productCode = freezed,
     Object? productName = freezed,
     Object? productCodeRtc = freezed,
+    Object? productGroupNo = freezed,
     Object? productGroupName = freezed,
     Object? maker = freezed,
+    Object? firmName = freezed,
+    Object? serial = freezed,
     Object? serialNumber = freezed,
+    Object? unitCountName = freezed,
+    Object? note = freezed,
+    Object? number = freezed,
+    Object? numberInStore = freezed,
+    Object? borrowCustomer = freezed,
+    Object? createDate = freezed,
+    Object? productGroupRtcId = freezed,
+    Object? firmId = freezed,
+    Object? unitCountId = freezed,
+    Object? allLocations = freezed,
+    Object? oldLocationName = freezed,
+    Object? locationType = freezed,
     Object? partNumber = freezed,
     Object? rackId = freezed,
     Object? rackCode = freezed,
@@ -1810,6 +1990,10 @@ class __$$ProductLookupItemImplCopyWithImpl<$Res>
           ? _value.productCodeRtc
           : productCodeRtc // ignore: cast_nullable_to_non_nullable
               as String?,
+      productGroupNo: freezed == productGroupNo
+          ? _value.productGroupNo
+          : productGroupNo // ignore: cast_nullable_to_non_nullable
+              as String?,
       productGroupName: freezed == productGroupName
           ? _value.productGroupName
           : productGroupName // ignore: cast_nullable_to_non_nullable
@@ -1818,10 +2002,66 @@ class __$$ProductLookupItemImplCopyWithImpl<$Res>
           ? _value.maker
           : maker // ignore: cast_nullable_to_non_nullable
               as String?,
+      firmName: freezed == firmName
+          ? _value.firmName
+          : firmName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      serial: freezed == serial
+          ? _value.serial
+          : serial // ignore: cast_nullable_to_non_nullable
+              as String?,
       serialNumber: freezed == serialNumber
           ? _value.serialNumber
           : serialNumber // ignore: cast_nullable_to_non_nullable
               as String?,
+      unitCountName: freezed == unitCountName
+          ? _value.unitCountName
+          : unitCountName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      note: freezed == note
+          ? _value.note
+          : note // ignore: cast_nullable_to_non_nullable
+              as String?,
+      number: freezed == number
+          ? _value.number
+          : number // ignore: cast_nullable_to_non_nullable
+              as double?,
+      numberInStore: freezed == numberInStore
+          ? _value.numberInStore
+          : numberInStore // ignore: cast_nullable_to_non_nullable
+              as double?,
+      borrowCustomer: freezed == borrowCustomer
+          ? _value.borrowCustomer
+          : borrowCustomer // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      createDate: freezed == createDate
+          ? _value.createDate
+          : createDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      productGroupRtcId: freezed == productGroupRtcId
+          ? _value.productGroupRtcId
+          : productGroupRtcId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      firmId: freezed == firmId
+          ? _value.firmId
+          : firmId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      unitCountId: freezed == unitCountId
+          ? _value.unitCountId
+          : unitCountId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      allLocations: freezed == allLocations
+          ? _value.allLocations
+          : allLocations // ignore: cast_nullable_to_non_nullable
+              as String?,
+      oldLocationName: freezed == oldLocationName
+          ? _value.oldLocationName
+          : oldLocationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationType: freezed == locationType
+          ? _value.locationType
+          : locationType // ignore: cast_nullable_to_non_nullable
+              as int?,
       partNumber: freezed == partNumber
           ? _value.partNumber
           : partNumber // ignore: cast_nullable_to_non_nullable
@@ -1887,9 +2127,24 @@ class _$ProductLookupItemImpl implements _ProductLookupItem {
       @JsonKey(name: 'ProductCode') this.productCode,
       @JsonKey(name: 'ProductName') this.productName,
       @JsonKey(name: 'ProductCodeRTC') this.productCodeRtc,
+      @JsonKey(name: 'ProductGroupNo') this.productGroupNo,
       @JsonKey(name: 'ProductGroupName') this.productGroupName,
       @JsonKey(name: 'Maker') this.maker,
+      @JsonKey(name: 'FirmName') this.firmName,
+      @JsonKey(name: 'Serial') this.serial,
       @JsonKey(name: 'SerialNumber') this.serialNumber,
+      @JsonKey(name: 'UnitCountName') this.unitCountName,
+      @JsonKey(name: 'Note') this.note,
+      @JsonKey(name: 'Number') this.number,
+      @JsonKey(name: 'NumberInStore') this.numberInStore,
+      @JsonKey(name: 'BorrowCustomer') this.borrowCustomer,
+      @JsonKey(name: 'CreateDate') this.createDate,
+      @JsonKey(name: 'ProductGroupRTCID') this.productGroupRtcId,
+      @JsonKey(name: 'FirmID') this.firmId,
+      @JsonKey(name: 'UnitCountID') this.unitCountId,
+      @JsonKey(name: 'AllLocations') this.allLocations,
+      @JsonKey(name: 'OldLocationName') this.oldLocationName,
+      @JsonKey(name: 'LocationType') this.locationType,
       @JsonKey(name: 'PartNumber') this.partNumber,
       @JsonKey(name: 'RackID') this.rackId,
       @JsonKey(name: 'RackCode') this.rackCode,
@@ -1951,6 +2206,11 @@ class _$ProductLookupItemImpl implements _ProductLookupItem {
   @JsonKey(name: 'ProductCodeRTC')
   final String? productCodeRtc;
 
+  /// Mã nhóm sản phẩm (vd. `N9`).
+  @override
+  @JsonKey(name: 'ProductGroupNo')
+  final String? productGroupNo;
+
   /// Tên nhóm sản phẩm.
   @override
   @JsonKey(name: 'ProductGroupName')
@@ -1961,10 +2221,80 @@ class _$ProductLookupItemImpl implements _ProductLookupItem {
   @JsonKey(name: 'Maker')
   final String? maker;
 
+  /// Tên hãng / đơn vị sản xuất (fallback cho [maker]).
+  @override
+  @JsonKey(name: 'FirmName')
+  final String? firmName;
+
+  /// Mã serial hệ thống (vd. `313200124`).
+  @override
+  @JsonKey(name: 'Serial')
+  final String? serial;
+
   /// Số serial.
   @override
   @JsonKey(name: 'SerialNumber')
   final String? serialNumber;
+
+  /// Đơn vị tính (vd. `PCS`).
+  @override
+  @JsonKey(name: 'UnitCountName')
+  final String? unitCountName;
+
+  /// Ghi chú của sản phẩm.
+  @override
+  @JsonKey(name: 'Note')
+  final String? note;
+
+  /// Số lượng tổng của bản ghi.
+  @override
+  @JsonKey(name: 'Number')
+  final double? number;
+
+  /// Số lượng đang có trong kho.
+  @override
+  @JsonKey(name: 'NumberInStore')
+  final double? numberInStore;
+
+  /// Đang được khách mượn hay không.
+  @override
+  @JsonKey(name: 'BorrowCustomer')
+  final bool? borrowCustomer;
+
+  /// Ngày tạo bản ghi (ISO).
+  @override
+  @JsonKey(name: 'CreateDate')
+  final DateTime? createDate;
+
+  /// Id nhóm sản phẩm.
+  @override
+  @JsonKey(name: 'ProductGroupRTCID')
+  final int? productGroupRtcId;
+
+  /// Id hãng / đơn vị sản xuất.
+  @override
+  @JsonKey(name: 'FirmID')
+  final int? firmId;
+
+  /// Id đơn vị tính.
+  @override
+  @JsonKey(name: 'UnitCountID')
+  final int? unitCountId;
+
+  /// Toàn bộ vị trí đang gán cho mã QR này.
+  @override
+  @JsonKey(name: 'AllLocations')
+  final String? allLocations;
+
+  /// Tên vị trí cũ (trước khi đổi mã vị trí).
+  @override
+  @JsonKey(name: 'OldLocationName')
+  final String? oldLocationName;
+
+  /// Loại vị trí (số).
+  @override
+  @JsonKey(name: 'LocationType')
+  final int? locationType;
 
   /// Part number.
   @override
@@ -2028,7 +2358,7 @@ class _$ProductLookupItemImpl implements _ProductLookupItem {
 
   @override
   String toString() {
-    return 'ProductLookupItem(linkId: $linkId, id: $id, productRtcQrCodeId: $productRtcQrCodeId, productQrCode: $productQrCode, qrStatus: $qrStatus, qrStatusText: $qrStatusText, productCode: $productCode, productName: $productName, productCodeRtc: $productCodeRtc, productGroupName: $productGroupName, maker: $maker, serialNumber: $serialNumber, partNumber: $partNumber, rackId: $rackId, rackCode: $rackCode, rackName: $rackName, shelfId: $shelfId, shelfCode: $shelfCode, shelfName: $shelfName, productLocationId: $productLocationId, locationCode: $locationCode, locationName: $locationName, addressBox: $addressBox, warehouseId: $warehouseId)';
+    return 'ProductLookupItem(linkId: $linkId, id: $id, productRtcQrCodeId: $productRtcQrCodeId, productQrCode: $productQrCode, qrStatus: $qrStatus, qrStatusText: $qrStatusText, productCode: $productCode, productName: $productName, productCodeRtc: $productCodeRtc, productGroupNo: $productGroupNo, productGroupName: $productGroupName, maker: $maker, firmName: $firmName, serial: $serial, serialNumber: $serialNumber, unitCountName: $unitCountName, note: $note, number: $number, numberInStore: $numberInStore, borrowCustomer: $borrowCustomer, createDate: $createDate, productGroupRtcId: $productGroupRtcId, firmId: $firmId, unitCountId: $unitCountId, allLocations: $allLocations, oldLocationName: $oldLocationName, locationType: $locationType, partNumber: $partNumber, rackId: $rackId, rackCode: $rackCode, rackName: $rackName, shelfId: $shelfId, shelfCode: $shelfCode, shelfName: $shelfName, productLocationId: $productLocationId, locationCode: $locationCode, locationName: $locationName, addressBox: $addressBox, warehouseId: $warehouseId)';
   }
 
   @override
@@ -2052,11 +2382,37 @@ class _$ProductLookupItemImpl implements _ProductLookupItem {
                 other.productName == productName) &&
             (identical(other.productCodeRtc, productCodeRtc) ||
                 other.productCodeRtc == productCodeRtc) &&
+            (identical(other.productGroupNo, productGroupNo) ||
+                other.productGroupNo == productGroupNo) &&
             (identical(other.productGroupName, productGroupName) ||
                 other.productGroupName == productGroupName) &&
             (identical(other.maker, maker) || other.maker == maker) &&
+            (identical(other.firmName, firmName) ||
+                other.firmName == firmName) &&
+            (identical(other.serial, serial) || other.serial == serial) &&
             (identical(other.serialNumber, serialNumber) ||
                 other.serialNumber == serialNumber) &&
+            (identical(other.unitCountName, unitCountName) ||
+                other.unitCountName == unitCountName) &&
+            (identical(other.note, note) || other.note == note) &&
+            (identical(other.number, number) || other.number == number) &&
+            (identical(other.numberInStore, numberInStore) ||
+                other.numberInStore == numberInStore) &&
+            (identical(other.borrowCustomer, borrowCustomer) ||
+                other.borrowCustomer == borrowCustomer) &&
+            (identical(other.createDate, createDate) ||
+                other.createDate == createDate) &&
+            (identical(other.productGroupRtcId, productGroupRtcId) ||
+                other.productGroupRtcId == productGroupRtcId) &&
+            (identical(other.firmId, firmId) || other.firmId == firmId) &&
+            (identical(other.unitCountId, unitCountId) ||
+                other.unitCountId == unitCountId) &&
+            (identical(other.allLocations, allLocations) ||
+                other.allLocations == allLocations) &&
+            (identical(other.oldLocationName, oldLocationName) ||
+                other.oldLocationName == oldLocationName) &&
+            (identical(other.locationType, locationType) ||
+                other.locationType == locationType) &&
             (identical(other.partNumber, partNumber) ||
                 other.partNumber == partNumber) &&
             (identical(other.rackId, rackId) || other.rackId == rackId) &&
@@ -2094,9 +2450,24 @@ class _$ProductLookupItemImpl implements _ProductLookupItem {
         productCode,
         productName,
         productCodeRtc,
+        productGroupNo,
         productGroupName,
         maker,
+        firmName,
+        serial,
         serialNumber,
+        unitCountName,
+        note,
+        number,
+        numberInStore,
+        borrowCustomer,
+        createDate,
+        productGroupRtcId,
+        firmId,
+        unitCountId,
+        allLocations,
+        oldLocationName,
+        locationType,
         partNumber,
         rackId,
         rackCode,
@@ -2137,9 +2508,24 @@ abstract class _ProductLookupItem implements ProductLookupItem {
           @JsonKey(name: 'ProductCode') final String? productCode,
           @JsonKey(name: 'ProductName') final String? productName,
           @JsonKey(name: 'ProductCodeRTC') final String? productCodeRtc,
+          @JsonKey(name: 'ProductGroupNo') final String? productGroupNo,
           @JsonKey(name: 'ProductGroupName') final String? productGroupName,
           @JsonKey(name: 'Maker') final String? maker,
+          @JsonKey(name: 'FirmName') final String? firmName,
+          @JsonKey(name: 'Serial') final String? serial,
           @JsonKey(name: 'SerialNumber') final String? serialNumber,
+          @JsonKey(name: 'UnitCountName') final String? unitCountName,
+          @JsonKey(name: 'Note') final String? note,
+          @JsonKey(name: 'Number') final double? number,
+          @JsonKey(name: 'NumberInStore') final double? numberInStore,
+          @JsonKey(name: 'BorrowCustomer') final bool? borrowCustomer,
+          @JsonKey(name: 'CreateDate') final DateTime? createDate,
+          @JsonKey(name: 'ProductGroupRTCID') final int? productGroupRtcId,
+          @JsonKey(name: 'FirmID') final int? firmId,
+          @JsonKey(name: 'UnitCountID') final int? unitCountId,
+          @JsonKey(name: 'AllLocations') final String? allLocations,
+          @JsonKey(name: 'OldLocationName') final String? oldLocationName,
+          @JsonKey(name: 'LocationType') final int? locationType,
           @JsonKey(name: 'PartNumber') final String? partNumber,
           @JsonKey(name: 'RackID') final int? rackId,
           @JsonKey(name: 'RackCode') final String? rackCode,
@@ -2204,6 +2590,11 @@ abstract class _ProductLookupItem implements ProductLookupItem {
   String? get productCodeRtc;
   @override
 
+  /// Mã nhóm sản phẩm (vd. `N9`).
+  @JsonKey(name: 'ProductGroupNo')
+  String? get productGroupNo;
+  @override
+
   /// Tên nhóm sản phẩm.
   @JsonKey(name: 'ProductGroupName')
   String? get productGroupName;
@@ -2214,9 +2605,79 @@ abstract class _ProductLookupItem implements ProductLookupItem {
   String? get maker;
   @override
 
+  /// Tên hãng / đơn vị sản xuất (fallback cho [maker]).
+  @JsonKey(name: 'FirmName')
+  String? get firmName;
+  @override
+
+  /// Mã serial hệ thống (vd. `313200124`).
+  @JsonKey(name: 'Serial')
+  String? get serial;
+  @override
+
   /// Số serial.
   @JsonKey(name: 'SerialNumber')
   String? get serialNumber;
+  @override
+
+  /// Đơn vị tính (vd. `PCS`).
+  @JsonKey(name: 'UnitCountName')
+  String? get unitCountName;
+  @override
+
+  /// Ghi chú của sản phẩm.
+  @JsonKey(name: 'Note')
+  String? get note;
+  @override
+
+  /// Số lượng tổng của bản ghi.
+  @JsonKey(name: 'Number')
+  double? get number;
+  @override
+
+  /// Số lượng đang có trong kho.
+  @JsonKey(name: 'NumberInStore')
+  double? get numberInStore;
+  @override
+
+  /// Đang được khách mượn hay không.
+  @JsonKey(name: 'BorrowCustomer')
+  bool? get borrowCustomer;
+  @override
+
+  /// Ngày tạo bản ghi (ISO).
+  @JsonKey(name: 'CreateDate')
+  DateTime? get createDate;
+  @override
+
+  /// Id nhóm sản phẩm.
+  @JsonKey(name: 'ProductGroupRTCID')
+  int? get productGroupRtcId;
+  @override
+
+  /// Id hãng / đơn vị sản xuất.
+  @JsonKey(name: 'FirmID')
+  int? get firmId;
+  @override
+
+  /// Id đơn vị tính.
+  @JsonKey(name: 'UnitCountID')
+  int? get unitCountId;
+  @override
+
+  /// Toàn bộ vị trí đang gán cho mã QR này.
+  @JsonKey(name: 'AllLocations')
+  String? get allLocations;
+  @override
+
+  /// Tên vị trí cũ (trước khi đổi mã vị trí).
+  @JsonKey(name: 'OldLocationName')
+  String? get oldLocationName;
+  @override
+
+  /// Loại vị trí (số).
+  @JsonKey(name: 'LocationType')
+  int? get locationType;
   @override
 
   /// Part number.
