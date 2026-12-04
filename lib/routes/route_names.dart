@@ -326,6 +326,10 @@ class RouteNames {
   /// Tra cứu tồn kho kho demo (danh sách sản phẩm + số lượng tồn).
   static const warehouseDemoProductLookup = '/warehouse_demo_product_lookup';
 
+  /// Chuyển vị trí sản phẩm (kho demo) — dùng chung bloc với màn tra cứu.
+  static const warehouseDemoProductLocationTransfer =
+      '/warehouse_demo_product_location_transfer';
+
   // Summary Work
   static const summaryWorkLeaving = '/summary-work/leaving';
   static const summaryWorkInOut = '/summary-work/in-out';

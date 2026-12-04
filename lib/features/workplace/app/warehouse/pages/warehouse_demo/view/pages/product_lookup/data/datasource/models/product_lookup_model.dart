@@ -124,7 +124,7 @@ extension ProductLookupRackShelfX on ProductLookupRackShelf {
   /// Chuỗi tìm kiếm gộp mã + tên + tên cha.
   String get searchText =>
       '${(code ?? '').trim()} ${(name ?? '').trim()} ${(parentName ?? '').trim()} '
-          '${(parentCode ?? '').trim()}';
+      '${(parentCode ?? '').trim()}';
 }
 
 /// Vị trí / hộp chứa sản phẩm trong kho.
@@ -294,7 +294,8 @@ extension ProductLookupLocationX on ProductLookupLocation {
 ///
 /// Trả về từ API `GET /ProductLocationtechnical/search-products-by-location`.
 @freezed
-class ProductLookupItem with _$ProductLookupItem {  const factory ProductLookupItem({
+class ProductLookupItem with _$ProductLookupItem {
+  const factory ProductLookupItem({
     /// Id bản ghi liên kết sản phẩm ↔ vị trí.
     @JsonKey(name: 'LinkID') int? linkId,
 
@@ -465,7 +466,8 @@ extension ProductLookupItemX on ProductLookupItem {
   String get noteText => (note ?? '').trim();
 
   /// Ghi chú đã chuẩn hoá xuống dòng (mỗi dòng ghi chú 1 dòng).
-  String get noteLines => noteText.replaceAll('\r\n', '\n').replaceAll('\r', '\n').trim();
+  String get noteLines =>
+      noteText.replaceAll('\r\n', '\n').replaceAll('\r', '\n').trim();
 
   /// Số lượng đang có trong kho (0 nếu không có).
   double get inStoreQuantity => numberInStore ?? 0;
@@ -473,18 +475,26 @@ extension ProductLookupItemX on ProductLookupItem {
   /// Sản phẩm đang được khách mượn hay không.
   bool get isBorrowed => borrowCustomer == true;
 
-  /// Đường dẫn vị trí đầy đủ: `Kệ 9 › Tầng 3 › K9.T3.VT3`.
+  /// Đường dẫn vị trí đầy đủ: `Kệ 3 › Tầng 6 › New`.
   ///
-  /// Cấp nào thiếu thì bỏ qua; nếu không có cấp nào thì trả về `--`.
+  /// Ưu tiên [addressBox] (`AddressBox`) vì API trả sẵn địa chỉ đầy đủ
+  /// `Kệ 3 - Tầng 6 - New`. Không có thì ghép từ tên kệ / tên giá / tên vị
+  /// trí; nếu không có cấp nào thì trả về `--`.
   String get locationPath {
+    final address = (addressBox ?? '').trim();
+    if (address.isNotEmpty) return address;
+
     final parts = <String>[
       if ((rackName ?? '').trim().isNotEmpty) (rackName ?? '').trim(),
       if ((shelfName ?? '').trim().isNotEmpty) (shelfName ?? '').trim(),
+      if ((locationName ?? '').trim().isNotEmpty) (locationName ?? '').trim(),
     ];
 
-    final code = (locationCode ?? '').trim();
-    if (parts.isEmpty) return code.isEmpty ? '--' : code;
-    if (code.isNotEmpty) parts.add(code);
+    if (parts.isEmpty) {
+      final code = (locationCode ?? '').trim();
+      return code.isEmpty ? '--' : code;
+    }
+
     return parts.join(' › ');
   }
 
@@ -542,4 +552,146 @@ bool isProductUnassigned(
   final locationId = product.locationId;
   if (locationId == null) return true;
   return unassignedLocationIds.contains(locationId);
+}
+
+/// 1 mã QR sản phẩm kèm vị trí hiện tại.
+///
+/// Trả về từ API `GET /AddQRCode/get-product-and-qrcode` — dùng cho màn
+/// chuyển vị trí sản phẩm.
+@freezed
+class ProductLocationQr with _$ProductLocationQr {
+  const factory ProductLocationQr({
+    /// Id bản ghi mã QR.
+    @JsonKey(name: 'ID') int? id,
+
+    /// Trạng thái mã QR (1 = trong kho).
+    @JsonKey(name: 'Status') int? status,
+
+    /// Id sản phẩm RTC.
+    @JsonKey(name: 'ProductRTCID') int? productRtcId,
+
+    /// Mã QR sản phẩm.
+    @JsonKey(name: 'ProductQRCode') String? productQrCode,
+
+    /// Mã serial hệ thống.
+    @JsonKey(name: 'Serial') String? serial,
+
+    /// Số serial.
+    @JsonKey(name: 'SerialNumber') String? serialNumber,
+
+    /// Part number.
+    @JsonKey(name: 'PartNumber') String? partNumber,
+
+    /// Id kho.
+    @JsonKey(name: 'WarehouseID') int? warehouseId,
+
+    /// Id ô vị trí (Modula) chi tiết đang gán.
+    @JsonKey(name: 'ModulaLocationDetailID') int? modulaLocationDetailId,
+
+    /// Bản ghi đã bị xoá hay chưa.
+    @JsonKey(name: 'IsDeleted') bool? isDeleted,
+
+    /// Mã sản phẩm.
+    @JsonKey(name: 'ProductCode') String? productCode,
+
+    /// Tên sản phẩm.
+    @JsonKey(name: 'ProductName') String? productName,
+
+    /// Mã nội bộ sản phẩm.
+    @JsonKey(name: 'ProductCodeRTC') String? productCodeRtc,
+
+    /// Danh sách mã vị trí hiện tại, phân tách bởi dấu phẩy.
+    ///
+    /// Vd. `K10.T4.VT1, T? CO KHÍ, K9.T3.VT8`.
+    @JsonKey(name: 'LocationCode') String? locationCode,
+
+    /// Địa chỉ lưu kho (ô lưu trữ) hiện tại.
+    ///
+    /// Vd. `Kệ 10 - Tầng 4 - Vị trí 1, TỦ CƠ KHÍ, Kệ 9 - Tầng 3 - Vị trí 8`.
+    @JsonKey(name: 'AddressBox') String? addressBox,
+
+    /// Ghi chú của sản phẩm.
+    @JsonKey(name: 'Note') String? note,
+
+    /// Nhãn trạng thái mã QR (vd. `Trong kho`).
+    @JsonKey(name: 'StatusText') String? statusText,
+
+    /// Tên vị trí Modula hiện tại.
+    @JsonKey(name: 'ModulaLocationName') String? modulaLocationName,
+
+    /// Vị trí hiện tại đã map từ sản phẩm ở màn tra cứu.
+    ///
+    /// Không từ API — được ghi đè khi bloc ghép với danh sách sản phẩm màn
+    /// trước để có đường dẫn đầy đủ (kệ › giá › mã vị trí).
+    String? currentLocation,
+  }) = _ProductLocationQr;
+
+  factory ProductLocationQr.fromJson(Map<String, dynamic> json) =>
+      _$ProductLocationQrFromJson(json);
+}
+
+/// Tạo mã QR từ dòng sản phẩm ở màn tra cứu.
+///
+/// Dùng làm fallback khi API `get-product-and-qrcode` không trả về bản ghi
+/// tương ứng — để màn chuyển vị trí vẫn hiển thị đủ mã QR của phạm vi vị
+/// trí đang chọn.
+ProductLocationQr locationQrFromLookupItem(ProductLookupItem item) {
+  return ProductLocationQr(
+    id: item.productRtcQrCodeId,
+    status: item.qrStatus,
+    productQrCode: item.productQrCode,
+    productCode: item.productCode,
+    productName: item.productName,
+    addressBox: item.addressBox,
+    locationCode: item.locationCode,
+    statusText: item.qrStatusText,
+    currentLocation: item.locationPath,
+  );
+}
+
+/// Bổ sung thông tin hiển thị cho mã QR.
+extension ProductLocationQrX on ProductLocationQr {
+  /// Mã QR sản phẩm (fallback sang mã sản phẩm khi thiếu).
+  String get qrLabel {
+    final qr = (productQrCode ?? '').trim();
+    if (qr.isNotEmpty) return qr;
+    final code = (productCode ?? '').trim();
+    return code.isEmpty ? '--' : code;
+  }
+
+  /// Tên sản phẩm (fallback sang mã sản phẩm).
+  String get productNameLabel {
+    final name = (productName ?? '').trim();
+    if (name.isNotEmpty) return name;
+    final code = (productCode ?? '').trim();
+    return code.isEmpty ? '--' : code;
+  }
+
+  /// Vị trí hiện tại — ưu tiên [currentLocation] đã map, không thì [addressBox],
+  /// không thì [locationCode], không thì [modulaLocationName].
+  String get currentLocationLabel {
+    final mapped = (currentLocation ?? '').trim();
+    if (mapped.isNotEmpty) return mapped;
+
+    final address = (addressBox ?? '').trim();
+    if (address.isNotEmpty) return address;
+
+    final codes = (locationCode ?? '').trim();
+    if (codes.isNotEmpty) return codes;
+
+    final name = (modulaLocationName ?? '').trim();
+    return name.isEmpty ? 'Chưa gán vị trí' : name;
+  }
+
+  /// Nhãn trạng thái (fallback theo mã trạng thái khi thiếu nhãn).
+  String get statusLabel {
+    final text = (statusText ?? '').trim();
+    if (text.isNotEmpty) return text;
+    return switch (status ?? 0) {
+      1 => 'Trong kho',
+      2 => 'Đang mượn',
+      3 => 'Đã xuất kho',
+      _ => '',
+    };
+  }
 }

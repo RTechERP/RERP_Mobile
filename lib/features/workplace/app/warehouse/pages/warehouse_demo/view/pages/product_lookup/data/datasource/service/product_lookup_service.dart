@@ -45,10 +45,7 @@ class ProductLookupService extends DioBaseApiService {
   }) async {
     return get<BaseData<List<ProductLookupRackShelf>>>(
       ApiEndPoint.getProductLocationRackShelves,
-      query: {
-        'warehouseID': warehouseId,
-        'warehouseType': warehouseType,
-      },
+      query: {'warehouseID': warehouseId, 'warehouseType': warehouseType},
       parser: (json) => BaseData<List<ProductLookupRackShelf>>()
         ..data = _extractList(json)
             .whereType<Map<String, dynamic>>()
@@ -67,10 +64,7 @@ class ProductLookupService extends DioBaseApiService {
   }) async {
     return get<BaseData<List<ProductLookupLocation>>>(
       ApiEndPoint.getProductLocationAll,
-      query: {
-        'warehouseID': warehouseId,
-        'warehouseType': warehouseType,
-      },
+      query: {'warehouseID': warehouseId, 'warehouseType': warehouseType},
       parser: (json) => BaseData<List<ProductLookupLocation>>()
         ..data = _extractList(json)
             .whereType<Map<String, dynamic>>()
@@ -113,5 +107,48 @@ class ProductLookupService extends DioBaseApiService {
             .toList()
         ..status = _extractStatus(json),
     );
+  }
+
+  /// Lấy danh sách mã QR sản phẩm kèm vị trí hiện tại.
+  ///
+  /// API: `GET /AddQRCode/get-product-and-qrcode`.
+  ///
+  /// - [warehouseId] id kho (kho demo dùng `1`).
+  /// - [filterText] từ khoá lọc (mã QR, mã sản phẩm, tên sản phẩm).
+  ///
+  /// Response có dạng `{ "data": { "dataList": [...] } }` — server có thể trả
+  /// mảng trực tiếp hoặc bọc trong `data` nên cần bóc linh hoạt.
+  Future<BaseData<List<ProductLocationQr>>> getProductAndQrCode({
+    required int warehouseId,
+    String filterText = '',
+  }) async {
+    return get<BaseData<List<ProductLocationQr>>>(
+      ApiEndPoint.getProductAndQrCode,
+      query: {'wareHouseID': warehouseId, 'filterText': filterText},
+      parser: (json) => BaseData<List<ProductLocationQr>>()
+        ..data = _extractQrList(json)
+            .whereType<Map<String, dynamic>>()
+            .map(ProductLocationQr.fromJson)
+            .toList()
+        ..status = _extractStatus(json),
+    );
+  }
+
+  /// Bóc mảng mã QR từ các dạng payload server có thể trả về.
+  ///
+  /// - Mảng trực tiếp.
+  /// - `{ "data": [...] }`.
+  /// - `{ "data": { "dataList": [...] } }`.
+  static List<dynamic> _extractQrList(dynamic json) {
+    if (json is List) return json;
+    if (json is Map<String, dynamic>) {
+      final data = json['data'];
+      if (data is List) return data;
+      if (data is Map<String, dynamic>) {
+        final list = data['dataList'];
+        if (list is List) return list;
+      }
+    }
+    return const <dynamic>[];
   }
 }

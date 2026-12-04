@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:rtc_erp/base/bloc/bloc_status.dart';
+import 'package:rtc_erp/base/network/errors/extension.dart';
 import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
+import 'package:rtc_erp/base/widgets/qr_barcode_scanner_page.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/common/utils/snack_bar_helper.dart';
 import 'package:rtc_erp/common/utils/navigation/navigation_utils.dart';
 import 'package:rtc_erp/features/workplace/app/reg_general/view/pages/rental_vehicle/view/widgets/list_header.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/datasource/models/product_lookup_model.dart';
@@ -14,6 +18,7 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/vi
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/widgets/product_lookup_skeleton.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/widgets/sale_gdn_empty_view.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/widgets/sale_gdn_error_view.dart';
+import 'package:rtc_erp/routes/route_names.dart';
 
 /// Màn "Tra cứu": tìm sản phẩm trong kho demo theo cây vị trí
 /// (Kệ → Giá → Vị trí) và theo từ khoá (mã / tên SP, serial, mã QR).
@@ -26,7 +31,7 @@ class ProductLookupScreen extends StatefulWidget {
 
 class _ProductLookupScreenState
     extends
-        BaseState<
+        BaseShareState<
           ProductLookupScreen,
           ProductLookupEvent,
           ProductLookupState,
@@ -39,15 +44,23 @@ class _ProductLookupScreenState
   void initState() {
     super.initState();
     bloc.add(const ProductLookupEvent.fetch());
-
-    // Mở drawer sơ đồ vị trí ngay khi vào màn để người dùng chọn vị trí trước.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _openDrawer());
   }
 
   /// Mở drawer sơ đồ vị trí kho.
   void _openDrawer() {
     if (!mounted) return;
     _scaffoldKey.currentState?.openEndDrawer();
+  }
+
+  /// Mở trang quét QR để tra cứu nhanh vị trí bằng mã vị trí / mã QR SP.
+  Future<void> _openScanner() async {
+    final code = await QrBarcodeScannerPage.open(
+      context,
+      scanMode: ScanMode.all,
+      title: 'Quét mã vị trí / mã QR',
+    );
+    if (!mounted || code == null || code.trim().isEmpty) return;
+    bloc.add(ProductLookupEvent.scanQr(code));
   }
 
   /// Mở bottom sheet bộ lọc (Kệ / Giá / Vị trí / từ khoá).
@@ -63,21 +76,22 @@ class _ProductLookupScreenState
       selectedShelfId: state.selectedShelfId,
       selectedLocationId: state.selectedLocationId,
       initialKeyword: state.keyword,
-      onApply: ({
-        required int? rackId,
-        required int? shelfId,
-        required int? locationId,
-        required String keyword,
-      }) {
-        bloc.add(
-          ProductLookupEvent.applyFilter(
-            rackId: rackId,
-            shelfId: shelfId,
-            locationId: locationId,
-            keyword: keyword,
-          ),
-        );
-      },
+      onApply:
+          ({
+            required int? rackId,
+            required int? shelfId,
+            required int? locationId,
+            required String keyword,
+          }) {
+            bloc.add(
+              ProductLookupEvent.applyFilter(
+                rackId: rackId,
+                shelfId: shelfId,
+                locationId: locationId,
+                keyword: keyword,
+              ),
+            );
+          },
     );
   }
 
@@ -90,6 +104,32 @@ class _ProductLookupScreenState
         title: const Text('Vị trí sản phẩm'),
         onBackTap: () => onBack(context),
         actions: [
+          BlocBuilder<ProductLookupBloc, ProductLookupState>(
+            bloc: bloc,
+            buildWhen: (prev, curr) =>
+                prev.status != curr.status ||
+                prev.isScanning != curr.isScanning ||
+                prev.scannedLocationId != curr.scannedLocationId,
+            builder: (context, state) {
+              final isReady =
+                  state.status == BaseStateStatus.success &&
+                  state.allProducts.isNotEmpty;
+
+              /// Chưa tải xong dữ liệu kho → ẩn hẳn nút quét.
+              if (!isReady) return const SizedBox.shrink();
+
+              final hasScanned = state.scannedLocationId != null;
+
+              return IconButton(
+                icon: Icon(
+                  Icons.qr_code_scanner_outlined,
+                  color: hasScanned ? AppColors.primaryERP : null,
+                ),
+                tooltip: 'Quét mã vị trí / mã QR',
+                onPressed: state.isScanning ? null : _openScanner,
+              );
+            },
+          ),
           BlocBuilder<ProductLookupBloc, ProductLookupState>(
             bloc: bloc,
             buildWhen: (prev, curr) =>
@@ -111,7 +151,8 @@ class _ProductLookupScreenState
             builder: (context, state) => IconButton(
               icon: Icon(
                 Icons.filter_alt_outlined,
-                color: state.hasLocationFilter || state.keyword.trim().isNotEmpty
+                color:
+                    state.hasLocationFilter || state.keyword.trim().isNotEmpty
                     ? AppColors.primaryERP
                     : null,
               ),
@@ -158,24 +199,83 @@ class _ProductLookupScreenState
           selectedLocationId: state.selectedLocationId,
           onlyUnassigned: state.onlyUnassigned,
           isLoading: state.status == BaseStateStatus.loading,
-          onSelect: ({
-            required int? rackId,
-            required int? shelfId,
-            required int? locationId,
-            required bool onlyUnassigned,
-          }) {
-            bloc.add(
-              ProductLookupEvent.applyLocationFilter(
-                rackId: rackId,
-                shelfId: shelfId,
-                locationId: locationId,
-                onlyUnassigned: onlyUnassigned,
-              ),
-            );
-          },
+          onSelect:
+              ({
+                required int? rackId,
+                required int? shelfId,
+                required int? locationId,
+                required bool onlyUnassigned,
+              }) {
+                bloc.add(
+                  ProductLookupEvent.applyLocationFilter(
+                    rackId: rackId,
+                    shelfId: shelfId,
+                    locationId: locationId,
+                    onlyUnassigned: onlyUnassigned,
+                  ),
+                );
+              },
         ),
       ),
-      body: _buildContent(),
+      floatingActionButton: BlocBuilder<ProductLookupBloc, ProductLookupState>(
+        bloc: bloc,
+        buildWhen: (prev, curr) =>
+            prev.status != curr.status ||
+            prev.visibleItems != curr.visibleItems,
+        builder: (context, state) {
+          final isReady =
+              state.status == BaseStateStatus.success &&
+              state.visibleItems.isNotEmpty;
+
+          /// Chưa có sản phẩm nào → ẩn hẳn nút chuyển vị trí.
+          if (!isReady) return const SizedBox.shrink();
+
+          return FloatingActionButton(
+            onPressed: () => context.push(
+              RouteNames.warehouseDemoProductLocationTransfer,
+            ),
+            backgroundColor: AppColors.primaryERP,
+            foregroundColor: Colors.white,
+            elevation: 6,
+            shape: const CircleBorder(),
+            tooltip: 'Chuyển vị trí',
+            child: const Icon(Icons.swap_horiz_rounded, size: 28),
+          );
+        },
+      ),
+      body: BlocListener<ProductLookupBloc, ProductLookupState>(
+        bloc: bloc,
+        listenWhen: (prev, curr) =>
+            prev.scanMessage != curr.scanMessage ||
+            prev.isScanning != curr.isScanning,
+        listener: (context, state) {
+          final message = state.scanMessage;
+          if (message != null && message.isNotEmpty) {
+            context.showMessage(message, type: SnackBarType.error);
+            bloc.add(const ProductLookupEvent.clearScanMessage());
+          }
+        },
+        child: Stack(
+          children: [
+            _buildContent(),
+            BlocBuilder<ProductLookupBloc, ProductLookupState>(
+              bloc: bloc,
+              buildWhen: (prev, curr) => prev.isScanning != curr.isScanning,
+              builder: (context, state) => state.isScanning
+                  ? const Positioned.fill(
+                      child: Center(
+                        child: SizedBox(
+                          width: 26,
+                          height: 26,
+                          child: CircularProgressIndicator(strokeWidth: 2.5),
+                        ),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -222,14 +322,6 @@ class _ProductLookupScreenState
   Widget _buildList(BuildContext context, ProductLookupState state) {
     final items = state.visibleItems;
 
-    if (items.isEmpty) {
-      return SaleGdnEmptyView(
-        message: state.hasLocationFilter || state.keyword.trim().isNotEmpty
-            ? 'Không tìm thấy sản phẩm phù hợp'
-            : 'Kho chưa có sản phẩm nào',
-      );
-    }
-
     return Column(
       children: [
         ListHeader(
@@ -252,18 +344,27 @@ class _ProductLookupScreenState
           },
         ),
         Expanded(
-          child: RefreshIndicator(
-            onRefresh: () async => bloc.add(const ProductLookupEvent.fetch()),
-            child: ListView.separated(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 16),
-              itemCount: items.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 10),
-              itemBuilder: (context, index) => ProductLookupCard(
-                item: items[index],
-                unassignedLocationIds: state.unassignedLocationIds,
-              ),
-            ),
-          ),
+          child: items.isEmpty
+              ? SaleGdnEmptyView(
+                  message:
+                      state.hasLocationFilter || state.keyword.trim().isNotEmpty
+                      ? 'Không tìm thấy sản phẩm phù hợp'
+                      : 'Kho chưa có sản phẩm nào',
+                )
+              : RefreshIndicator(
+                  onRefresh: () async =>
+                      bloc.add(const ProductLookupEvent.fetch()),
+                  child: ListView.separated(
+                    /// Padding dưới chừa chỗ cho nút FAB chuyển vị trí.
+                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 80),
+                    itemCount: items.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
+                    itemBuilder: (context, index) => ProductLookupCard(
+                      item: items[index],
+                      unassignedLocationIds: state.unassignedLocationIds,
+                    ),
+                  ),
+                ),
         ),
       ],
     );

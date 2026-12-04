@@ -218,6 +218,8 @@ import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inve
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_sheet_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/view/pages/product_return_approval_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/pages/location_transfer_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/pages/product_lookup_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/history_import_export/view/pages/history_import_export_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/datasource/models/sale_gdn_model.dart';
@@ -1962,10 +1964,24 @@ class AppRouter {
         builder: (context, state) => const ProductReturnApprovalScreen(),
       ),
 
-      // Warehouse Demo - Tra cứu
-      GoRoute(
-        path: RouteNames.warehouseDemoProductLookup,
-        builder: (context, state) => const ProductLookupScreen(),
+      // Warehouse Demo - Tra cứu + Chuyển vị trí (dùng chung bloc singleton)
+      ShellRoute(
+        builder: (context, state, child) {
+          return BlocProvider.value(
+            value: getIt<ProductLookupBloc>(),
+            child: child,
+          );
+        },
+        routes: [
+          GoRoute(
+            path: RouteNames.warehouseDemoProductLookup,
+            builder: (context, state) => const ProductLookupScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.warehouseDemoProductLocationTransfer,
+            builder: (context, state) => const LocationTransferScreen(),
+          ),
+        ],
       ),
 
       // Warehouse AGV

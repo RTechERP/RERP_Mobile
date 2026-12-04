@@ -68,6 +68,24 @@ abstract class _$ProductLookupStateCWProxy {
 
   ProductLookupState shelfCounts(Map<int, int> shelfCounts);
 
+  ProductLookupState isScanning(bool isScanning);
+
+  ProductLookupState scanMessage(String? scanMessage);
+
+  ProductLookupState scannedLocationId(int? scannedLocationId);
+
+  ProductLookupState transferQrItems(List<ProductLocationQr> transferQrItems);
+
+  ProductLookupState selectedTransferQrLabels(
+      Set<String> selectedTransferQrLabels);
+
+  ProductLookupState selectedTransferLocationIds(
+      Set<int> selectedTransferLocationIds);
+
+  ProductLookupState isLoadingTransferQr(bool isLoadingTransferQr);
+
+  ProductLookupState transferMessage(String? transferMessage);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ProductLookupState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -104,6 +122,14 @@ abstract class _$ProductLookupStateCWProxy {
     Map<int, int>? locationCounts,
     Map<int, int>? rackCounts,
     Map<int, int>? shelfCounts,
+    bool? isScanning,
+    String? scanMessage,
+    int? scannedLocationId,
+    List<ProductLocationQr>? transferQrItems,
+    Set<String>? selectedTransferQrLabels,
+    Set<int>? selectedTransferLocationIds,
+    bool? isLoadingTransferQr,
+    String? transferMessage,
   });
 }
 
@@ -232,6 +258,40 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
       this(shelfCounts: shelfCounts);
 
   @override
+  ProductLookupState isScanning(bool isScanning) =>
+      this(isScanning: isScanning);
+
+  @override
+  ProductLookupState scanMessage(String? scanMessage) =>
+      this(scanMessage: scanMessage);
+
+  @override
+  ProductLookupState scannedLocationId(int? scannedLocationId) =>
+      this(scannedLocationId: scannedLocationId);
+
+  @override
+  ProductLookupState transferQrItems(List<ProductLocationQr> transferQrItems) =>
+      this(transferQrItems: transferQrItems);
+
+  @override
+  ProductLookupState selectedTransferQrLabels(
+          Set<String> selectedTransferQrLabels) =>
+      this(selectedTransferQrLabels: selectedTransferQrLabels);
+
+  @override
+  ProductLookupState selectedTransferLocationIds(
+          Set<int> selectedTransferLocationIds) =>
+      this(selectedTransferLocationIds: selectedTransferLocationIds);
+
+  @override
+  ProductLookupState isLoadingTransferQr(bool isLoadingTransferQr) =>
+      this(isLoadingTransferQr: isLoadingTransferQr);
+
+  @override
+  ProductLookupState transferMessage(String? transferMessage) =>
+      this(transferMessage: transferMessage);
+
+  @override
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ProductLookupState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -269,6 +329,14 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
     Object? locationCounts = const $CopyWithPlaceholder(),
     Object? rackCounts = const $CopyWithPlaceholder(),
     Object? shelfCounts = const $CopyWithPlaceholder(),
+    Object? isScanning = const $CopyWithPlaceholder(),
+    Object? scanMessage = const $CopyWithPlaceholder(),
+    Object? scannedLocationId = const $CopyWithPlaceholder(),
+    Object? transferQrItems = const $CopyWithPlaceholder(),
+    Object? selectedTransferQrLabels = const $CopyWithPlaceholder(),
+    Object? selectedTransferLocationIds = const $CopyWithPlaceholder(),
+    Object? isLoadingTransferQr = const $CopyWithPlaceholder(),
+    Object? transferMessage = const $CopyWithPlaceholder(),
   }) {
     return ProductLookupState(
       status: status == const $CopyWithPlaceholder() || status == null
@@ -409,6 +477,46 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
               ? _value.shelfCounts
               // ignore: cast_nullable_to_non_nullable
               : shelfCounts as Map<int, int>,
+      isScanning:
+          isScanning == const $CopyWithPlaceholder() || isScanning == null
+              ? _value.isScanning
+              // ignore: cast_nullable_to_non_nullable
+              : isScanning as bool,
+      scanMessage: scanMessage == const $CopyWithPlaceholder()
+          ? _value.scanMessage
+          // ignore: cast_nullable_to_non_nullable
+          : scanMessage as String?,
+      scannedLocationId: scannedLocationId == const $CopyWithPlaceholder()
+          ? _value.scannedLocationId
+          // ignore: cast_nullable_to_non_nullable
+          : scannedLocationId as int?,
+      transferQrItems: transferQrItems == const $CopyWithPlaceholder() ||
+              transferQrItems == null
+          ? _value.transferQrItems
+          // ignore: cast_nullable_to_non_nullable
+          : transferQrItems as List<ProductLocationQr>,
+      selectedTransferQrLabels:
+          selectedTransferQrLabels == const $CopyWithPlaceholder() ||
+                  selectedTransferQrLabels == null
+              ? _value.selectedTransferQrLabels
+              // ignore: cast_nullable_to_non_nullable
+              : selectedTransferQrLabels as Set<String>,
+      selectedTransferLocationIds:
+          selectedTransferLocationIds == const $CopyWithPlaceholder() ||
+                  selectedTransferLocationIds == null
+              ? _value.selectedTransferLocationIds
+              // ignore: cast_nullable_to_non_nullable
+              : selectedTransferLocationIds as Set<int>,
+      isLoadingTransferQr:
+          isLoadingTransferQr == const $CopyWithPlaceholder() ||
+                  isLoadingTransferQr == null
+              ? _value.isLoadingTransferQr
+              // ignore: cast_nullable_to_non_nullable
+              : isLoadingTransferQr as bool,
+      transferMessage: transferMessage == const $CopyWithPlaceholder()
+          ? _value.transferMessage
+          // ignore: cast_nullable_to_non_nullable
+          : transferMessage as String?,
     );
   }
 }

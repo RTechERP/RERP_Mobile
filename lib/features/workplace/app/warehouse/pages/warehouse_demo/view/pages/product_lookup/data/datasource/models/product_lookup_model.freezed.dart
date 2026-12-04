@@ -2743,3 +2743,728 @@ abstract class _ProductLookupItem implements ProductLookupItem {
   _$$ProductLookupItemImplCopyWith<_$ProductLookupItemImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+ProductLocationQr _$ProductLocationQrFromJson(Map<String, dynamic> json) {
+  return _ProductLocationQr.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ProductLocationQr {
+  /// Id bản ghi mã QR.
+  @JsonKey(name: 'ID')
+  int? get id => throw _privateConstructorUsedError;
+
+  /// Trạng thái mã QR (1 = trong kho).
+  @JsonKey(name: 'Status')
+  int? get status => throw _privateConstructorUsedError;
+
+  /// Id sản phẩm RTC.
+  @JsonKey(name: 'ProductRTCID')
+  int? get productRtcId => throw _privateConstructorUsedError;
+
+  /// Mã QR sản phẩm.
+  @JsonKey(name: 'ProductQRCode')
+  String? get productQrCode => throw _privateConstructorUsedError;
+
+  /// Mã serial hệ thống.
+  @JsonKey(name: 'Serial')
+  String? get serial => throw _privateConstructorUsedError;
+
+  /// Số serial.
+  @JsonKey(name: 'SerialNumber')
+  String? get serialNumber => throw _privateConstructorUsedError;
+
+  /// Part number.
+  @JsonKey(name: 'PartNumber')
+  String? get partNumber => throw _privateConstructorUsedError;
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId => throw _privateConstructorUsedError;
+
+  /// Id ô vị trí (Modula) chi tiết đang gán.
+  @JsonKey(name: 'ModulaLocationDetailID')
+  int? get modulaLocationDetailId => throw _privateConstructorUsedError;
+
+  /// Bản ghi đã bị xoá hay chưa.
+  @JsonKey(name: 'IsDeleted')
+  bool? get isDeleted => throw _privateConstructorUsedError;
+
+  /// Mã sản phẩm.
+  @JsonKey(name: 'ProductCode')
+  String? get productCode => throw _privateConstructorUsedError;
+
+  /// Tên sản phẩm.
+  @JsonKey(name: 'ProductName')
+  String? get productName => throw _privateConstructorUsedError;
+
+  /// Mã nội bộ sản phẩm.
+  @JsonKey(name: 'ProductCodeRTC')
+  String? get productCodeRtc => throw _privateConstructorUsedError;
+
+  /// Danh sách mã vị trí hiện tại, phân tách bởi dấu phẩy.
+  ///
+  /// Vd. `K10.T4.VT1, T? CO KHÍ, K9.T3.VT8`.
+  @JsonKey(name: 'LocationCode')
+  String? get locationCode => throw _privateConstructorUsedError;
+
+  /// Địa chỉ lưu kho (ô lưu trữ) hiện tại.
+  ///
+  /// Vd. `Kệ 10 - Tầng 4 - Vị trí 1, TỦ CƠ KHÍ, Kệ 9 - Tầng 3 - Vị trí 8`.
+  @JsonKey(name: 'AddressBox')
+  String? get addressBox => throw _privateConstructorUsedError;
+
+  /// Ghi chú của sản phẩm.
+  @JsonKey(name: 'Note')
+  String? get note => throw _privateConstructorUsedError;
+
+  /// Nhãn trạng thái mã QR (vd. `Trong kho`).
+  @JsonKey(name: 'StatusText')
+  String? get statusText => throw _privateConstructorUsedError;
+
+  /// Tên vị trí Modula hiện tại.
+  @JsonKey(name: 'ModulaLocationName')
+  String? get modulaLocationName => throw _privateConstructorUsedError;
+
+  /// Vị trí hiện tại đã map từ sản phẩm ở màn tra cứu.
+  ///
+  /// Không từ API — được ghi đè khi bloc ghép với danh sách sản phẩm màn
+  /// trước để có đường dẫn đầy đủ (kệ › giá › mã vị trí).
+  String? get currentLocation => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $ProductLocationQrCopyWith<ProductLocationQr> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ProductLocationQrCopyWith<$Res> {
+  factory $ProductLocationQrCopyWith(
+          ProductLocationQr value, $Res Function(ProductLocationQr) then) =
+      _$ProductLocationQrCopyWithImpl<$Res, ProductLocationQr>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'Status') int? status,
+      @JsonKey(name: 'ProductRTCID') int? productRtcId,
+      @JsonKey(name: 'ProductQRCode') String? productQrCode,
+      @JsonKey(name: 'Serial') String? serial,
+      @JsonKey(name: 'SerialNumber') String? serialNumber,
+      @JsonKey(name: 'PartNumber') String? partNumber,
+      @JsonKey(name: 'WarehouseID') int? warehouseId,
+      @JsonKey(name: 'ModulaLocationDetailID') int? modulaLocationDetailId,
+      @JsonKey(name: 'IsDeleted') bool? isDeleted,
+      @JsonKey(name: 'ProductCode') String? productCode,
+      @JsonKey(name: 'ProductName') String? productName,
+      @JsonKey(name: 'ProductCodeRTC') String? productCodeRtc,
+      @JsonKey(name: 'LocationCode') String? locationCode,
+      @JsonKey(name: 'AddressBox') String? addressBox,
+      @JsonKey(name: 'Note') String? note,
+      @JsonKey(name: 'StatusText') String? statusText,
+      @JsonKey(name: 'ModulaLocationName') String? modulaLocationName,
+      String? currentLocation});
+}
+
+/// @nodoc
+class _$ProductLocationQrCopyWithImpl<$Res, $Val extends ProductLocationQr>
+    implements $ProductLocationQrCopyWith<$Res> {
+  _$ProductLocationQrCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? status = freezed,
+    Object? productRtcId = freezed,
+    Object? productQrCode = freezed,
+    Object? serial = freezed,
+    Object? serialNumber = freezed,
+    Object? partNumber = freezed,
+    Object? warehouseId = freezed,
+    Object? modulaLocationDetailId = freezed,
+    Object? isDeleted = freezed,
+    Object? productCode = freezed,
+    Object? productName = freezed,
+    Object? productCodeRtc = freezed,
+    Object? locationCode = freezed,
+    Object? addressBox = freezed,
+    Object? note = freezed,
+    Object? statusText = freezed,
+    Object? modulaLocationName = freezed,
+    Object? currentLocation = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productRtcId: freezed == productRtcId
+          ? _value.productRtcId
+          : productRtcId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productQrCode: freezed == productQrCode
+          ? _value.productQrCode
+          : productQrCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      serial: freezed == serial
+          ? _value.serial
+          : serial // ignore: cast_nullable_to_non_nullable
+              as String?,
+      serialNumber: freezed == serialNumber
+          ? _value.serialNumber
+          : serialNumber // ignore: cast_nullable_to_non_nullable
+              as String?,
+      partNumber: freezed == partNumber
+          ? _value.partNumber
+          : partNumber // ignore: cast_nullable_to_non_nullable
+              as String?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      modulaLocationDetailId: freezed == modulaLocationDetailId
+          ? _value.modulaLocationDetailId
+          : modulaLocationDetailId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isDeleted: freezed == isDeleted
+          ? _value.isDeleted
+          : isDeleted // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      productCode: freezed == productCode
+          ? _value.productCode
+          : productCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productName: freezed == productName
+          ? _value.productName
+          : productName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productCodeRtc: freezed == productCodeRtc
+          ? _value.productCodeRtc
+          : productCodeRtc // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationCode: freezed == locationCode
+          ? _value.locationCode
+          : locationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      addressBox: freezed == addressBox
+          ? _value.addressBox
+          : addressBox // ignore: cast_nullable_to_non_nullable
+              as String?,
+      note: freezed == note
+          ? _value.note
+          : note // ignore: cast_nullable_to_non_nullable
+              as String?,
+      statusText: freezed == statusText
+          ? _value.statusText
+          : statusText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      modulaLocationName: freezed == modulaLocationName
+          ? _value.modulaLocationName
+          : modulaLocationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      currentLocation: freezed == currentLocation
+          ? _value.currentLocation
+          : currentLocation // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$ProductLocationQrImplCopyWith<$Res>
+    implements $ProductLocationQrCopyWith<$Res> {
+  factory _$$ProductLocationQrImplCopyWith(_$ProductLocationQrImpl value,
+          $Res Function(_$ProductLocationQrImpl) then) =
+      __$$ProductLocationQrImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'Status') int? status,
+      @JsonKey(name: 'ProductRTCID') int? productRtcId,
+      @JsonKey(name: 'ProductQRCode') String? productQrCode,
+      @JsonKey(name: 'Serial') String? serial,
+      @JsonKey(name: 'SerialNumber') String? serialNumber,
+      @JsonKey(name: 'PartNumber') String? partNumber,
+      @JsonKey(name: 'WarehouseID') int? warehouseId,
+      @JsonKey(name: 'ModulaLocationDetailID') int? modulaLocationDetailId,
+      @JsonKey(name: 'IsDeleted') bool? isDeleted,
+      @JsonKey(name: 'ProductCode') String? productCode,
+      @JsonKey(name: 'ProductName') String? productName,
+      @JsonKey(name: 'ProductCodeRTC') String? productCodeRtc,
+      @JsonKey(name: 'LocationCode') String? locationCode,
+      @JsonKey(name: 'AddressBox') String? addressBox,
+      @JsonKey(name: 'Note') String? note,
+      @JsonKey(name: 'StatusText') String? statusText,
+      @JsonKey(name: 'ModulaLocationName') String? modulaLocationName,
+      String? currentLocation});
+}
+
+/// @nodoc
+class __$$ProductLocationQrImplCopyWithImpl<$Res>
+    extends _$ProductLocationQrCopyWithImpl<$Res, _$ProductLocationQrImpl>
+    implements _$$ProductLocationQrImplCopyWith<$Res> {
+  __$$ProductLocationQrImplCopyWithImpl(_$ProductLocationQrImpl _value,
+      $Res Function(_$ProductLocationQrImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? status = freezed,
+    Object? productRtcId = freezed,
+    Object? productQrCode = freezed,
+    Object? serial = freezed,
+    Object? serialNumber = freezed,
+    Object? partNumber = freezed,
+    Object? warehouseId = freezed,
+    Object? modulaLocationDetailId = freezed,
+    Object? isDeleted = freezed,
+    Object? productCode = freezed,
+    Object? productName = freezed,
+    Object? productCodeRtc = freezed,
+    Object? locationCode = freezed,
+    Object? addressBox = freezed,
+    Object? note = freezed,
+    Object? statusText = freezed,
+    Object? modulaLocationName = freezed,
+    Object? currentLocation = freezed,
+  }) {
+    return _then(_$ProductLocationQrImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productRtcId: freezed == productRtcId
+          ? _value.productRtcId
+          : productRtcId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productQrCode: freezed == productQrCode
+          ? _value.productQrCode
+          : productQrCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      serial: freezed == serial
+          ? _value.serial
+          : serial // ignore: cast_nullable_to_non_nullable
+              as String?,
+      serialNumber: freezed == serialNumber
+          ? _value.serialNumber
+          : serialNumber // ignore: cast_nullable_to_non_nullable
+              as String?,
+      partNumber: freezed == partNumber
+          ? _value.partNumber
+          : partNumber // ignore: cast_nullable_to_non_nullable
+              as String?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      modulaLocationDetailId: freezed == modulaLocationDetailId
+          ? _value.modulaLocationDetailId
+          : modulaLocationDetailId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isDeleted: freezed == isDeleted
+          ? _value.isDeleted
+          : isDeleted // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      productCode: freezed == productCode
+          ? _value.productCode
+          : productCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productName: freezed == productName
+          ? _value.productName
+          : productName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      productCodeRtc: freezed == productCodeRtc
+          ? _value.productCodeRtc
+          : productCodeRtc // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationCode: freezed == locationCode
+          ? _value.locationCode
+          : locationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      addressBox: freezed == addressBox
+          ? _value.addressBox
+          : addressBox // ignore: cast_nullable_to_non_nullable
+              as String?,
+      note: freezed == note
+          ? _value.note
+          : note // ignore: cast_nullable_to_non_nullable
+              as String?,
+      statusText: freezed == statusText
+          ? _value.statusText
+          : statusText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      modulaLocationName: freezed == modulaLocationName
+          ? _value.modulaLocationName
+          : modulaLocationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      currentLocation: freezed == currentLocation
+          ? _value.currentLocation
+          : currentLocation // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ProductLocationQrImpl implements _ProductLocationQr {
+  const _$ProductLocationQrImpl(
+      {@JsonKey(name: 'ID') this.id,
+      @JsonKey(name: 'Status') this.status,
+      @JsonKey(name: 'ProductRTCID') this.productRtcId,
+      @JsonKey(name: 'ProductQRCode') this.productQrCode,
+      @JsonKey(name: 'Serial') this.serial,
+      @JsonKey(name: 'SerialNumber') this.serialNumber,
+      @JsonKey(name: 'PartNumber') this.partNumber,
+      @JsonKey(name: 'WarehouseID') this.warehouseId,
+      @JsonKey(name: 'ModulaLocationDetailID') this.modulaLocationDetailId,
+      @JsonKey(name: 'IsDeleted') this.isDeleted,
+      @JsonKey(name: 'ProductCode') this.productCode,
+      @JsonKey(name: 'ProductName') this.productName,
+      @JsonKey(name: 'ProductCodeRTC') this.productCodeRtc,
+      @JsonKey(name: 'LocationCode') this.locationCode,
+      @JsonKey(name: 'AddressBox') this.addressBox,
+      @JsonKey(name: 'Note') this.note,
+      @JsonKey(name: 'StatusText') this.statusText,
+      @JsonKey(name: 'ModulaLocationName') this.modulaLocationName,
+      this.currentLocation});
+
+  factory _$ProductLocationQrImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ProductLocationQrImplFromJson(json);
+
+  /// Id bản ghi mã QR.
+  @override
+  @JsonKey(name: 'ID')
+  final int? id;
+
+  /// Trạng thái mã QR (1 = trong kho).
+  @override
+  @JsonKey(name: 'Status')
+  final int? status;
+
+  /// Id sản phẩm RTC.
+  @override
+  @JsonKey(name: 'ProductRTCID')
+  final int? productRtcId;
+
+  /// Mã QR sản phẩm.
+  @override
+  @JsonKey(name: 'ProductQRCode')
+  final String? productQrCode;
+
+  /// Mã serial hệ thống.
+  @override
+  @JsonKey(name: 'Serial')
+  final String? serial;
+
+  /// Số serial.
+  @override
+  @JsonKey(name: 'SerialNumber')
+  final String? serialNumber;
+
+  /// Part number.
+  @override
+  @JsonKey(name: 'PartNumber')
+  final String? partNumber;
+
+  /// Id kho.
+  @override
+  @JsonKey(name: 'WarehouseID')
+  final int? warehouseId;
+
+  /// Id ô vị trí (Modula) chi tiết đang gán.
+  @override
+  @JsonKey(name: 'ModulaLocationDetailID')
+  final int? modulaLocationDetailId;
+
+  /// Bản ghi đã bị xoá hay chưa.
+  @override
+  @JsonKey(name: 'IsDeleted')
+  final bool? isDeleted;
+
+  /// Mã sản phẩm.
+  @override
+  @JsonKey(name: 'ProductCode')
+  final String? productCode;
+
+  /// Tên sản phẩm.
+  @override
+  @JsonKey(name: 'ProductName')
+  final String? productName;
+
+  /// Mã nội bộ sản phẩm.
+  @override
+  @JsonKey(name: 'ProductCodeRTC')
+  final String? productCodeRtc;
+
+  /// Danh sách mã vị trí hiện tại, phân tách bởi dấu phẩy.
+  ///
+  /// Vd. `K10.T4.VT1, T? CO KHÍ, K9.T3.VT8`.
+  @override
+  @JsonKey(name: 'LocationCode')
+  final String? locationCode;
+
+  /// Địa chỉ lưu kho (ô lưu trữ) hiện tại.
+  ///
+  /// Vd. `Kệ 10 - Tầng 4 - Vị trí 1, TỦ CƠ KHÍ, Kệ 9 - Tầng 3 - Vị trí 8`.
+  @override
+  @JsonKey(name: 'AddressBox')
+  final String? addressBox;
+
+  /// Ghi chú của sản phẩm.
+  @override
+  @JsonKey(name: 'Note')
+  final String? note;
+
+  /// Nhãn trạng thái mã QR (vd. `Trong kho`).
+  @override
+  @JsonKey(name: 'StatusText')
+  final String? statusText;
+
+  /// Tên vị trí Modula hiện tại.
+  @override
+  @JsonKey(name: 'ModulaLocationName')
+  final String? modulaLocationName;
+
+  /// Vị trí hiện tại đã map từ sản phẩm ở màn tra cứu.
+  ///
+  /// Không từ API — được ghi đè khi bloc ghép với danh sách sản phẩm màn
+  /// trước để có đường dẫn đầy đủ (kệ › giá › mã vị trí).
+  @override
+  final String? currentLocation;
+
+  @override
+  String toString() {
+    return 'ProductLocationQr(id: $id, status: $status, productRtcId: $productRtcId, productQrCode: $productQrCode, serial: $serial, serialNumber: $serialNumber, partNumber: $partNumber, warehouseId: $warehouseId, modulaLocationDetailId: $modulaLocationDetailId, isDeleted: $isDeleted, productCode: $productCode, productName: $productName, productCodeRtc: $productCodeRtc, locationCode: $locationCode, addressBox: $addressBox, note: $note, statusText: $statusText, modulaLocationName: $modulaLocationName, currentLocation: $currentLocation)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductLocationQrImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.productRtcId, productRtcId) ||
+                other.productRtcId == productRtcId) &&
+            (identical(other.productQrCode, productQrCode) ||
+                other.productQrCode == productQrCode) &&
+            (identical(other.serial, serial) || other.serial == serial) &&
+            (identical(other.serialNumber, serialNumber) ||
+                other.serialNumber == serialNumber) &&
+            (identical(other.partNumber, partNumber) ||
+                other.partNumber == partNumber) &&
+            (identical(other.warehouseId, warehouseId) ||
+                other.warehouseId == warehouseId) &&
+            (identical(other.modulaLocationDetailId, modulaLocationDetailId) ||
+                other.modulaLocationDetailId == modulaLocationDetailId) &&
+            (identical(other.isDeleted, isDeleted) ||
+                other.isDeleted == isDeleted) &&
+            (identical(other.productCode, productCode) ||
+                other.productCode == productCode) &&
+            (identical(other.productName, productName) ||
+                other.productName == productName) &&
+            (identical(other.productCodeRtc, productCodeRtc) ||
+                other.productCodeRtc == productCodeRtc) &&
+            (identical(other.locationCode, locationCode) ||
+                other.locationCode == locationCode) &&
+            (identical(other.addressBox, addressBox) ||
+                other.addressBox == addressBox) &&
+            (identical(other.note, note) || other.note == note) &&
+            (identical(other.statusText, statusText) ||
+                other.statusText == statusText) &&
+            (identical(other.modulaLocationName, modulaLocationName) ||
+                other.modulaLocationName == modulaLocationName) &&
+            (identical(other.currentLocation, currentLocation) ||
+                other.currentLocation == currentLocation));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hashAll([
+        runtimeType,
+        id,
+        status,
+        productRtcId,
+        productQrCode,
+        serial,
+        serialNumber,
+        partNumber,
+        warehouseId,
+        modulaLocationDetailId,
+        isDeleted,
+        productCode,
+        productName,
+        productCodeRtc,
+        locationCode,
+        addressBox,
+        note,
+        statusText,
+        modulaLocationName,
+        currentLocation
+      ]);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProductLocationQrImplCopyWith<_$ProductLocationQrImpl> get copyWith =>
+      __$$ProductLocationQrImplCopyWithImpl<_$ProductLocationQrImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ProductLocationQrImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ProductLocationQr implements ProductLocationQr {
+  const factory _ProductLocationQr(
+      {@JsonKey(name: 'ID') final int? id,
+      @JsonKey(name: 'Status') final int? status,
+      @JsonKey(name: 'ProductRTCID') final int? productRtcId,
+      @JsonKey(name: 'ProductQRCode') final String? productQrCode,
+      @JsonKey(name: 'Serial') final String? serial,
+      @JsonKey(name: 'SerialNumber') final String? serialNumber,
+      @JsonKey(name: 'PartNumber') final String? partNumber,
+      @JsonKey(name: 'WarehouseID') final int? warehouseId,
+      @JsonKey(name: 'ModulaLocationDetailID')
+      final int? modulaLocationDetailId,
+      @JsonKey(name: 'IsDeleted') final bool? isDeleted,
+      @JsonKey(name: 'ProductCode') final String? productCode,
+      @JsonKey(name: 'ProductName') final String? productName,
+      @JsonKey(name: 'ProductCodeRTC') final String? productCodeRtc,
+      @JsonKey(name: 'LocationCode') final String? locationCode,
+      @JsonKey(name: 'AddressBox') final String? addressBox,
+      @JsonKey(name: 'Note') final String? note,
+      @JsonKey(name: 'StatusText') final String? statusText,
+      @JsonKey(name: 'ModulaLocationName') final String? modulaLocationName,
+      final String? currentLocation}) = _$ProductLocationQrImpl;
+
+  factory _ProductLocationQr.fromJson(Map<String, dynamic> json) =
+      _$ProductLocationQrImpl.fromJson;
+
+  @override
+
+  /// Id bản ghi mã QR.
+  @JsonKey(name: 'ID')
+  int? get id;
+  @override
+
+  /// Trạng thái mã QR (1 = trong kho).
+  @JsonKey(name: 'Status')
+  int? get status;
+  @override
+
+  /// Id sản phẩm RTC.
+  @JsonKey(name: 'ProductRTCID')
+  int? get productRtcId;
+  @override
+
+  /// Mã QR sản phẩm.
+  @JsonKey(name: 'ProductQRCode')
+  String? get productQrCode;
+  @override
+
+  /// Mã serial hệ thống.
+  @JsonKey(name: 'Serial')
+  String? get serial;
+  @override
+
+  /// Số serial.
+  @JsonKey(name: 'SerialNumber')
+  String? get serialNumber;
+  @override
+
+  /// Part number.
+  @JsonKey(name: 'PartNumber')
+  String? get partNumber;
+  @override
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId;
+  @override
+
+  /// Id ô vị trí (Modula) chi tiết đang gán.
+  @JsonKey(name: 'ModulaLocationDetailID')
+  int? get modulaLocationDetailId;
+  @override
+
+  /// Bản ghi đã bị xoá hay chưa.
+  @JsonKey(name: 'IsDeleted')
+  bool? get isDeleted;
+  @override
+
+  /// Mã sản phẩm.
+  @JsonKey(name: 'ProductCode')
+  String? get productCode;
+  @override
+
+  /// Tên sản phẩm.
+  @JsonKey(name: 'ProductName')
+  String? get productName;
+  @override
+
+  /// Mã nội bộ sản phẩm.
+  @JsonKey(name: 'ProductCodeRTC')
+  String? get productCodeRtc;
+  @override
+
+  /// Danh sách mã vị trí hiện tại, phân tách bởi dấu phẩy.
+  ///
+  /// Vd. `K10.T4.VT1, T? CO KHÍ, K9.T3.VT8`.
+  @JsonKey(name: 'LocationCode')
+  String? get locationCode;
+  @override
+
+  /// Địa chỉ lưu kho (ô lưu trữ) hiện tại.
+  ///
+  /// Vd. `Kệ 10 - Tầng 4 - Vị trí 1, TỦ CƠ KHÍ, Kệ 9 - Tầng 3 - Vị trí 8`.
+  @JsonKey(name: 'AddressBox')
+  String? get addressBox;
+  @override
+
+  /// Ghi chú của sản phẩm.
+  @JsonKey(name: 'Note')
+  String? get note;
+  @override
+
+  /// Nhãn trạng thái mã QR (vd. `Trong kho`).
+  @JsonKey(name: 'StatusText')
+  String? get statusText;
+  @override
+
+  /// Tên vị trí Modula hiện tại.
+  @JsonKey(name: 'ModulaLocationName')
+  String? get modulaLocationName;
+  @override
+
+  /// Vị trí hiện tại đã map từ sản phẩm ở màn tra cứu.
+  ///
+  /// Không từ API — được ghi đè khi bloc ghép với danh sách sản phẩm màn
+  /// trước để có đường dẫn đầy đủ (kệ › giá › mã vị trí).
+  String? get currentLocation;
+  @override
+  @JsonKey(ignore: true)
+  _$$ProductLocationQrImplCopyWith<_$ProductLocationQrImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

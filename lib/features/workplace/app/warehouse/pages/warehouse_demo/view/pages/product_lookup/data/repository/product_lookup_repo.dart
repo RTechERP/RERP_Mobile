@@ -25,4 +25,10 @@ abstract class ProductLookupRepo {
     int productLocationId = 0,
     String keyword = '',
   });
+
+  /// Lấy danh sách mã QR sản phẩm kèm vị trí hiện tại (cho màn chuyển vị trí).
+  Future<Either<BaseError, List<ProductLocationQr>>> getProductAndQrCode({
+    required int warehouseId,
+    String filterText = '',
+  });
 }

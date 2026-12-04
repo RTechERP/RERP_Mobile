@@ -91,6 +91,39 @@ class ProductLookupState extends BaseBlocState {
   /// Map `shelfId` → số sản phẩm đang nằm trong giá đó.
   final Map<int, int> shelfCounts;
 
+  /// One-shot: đang tải danh sách sản phẩm sau khi quét mã QR.
+  ///
+  /// UI dùng để hiện loading overlay cho tới khi có kết quả.
+  final bool isScanning;
+
+  /// One-shot: thông báo kết quả quét (không tìm thấy vị trí, v.v).
+  final String? scanMessage;
+
+  /// Id vị trí đã quét thành công (null = chưa quét được vị trí nào).
+  ///
+  /// Dùng để đổi màu icon quét QR trên AppBar.
+  final int? scannedLocationId;
+
+  /// ===== CHUYỂN VỊ TRÍ =====
+
+  /// Danh sách mã QR thuộc phạm vi vị trí đang chuyển.
+  ///
+  /// Lấy từ API `get-product-and-qrcode` rồi lọc lại theo
+  /// [productsInSelectedScope] — chỉ giữ mã QR thuộc đúng vị trí được chọn.
+  final List<ProductLocationQr> transferQrItems;
+
+  /// Tập mã QR sản phẩm đang được chọn để chuyển vị trí.
+  final Set<String> selectedTransferQrLabels;
+
+  /// Tập id vị trí đang được chọn làm vị trí đích.
+  final Set<int> selectedTransferLocationIds;
+
+  /// Đang tải danh sách mã QR cho màn chuyển vị trí.
+  final bool isLoadingTransferQr;
+
+  /// One-shot: thông báo kết quả xác nhận chuyển vị trí.
+  final String? transferMessage;
+
   /// Id kho demo dùng cho màn tra cứu.
   static const int warehouseId = 1;
 
@@ -127,6 +160,14 @@ class ProductLookupState extends BaseBlocState {
     this.locationCounts = const {},
     this.rackCounts = const {},
     this.shelfCounts = const {},
+    this.isScanning = false,
+    this.scanMessage,
+    this.scannedLocationId,
+    this.transferQrItems = const [],
+    this.selectedTransferQrLabels = const {},
+    this.selectedTransferLocationIds = const {},
+    this.isLoadingTransferQr = false,
+    this.transferMessage,
   });
 
   /// Trạng thái ban đầu.
@@ -191,12 +232,72 @@ class ProductLookupState extends BaseBlocState {
     return shelfCounts[shelfId] ?? 0;
   }
 
+  /// Toàn bộ sản phẩm thuộc kệ / giá / vị trí đang lọc.
+  ///
+  /// Khác với [visibleItems] (đã lọc theo từ khoá), danh sách này gồm mọi
+  /// sản phẩm nằm trong kệ đang chọn — dùng làm nguồn mã QR cho màn
+  /// "Chuyển vị trí".
+  ///
+  /// Ưu tiên theo cấp đang lọc: vị trí → giá → kệ → toàn bộ danh sách đang
+  /// hiển thị.
+  List<ProductLookupItem> get productsInSelectedScope {
+    final locationId = selectedLocationId;
+    if (locationId != null) {
+      return allProducts
+          .where((e) => e.locationId == locationId)
+          .toList(growable: false);
+    }
+
+    final shelfId = selectedShelfId;
+    if (shelfId != null) {
+      return allProducts
+          .where((e) => e.assignedShelfId == shelfId)
+          .toList(growable: false);
+    }
+
+    final rackId = selectedRackId;
+    if (rackId != null) {
+      return allProducts
+          .where((e) => e.assignedRackId == rackId)
+          .toList(growable: false);
+    }
+
+    return visibleItems;
+  }
+
   /// Đang áp dụng bộ lọc vị trí nào hay không.
   bool get hasLocationFilter =>
       selectedRackId != null ||
       selectedShelfId != null ||
       selectedLocationId != null ||
       onlyUnassigned;
+
+  /// ===== CHUYỂN VỊ TRÍ =====
+
+  /// Đang chọn mã QR nào chưa.
+  bool get hasSelectedTransferQr => selectedTransferQrLabels.isNotEmpty;
+
+  /// Đang chọn vị trí đích nào chưa.
+  bool get hasSelectedTransferLocation =>
+      selectedTransferLocationIds.isNotEmpty;
+
+  /// Vị trí hiện tại của sản phẩm đang chuyển.
+  ///
+  /// Lấy từ mã QR đầu tiên trong danh sách chọn — các mã QR của cùng một
+  /// phạm vi vị trí đều nằm cùng một chỗ.
+  String get transferCurrentLocationLabel {
+    for (final item in transferQrItems) {
+      if (selectedTransferQrLabels.contains(item.qrLabel)) {
+        return item.currentLocationLabel;
+      }
+    }
+    return transferQrItems.isEmpty
+        ? '--'
+        : transferQrItems.first.currentLocationLabel;
+  }
+
+  /// Số sản phẩm trong phạm vi vị trí đang chuyển.
+  int get transferProductCount => productsInSelectedScope.length;
 
   @override
   List get props => [
@@ -229,5 +330,13 @@ class ProductLookupState extends BaseBlocState {
     locationCounts,
     rackCounts,
     shelfCounts,
+    isScanning,
+    scanMessage,
+    scannedLocationId,
+    transferQrItems,
+    selectedTransferQrLabels,
+    selectedTransferLocationIds,
+    isLoadingTransferQr,
+    transferMessage,
   ];
 }

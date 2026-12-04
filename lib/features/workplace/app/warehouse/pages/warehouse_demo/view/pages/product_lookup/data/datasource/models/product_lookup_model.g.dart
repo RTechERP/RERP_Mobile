@@ -195,3 +195,51 @@ Map<String, dynamic> _$$ProductLookupItemImplToJson(
       'AddressBox': instance.addressBox,
       'WarehouseID': instance.warehouseId,
     };
+
+_$ProductLocationQrImpl _$$ProductLocationQrImplFromJson(
+        Map<String, dynamic> json) =>
+    _$ProductLocationQrImpl(
+      id: (json['ID'] as num?)?.toInt(),
+      status: (json['Status'] as num?)?.toInt(),
+      productRtcId: (json['ProductRTCID'] as num?)?.toInt(),
+      productQrCode: json['ProductQRCode'] as String?,
+      serial: json['Serial'] as String?,
+      serialNumber: json['SerialNumber'] as String?,
+      partNumber: json['PartNumber'] as String?,
+      warehouseId: (json['WarehouseID'] as num?)?.toInt(),
+      modulaLocationDetailId: (json['ModulaLocationDetailID'] as num?)?.toInt(),
+      isDeleted: json['IsDeleted'] as bool?,
+      productCode: json['ProductCode'] as String?,
+      productName: json['ProductName'] as String?,
+      productCodeRtc: json['ProductCodeRTC'] as String?,
+      locationCode: json['LocationCode'] as String?,
+      addressBox: json['AddressBox'] as String?,
+      note: json['Note'] as String?,
+      statusText: json['StatusText'] as String?,
+      modulaLocationName: json['ModulaLocationName'] as String?,
+      currentLocation: json['currentLocation'] as String?,
+    );
+
+Map<String, dynamic> _$$ProductLocationQrImplToJson(
+        _$ProductLocationQrImpl instance) =>
+    <String, dynamic>{
+      'ID': instance.id,
+      'Status': instance.status,
+      'ProductRTCID': instance.productRtcId,
+      'ProductQRCode': instance.productQrCode,
+      'Serial': instance.serial,
+      'SerialNumber': instance.serialNumber,
+      'PartNumber': instance.partNumber,
+      'WarehouseID': instance.warehouseId,
+      'ModulaLocationDetailID': instance.modulaLocationDetailId,
+      'IsDeleted': instance.isDeleted,
+      'ProductCode': instance.productCode,
+      'ProductName': instance.productName,
+      'ProductCodeRTC': instance.productCodeRtc,
+      'LocationCode': instance.locationCode,
+      'AddressBox': instance.addressBox,
+      'Note': instance.note,
+      'StatusText': instance.statusText,
+      'ModulaLocationName': instance.modulaLocationName,
+      'currentLocation': instance.currentLocation,
+    };

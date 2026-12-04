@@ -75,4 +75,22 @@ class ProductLookupRepoImpl implements ProductLookupRepo {
       return left(BaseError.httpInternalServerError(e.toString()));
     }
   }
+
+  @override
+  Future<Either<BaseError, List<ProductLocationQr>>> getProductAndQrCode({
+    required int warehouseId,
+    String filterText = '',
+  }) async {
+    try {
+      final res = await _service.getProductAndQrCode(
+        warehouseId: warehouseId,
+        filterText: filterText,
+      );
+      return right(res.data ?? const <ProductLocationQr>[]);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
 }

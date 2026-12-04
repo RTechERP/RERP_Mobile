@@ -20,24 +20,25 @@ part 'product_lookup_bloc.g.dart';
 /// bộ theo bộ lọc đang chọn (vị trí + từ khoá) để cây vị trí luôn hiển thị
 /// đúng số lượng sản phẩm ở từng cấp.
 @injectable
-class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState> {
+class ProductLookupBloc
+    extends BaseBloc<ProductLookupEvent, ProductLookupState> {
   final ProductLookupRepo _repo;
   final LogUtils _log;
 
-  ProductLookupBloc(this._repo, this._log)
-    : super(ProductLookupState.init()) {
+  ProductLookupBloc(this._repo, this._log) : super(ProductLookupState.init()) {
     on<ProductLookupEvent>((event, emit) async {
       await event.when(
         fetch: () async => _onFetch(emit),
         search: (keyword) async => _onSearch(emit, keyword: keyword),
-        applyLocationFilter: (rackId, shelfId, locationId, onlyUnassigned) async =>
-            _onApplyLocationFilter(
-              emit,
-              rackId: rackId,
-              shelfId: shelfId,
-              locationId: locationId,
-              onlyUnassigned: onlyUnassigned,
-            ),
+        applyLocationFilter:
+            (rackId, shelfId, locationId, onlyUnassigned) async =>
+                _onApplyLocationFilter(
+                  emit,
+                  rackId: rackId,
+                  shelfId: shelfId,
+                  locationId: locationId,
+                  onlyUnassigned: onlyUnassigned,
+                ),
         applyFilter: (rackId, shelfId, locationId, keyword) async =>
             _onApplyFilter(
               emit,
@@ -46,6 +47,14 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
               locationId: locationId,
               keyword: keyword,
             ),
+        scanQr: (code) async => _onScanQr(emit, code: code),
+        clearScanMessage: () async => _onClearScanMessage(emit),
+        loadTransferQr: () async => _onLoadTransferQr(emit),
+        toggleTransferQr: (qrLabel) async =>
+            _onToggleTransferQr(emit, qrLabel: qrLabel),
+        toggleTransferLocation: (locationId) async =>
+            _onToggleTransferLocation(emit, locationId: locationId),
+        confirmTransfer: () async => _onConfirmTransfer(emit),
       );
     });
   }
@@ -90,11 +99,18 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
       return;
     }
 
-    final racks = rackRes.fold((_) => const <ProductLookupRackShelf>[], (v) => v);
-    final locations =
-        locationRes.fold((_) => const <ProductLookupLocation>[], (v) => v);
-    final products =
-        productRes.fold((_) => const <ProductLookupItem>[], (v) => v);
+    final racks = rackRes.fold(
+      (_) => const <ProductLookupRackShelf>[],
+      (v) => v,
+    );
+    final locations = locationRes.fold(
+      (_) => const <ProductLookupLocation>[],
+      (v) => v,
+    );
+    final products = productRes.fold(
+      (_) => const <ProductLookupItem>[],
+      (v) => v,
+    );
 
     _log.logI(
       '✅ getProductLocation success - racks: ${racks.length}, '
@@ -102,6 +118,14 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
     );
 
     final index = _LookupIndex.build(racks, locations, products);
+
+    /// Mặc định vào màn sẽ lọc "vị trí chưa gán" — nhóm cần xử lý gấp nhất.
+    final hasFilter =
+        state.selectedRackId != null ||
+        state.selectedShelfId != null ||
+        state.selectedLocationId != null ||
+        state.onlyUnassigned;
+    final onlyUnassigned = hasFilter ? state.onlyUnassigned : true;
 
     final visible = _filterItems(
       products: products,
@@ -111,7 +135,7 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
       selectedRackId: state.selectedRackId,
       selectedShelfId: state.selectedShelfId,
       selectedLocationId: state.selectedLocationId,
-      onlyUnassigned: state.onlyUnassigned,
+      onlyUnassigned: onlyUnassigned,
     );
 
     emit(
@@ -137,6 +161,7 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
         shelfCounts: index.shelfCounts,
         unassignedProductCount: index.unassignedProductCount,
         unassignedLocationCount: index.unassignedLocations.length,
+        onlyUnassigned: onlyUnassigned,
         visibleItems: visible,
         visibleQrCount: _countDistinctQr(visible),
       ),
@@ -144,10 +169,7 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
   }
 
   /// Lưu từ khoá rồi lọc lại danh sách hiển thị.
-  void _onSearch(
-    Emitter<ProductLookupState> emit, {
-    required String keyword,
-  }) {
+  void _onSearch(Emitter<ProductLookupState> emit, {required String keyword}) {
     final trimmed = keyword.trim();
     final visible = _filterItems(
       products: state.allProducts,
@@ -237,11 +259,348 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
     );
   }
 
+  /// Xoá thông báo kết quả quét sau khi UI đã hiển thị.
+  void _onClearScanMessage(Emitter<ProductLookupState> emit) {
+    emit(state.copyWith(scanMessage: null));
+  }
+
+  /// Quét mã QR / mã vị trí rồi tải danh sách sản phẩm của vị trí đó.
+  ///
+  /// Luồng xử lý:
+  /// 1. Tìm vị trí trong kho theo mã (mã vị trí, mã hiển thị, mã gốc, tên).
+  /// 2. Nếu không có vị trí → tìm sản phẩm theo mã QR / mã sản phẩm đã tải về
+  ///    để biết mã đó đang ở vị trí nào.
+  /// 3. Nếu sản phẩm tìm được nhưng chưa gán vị trí → báo rõ cho người dùng.
+  /// 4. Gọi API lấy sản phẩm của vị trí đó và hiển thị.
+  Future<void> _onScanQr(
+    Emitter<ProductLookupState> emit, {
+    required String code,
+  }) async {
+    final scanned = code.trim();
+    if (scanned.isEmpty) return;
+
+    /// Chưa tải xong dữ liệu kho → không cho quét để tránh tìm nhầm.
+    if (state.status != BaseStateStatus.success || state.allProducts.isEmpty) {
+      emit(
+        state.copyWith(
+          scanMessage: 'Dữ liệu kho đang tải, vui lòng thử lại sau',
+        ),
+      );
+      return;
+    }
+
+    emit(state.copyWith(isScanning: true, scanMessage: null));
+
+    /// ===== Tìm vị trí theo mã quét được =====
+    final location = _findLocationByCode(scanned);
+
+    if (location == null) {
+      /// Không có vị trí → tìm sản phẩm theo mã QR / mã sản phẩm.
+      final product = _findProductByCode(scanned);
+      if (product == null) {
+        emit(
+          state.copyWith(
+            isScanning: false,
+            scanMessage:
+                'Không tìm thấy vị trí hoặc sản phẩm với mã "$scanned"',
+          ),
+        );
+        return;
+      }
+
+      if (isProductUnassigned(product, state.unassignedLocationIdSet)) {
+        final unassignedLocationId = product.locationId;
+        if (unassignedLocationId == null) {
+          emit(
+            state.copyWith(
+              isScanning: false,
+              scanMessage: 'Mã "$scanned" chưa được gán vị trí',
+            ),
+          );
+          return;
+        }
+
+        /// Sản phẩm nằm ở vị trí thuộc nhóm "chưa gán" — vẫn tải được danh
+        /// sách sản phẩm đang nằm tại vị trí đó.
+        await _loadProductsOfLocation(emit, unassignedLocationId);
+        return;
+      }
+
+      final productLocationId = product.locationId;
+      if (productLocationId == null) {
+        emit(
+          state.copyWith(
+            isScanning: false,
+            scanMessage: 'Mã "$scanned" chưa được gán vị trí',
+          ),
+        );
+        return;
+      }
+
+      await _loadProductsOfLocation(emit, productLocationId);
+      return;
+    }
+
+    final locationId = location.id;
+    if (locationId == null) {
+      emit(
+        state.copyWith(
+          isScanning: false,
+          scanMessage: 'Vị trí "$scanned" không hợp lệ',
+        ),
+      );
+      return;
+    }
+
+    await _loadProductsOfLocation(emit, locationId);
+  }
+
+  /// Tải sản sản phẩm của 1 vị trí rồi áp dụng làm bộ lọc đang xem.
+  Future<void> _loadProductsOfLocation(
+    Emitter<ProductLookupState> emit,
+    int locationId,
+  ) async {
+    final res = await _repo.searchProductsByLocation(
+      warehouseId: ProductLookupState.warehouseId,
+      warehouseType: ProductLookupState.warehouseType,
+      productLocationId: locationId,
+    );
+
+    final error = res.fold((err) => err, (_) => null);
+    if (error != null) {
+      _log.logE('❌ searchProductsByLocation by location failed: $error');
+      emit(
+        state.copyWith(isScanning: false, scanMessage: error.getErrorMessage),
+      );
+      return;
+    }
+
+    final items = res.fold((_) => const <ProductLookupItem>[], (v) => v);
+    final location = state.locationById[locationId];
+
+    emit(
+      state.copyWith(
+        isScanning: false,
+        selectedRackId: location?.rackId,
+        selectedShelfId: location?.shelfId,
+        selectedLocationId: locationId,
+        onlyUnassigned: false,
+        keyword: '',
+        scannedLocationId: locationId,
+        visibleItems: items,
+        visibleQrCount: _countDistinctQr(items),
+      ),
+    );
+  }
+
+  /// Tìm vị trí trong kho theo mã quét được.
+  ///
+  /// So khớp theo mã vị trí, mã hiển thị, mã gốc và tên vị trí.
+  ProductLookupLocation? _findLocationByCode(String code) {
+    final key = code.toLowerCase();
+    for (final location in state.locationList) {
+      final candidates = <String>[
+        (location.locationCode ?? '').trim(),
+        (location.locationCodeDisplay ?? '').trim(),
+        (location.rawLocationCode ?? '').trim(),
+        (location.locationName ?? '').trim(),
+      ];
+      if (candidates.any((e) => e.toLowerCase() == key)) return location;
+    }
+    return null;
+  }
+
+  /// Tìm sản phẩm theo mã QR / mã sản phẩm / serial.
+  ProductLookupItem? _findProductByCode(String code) {
+    final key = code.toLowerCase();
+    for (final product in state.allProducts) {
+      final candidates = <String>[
+        (product.productQrCode ?? '').trim(),
+        (product.productCode ?? '').trim(),
+        (product.productCodeRtc ?? '').trim(),
+        (product.serialNumber ?? '').trim(),
+        (product.serial ?? '').trim(),
+      ];
+      if (candidates.any((e) => e.toLowerCase() == key)) return product;
+    }
+    return null;
+  }
+
+  /// Tải danh sách mã QR của phạm vi vị trí đang chuyển.
+  ///
+  /// API `get-product-and-qrcode` trả về **toàn bộ** mã QR của kho nên phải
+  /// lọc lại theo danh sách sản phẩm của phạm vi vị trí đang chọn.
+  Future<void> _onLoadTransferQr(Emitter<ProductLookupState> emit) async {
+    final products = state.productsInSelectedScope;
+
+    if (products.isEmpty) {
+      emit(
+        state.copyWith(
+          isLoadingTransferQr: false,
+          transferQrItems: const [],
+          selectedTransferQrLabels: const {},
+        ),
+      );
+      return;
+    }
+
+    emit(state.copyWith(isLoadingTransferQr: true, transferMessage: null));
+
+    final res = await _repo.getProductAndQrCode(
+      warehouseId: ProductLookupState.warehouseId,
+      filterText: state.keyword.trim(),
+    );
+
+    final error = res.fold((err) => err, (_) => null);
+    if (error != null) {
+      _log.logE('❌ getProductAndQrCode failed: $error');
+      emit(
+        state.copyWith(
+          isLoadingTransferQr: false,
+          transferMessage: error.getErrorMessage,
+        ),
+      );
+      return;
+    }
+
+    final qrItems = res.fold((_) => const <ProductLocationQr>[], (v) => v);
+
+    emit(
+      state.copyWith(
+        isLoadingTransferQr: false,
+        transferQrItems: _filterQrByScope(qrItems, products),
+        selectedTransferQrLabels: const {},
+        selectedTransferLocationIds: const {},
+      ),
+    );
+  }
+
+  /// Lọc danh sách mã QR từ API theo phạm vi vị trí đang chuyển.
+  ///
+  /// Chỉ giữ mã QR khớp theo mã QR hoặc mã sản phẩm với sản phẩm trong
+  /// phạm vi. Vị trí hiện tại lấy từ sản phẩm ở màn tra cứu vì API gộp
+  /// nhiều ô lưu kho vào 1 chuỗi (`AddressBox`) — không biết chính xác sản
+  /// phẩm đang nằm ở ô nào.
+  List<ProductLocationQr> _filterQrByScope(
+    List<ProductLocationQr> qrItems,
+    List<ProductLookupItem> products,
+  ) {
+    /// Vị trí hiện tại theo mã QR / mã sản phẩm, lấy từ màn tra cứu.
+    final locationByKey = <String, String>{};
+    final productKeys = <String>{};
+
+    for (final product in products) {
+      final path = product.locationPath;
+      for (final key in [
+        (product.productQrCode ?? '').trim(),
+        (product.productCode ?? '').trim(),
+      ]) {
+        if (key.isEmpty) continue;
+        productKeys.add(key);
+        if (path.isNotEmpty && path != '--') {
+          locationByKey.putIfAbsent(key, () => path);
+        }
+      }
+    }
+
+    if (productKeys.isEmpty) return const [];
+
+    final matched = <ProductLocationQr>[];
+    final matchedKeys = <String>{};
+
+    for (final item in qrItems) {
+      final qrKey = (item.productQrCode ?? '').trim();
+      final codeKey = (item.productCode ?? '').trim();
+
+      final isMatched =
+          (qrKey.isNotEmpty && productKeys.contains(qrKey)) ||
+          (codeKey.isNotEmpty && productKeys.contains(codeKey));
+      if (!isMatched) continue;
+
+      matched.add(
+        item.copyWith(
+          currentLocation: locationByKey[qrKey] ?? locationByKey[codeKey],
+        ),
+      );
+      if (qrKey.isNotEmpty) matchedKeys.add(qrKey);
+      if (codeKey.isNotEmpty) matchedKeys.add(codeKey);
+    }
+
+    /// Sản phẩm có mã QR nhưng API không trả về → dựng lại từ màn tra cứu
+    /// để danh sách mã QR của phạm vi vị trí luôn đầy đủ.
+    for (final product in products) {
+      final qrKey = (product.productQrCode ?? '').trim();
+      if (qrKey.isEmpty || matchedKeys.contains(qrKey)) continue;
+
+      matched.add(locationQrFromLookupItem(product));
+    }
+
+    return matched;
+  }
+
+  /// Chọn / bỏ chọn 1 mã QR sản phẩm cần chuyển vị trí.
+  ///
+  /// Đổi sản phẩm thì xoá luôn các vị trí đích đang chọn.
+  void _onToggleTransferQr(
+    Emitter<ProductLookupState> emit, {
+    required String qrLabel,
+  }) {
+    final selected = Set<String>.from(state.selectedTransferQrLabels);
+    if (!selected.remove(qrLabel)) {
+      selected.add(qrLabel);
+    }
+
+    emit(
+      state.copyWith(
+        selectedTransferQrLabels: selected,
+        selectedTransferLocationIds: const {},
+        transferMessage: null,
+      ),
+    );
+  }
+
+  /// Chọn / bỏ chọn 1 vị trí đích.
+  void _onToggleTransferLocation(
+    Emitter<ProductLookupState> emit, {
+    required int locationId,
+  }) {
+    final selected = Set<int>.from(state.selectedTransferLocationIds);
+    if (!selected.remove(locationId)) {
+      selected.add(locationId);
+    }
+
+    emit(state.copyWith(selectedTransferLocationIds: selected));
+  }
+
+  /// Xác nhận chuyển sản phẩm sang vị trí đã chọn.
+  ///
+  /// Chưa có API lưu nên chỉ báo lại cho người dùng biết đã nhận yêu cầu.
+  void _onConfirmTransfer(Emitter<ProductLookupState> emit) {
+    if (!state.hasSelectedTransferQr) {
+      emit(state.copyWith(transferMessage: 'Vui lòng chọn mã QR sản phẩm'));
+      return;
+    }
+
+    if (!state.hasSelectedTransferLocation) {
+      emit(
+        state.copyWith(transferMessage: 'Vui lòng chọn ít nhất một vị trí đích'),
+      );
+      return;
+    }
+
+    emit(
+      state.copyWith(
+        transferMessage:
+            'Đã chọn ${state.selectedTransferLocationIds.length} vị trí đích cho '
+            '${state.selectedTransferQrLabels.join(', ')} (API lưu đang được phát triển)',
+      ),
+    );
+  }
+
   /// Đếm số mã QR khác nhau trong 1 danh sách sản phẩm.
   ///
   /// Dùng cho list header để biết tổng số mã QR đang hiển thị.
-  static int _countDistinctQr(List<ProductLookupItem> items) {
-    final ids = <int>{};
+  static int _countDistinctQr(List<ProductLookupItem> items) {    final ids = <int>{};
     for (final item in items) {
       final qrCodeId = item.productRtcQrCodeId;
       if (qrCodeId != null) ids.add(qrCodeId);
@@ -279,8 +638,7 @@ class ProductLookupBloc extends BaseBloc<ProductLookupEvent, ProductLookupState>
         if (product.assignedRackId != selectedRackId) continue;
       }
 
-      if (searchKeyword.isNotEmpty &&
-          !searchIndex[i].contains(searchKeyword)) {
+      if (searchKeyword.isNotEmpty && !searchIndex[i].contains(searchKeyword)) {
         continue;
       }
 

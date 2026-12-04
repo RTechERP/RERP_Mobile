@@ -28,4 +28,29 @@ class ProductLookupEvent with _$ProductLookupEvent {
     required int? locationId,
     required String keyword,
   }) = _ApplyFilter;
+
+  /// Quét mã QR / mã vị trí để tải danh sách sản phẩm của vị trí đó.
+  ///
+  /// [code] là nội dung quét được (mã vị trí hoặc mã QR sản phẩm).
+  const factory ProductLookupEvent.scanQr(String code) = _ScanQr;
+
+  /// Xoá thông báo kết quả quét (sau khi đã hiển thị).
+  const factory ProductLookupEvent.clearScanMessage() = _ClearScanMessage;
+
+  /// Tải danh sách mã QR của phạm vi vị trí đang chọn (màn chuyển vị trí).
+  ///
+  /// Gọi API `get-product-and-qrcode` rồi lọc lại theo [productsInSelectedScope]
+  /// để chỉ giữ mã QR thuộc đúng vị trí đang chuyển.
+  const factory ProductLookupEvent.loadTransferQr() = _LoadTransferQr;
+
+  /// Chọn / bỏ chọn 1 mã QR sản phẩm cần chuyển vị trí.
+  const factory ProductLookupEvent.toggleTransferQr(String qrLabel) =
+      _ToggleTransferQr;
+
+  /// Chọn / bỏ chọn 1 vị trí đích.
+  const factory ProductLookupEvent.toggleTransferLocation(int locationId) =
+      _ToggleTransferLocation;
+
+  /// Xác nhận chuyển sản phẩm sang vị trí đã chọn.
+  const factory ProductLookupEvent.confirmTransfer() = _ConfirmTransfer;
 }

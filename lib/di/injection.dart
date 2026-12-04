@@ -978,7 +978,7 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
     ),
   );
 
-  getIt.registerFactory<ProductLookupBloc>(
+  getIt.registerLazySingleton<ProductLookupBloc>(
     () => ProductLookupBloc(
       getIt<ProductLookupRepo>(),
       getIt<LogUtils>(),
