@@ -4,10 +4,12 @@ import 'package:rtc_erp/features/workplace/app/borrow_history/data/datasource/mo
 
 /// Chip trạng thái của một phiếu mượn sản phẩm.
 ///
-/// Hiển thị 3 chip trên cùng 1 hàng:
+/// Bố cục: các chip trạng thái xếp bên trái, chip mã QR nằm ở góc phải:
 /// - Chip phiếu: `Đang mượn` / `Đăng ký trả` / `Đã trả`.
-/// - Chip QR: `Chưa có QR` / `Chờ xác nhận vị trí`.
-/// - Chip duyệt: `Duyệt` / `Đã duyệt`.
+/// - Chip xác nhận vị trí: `Chờ xác nhận vị trí` / `Chưa có QR` — chỉ hiện khi
+///   phiếu ở trạng thái `Đăng ký trả`.
+/// - Chip duyệt: `Đã duyệt`.
+/// - Chip mã QR: hiển thị `ProductQRCode` của sản phẩm.
 class BorrowHistoryStatusChip extends StatelessWidget {
   const BorrowHistoryStatusChip({super.key, required this.item});
 
@@ -27,7 +29,7 @@ class BorrowHistoryStatusChip extends StatelessWidget {
     }
   }
 
-  /// Màu nhận diạn của chip tình trạng QR.
+  /// Màu nhận diện của chip xác nhận vị trí.
   Color get _qrColor {
     switch (item.locationConfirmStatus) {
       case 1:
@@ -46,11 +48,12 @@ class BorrowHistoryStatusChip extends StatelessWidget {
         color: _statusColor,
         icon: Icons.inventory_2_outlined,
       ),
-      _Chip(
-        label: item.qrConfirmLabel,
-        color: _qrColor,
-        icon: Icons.qr_code_2_outlined,
-      ),
+      if (item.qrConfirmLabel != null)
+        _Chip(
+          label: item.qrConfirmLabel!,
+          color: _qrColor,
+          icon: Icons.qr_code_2_outlined,
+        ),
       if (item.approveLabel != null)
         _Chip(
           label: item.approveLabel!,
@@ -59,11 +62,30 @@ class BorrowHistoryStatusChip extends StatelessWidget {
         ),
     ];
 
+    final qrCode = (item.productQrCode ?? '').trim();
+
     return Row(
       children: [
-        for (var i = 0; i < chips.length; i++) ...[
-          if (i > 0) const SizedBox(width: 6),
-          Flexible(child: chips[i]),
+        Expanded(
+          child: Row(
+            children: [
+              for (var i = 0; i < chips.length; i++) ...[
+                if (i > 0) const SizedBox(width: 6),
+                Flexible(child: chips[i]),
+              ],
+            ],
+          ),
+        ),
+        if (qrCode.isNotEmpty) ...[
+          const SizedBox(width: 6),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 130),
+            child: _Chip(
+              label: qrCode,
+              color: AppColors.primaryERP,
+              icon: Icons.qr_code_2_rounded,
+            ),
+          ),
         ],
       ],
     );

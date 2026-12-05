@@ -227,7 +227,7 @@ class _BorrowHistoryFilterSheetState extends State<BorrowHistoryFilterSheet> {
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () {
-                        widget.onApply(keyword: '', statuses: const [1, 4]);
+                        widget.onApply(keyword: '', statuses: const [1]);
                         context.pop();
                       },
                       style: OutlinedButton.styleFrom(

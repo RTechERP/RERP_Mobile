@@ -38,7 +38,7 @@ class BorrowHistoryService extends DioBaseApiService {
   ///
   /// - [userId] id người dùng đang đăng nhập (lọc lịch sử của chính mình).
   /// - [status] danh sách trạng thái phiếu cần lấy, phân cách bằng dấu phẩy
-  ///   (`1,4` = đang mượn + đăng ký trả).
+  ///   (`1` = đang mượn, `1,4` = đang mượn + đăng ký trả).
   /// - [dateStart] / [dateEnd] theo định dạng `yyyy-MM-dd HH:mm:ss`.
   Future<BaseData<List<BorrowHistoryItem>>> getBorrowHistory({
     required int userId,
@@ -46,7 +46,7 @@ class BorrowHistoryService extends DioBaseApiService {
     required String dateEnd,
     String keyWords = '',
     int warehouseId = 0,
-    String status = '1,4',
+    String status = '1',
     int isDeleted = 0,
     int warehouseType = 0,
     int page = 1,
@@ -72,5 +72,47 @@ class BorrowHistoryService extends DioBaseApiService {
             .map(BorrowHistoryItem.fromJson)
             .toList(),
     );
+  }
+
+  /// Đăng ký trả sản phẩm — `POST /borrow/return-productrtc`.
+  ///
+  /// - [historyId] id lịch sử mượn cần đăng ký trả.
+  /// - [isAdmin] quyền quản lý (cá nhân = false).
+  /// - [modulaLocationDetailId] id ô Modula đã xác nhận (0 = không có).
+  /// - [forceReturnWithoutLocation] trả không cần quét QR vị trí.
+  Future<BaseData<int>> returnProduct({
+    required int historyId,
+    bool isAdmin = false,
+    int modulaLocationDetailId = 0,
+    bool forceReturnWithoutLocation = false,
+  }) async {
+    return post<BaseData<int>>(
+      ApiEndPoint.returnBorrowProductRtc,
+      body: {
+        'HistoryId': historyId,
+        'IsAdmin': isAdmin,
+        'ModulaLocationDetailID': modulaLocationDetailId,
+        'ForceReturnWithoutLocation': forceReturnWithoutLocation,
+      },
+      parser: (json) {
+        final data = json is Map<String, dynamic> ? json['data'] : null;
+        final id = data is Map<String, dynamic>
+            ? (data['id'] as num?)?.toInt()
+            : (data as num?)?.toInt();
+        return BaseData<int>()
+          ..data = id
+          ..status = _extractStatus(json);
+      },
+    );
+  }
+
+  /// Lấy `status` từ payload nếu có.
+  static int? _extractStatus(dynamic json) {
+    if (json is Map<String, dynamic>) {
+      final status = json['status'];
+      if (status is num) return status.toInt();
+      if (status is bool) return status ? 1 : 0;
+    }
+    return null;
   }
 }

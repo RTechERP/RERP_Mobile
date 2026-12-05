@@ -19,23 +19,51 @@ class BorrowHistoryState extends BaseBlocState {
   /// Đang tải lại danh sách mà không thay thế list bằng màn loading.
   final bool isRefreshing;
 
+  /// Đang gọi API đăng ký trả sản phẩm.
+  final bool isReturning;
+
+  /// Số lần đăng ký trả đã hoàn tất — dùng để UI chờ kết quả.
+  final int returnRound;
+
+  /// Thông báo lỗi của lần đăng ký trả gần nhất.
+  final String? returnMessage;
+
+  /// Id các phiếu đang được chọn để đăng ký trả.
+  final Set<int> selectedIds;
+
+  /// Tổng số phiếu đang đăng ký trả trong lượt hiện tại (dùng để hiện tiến trình).
+  final int returnTotal;
+
+  /// Số phiếu đã đăng ký trả thành công trong lượt hiện tại.
+  final int returnedCount;
+
+  /// Số phiếu đăng ký trả thất bại trong lượt hiện tại.
+  final int returnFailedCount;
+
   const BorrowHistoryState({
     required super.status,
     super.message,
     this.items = const [],
     this.searchKeyword = '',
-    this.statuses = const [1, 4],
+    this.statuses = const [1],
     this.dateStart,
     this.dateEnd,
     this.isRefreshing = false,
+    this.isReturning = false,
+    this.returnRound = 0,
+    this.returnMessage,
+    this.selectedIds = const {},
+    this.returnTotal = 0,
+    this.returnedCount = 0,
+    this.returnFailedCount = 0,
   });
 
-  /// Mặc định lọc 1 năm gần nhất (tính từ hôm nay).
+  /// Mặc định lọc từ ngày hiện tại của 6 năm trước đến hôm nay.
   factory BorrowHistoryState.init() {
     final now = DateTime.now();
     return BorrowHistoryState(
       status: BaseStateStatus.init,
-      dateStart: DateTime(now.year - 1, now.month, now.day),
+      dateStart: DateTime(now.year - 6, now.month, now.day),
       dateEnd: now,
     );
   }
@@ -66,11 +94,21 @@ class BorrowHistoryState extends BaseBlocState {
   /// Đang có ít nhất một bộ lọc đang áp dụng hay không.
   bool get hasFilter => searchKeyword.trim().isNotEmpty || !_isDefaultStatus;
 
-  /// Trạng thái đang lọc có khác mặc định (đang mượn + đăng ký trả) hay không.
+  /// Trạng thái đang lọc có khác mặc định (chỉ đang mượn) hay không.
   bool get _isDefaultStatus {
-    if (statuses.length != 2) return true;
-    return !statuses.contains(1) || !statuses.contains(4);
+    if (statuses.length != 1) return true;
+    return !statuses.contains(1);
   }
+
+  /// Đã chọn đủ tất cả phiếu đang hiển thị hay chưa.
+  bool get isAllSelected {
+    final visible = visibleItems;
+    if (visible.isEmpty) return false;
+    return visible.every((item) => selectedIds.contains(item.id ?? 0));
+  }
+
+  /// Đang ở chế độ chọn nhiều phiếu hay chưa (có ít nhất 1 phiếu được chọn).
+  bool get isSelectionMode => selectedIds.isNotEmpty;
 
   @override
   List get props => [
@@ -82,5 +120,12 @@ class BorrowHistoryState extends BaseBlocState {
     dateStart,
     dateEnd,
     isRefreshing,
+    isReturning,
+    returnRound,
+    returnMessage,
+    selectedIds,
+    returnTotal,
+    returnedCount,
+    returnFailedCount,
   ];
 }

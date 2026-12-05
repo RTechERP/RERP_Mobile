@@ -23,6 +23,20 @@ abstract class _$BorrowHistoryStateCWProxy {
 
   BorrowHistoryState isRefreshing(bool isRefreshing);
 
+  BorrowHistoryState isReturning(bool isReturning);
+
+  BorrowHistoryState returnRound(int returnRound);
+
+  BorrowHistoryState returnMessage(String? returnMessage);
+
+  BorrowHistoryState selectedIds(Set<int> selectedIds);
+
+  BorrowHistoryState returnTotal(int returnTotal);
+
+  BorrowHistoryState returnedCount(int returnedCount);
+
+  BorrowHistoryState returnFailedCount(int returnFailedCount);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BorrowHistoryState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -38,6 +52,13 @@ abstract class _$BorrowHistoryStateCWProxy {
     DateTime? dateStart,
     DateTime? dateEnd,
     bool? isRefreshing,
+    bool? isReturning,
+    int? returnRound,
+    String? returnMessage,
+    Set<int>? selectedIds,
+    int? returnTotal,
+    int? returnedCount,
+    int? returnFailedCount,
   });
 }
 
@@ -75,6 +96,34 @@ class _$BorrowHistoryStateCWProxyImpl implements _$BorrowHistoryStateCWProxy {
       this(isRefreshing: isRefreshing);
 
   @override
+  BorrowHistoryState isReturning(bool isReturning) =>
+      this(isReturning: isReturning);
+
+  @override
+  BorrowHistoryState returnRound(int returnRound) =>
+      this(returnRound: returnRound);
+
+  @override
+  BorrowHistoryState returnMessage(String? returnMessage) =>
+      this(returnMessage: returnMessage);
+
+  @override
+  BorrowHistoryState selectedIds(Set<int> selectedIds) =>
+      this(selectedIds: selectedIds);
+
+  @override
+  BorrowHistoryState returnTotal(int returnTotal) =>
+      this(returnTotal: returnTotal);
+
+  @override
+  BorrowHistoryState returnedCount(int returnedCount) =>
+      this(returnedCount: returnedCount);
+
+  @override
+  BorrowHistoryState returnFailedCount(int returnFailedCount) =>
+      this(returnFailedCount: returnFailedCount);
+
+  @override
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BorrowHistoryState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -91,6 +140,13 @@ class _$BorrowHistoryStateCWProxyImpl implements _$BorrowHistoryStateCWProxy {
     Object? dateStart = const $CopyWithPlaceholder(),
     Object? dateEnd = const $CopyWithPlaceholder(),
     Object? isRefreshing = const $CopyWithPlaceholder(),
+    Object? isReturning = const $CopyWithPlaceholder(),
+    Object? returnRound = const $CopyWithPlaceholder(),
+    Object? returnMessage = const $CopyWithPlaceholder(),
+    Object? selectedIds = const $CopyWithPlaceholder(),
+    Object? returnTotal = const $CopyWithPlaceholder(),
+    Object? returnedCount = const $CopyWithPlaceholder(),
+    Object? returnFailedCount = const $CopyWithPlaceholder(),
   }) {
     return BorrowHistoryState(
       status: status == const $CopyWithPlaceholder() || status == null
@@ -127,6 +183,40 @@ class _$BorrowHistoryStateCWProxyImpl implements _$BorrowHistoryStateCWProxy {
               ? _value.isRefreshing
               // ignore: cast_nullable_to_non_nullable
               : isRefreshing as bool,
+      isReturning:
+          isReturning == const $CopyWithPlaceholder() || isReturning == null
+              ? _value.isReturning
+              // ignore: cast_nullable_to_non_nullable
+              : isReturning as bool,
+      returnRound:
+          returnRound == const $CopyWithPlaceholder() || returnRound == null
+              ? _value.returnRound
+              // ignore: cast_nullable_to_non_nullable
+              : returnRound as int,
+      returnMessage: returnMessage == const $CopyWithPlaceholder()
+          ? _value.returnMessage
+          // ignore: cast_nullable_to_non_nullable
+          : returnMessage as String?,
+      selectedIds:
+          selectedIds == const $CopyWithPlaceholder() || selectedIds == null
+              ? _value.selectedIds
+              // ignore: cast_nullable_to_non_nullable
+              : selectedIds as Set<int>,
+      returnTotal:
+          returnTotal == const $CopyWithPlaceholder() || returnTotal == null
+              ? _value.returnTotal
+              // ignore: cast_nullable_to_non_nullable
+              : returnTotal as int,
+      returnedCount:
+          returnedCount == const $CopyWithPlaceholder() || returnedCount == null
+              ? _value.returnedCount
+              // ignore: cast_nullable_to_non_nullable
+              : returnedCount as int,
+      returnFailedCount: returnFailedCount == const $CopyWithPlaceholder() ||
+              returnFailedCount == null
+          ? _value.returnFailedCount
+          // ignore: cast_nullable_to_non_nullable
+          : returnFailedCount as int,
     );
   }
 }

@@ -14,10 +14,21 @@ abstract class BorrowHistoryRepo {
     required String dateEnd,
     String keyWords = '',
     int warehouseId = 0,
-    String status = '1,4',
+    String status = '1',
     int isDeleted = 0,
     int warehouseType = 0,
     int page = 1,
     int size = 9999999,
+  });
+
+  /// Đăng ký trả sản phẩm (không cần QR).
+  ///
+  /// - [historyId] id lịch sử mượn cần đăng ký trả.
+  /// - [forceReturnWithoutLocation] trả không cần quét QR xác nhận vị trí.
+  Future<Either<BaseError, int>> returnProduct({
+    required int historyId,
+    bool isAdmin = false,
+    int modulaLocationDetailId = 0,
+    bool forceReturnWithoutLocation = false,
   });
 }

@@ -22,6 +22,11 @@ mixin _$BorrowHistoryEvent {
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         changeDateRange,
     required TResult Function(String keyword, List<int> statuses) applyFilter,
+    required TResult Function(int historyId) returnWithoutQr,
+    required TResult Function(int id) toggleSelection,
+    required TResult Function() selectAll,
+    required TResult Function() clearSelection,
+    required TResult Function() returnSelected,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -29,6 +34,11 @@ mixin _$BorrowHistoryEvent {
     TResult? Function()? fetch,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
     TResult? Function(String keyword, List<int> statuses)? applyFilter,
+    TResult? Function(int historyId)? returnWithoutQr,
+    TResult? Function(int id)? toggleSelection,
+    TResult? Function()? selectAll,
+    TResult? Function()? clearSelection,
+    TResult? Function()? returnSelected,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -36,6 +46,11 @@ mixin _$BorrowHistoryEvent {
     TResult Function()? fetch,
     TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
     TResult Function(String keyword, List<int> statuses)? applyFilter,
+    TResult Function(int historyId)? returnWithoutQr,
+    TResult Function(int id)? toggleSelection,
+    TResult Function()? selectAll,
+    TResult Function()? clearSelection,
+    TResult Function()? returnSelected,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -44,6 +59,11 @@ mixin _$BorrowHistoryEvent {
     required TResult Function(_Fetch value) fetch,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ReturnWithoutQr value) returnWithoutQr,
+    required TResult Function(_ToggleSelection value) toggleSelection,
+    required TResult Function(_SelectAll value) selectAll,
+    required TResult Function(_ClearSelection value) clearSelection,
+    required TResult Function(_ReturnSelected value) returnSelected,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -51,6 +71,11 @@ mixin _$BorrowHistoryEvent {
     TResult? Function(_Fetch value)? fetch,
     TResult? Function(_ChangeDateRange value)? changeDateRange,
     TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult? Function(_ToggleSelection value)? toggleSelection,
+    TResult? Function(_SelectAll value)? selectAll,
+    TResult? Function(_ClearSelection value)? clearSelection,
+    TResult? Function(_ReturnSelected value)? returnSelected,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -58,6 +83,11 @@ mixin _$BorrowHistoryEvent {
     TResult Function(_Fetch value)? fetch,
     TResult Function(_ChangeDateRange value)? changeDateRange,
     TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult Function(_ToggleSelection value)? toggleSelection,
+    TResult Function(_SelectAll value)? selectAll,
+    TResult Function(_ClearSelection value)? clearSelection,
+    TResult Function(_ReturnSelected value)? returnSelected,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -123,6 +153,11 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         changeDateRange,
     required TResult Function(String keyword, List<int> statuses) applyFilter,
+    required TResult Function(int historyId) returnWithoutQr,
+    required TResult Function(int id) toggleSelection,
+    required TResult Function() selectAll,
+    required TResult Function() clearSelection,
+    required TResult Function() returnSelected,
   }) {
     return fetch();
   }
@@ -133,6 +168,11 @@ class _$FetchImpl implements _Fetch {
     TResult? Function()? fetch,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
     TResult? Function(String keyword, List<int> statuses)? applyFilter,
+    TResult? Function(int historyId)? returnWithoutQr,
+    TResult? Function(int id)? toggleSelection,
+    TResult? Function()? selectAll,
+    TResult? Function()? clearSelection,
+    TResult? Function()? returnSelected,
   }) {
     return fetch?.call();
   }
@@ -143,6 +183,11 @@ class _$FetchImpl implements _Fetch {
     TResult Function()? fetch,
     TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
     TResult Function(String keyword, List<int> statuses)? applyFilter,
+    TResult Function(int historyId)? returnWithoutQr,
+    TResult Function(int id)? toggleSelection,
+    TResult Function()? selectAll,
+    TResult Function()? clearSelection,
+    TResult Function()? returnSelected,
     required TResult orElse(),
   }) {
     if (fetch != null) {
@@ -157,6 +202,11 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(_Fetch value) fetch,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ReturnWithoutQr value) returnWithoutQr,
+    required TResult Function(_ToggleSelection value) toggleSelection,
+    required TResult Function(_SelectAll value) selectAll,
+    required TResult Function(_ClearSelection value) clearSelection,
+    required TResult Function(_ReturnSelected value) returnSelected,
   }) {
     return fetch(this);
   }
@@ -167,6 +217,11 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(_Fetch value)? fetch,
     TResult? Function(_ChangeDateRange value)? changeDateRange,
     TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult? Function(_ToggleSelection value)? toggleSelection,
+    TResult? Function(_SelectAll value)? selectAll,
+    TResult? Function(_ClearSelection value)? clearSelection,
+    TResult? Function(_ReturnSelected value)? returnSelected,
   }) {
     return fetch?.call(this);
   }
@@ -177,6 +232,11 @@ class _$FetchImpl implements _Fetch {
     TResult Function(_Fetch value)? fetch,
     TResult Function(_ChangeDateRange value)? changeDateRange,
     TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult Function(_ToggleSelection value)? toggleSelection,
+    TResult Function(_SelectAll value)? selectAll,
+    TResult Function(_ClearSelection value)? clearSelection,
+    TResult Function(_ReturnSelected value)? returnSelected,
     required TResult orElse(),
   }) {
     if (fetch != null) {
@@ -268,6 +328,11 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         changeDateRange,
     required TResult Function(String keyword, List<int> statuses) applyFilter,
+    required TResult Function(int historyId) returnWithoutQr,
+    required TResult Function(int id) toggleSelection,
+    required TResult Function() selectAll,
+    required TResult Function() clearSelection,
+    required TResult Function() returnSelected,
   }) {
     return changeDateRange(dateStart, dateEnd);
   }
@@ -278,6 +343,11 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function()? fetch,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
     TResult? Function(String keyword, List<int> statuses)? applyFilter,
+    TResult? Function(int historyId)? returnWithoutQr,
+    TResult? Function(int id)? toggleSelection,
+    TResult? Function()? selectAll,
+    TResult? Function()? clearSelection,
+    TResult? Function()? returnSelected,
   }) {
     return changeDateRange?.call(dateStart, dateEnd);
   }
@@ -288,6 +358,11 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function()? fetch,
     TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
     TResult Function(String keyword, List<int> statuses)? applyFilter,
+    TResult Function(int historyId)? returnWithoutQr,
+    TResult Function(int id)? toggleSelection,
+    TResult Function()? selectAll,
+    TResult Function()? clearSelection,
+    TResult Function()? returnSelected,
     required TResult orElse(),
   }) {
     if (changeDateRange != null) {
@@ -302,6 +377,11 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(_Fetch value) fetch,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ReturnWithoutQr value) returnWithoutQr,
+    required TResult Function(_ToggleSelection value) toggleSelection,
+    required TResult Function(_SelectAll value) selectAll,
+    required TResult Function(_ClearSelection value) clearSelection,
+    required TResult Function(_ReturnSelected value) returnSelected,
   }) {
     return changeDateRange(this);
   }
@@ -312,6 +392,11 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function(_Fetch value)? fetch,
     TResult? Function(_ChangeDateRange value)? changeDateRange,
     TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult? Function(_ToggleSelection value)? toggleSelection,
+    TResult? Function(_SelectAll value)? selectAll,
+    TResult? Function(_ClearSelection value)? clearSelection,
+    TResult? Function(_ReturnSelected value)? returnSelected,
   }) {
     return changeDateRange?.call(this);
   }
@@ -322,6 +407,11 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function(_Fetch value)? fetch,
     TResult Function(_ChangeDateRange value)? changeDateRange,
     TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult Function(_ToggleSelection value)? toggleSelection,
+    TResult Function(_SelectAll value)? selectAll,
+    TResult Function(_ClearSelection value)? clearSelection,
+    TResult Function(_ReturnSelected value)? returnSelected,
     required TResult orElse(),
   }) {
     if (changeDateRange != null) {
@@ -427,6 +517,11 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     required TResult Function(DateTime dateStart, DateTime dateEnd)
         changeDateRange,
     required TResult Function(String keyword, List<int> statuses) applyFilter,
+    required TResult Function(int historyId) returnWithoutQr,
+    required TResult Function(int id) toggleSelection,
+    required TResult Function() selectAll,
+    required TResult Function() clearSelection,
+    required TResult Function() returnSelected,
   }) {
     return applyFilter(keyword, statuses);
   }
@@ -437,6 +532,11 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult? Function()? fetch,
     TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
     TResult? Function(String keyword, List<int> statuses)? applyFilter,
+    TResult? Function(int historyId)? returnWithoutQr,
+    TResult? Function(int id)? toggleSelection,
+    TResult? Function()? selectAll,
+    TResult? Function()? clearSelection,
+    TResult? Function()? returnSelected,
   }) {
     return applyFilter?.call(keyword, statuses);
   }
@@ -447,6 +547,11 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult Function()? fetch,
     TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
     TResult Function(String keyword, List<int> statuses)? applyFilter,
+    TResult Function(int historyId)? returnWithoutQr,
+    TResult Function(int id)? toggleSelection,
+    TResult Function()? selectAll,
+    TResult Function()? clearSelection,
+    TResult Function()? returnSelected,
     required TResult orElse(),
   }) {
     if (applyFilter != null) {
@@ -461,6 +566,11 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     required TResult Function(_Fetch value) fetch,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ReturnWithoutQr value) returnWithoutQr,
+    required TResult Function(_ToggleSelection value) toggleSelection,
+    required TResult Function(_SelectAll value) selectAll,
+    required TResult Function(_ClearSelection value) clearSelection,
+    required TResult Function(_ReturnSelected value) returnSelected,
   }) {
     return applyFilter(this);
   }
@@ -471,6 +581,11 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult? Function(_Fetch value)? fetch,
     TResult? Function(_ChangeDateRange value)? changeDateRange,
     TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult? Function(_ToggleSelection value)? toggleSelection,
+    TResult? Function(_SelectAll value)? selectAll,
+    TResult? Function(_ClearSelection value)? clearSelection,
+    TResult? Function(_ReturnSelected value)? returnSelected,
   }) {
     return applyFilter?.call(this);
   }
@@ -481,6 +596,11 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult Function(_Fetch value)? fetch,
     TResult Function(_ChangeDateRange value)? changeDateRange,
     TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult Function(_ToggleSelection value)? toggleSelection,
+    TResult Function(_SelectAll value)? selectAll,
+    TResult Function(_ClearSelection value)? clearSelection,
+    TResult Function(_ReturnSelected value)? returnSelected,
     required TResult orElse(),
   }) {
     if (applyFilter != null) {
@@ -500,4 +620,766 @@ abstract class _ApplyFilter implements BorrowHistoryEvent {
   @JsonKey(ignore: true)
   _$$ApplyFilterImplCopyWith<_$ApplyFilterImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ReturnWithoutQrImplCopyWith<$Res> {
+  factory _$$ReturnWithoutQrImplCopyWith(_$ReturnWithoutQrImpl value,
+          $Res Function(_$ReturnWithoutQrImpl) then) =
+      __$$ReturnWithoutQrImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int historyId});
+}
+
+/// @nodoc
+class __$$ReturnWithoutQrImplCopyWithImpl<$Res>
+    extends _$BorrowHistoryEventCopyWithImpl<$Res, _$ReturnWithoutQrImpl>
+    implements _$$ReturnWithoutQrImplCopyWith<$Res> {
+  __$$ReturnWithoutQrImplCopyWithImpl(
+      _$ReturnWithoutQrImpl _value, $Res Function(_$ReturnWithoutQrImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? historyId = null,
+  }) {
+    return _then(_$ReturnWithoutQrImpl(
+      historyId: null == historyId
+          ? _value.historyId
+          : historyId // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$ReturnWithoutQrImpl implements _ReturnWithoutQr {
+  const _$ReturnWithoutQrImpl({required this.historyId});
+
+  @override
+  final int historyId;
+
+  @override
+  String toString() {
+    return 'BorrowHistoryEvent.returnWithoutQr(historyId: $historyId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ReturnWithoutQrImpl &&
+            (identical(other.historyId, historyId) ||
+                other.historyId == historyId));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, historyId);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ReturnWithoutQrImplCopyWith<_$ReturnWithoutQrImpl> get copyWith =>
+      __$$ReturnWithoutQrImplCopyWithImpl<_$ReturnWithoutQrImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetch,
+    required TResult Function(DateTime dateStart, DateTime dateEnd)
+        changeDateRange,
+    required TResult Function(String keyword, List<int> statuses) applyFilter,
+    required TResult Function(int historyId) returnWithoutQr,
+    required TResult Function(int id) toggleSelection,
+    required TResult Function() selectAll,
+    required TResult Function() clearSelection,
+    required TResult Function() returnSelected,
+  }) {
+    return returnWithoutQr(historyId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetch,
+    TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult? Function(String keyword, List<int> statuses)? applyFilter,
+    TResult? Function(int historyId)? returnWithoutQr,
+    TResult? Function(int id)? toggleSelection,
+    TResult? Function()? selectAll,
+    TResult? Function()? clearSelection,
+    TResult? Function()? returnSelected,
+  }) {
+    return returnWithoutQr?.call(historyId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetch,
+    TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult Function(String keyword, List<int> statuses)? applyFilter,
+    TResult Function(int historyId)? returnWithoutQr,
+    TResult Function(int id)? toggleSelection,
+    TResult Function()? selectAll,
+    TResult Function()? clearSelection,
+    TResult Function()? returnSelected,
+    required TResult orElse(),
+  }) {
+    if (returnWithoutQr != null) {
+      return returnWithoutQr(historyId);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_ChangeDateRange value) changeDateRange,
+    required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ReturnWithoutQr value) returnWithoutQr,
+    required TResult Function(_ToggleSelection value) toggleSelection,
+    required TResult Function(_SelectAll value) selectAll,
+    required TResult Function(_ClearSelection value) clearSelection,
+    required TResult Function(_ReturnSelected value) returnSelected,
+  }) {
+    return returnWithoutQr(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_ChangeDateRange value)? changeDateRange,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult? Function(_ToggleSelection value)? toggleSelection,
+    TResult? Function(_SelectAll value)? selectAll,
+    TResult? Function(_ClearSelection value)? clearSelection,
+    TResult? Function(_ReturnSelected value)? returnSelected,
+  }) {
+    return returnWithoutQr?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_ChangeDateRange value)? changeDateRange,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult Function(_ToggleSelection value)? toggleSelection,
+    TResult Function(_SelectAll value)? selectAll,
+    TResult Function(_ClearSelection value)? clearSelection,
+    TResult Function(_ReturnSelected value)? returnSelected,
+    required TResult orElse(),
+  }) {
+    if (returnWithoutQr != null) {
+      return returnWithoutQr(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ReturnWithoutQr implements BorrowHistoryEvent {
+  const factory _ReturnWithoutQr({required final int historyId}) =
+      _$ReturnWithoutQrImpl;
+
+  int get historyId;
+  @JsonKey(ignore: true)
+  _$$ReturnWithoutQrImplCopyWith<_$ReturnWithoutQrImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ToggleSelectionImplCopyWith<$Res> {
+  factory _$$ToggleSelectionImplCopyWith(_$ToggleSelectionImpl value,
+          $Res Function(_$ToggleSelectionImpl) then) =
+      __$$ToggleSelectionImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int id});
+}
+
+/// @nodoc
+class __$$ToggleSelectionImplCopyWithImpl<$Res>
+    extends _$BorrowHistoryEventCopyWithImpl<$Res, _$ToggleSelectionImpl>
+    implements _$$ToggleSelectionImplCopyWith<$Res> {
+  __$$ToggleSelectionImplCopyWithImpl(
+      _$ToggleSelectionImpl _value, $Res Function(_$ToggleSelectionImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+  }) {
+    return _then(_$ToggleSelectionImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$ToggleSelectionImpl implements _ToggleSelection {
+  const _$ToggleSelectionImpl({required this.id});
+
+  @override
+  final int id;
+
+  @override
+  String toString() {
+    return 'BorrowHistoryEvent.toggleSelection(id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ToggleSelectionImpl &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, id);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ToggleSelectionImplCopyWith<_$ToggleSelectionImpl> get copyWith =>
+      __$$ToggleSelectionImplCopyWithImpl<_$ToggleSelectionImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetch,
+    required TResult Function(DateTime dateStart, DateTime dateEnd)
+        changeDateRange,
+    required TResult Function(String keyword, List<int> statuses) applyFilter,
+    required TResult Function(int historyId) returnWithoutQr,
+    required TResult Function(int id) toggleSelection,
+    required TResult Function() selectAll,
+    required TResult Function() clearSelection,
+    required TResult Function() returnSelected,
+  }) {
+    return toggleSelection(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetch,
+    TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult? Function(String keyword, List<int> statuses)? applyFilter,
+    TResult? Function(int historyId)? returnWithoutQr,
+    TResult? Function(int id)? toggleSelection,
+    TResult? Function()? selectAll,
+    TResult? Function()? clearSelection,
+    TResult? Function()? returnSelected,
+  }) {
+    return toggleSelection?.call(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetch,
+    TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult Function(String keyword, List<int> statuses)? applyFilter,
+    TResult Function(int historyId)? returnWithoutQr,
+    TResult Function(int id)? toggleSelection,
+    TResult Function()? selectAll,
+    TResult Function()? clearSelection,
+    TResult Function()? returnSelected,
+    required TResult orElse(),
+  }) {
+    if (toggleSelection != null) {
+      return toggleSelection(id);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_ChangeDateRange value) changeDateRange,
+    required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ReturnWithoutQr value) returnWithoutQr,
+    required TResult Function(_ToggleSelection value) toggleSelection,
+    required TResult Function(_SelectAll value) selectAll,
+    required TResult Function(_ClearSelection value) clearSelection,
+    required TResult Function(_ReturnSelected value) returnSelected,
+  }) {
+    return toggleSelection(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_ChangeDateRange value)? changeDateRange,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult? Function(_ToggleSelection value)? toggleSelection,
+    TResult? Function(_SelectAll value)? selectAll,
+    TResult? Function(_ClearSelection value)? clearSelection,
+    TResult? Function(_ReturnSelected value)? returnSelected,
+  }) {
+    return toggleSelection?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_ChangeDateRange value)? changeDateRange,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult Function(_ToggleSelection value)? toggleSelection,
+    TResult Function(_SelectAll value)? selectAll,
+    TResult Function(_ClearSelection value)? clearSelection,
+    TResult Function(_ReturnSelected value)? returnSelected,
+    required TResult orElse(),
+  }) {
+    if (toggleSelection != null) {
+      return toggleSelection(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ToggleSelection implements BorrowHistoryEvent {
+  const factory _ToggleSelection({required final int id}) =
+      _$ToggleSelectionImpl;
+
+  int get id;
+  @JsonKey(ignore: true)
+  _$$ToggleSelectionImplCopyWith<_$ToggleSelectionImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$SelectAllImplCopyWith<$Res> {
+  factory _$$SelectAllImplCopyWith(
+          _$SelectAllImpl value, $Res Function(_$SelectAllImpl) then) =
+      __$$SelectAllImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$SelectAllImplCopyWithImpl<$Res>
+    extends _$BorrowHistoryEventCopyWithImpl<$Res, _$SelectAllImpl>
+    implements _$$SelectAllImplCopyWith<$Res> {
+  __$$SelectAllImplCopyWithImpl(
+      _$SelectAllImpl _value, $Res Function(_$SelectAllImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$SelectAllImpl implements _SelectAll {
+  const _$SelectAllImpl();
+
+  @override
+  String toString() {
+    return 'BorrowHistoryEvent.selectAll()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$SelectAllImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetch,
+    required TResult Function(DateTime dateStart, DateTime dateEnd)
+        changeDateRange,
+    required TResult Function(String keyword, List<int> statuses) applyFilter,
+    required TResult Function(int historyId) returnWithoutQr,
+    required TResult Function(int id) toggleSelection,
+    required TResult Function() selectAll,
+    required TResult Function() clearSelection,
+    required TResult Function() returnSelected,
+  }) {
+    return selectAll();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetch,
+    TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult? Function(String keyword, List<int> statuses)? applyFilter,
+    TResult? Function(int historyId)? returnWithoutQr,
+    TResult? Function(int id)? toggleSelection,
+    TResult? Function()? selectAll,
+    TResult? Function()? clearSelection,
+    TResult? Function()? returnSelected,
+  }) {
+    return selectAll?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetch,
+    TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult Function(String keyword, List<int> statuses)? applyFilter,
+    TResult Function(int historyId)? returnWithoutQr,
+    TResult Function(int id)? toggleSelection,
+    TResult Function()? selectAll,
+    TResult Function()? clearSelection,
+    TResult Function()? returnSelected,
+    required TResult orElse(),
+  }) {
+    if (selectAll != null) {
+      return selectAll();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_ChangeDateRange value) changeDateRange,
+    required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ReturnWithoutQr value) returnWithoutQr,
+    required TResult Function(_ToggleSelection value) toggleSelection,
+    required TResult Function(_SelectAll value) selectAll,
+    required TResult Function(_ClearSelection value) clearSelection,
+    required TResult Function(_ReturnSelected value) returnSelected,
+  }) {
+    return selectAll(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_ChangeDateRange value)? changeDateRange,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult? Function(_ToggleSelection value)? toggleSelection,
+    TResult? Function(_SelectAll value)? selectAll,
+    TResult? Function(_ClearSelection value)? clearSelection,
+    TResult? Function(_ReturnSelected value)? returnSelected,
+  }) {
+    return selectAll?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_ChangeDateRange value)? changeDateRange,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult Function(_ToggleSelection value)? toggleSelection,
+    TResult Function(_SelectAll value)? selectAll,
+    TResult Function(_ClearSelection value)? clearSelection,
+    TResult Function(_ReturnSelected value)? returnSelected,
+    required TResult orElse(),
+  }) {
+    if (selectAll != null) {
+      return selectAll(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _SelectAll implements BorrowHistoryEvent {
+  const factory _SelectAll() = _$SelectAllImpl;
+}
+
+/// @nodoc
+abstract class _$$ClearSelectionImplCopyWith<$Res> {
+  factory _$$ClearSelectionImplCopyWith(_$ClearSelectionImpl value,
+          $Res Function(_$ClearSelectionImpl) then) =
+      __$$ClearSelectionImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$ClearSelectionImplCopyWithImpl<$Res>
+    extends _$BorrowHistoryEventCopyWithImpl<$Res, _$ClearSelectionImpl>
+    implements _$$ClearSelectionImplCopyWith<$Res> {
+  __$$ClearSelectionImplCopyWithImpl(
+      _$ClearSelectionImpl _value, $Res Function(_$ClearSelectionImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$ClearSelectionImpl implements _ClearSelection {
+  const _$ClearSelectionImpl();
+
+  @override
+  String toString() {
+    return 'BorrowHistoryEvent.clearSelection()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$ClearSelectionImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetch,
+    required TResult Function(DateTime dateStart, DateTime dateEnd)
+        changeDateRange,
+    required TResult Function(String keyword, List<int> statuses) applyFilter,
+    required TResult Function(int historyId) returnWithoutQr,
+    required TResult Function(int id) toggleSelection,
+    required TResult Function() selectAll,
+    required TResult Function() clearSelection,
+    required TResult Function() returnSelected,
+  }) {
+    return clearSelection();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetch,
+    TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult? Function(String keyword, List<int> statuses)? applyFilter,
+    TResult? Function(int historyId)? returnWithoutQr,
+    TResult? Function(int id)? toggleSelection,
+    TResult? Function()? selectAll,
+    TResult? Function()? clearSelection,
+    TResult? Function()? returnSelected,
+  }) {
+    return clearSelection?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetch,
+    TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult Function(String keyword, List<int> statuses)? applyFilter,
+    TResult Function(int historyId)? returnWithoutQr,
+    TResult Function(int id)? toggleSelection,
+    TResult Function()? selectAll,
+    TResult Function()? clearSelection,
+    TResult Function()? returnSelected,
+    required TResult orElse(),
+  }) {
+    if (clearSelection != null) {
+      return clearSelection();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_ChangeDateRange value) changeDateRange,
+    required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ReturnWithoutQr value) returnWithoutQr,
+    required TResult Function(_ToggleSelection value) toggleSelection,
+    required TResult Function(_SelectAll value) selectAll,
+    required TResult Function(_ClearSelection value) clearSelection,
+    required TResult Function(_ReturnSelected value) returnSelected,
+  }) {
+    return clearSelection(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_ChangeDateRange value)? changeDateRange,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult? Function(_ToggleSelection value)? toggleSelection,
+    TResult? Function(_SelectAll value)? selectAll,
+    TResult? Function(_ClearSelection value)? clearSelection,
+    TResult? Function(_ReturnSelected value)? returnSelected,
+  }) {
+    return clearSelection?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_ChangeDateRange value)? changeDateRange,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult Function(_ToggleSelection value)? toggleSelection,
+    TResult Function(_SelectAll value)? selectAll,
+    TResult Function(_ClearSelection value)? clearSelection,
+    TResult Function(_ReturnSelected value)? returnSelected,
+    required TResult orElse(),
+  }) {
+    if (clearSelection != null) {
+      return clearSelection(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ClearSelection implements BorrowHistoryEvent {
+  const factory _ClearSelection() = _$ClearSelectionImpl;
+}
+
+/// @nodoc
+abstract class _$$ReturnSelectedImplCopyWith<$Res> {
+  factory _$$ReturnSelectedImplCopyWith(_$ReturnSelectedImpl value,
+          $Res Function(_$ReturnSelectedImpl) then) =
+      __$$ReturnSelectedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$ReturnSelectedImplCopyWithImpl<$Res>
+    extends _$BorrowHistoryEventCopyWithImpl<$Res, _$ReturnSelectedImpl>
+    implements _$$ReturnSelectedImplCopyWith<$Res> {
+  __$$ReturnSelectedImplCopyWithImpl(
+      _$ReturnSelectedImpl _value, $Res Function(_$ReturnSelectedImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$ReturnSelectedImpl implements _ReturnSelected {
+  const _$ReturnSelectedImpl();
+
+  @override
+  String toString() {
+    return 'BorrowHistoryEvent.returnSelected()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$ReturnSelectedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetch,
+    required TResult Function(DateTime dateStart, DateTime dateEnd)
+        changeDateRange,
+    required TResult Function(String keyword, List<int> statuses) applyFilter,
+    required TResult Function(int historyId) returnWithoutQr,
+    required TResult Function(int id) toggleSelection,
+    required TResult Function() selectAll,
+    required TResult Function() clearSelection,
+    required TResult Function() returnSelected,
+  }) {
+    return returnSelected();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetch,
+    TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult? Function(String keyword, List<int> statuses)? applyFilter,
+    TResult? Function(int historyId)? returnWithoutQr,
+    TResult? Function(int id)? toggleSelection,
+    TResult? Function()? selectAll,
+    TResult? Function()? clearSelection,
+    TResult? Function()? returnSelected,
+  }) {
+    return returnSelected?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetch,
+    TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult Function(String keyword, List<int> statuses)? applyFilter,
+    TResult Function(int historyId)? returnWithoutQr,
+    TResult Function(int id)? toggleSelection,
+    TResult Function()? selectAll,
+    TResult Function()? clearSelection,
+    TResult Function()? returnSelected,
+    required TResult orElse(),
+  }) {
+    if (returnSelected != null) {
+      return returnSelected();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_ChangeDateRange value) changeDateRange,
+    required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ReturnWithoutQr value) returnWithoutQr,
+    required TResult Function(_ToggleSelection value) toggleSelection,
+    required TResult Function(_SelectAll value) selectAll,
+    required TResult Function(_ClearSelection value) clearSelection,
+    required TResult Function(_ReturnSelected value) returnSelected,
+  }) {
+    return returnSelected(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_ChangeDateRange value)? changeDateRange,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult? Function(_ToggleSelection value)? toggleSelection,
+    TResult? Function(_SelectAll value)? selectAll,
+    TResult? Function(_ClearSelection value)? clearSelection,
+    TResult? Function(_ReturnSelected value)? returnSelected,
+  }) {
+    return returnSelected?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_ChangeDateRange value)? changeDateRange,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ReturnWithoutQr value)? returnWithoutQr,
+    TResult Function(_ToggleSelection value)? toggleSelection,
+    TResult Function(_SelectAll value)? selectAll,
+    TResult Function(_ClearSelection value)? clearSelection,
+    TResult Function(_ReturnSelected value)? returnSelected,
+    required TResult orElse(),
+  }) {
+    if (returnSelected != null) {
+      return returnSelected(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ReturnSelected implements BorrowHistoryEvent {
+  const factory _ReturnSelected() = _$ReturnSelectedImpl;
 }

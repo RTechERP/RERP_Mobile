@@ -10,13 +10,29 @@ import 'package:rtc_erp/features/workplace/app/borrow_history/view/widgets/borro
 /// Bố cục: 3 chip trạng thái trên cùng → mã + tên sản phẩm → dự án → bảng
 /// vị trí (hộp / Modula / trả) → bảng thời gian (mượn / dự kiến trả / trả).
 class BorrowHistoryCard extends StatelessWidget {
-  const BorrowHistoryCard({super.key, required this.item, this.onTap});
+  const BorrowHistoryCard({
+    super.key,
+    required this.item,
+    this.onTap,
+    this.selected = false,
+    this.selectionEnabled = false,
+    this.onToggleSelection,
+  });
 
   /// Phiếu mượn cần hiển thị.
   final BorrowHistoryItem item;
 
   /// Bấm vào card → mở menu thao tác.
   final VoidCallback? onTap;
+
+  /// Phiếu đang được chọn để đăng ký trả.
+  final bool selected;
+
+  /// Hiển thị checkbox chọn phiếu hay không.
+  final bool selectionEnabled;
+
+  /// Bấm checkbox → bật/tắt chọn phiếu.
+  final VoidCallback? onToggleSelection;
 
   /// Màu nhận diện viền trái theo trạng thái phiếu.
   Color get _accent {
@@ -56,49 +72,62 @@ class BorrowHistoryCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              /// ===== HEADER: 3 CHIP TRẠNG THÁI =====
-              BorrowHistoryStatusChip(item: item),
-              const SizedBox(height: 10),
-
-              /// ===== TÊN + MÃ SẢN PHẨM =====
-              Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: _text(item.productCode),
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primaryERP,
-                      ),
+              /// ===== HEADER: CHECKBOX + 3 CHIP TRẠNG THÁI =====
+              Row(
+                children: [
+                  if (selectionEnabled) ...[
+                    _SelectionCheckbox(
+                      value: selected,
+                      onTap: onToggleSelection,
                     ),
-                    const TextSpan(
-                      text: ' - ',
-                      style: TextStyle(fontSize: 13, color: AppColors.gray),
-                    ),
-                    TextSpan(
-                      text: _text(item.productName),
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.enableText,
-                        height: 1.25,
-                      ),
-                    ),
+                    const SizedBox(width: 10),
                   ],
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        BorrowHistoryStatusChip(item: item),
+                        const SizedBox(height: 10),
+
+                        /// ===== TÊN + MÃ SẢN PHẨM =====
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text: _text(item.productCode),
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primaryERP,
+                                ),
+                              ),
+                              const TextSpan(
+                                text: ' - ',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: AppColors.gray,
+                                ),
+                              ),
+                              TextSpan(
+                                text: _text(item.productName),
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.enableText,
+                                  height: 1.25,
+                                ),
+                              ),
+                            ],
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              if ((item.productCodeRtc ?? '').trim().isNotEmpty) ...[
-                const SizedBox(height: 3),
-                Text(
-                  'Mã nội bộ: ${item.productCodeRtc!.trim()}',
-                  style: const TextStyle(fontSize: 11, color: AppColors.gray),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
               const SizedBox(height: 10),
               const Divider(height: 1, color: AppColors.borderColor),
               const SizedBox(height: 10),
@@ -306,6 +335,46 @@ class _MetricDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(width: 1, height: 28, color: AppColors.borderColor);
+  }
+}
+
+/// Ô vuông chọn phiếu (checkbox) ở đầu card khi đang chọn để đăng ký trả.
+///
+/// Kích thước lớn để dễ bấm trên màn hình cảm ứng.
+class _SelectionCheckbox extends StatelessWidget {
+  const _SelectionCheckbox({required this.value, this.onTap});
+
+  /// Đang chọn hay chưa.
+  final bool value;
+
+  /// Bấm để bật/tắt chọn.
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        width: 24,
+        height: 24,
+        decoration: BoxDecoration(
+          color: value
+              ? AppColors.primaryERP.withValues(alpha: 0.12)
+              : AppColors.white,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: value ? AppColors.primaryERP : AppColors.gray,
+            width: value ? 2 : 1.5,
+          ),
+        ),
+        child: Icon(
+          value ? Icons.check : null,
+          size: 16,
+          color: AppColors.primaryERP,
+        ),
+      ),
+    );
   }
 }
 

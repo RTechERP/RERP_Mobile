@@ -21,7 +21,7 @@ class BorrowHistoryRepoImpl implements BorrowHistoryRepo {
     required String dateEnd,
     String keyWords = '',
     int warehouseId = 0,
-    String status = '1,4',
+    String status = '1',
     int isDeleted = 0,
     int warehouseType = 0,
     int page = 1,
@@ -41,6 +41,28 @@ class BorrowHistoryRepoImpl implements BorrowHistoryRepo {
         size: size,
       );
       return right(res.data ?? const <BorrowHistoryItem>[]);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<BaseError, int>> returnProduct({
+    required int historyId,
+    bool isAdmin = false,
+    int modulaLocationDetailId = 0,
+    bool forceReturnWithoutLocation = false,
+  }) async {
+    try {
+      final res = await _service.returnProduct(
+        historyId: historyId,
+        isAdmin: isAdmin,
+        modulaLocationDetailId: modulaLocationDetailId,
+        forceReturnWithoutLocation: forceReturnWithoutLocation,
+      );
+      return right(res.data ?? historyId);
     } on DioException catch (e) {
       return left(e.baseError);
     } catch (e) {

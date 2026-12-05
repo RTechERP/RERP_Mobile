@@ -39,6 +39,12 @@ class BorrowHistoryBloc
           keyword: keyword,
           statuses: statuses,
         ),
+        returnWithoutQr: (historyId) async =>
+            _onReturnWithoutQr(emit, historyId: historyId),
+        toggleSelection: (id) async => _onToggleSelection(emit, id: id),
+        selectAll: () async => _onSelectAll(emit),
+        clearSelection: () async => _onClearSelection(emit),
+        returnSelected: () => _onReturnSelected(emit),
       );
     });
   }
@@ -128,7 +134,7 @@ class BorrowHistoryBloc
     emit(
       state.copyWith(
         searchKeyword: keyword.trim(),
-        statuses: statuses.isEmpty ? const [1, 4] : statuses,
+        statuses: statuses.isEmpty ? const [1] : statuses,
       ),
     );
     await _onFetch(emit);
@@ -136,11 +142,124 @@ class BorrowHistoryBloc
 
   /// Format danh sách trạng thái thành chuỗi phân cách bằng dấu phẩy cho API.
   String _formatStatuses(List<int> statuses) {
-    if (statuses.isEmpty) return '1,4';
+    if (statuses.isEmpty) return '1';
     return statuses.join(',');
   }
 
   /// Format ngày theo `yyyy-MM-dd HH:mm:ss` đúng format API yêu cầu.
   String _formatApiDateTime(DateTime date) =>
       DateFormat('yyyy-MM-dd HH:mm:ss').format(date);
+
+  //---(Selection)---//
+
+  /// Bật / tắt chọn 1 phiếu.
+  void _onToggleSelection(Emitter<BorrowHistoryState> emit, {required int id}) {
+    if (id == 0) return;
+    final next = Set<int>.from(state.selectedIds);
+    if (!next.remove(id)) next.add(id);
+    emit(state.copyWith(selectedIds: next));
+  }
+
+  /// Chọn tất cả các phiếu đang hiển thị.
+  void _onSelectAll(Emitter<BorrowHistoryState> emit) {
+    final next = state.visibleItems
+        .map((item) => item.id ?? 0)
+        .where((id) => id != 0)
+        .toSet();
+    emit(state.copyWith(selectedIds: next));
+  }
+
+  /// Bỏ chọn tất cả.
+  void _onClearSelection(Emitter<BorrowHistoryState> emit) {
+    emit(state.copyWith(selectedIds: const {}));
+  }
+
+  //---(Return)---//
+
+  /// Đăng ký trả sản phẩm không cần quét QR.
+  ///
+  /// Gọi `POST /borrow/return-productrtc` với `ForceReturnWithoutLocation` =
+  /// true. Thành công → tải lại danh sách để cập nhật trạng thái phiếu.
+  Future<void> _onReturnWithoutQr(
+    Emitter<BorrowHistoryState> emit, {
+    required int historyId,
+  }) async {
+    if (historyId == 0) return;
+    await _returnIds(emit, [historyId]);
+  }
+
+  /// Đăng ký trả tất cả các phiếu đang chọn.
+  Future<void> _onReturnSelected(Emitter<BorrowHistoryState> emit) async {
+    await _returnIds(emit, state.selectedIds.toList(), clearSelection: true);
+  }
+
+  /// Đăng ký trả danh sách phiếu.
+  ///
+  /// Gọi API tuần tự từng phiếu, cập nhật tiến trình sau mỗi phiếu.
+  ///
+  /// - [clearSelection] = true → xóa lựa chọn sau khi đăng ký trả (dùng khi
+  ///   đăng ký trả hàng loạt). Đăng ký trả 1 phiếu thì giữ nguyên lựa chọn.
+  Future<void> _returnIds(
+    Emitter<BorrowHistoryState> emit,
+    List<int> ids, {
+    bool clearSelection = false,
+  }) async {
+    if (ids.isEmpty) return;
+    // Chặn double tap.
+    if (state.isReturning) return;
+
+    emit(
+      state.copyWith(
+        isReturning: true,
+        returnTotal: ids.length,
+        returnedCount: 0,
+        returnFailedCount: 0,
+        returnMessage: null,
+      ),
+    );
+
+    var returned = 0;
+    var failed = 0;
+    String? errorMessage;
+
+    for (final id in ids) {
+      final res = await _repo.returnProduct(
+        historyId: id,
+        isAdmin: false,
+        forceReturnWithoutLocation: true,
+      );
+      res.fold(
+        (err) {
+          _log.logE('❌ returnProduct failed id=$id: $err');
+          errorMessage = err.getErrorMessage;
+          failed++;
+        },
+        (_) {
+          _log.logI('✅ returnProduct success id=$id');
+          returned++;
+        },
+      );
+
+      // Cập nhật tiến trình sau mỗi phiếu.
+      emit(
+        state.copyWith(
+          returnedCount: returned,
+          returnFailedCount: failed,
+        ),
+      );
+    }
+
+    final round = state.returnRound;
+    emit(
+      state.copyWith(
+        selectedIds: clearSelection ? const {} : state.selectedIds,
+        isReturning: false,
+        returnMessage: failed > 0 ? errorMessage : null,
+        returnRound: round + 1,
+      ),
+    );
+
+    // Tải lại danh sách để cập nhật trạng thái phiếu (giữ list cũ trong lúc tải).
+    await _onFetch(emit, silent: true);
+  }
 }

@@ -183,14 +183,23 @@ extension BorrowHistoryItemDisplay on BorrowHistoryItem {
   ///
   /// Ưu tiên tên tủ / kệ (`ModulaLocationName`), không có thì lấy tên ô chi
   /// tiết, cuối cùng lấy mã vị trí. Giá trị `-` của server được coi là rỗng.
+  /// Chuỗi `Vị trí` được rút gọn thành `VT` (ví dụ `Tray 18 - Vị trí 6` →
+  /// `Tray 18 - VT 6`).
   String get modulaLocation {
     final name = (modulaLocationName ?? '').trim();
-    if (name.isNotEmpty && name != '-') return _shorten(name);
+    if (name.isNotEmpty && name != '-') return _shortenModula(name);
 
     final detailName = (modulaLocationDetailName ?? '').trim();
-    if (detailName.isNotEmpty && detailName != '-') return _shorten(detailName);
+    if (detailName.isNotEmpty && detailName != '-') return _shortenModula(detailName);
 
     return (modulaLocationCode ?? '').trim();
+  }
+
+  /// Rút gọn nhãn vị trí Modula: `Vị trí` → `VT`, giới hạn độ dài.
+  static String _shortenModula(String raw) {
+    final text = raw.replaceAll(RegExp(r'Vị\s+trí', caseSensitive: false), 'VT');
+    if (text.length <= 24) return text;
+    return '${text.substring(0, 24)}...';
   }
 
   /// Vị trí trả sản phẩm (rỗng nếu chưa trả).
@@ -222,18 +231,17 @@ extension BorrowHistoryItemDisplay on BorrowHistoryItem {
     }
   }
 
-  /// Nhãn tình trạng QR của sản phẩm (fallback khi server không trả text).
+  /// Nhãn tình trạng xác nhận vị trí của sản phẩm.
   ///
-  /// - `1` / `2` → đã có QR nhưng chưa xác nhận vị trí.
-  /// - `3` → chưa gắn QR cho sản phẩm.
-  String get qrConfirmLabel {
-    final text = (locationConfirmText ?? '').trim();
-    if (text.isNotEmpty) return text;
-
+  /// Chỉ hiển thị khi phiếu ở trạng thái `Đăng ký trả` (`StatusNew` = 4):
+  /// - `LocationConfirmStatus` = `1` / `2` → `Chờ xác nhận vị trí`.
+  /// - còn lại → `Chưa có QR`.
+  String? get qrConfirmLabel {
+    if ((statusNew ?? status) != 4) return null;
     switch (locationConfirmStatus) {
       case 1:
       case 2:
-        return 'Chờ xác nhận VT';
+        return 'Xác nhận vị trí';
       default:
         return 'Chưa có QR';
     }
@@ -244,4 +252,10 @@ extension BorrowHistoryItemDisplay on BorrowHistoryItem {
   /// Trả về `null` khi phiếu chưa được duyệt (`AdminConfirm` = false) — lúc đó
   /// không hiển thị chip duyệt.
   String? get approveLabel => adminConfirm ? 'Đã duyệt' : null;
+
+  /// Sản phẩm đã có mã QR để hiển thị hay chưa — theo `ProductQRCode`.
+  ///
+  /// Dùng làm điều kiện chọn cách đăng ký trả: có QR → chỉ `Trả - QR`,
+  /// không có QR → chỉ `Trả - Không QR`.
+  bool get hasProductQrCode => (productQrCode ?? '').trim().isNotEmpty;
 }

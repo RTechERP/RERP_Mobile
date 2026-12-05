@@ -16,4 +16,21 @@ class BorrowHistoryEvent with _$BorrowHistoryEvent {
     required String keyword,
     required List<int> statuses,
   }) = _ApplyFilter;
+
+  /// Đăng ký trả sản phẩm không cần QR.
+  const factory BorrowHistoryEvent.returnWithoutQr({required int historyId}) =
+      _ReturnWithoutQr;
+
+  /// Bật / tắt chọn 1 phiếu để đăng ký trả.
+  const factory BorrowHistoryEvent.toggleSelection({required int id}) =
+      _ToggleSelection;
+
+  /// Chọn tất cả các phiếu đang hiển thị.
+  const factory BorrowHistoryEvent.selectAll() = _SelectAll;
+
+  /// Bỏ chọn tất cả.
+  const factory BorrowHistoryEvent.clearSelection() = _ClearSelection;
+
+  /// Đăng ký trả tất cả các phiếu đang chọn.
+  const factory BorrowHistoryEvent.returnSelected() = _ReturnSelected;
 }

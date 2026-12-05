@@ -7,12 +7,16 @@ import '../app_theme/index.dart';
 class DateRangePicker extends StatefulWidget {
   final DateTime? initialStart;
   final DateTime? initialEnd;
+  final DateTime? minDate;
+  final DateTime? maxDate;
   final void Function(DateTime start, DateTime end) onApply;
 
   const DateRangePicker({
     super.key,
     this.initialStart,
     this.initialEnd,
+    this.minDate,
+    this.maxDate,
     required this.onApply,
   });
 
@@ -211,6 +215,8 @@ class _DateRangePickerState extends State<DateRangePicker> {
           selectionMode: DateRangePickerSelectionMode.range,
           showNavigationArrow: false,
           allowViewNavigation: true,
+          minDate: widget.minDate,
+          maxDate: widget.maxDate,
           initialDisplayDate: _currentMonth,
           initialSelectedRange: (_start != null && _end != null)
               ? PickerDateRange(_start, _end)
