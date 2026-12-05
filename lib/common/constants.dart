@@ -618,6 +618,16 @@ class ApiEndPoint {
   /// API: GET /AddQRCode/get-product-and-qrcode?wareHouseID=1&filterText=
   static const String getProductAndQrCode = '/AddQRCode/get-product-and-qrcode';
 
+  /// Chuyển vị trí — lấy id vị trí hiện tại của 1 mã QR sản phẩm.
+  /// API: GET /ProductLocationtechnical/get-qrcode-locations/{qrCodeId}
+  static const String getQrcodeLocations =
+      '/ProductLocationtechnical/get-qrcode-locations';
+
+  /// Chuyển vị trí — gán mã QR sản phẩm sang vị trí mới.
+  /// API: POST /ProductLocationtechnical/assign-qrcode-locations
+  static const String assignQrcodeLocations =
+      '/ProductLocationtechnical/assign-qrcode-locations';
+
   // Material Category
   static const String getMaterialCategories = '/MaterialCategory/get-material-categories';
 

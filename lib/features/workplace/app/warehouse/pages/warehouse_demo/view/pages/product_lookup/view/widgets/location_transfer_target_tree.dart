@@ -17,6 +17,8 @@ class LocationTransferTargetTree extends StatefulWidget {
     required this.locationsByShelf,
     required this.selectedLocationIds,
     required this.onToggleLocation,
+    this.excludedLocationIds = const {},
+    this.otherLocations = const [],
   });
 
   /// Danh sách kệ (cấp 1).
@@ -30,6 +32,12 @@ class LocationTransferTargetTree extends StatefulWidget {
 
   /// Tập id vị trí đang được chọn.
   final Set<int> selectedLocationIds;
+
+  /// Tập id vị trí không được chọn làm vị trí đích (vị trí hiện tại của SP).
+  final Set<int> excludedLocationIds;
+
+  /// Nhóm "Vị trí khác (chưa gán kệ / giá)" — các vị trí không thuộc kệ nào.
+  final List<ProductLookupLocation> otherLocations;
 
   /// Bấm 1 vị trí để chọn / bỏ chọn.
   final void Function(int locationId) onToggleLocation;
@@ -46,6 +54,9 @@ class _LocationTransferTargetTreeState
 
   /// Id giá đang mở xuống.
   int? _expandedShelfId;
+
+  /// Nhóm "Vị trí khác (chưa gán kệ / giá)" đang mở xuống hay không.
+  bool _isOtherExpanded = false;
 
   /// Controller của ô tìm kiếm.
   final TextEditingController _searchController = TextEditingController();
@@ -77,8 +88,10 @@ class _LocationTransferTargetTreeState
           )
         else if (_keyword.isNotEmpty)
           _buildSearchResults()
-        else
+        else ...[
           _buildTree(),
+          _buildOtherLocations(),
+        ],
       ],
     );
   }
@@ -203,7 +216,9 @@ class _LocationTransferTargetTreeState
 
   /// Node giá để đồ + nhánh vị trí bên dưới.
   Widget _buildShelfNode(ProductLookupRackShelf shelf) {
-    final locations = widget.locationsByShelf[shelf.id] ?? const [];
+    final locations = (widget.locationsByShelf[shelf.id] ?? const [])
+        .where((e) => !_isExcluded(e))
+        .toList(growable: false);
     final isExpanded = _expandedShelfId == shelf.id;
 
     return Column(
@@ -260,6 +275,8 @@ class _LocationTransferTargetTreeState
       final shelfName = shelfNames[entry.key] ?? '';
 
       for (final location in entry.value) {
+        if (_isExcluded(location)) continue;
+
         final haystack = [
           location.nameLabel,
           location.locationCode,
@@ -272,7 +289,80 @@ class _LocationTransferTargetTreeState
         if (haystack.contains(_keyword)) result.add(location);
       }
     }
+
+    /// Nhóm "Vị trí khác" không thuộc giá nào nên không có trong map.
+    for (final location in widget.otherLocations) {
+      if (_isExcluded(location)) continue;
+
+      final haystack = [
+        location.nameLabel,
+        location.locationCode,
+        location.locationCodeDisplay,
+      ].map((e) => (e ?? '').toLowerCase()).join(' ');
+
+      if (haystack.contains(_keyword)) result.add(location);
+    }
+
     return result;
+  }
+
+  /// Nhóm "Vị trí khác (chưa gán kệ / giá)" — các vị trí không thuộc kệ nào.
+  ///
+  /// Hiển thị dưới cùng cây kệ, tương ứng nhóm "Vị trí chưa gán" của bản Web.
+  Widget _buildOtherLocations() {
+    final locations = widget.otherLocations
+        .where((e) => !_isExcluded(e))
+        .toList(growable: false);
+    if (locations.isEmpty) return const SizedBox.shrink();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: 10),
+        const Divider(height: 1, color: AppColors.borderColor),
+        const SizedBox(height: 6),
+        ProductLocationTreeRow(
+          label: 'Vị trí khác (chưa gán kệ / giá)',
+          depth: 0,
+          icon: Icons.help_outline,
+          isBold: true,
+          hasChildren: true,
+          isExpanded: _isOtherExpanded,
+          onTap: () => setState(() => _isOtherExpanded = !_isOtherExpanded),
+        ),
+        ProductLocationTreeGroup(
+          isExpanded: _isOtherExpanded,
+          childDepth: 1,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final location in locations)
+                if (location.id != null)
+                  ProductLocationTreeRow(
+                    label: location.nameLabel,
+                    depth: 1,
+                    icon: Icons.square_foot_outlined,
+                    showCheckbox: true,
+                    isSelected: widget.selectedLocationIds.contains(
+                      location.id,
+                    ),
+                    onTap: () => widget.onToggleLocation(location.id!),
+                  ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Vị trí này có đang là vị trí hiện tại của sản phẩm đang chuyển không.
+  ///
+  /// Vị trí hiện tại không thể là vị trí đích — không hiện trong cây chọn.
+  bool _isExcluded(ProductLookupLocation location) {
+    final id = location.id;
+    if (id == null) return false;
+    return widget.excludedLocationIds.contains(id);
   }
 
   /// Đường dẫn đầy đủ của 1 vị trí: `Kệ 9 › Tầng 3 › Vị trí 8`.

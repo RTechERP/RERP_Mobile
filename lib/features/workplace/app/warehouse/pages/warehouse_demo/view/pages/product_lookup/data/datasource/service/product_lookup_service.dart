@@ -109,46 +109,48 @@ class ProductLookupService extends DioBaseApiService {
     );
   }
 
-  /// Lấy danh sách mã QR sản phẩm kèm vị trí hiện tại.
+  /// Lấy danh sách id vị trí hiện tại của 1 mã QR sản phẩm.
   ///
-  /// API: `GET /AddQRCode/get-product-and-qrcode`.
+  /// API: `GET /ProductLocationtechnical/get-qrcode-locations/{qrCodeId}`.
   ///
-  /// - [warehouseId] id kho (kho demo dùng `1`).
-  /// - [filterText] từ khoá lọc (mã QR, mã sản phẩm, tên sản phẩm).
-  ///
-  /// Response có dạng `{ "data": { "dataList": [...] } }` — server có thể trả
-  /// mảng trực tiếp hoặc bọc trong `data` nên cần bóc linh hoạt.
-  Future<BaseData<List<ProductLocationQr>>> getProductAndQrCode({
-    required int warehouseId,
-    String filterText = '',
+  /// Response dạng `{ "data": [594] }` — danh sách id vị trí đang gán cho mã
+  /// QR này.
+  Future<BaseData<List<int>>> getQrcodeLocations({
+    required int qrCodeId,
   }) async {
-    return get<BaseData<List<ProductLocationQr>>>(
-      ApiEndPoint.getProductAndQrCode,
-      query: {'wareHouseID': warehouseId, 'filterText': filterText},
-      parser: (json) => BaseData<List<ProductLocationQr>>()
-        ..data = _extractQrList(json)
-            .whereType<Map<String, dynamic>>()
-            .map(ProductLocationQr.fromJson)
+    return get<BaseData<List<int>>>(
+      '${ApiEndPoint.getQrcodeLocations}/$qrCodeId',
+      parser: (json) => BaseData<List<int>>()
+        ..data = _extractList(json)
+            .whereType<num>()
+            .map((e) => e.toInt())
             .toList()
         ..status = _extractStatus(json),
     );
   }
 
-  /// Bóc mảng mã QR từ các dạng payload server có thể trả về.
+  /// Gán mã QR sản phẩm sang vị trí mới.
   ///
-  /// - Mảng trực tiếp.
-  /// - `{ "data": [...] }`.
-  /// - `{ "data": { "dataList": [...] } }`.
-  static List<dynamic> _extractQrList(dynamic json) {
-    if (json is List) return json;
-    if (json is Map<String, dynamic>) {
-      final data = json['data'];
-      if (data is List) return data;
-      if (data is Map<String, dynamic>) {
-        final list = data['dataList'];
-        if (list is List) return list;
-      }
-    }
-    return const <dynamic>[];
+  /// API: `POST /ProductLocationtechnical/assign-qrcode-locations`.
+  Future<BaseData<bool>> assignQrcodeLocations({
+    required int warehouseId,
+    required List<int> productQrCodeIds,
+    required List<int> locationIds,
+    bool replaceExisting = true,
+  }) async {
+    final body = AssignQrcodeLocationsRequest(
+      warehouseID: warehouseId,
+      productRTCQRCodeIDs: productQrCodeIds,
+      locationIDs: locationIds,
+      replaceExisting: replaceExisting,
+    );
+
+    return post<BaseData<bool>>(
+      ApiEndPoint.assignQrcodeLocations,
+      body: body.toJson(),
+      parser: (json) => BaseData<bool>()
+        ..data = _extractStatus(json) == 1
+        ..status = _extractStatus(json),
+    );
   }
 }

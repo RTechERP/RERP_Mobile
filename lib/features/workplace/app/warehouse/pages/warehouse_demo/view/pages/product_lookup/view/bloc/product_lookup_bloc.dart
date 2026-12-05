@@ -28,7 +28,7 @@ class ProductLookupBloc
   ProductLookupBloc(this._repo, this._log) : super(ProductLookupState.init()) {
     on<ProductLookupEvent>((event, emit) async {
       await event.when(
-        fetch: () async => _onFetch(emit),
+        fetch: (resetFilter) async => _onFetch(emit, resetFilter: resetFilter),
         search: (keyword) async => _onSearch(emit, keyword: keyword),
         applyLocationFilter:
             (rackId, shelfId, locationId, onlyUnassigned) async =>
@@ -52,6 +52,8 @@ class ProductLookupBloc
         loadTransferQr: () async => _onLoadTransferQr(emit),
         toggleTransferQr: (qrLabel) async =>
             _onToggleTransferQr(emit, qrLabel: qrLabel),
+        selectAllTransferQr: () async => _onSelectAllTransferQr(emit),
+        clearAllTransferQr: () async => _onClearAllTransferQr(emit),
         toggleTransferLocation: (locationId) async =>
             _onToggleTransferLocation(emit, locationId: locationId),
         confirmTransfer: () async => _onConfirmTransfer(emit),
@@ -62,7 +64,36 @@ class ProductLookupBloc
   /// Tải cây vị trí + toàn bộ sản phẩm trong kho.
   ///
   /// 3 API được gọi song song để không cộng dồn độ trễ mạng.
-  Future<void> _onFetch(Emitter<ProductLookupState> emit) async {
+  ///
+  /// [resetFilter] = true → bỏ bộ lọc vị trí cũ, quay về mặc định "vị trí
+  /// chưa gán" (dùng khi vào lại màn từ menu chức năng).
+  Future<void> _onFetch(
+    Emitter<ProductLookupState> emit, {
+    bool resetFilter = false,
+  }) async {
+    if (resetFilter) {
+      emit(
+        state.copyWith(
+          selectedRackId: null,
+          selectedShelfId: null,
+          selectedLocationId: null,
+          onlyUnassigned: false,
+          keyword: '',
+
+          /// Xoá trạng thái quét QR còn sót lại từ lần trước — nếu không icon
+          /// quét vẫn sáng và màn vẫn hiện overlay loading.
+          scannedLocationId: null,
+          isScanning: false,
+          scanMessage: null,
+
+          /// Xoá lựa chọn chuyển vị trí còn sót từ lần trước.
+          selectedTransferQrLabels: const {},
+          selectedTransferLocationIds: const {},
+          transferCurrentLocationIds: const {},
+        ),
+      );
+    }
+
     emit(state.copyWith(status: BaseStateStatus.loading));
 
     const warehouseId = ProductLookupState.warehouseId;
@@ -426,134 +457,162 @@ class ProductLookupBloc
     return null;
   }
 
-  /// Tải danh sách mã QR của phạm vi vị trí đang chuyển.
+  /// Tải danh sách mã QR của phạm vi vị trí đang chọn.
   ///
-  /// API `get-product-and-qrcode` trả về **toàn bộ** mã QR của kho nên phải
-  /// lọc lại theo danh sách sản phẩm của phạm vi vị trí đang chọn.
-  Future<void> _onLoadTransferQr(Emitter<ProductLookupState> emit) async {
+  /// Danh sách dựng trực tiếp từ sản phẩm đã truyền vào từ màn tra cứu
+  /// (1 sản phẩm = 1 mã QR) — không cần gọi API `get-product-and-qrcode`.
+  void _onLoadTransferQr(Emitter<ProductLookupState> emit) {
     final products = state.productsInSelectedScope;
-
-    if (products.isEmpty) {
-      emit(
-        state.copyWith(
-          isLoadingTransferQr: false,
-          transferQrItems: const [],
-          selectedTransferQrLabels: const {},
-        ),
-      );
-      return;
-    }
-
-    emit(state.copyWith(isLoadingTransferQr: true, transferMessage: null));
-
-    final res = await _repo.getProductAndQrCode(
-      warehouseId: ProductLookupState.warehouseId,
-      filterText: state.keyword.trim(),
-    );
-
-    final error = res.fold((err) => err, (_) => null);
-    if (error != null) {
-      _log.logE('❌ getProductAndQrCode failed: $error');
-      emit(
-        state.copyWith(
-          isLoadingTransferQr: false,
-          transferMessage: error.getErrorMessage,
-        ),
-      );
-      return;
-    }
-
-    final qrItems = res.fold((_) => const <ProductLocationQr>[], (v) => v);
 
     emit(
       state.copyWith(
-        isLoadingTransferQr: false,
-        transferQrItems: _filterQrByScope(qrItems, products),
+        transferQrItems: _buildQrItems(products),
         selectedTransferQrLabels: const {},
         selectedTransferLocationIds: const {},
+        transferMessage: null,
+        isTransferSuccess: false,
       ),
     );
   }
 
-  /// Lọc danh sách mã QR từ API theo phạm vi vị trí đang chuyển.
+  /// Dựng danh sách mã QR từ sản phẩm trong phạm vi vị trí đang chuyển.
   ///
-  /// Chỉ giữ mã QR khớp theo mã QR hoặc mã sản phẩm với sản phẩm trong
-  /// phạm vi. Vị trí hiện tại lấy từ sản phẩm ở màn tra cứu vì API gộp
-  /// nhiều ô lưu kho vào 1 chuỗi (`AddressBox`) — không biết chính xác sản
-  /// phẩm đang nằm ở ô nào.
-  List<ProductLocationQr> _filterQrByScope(
-    List<ProductLocationQr> qrItems,
-    List<ProductLookupItem> products,
-  ) {
-    /// Vị trí hiện tại theo mã QR / mã sản phẩm, lấy từ màn tra cứu.
-    final locationByKey = <String, String>{};
-    final productKeys = <String>{};
+  /// 1 sản phẩm = 1 thẻ, khử trùng theo `ProductRTCQRCodeID`.
+  ///
+  /// [ProductLocationQr.id] lấy từ `ProductRTCQRCodeID` của sản phẩm — đây
+  /// mới là giá trị API `assign-qrcode-locations` cần.
+  List<ProductLocationQr> _buildQrItems(List<ProductLookupItem> products) {
+    final result = <ProductLocationQr>[];
+    final seenIds = <int>{};
+    final seenQrCodes = <String>{};
 
     for (final product in products) {
-      final path = product.locationPath;
-      for (final key in [
-        (product.productQrCode ?? '').trim(),
-        (product.productCode ?? '').trim(),
-      ]) {
-        if (key.isEmpty) continue;
-        productKeys.add(key);
-        if (path.isNotEmpty && path != '--') {
-          locationByKey.putIfAbsent(key, () => path);
-        }
-      }
-    }
-
-    if (productKeys.isEmpty) return const [];
-
-    final matched = <ProductLocationQr>[];
-    final matchedKeys = <String>{};
-
-    for (final item in qrItems) {
-      final qrKey = (item.productQrCode ?? '').trim();
-      final codeKey = (item.productCode ?? '').trim();
-
-      final isMatched =
-          (qrKey.isNotEmpty && productKeys.contains(qrKey)) ||
-          (codeKey.isNotEmpty && productKeys.contains(codeKey));
-      if (!isMatched) continue;
-
-      matched.add(
-        item.copyWith(
-          currentLocation: locationByKey[qrKey] ?? locationByKey[codeKey],
-        ),
-      );
-      if (qrKey.isNotEmpty) matchedKeys.add(qrKey);
-      if (codeKey.isNotEmpty) matchedKeys.add(codeKey);
-    }
-
-    /// Sản phẩm có mã QR nhưng API không trả về → dựng lại từ màn tra cứu
-    /// để danh sách mã QR của phạm vi vị trí luôn đầy đủ.
-    for (final product in products) {
+      final qrId = product.productRtcQrCodeId;
       final qrKey = (product.productQrCode ?? '').trim();
-      if (qrKey.isEmpty || matchedKeys.contains(qrKey)) continue;
 
-      matched.add(locationQrFromLookupItem(product));
+      if (qrId != null && qrId > 0) {
+        if (!seenIds.add(qrId)) continue;
+      } else {
+        if (qrKey.isEmpty || !seenQrCodes.add(qrKey)) continue;
+      }
+
+      result.add(locationQrFromLookupItem(product));
     }
 
-    return matched;
+    return result;
   }
 
   /// Chọn / bỏ chọn 1 mã QR sản phẩm cần chuyển vị trí.
   ///
+  /// Sau khi chọn sản phẩm sẽ gọi API `get-qrcode-locations/{qrCodeId}` để lấy
+  /// id vị trí hiện tại của mã QR đó — dùng loại trừ khỏi cây chọn vị trí
+  /// đích (không cho chuyển vào chính ô đang đứng).
+  ///
   /// Đổi sản phẩm thì xoá luôn các vị trí đích đang chọn.
-  void _onToggleTransferQr(
+  Future<void> _onToggleTransferQr(
     Emitter<ProductLookupState> emit, {
     required String qrLabel,
-  }) {
+  }) async {
     final selected = Set<String>.from(state.selectedTransferQrLabels);
-    if (!selected.remove(qrLabel)) {
-      selected.add(qrLabel);
+    final isRemoving = selected.remove(qrLabel);
+
+    /// Bỏ chọn → chỉ cần cập nhật danh sách chọn.
+    if (isRemoving) {
+      emit(
+        state.copyWith(
+          selectedTransferQrLabels: selected,
+          selectedTransferLocationIds: const {},
+          transferMessage: null,
+        ),
+      );
+      return;
     }
+
+    selected.add(qrLabel);
 
     emit(
       state.copyWith(
         selectedTransferQrLabels: selected,
         selectedTransferLocationIds: const {},
+        transferMessage: null,
+      ),
+    );
+
+    await _loadCurrentLocations(emit, [qrLabel]);
+  }
+
+  /// Chọn tất cả mã QR sản phẩm của phạm vi vị trí đang chuyển.
+  Future<void> _onSelectAllTransferQr(Emitter<ProductLookupState> emit) async {
+    final items = state.transferQrItems;
+    if (items.isEmpty) return;
+
+    emit(
+      state.copyWith(
+        selectedTransferQrLabels: {for (final item in items) item.qrLabel},
+        selectedTransferLocationIds: const {},
+        transferMessage: null,
+      ),
+    );
+
+    await _loadCurrentLocations(
+      emit,
+      [for (final item in items) item.qrLabel],
+    );
+  }
+
+  /// Gọi API `get-qrcode-locations` cho các mã QR được chọn để lấy id vị
+  /// trí hiện tại.
+  ///
+  /// Gọi song song để không cộng dồn độ trễ mạng.
+  Future<void> _loadCurrentLocations(
+    Emitter<ProductLookupState> emit,
+    List<String> qrLabels,
+  ) async {
+    final qrIds = <int>[];
+    for (final item in state.transferQrItems) {
+      if (!qrLabels.contains(item.qrLabel)) continue;
+      final id = item.id;
+      if (id != null && id > 0) qrIds.add(id);
+    }
+    if (qrIds.isEmpty) return;
+
+    emit(state.copyWith(isLoadingTransferLocations: true));
+
+    final results = await Future.wait(
+      qrIds.map((id) => _repo.getQrcodeLocations(qrCodeId: id)),
+    );
+
+    final resolved = <int>{};
+    var hasError = false;
+    String? errorMessage;
+
+    for (final result in results) {
+      final error = result.fold((err) => err, (_) => null);
+      if (error != null) {
+        hasError = true;
+        errorMessage ??= error.getErrorMessage;
+        continue;
+      }
+      resolved.addAll(result.fold((_) => const <int>[], (v) => v));
+    }
+
+    emit(
+      state.copyWith(
+        isLoadingTransferLocations: false,
+        transferCurrentLocationIds: resolved,
+        transferMessage: hasError ? errorMessage : null,
+        isTransferSuccess: !hasError,
+      ),
+    );
+  }
+
+  /// Bỏ chọn tất cả mã QR sản phẩm.
+  void _onClearAllTransferQr(Emitter<ProductLookupState> emit) {
+    emit(
+      state.copyWith(
+        selectedTransferQrLabels: const {},
+        selectedTransferLocationIds: const {},
+        transferCurrentLocationIds: const {},
         transferMessage: null,
       ),
     );
@@ -574,27 +633,88 @@ class ProductLookupBloc
 
   /// Xác nhận chuyển sản phẩm sang vị trí đã chọn.
   ///
-  /// Chưa có API lưu nên chỉ báo lại cho người dùng biết đã nhận yêu cầu.
-  void _onConfirmTransfer(Emitter<ProductLookupState> emit) {
+  /// Gọi API `assign-qrcode-locations` với:
+  /// - `productRTCQRCodeIDs`: id mã QR của các sản phẩm đang chọn.
+  /// - `locationIDs`: id các vị trí đích đã chọn ở cây "Vị trí mới".
+  Future<void> _onConfirmTransfer(Emitter<ProductLookupState> emit) async {
     if (!state.hasSelectedTransferQr) {
-      emit(state.copyWith(transferMessage: 'Vui lòng chọn mã QR sản phẩm'));
+      emit(
+        state.copyWith(
+          transferMessage: 'Vui lòng chọn mã QR sản phẩm',
+          isTransferSuccess: false,
+        ),
+      );
       return;
     }
 
     if (!state.hasSelectedTransferLocation) {
       emit(
-        state.copyWith(transferMessage: 'Vui lòng chọn ít nhất một vị trí đích'),
+        state.copyWith(
+          transferMessage: 'Vui lòng chọn ít nhất một vị trí đích',
+          isTransferSuccess: false,
+        ),
       );
       return;
     }
 
+    final qrIds = state.selectedTransferQrIds;
+    if (qrIds.isEmpty) {
+      emit(
+        state.copyWith(
+          transferMessage: 'Không tìm thấy id mã QR của sản phẩm đã chọn',
+          isTransferSuccess: false,
+        ),
+      );
+      return;
+    }
+
+    emit(state.copyWith(isSubmittingTransfer: true, transferMessage: null));
+
+    final res = await _repo.assignQrcodeLocations(
+      warehouseId: ProductLookupState.warehouseId,
+      productQrCodeIds: qrIds,
+      locationIds: state.selectedTransferLocationIdList,
+      replaceExisting: true,
+    );
+
+    final error = res.fold((err) => err, (_) => null);
+    if (error != null) {
+      _log.logE('❌ assignQrcodeLocations failed: $error');
+      emit(
+        state.copyWith(
+          isSubmittingTransfer: false,
+          transferMessage: error.getErrorMessage,
+          isTransferSuccess: false,
+        ),
+      );
+      return;
+    }
+
+    final isSuccess = res.fold((_) => false, (v) => v);
+
     emit(
       state.copyWith(
-        transferMessage:
-            'Đã chọn ${state.selectedTransferLocationIds.length} vị trí đích cho '
-            '${state.selectedTransferQrLabels.join(', ')} (API lưu đang được phát triển)',
+        isSubmittingTransfer: false,
+        transferMessage: isSuccess
+            ? 'Đã chuyển sản phẩm sang vị trí mới thành công'
+            : 'Chuyển vị trí thất bại',
+        isTransferSuccess: isSuccess,
       ),
     );
+
+    /// Chuyển thành công → xoá lựa chọn và tải lại dữ liệu kho để màn tra
+    /// cứu hiển thị vị trí mới ngay khi quay lại.
+    if (!isSuccess) return;
+
+    emit(
+      state.copyWith(
+        selectedTransferQrLabels: const {},
+        selectedTransferLocationIds: const {},
+        transferCurrentLocationIds: const {},
+      ),
+    );
+
+    await _onFetch(emit);
   }
 
   /// Đếm số mã QR khác nhau trong 1 danh sách sản phẩm.

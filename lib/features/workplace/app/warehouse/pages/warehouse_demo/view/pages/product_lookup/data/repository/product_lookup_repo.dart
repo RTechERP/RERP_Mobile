@@ -26,9 +26,16 @@ abstract class ProductLookupRepo {
     String keyword = '',
   });
 
-  /// Lấy danh sách mã QR sản phẩm kèm vị trí hiện tại (cho màn chuyển vị trí).
-  Future<Either<BaseError, List<ProductLocationQr>>> getProductAndQrCode({
+  /// Lấy danh sách id vị trí hiện tại của 1 mã QR sản phẩm.
+  Future<Either<BaseError, List<int>>> getQrcodeLocations({
+    required int qrCodeId,
+  });
+
+  /// Gán mã QR sản phẩm sang vị trí mới (xác nhận chuyển vị trí).
+  Future<Either<BaseError, bool>> assignQrcodeLocations({
     required int warehouseId,
-    String filterText = '',
+    required List<int> productQrCodeIds,
+    required List<int> locationIds,
+    bool replaceExisting = true,
   });
 }

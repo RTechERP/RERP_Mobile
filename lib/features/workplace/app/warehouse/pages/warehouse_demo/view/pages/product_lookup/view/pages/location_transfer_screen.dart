@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lottie/lottie.dart';
 import 'package:rtc_erp/base/network/errors/extension.dart';
 import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
@@ -48,38 +49,67 @@ class _LocationTransferScreenState extends BaseShareState<
 
   @override
   Widget renderUI(BuildContext context) {
-    return BaseScaffold(
-      appBar: AppBarCommon(
-        title: const Text('Chuyển vị trí'),
-        onBackTap: () => onBack(context),
-      ),
-      body: BlocListener<ProductLookupBloc, ProductLookupState>(
-        bloc: bloc,
-        listenWhen: (prev, curr) => prev.transferMessage != curr.transferMessage,
-        listener: (context, state) {
-          final message = state.transferMessage;
-          if (message != null && message.isNotEmpty) {
-            context.showMessage(message, type: SnackBarType.error);
-          }
-        },
-        child: _buildContent(),
-      ),
+    return Stack(
+      children: [
+        BaseScaffold(
+          appBar: AppBarCommon(
+            title: const Text('Chuyển vị trí'),
+            onBackTap: () => onBack(context),
+          ),
+          body: BlocListener<ProductLookupBloc, ProductLookupState>(
+            bloc: bloc,
+            listenWhen: (prev, curr) =>
+                prev.transferMessage != curr.transferMessage &&
+                curr.transferMessage != null,
+            listener: (context, state) {
+              final message = state.transferMessage;
+              if (message == null || message.isEmpty) return;
+
+              context.showMessage(
+                message,
+                type: state.isTransferSuccess
+                    ? SnackBarType.success
+                    : SnackBarType.error,
+              );
+
+              /// Chuyển thành công → đóng màn, quay lại màn tra cứu (đã được
+              /// bloc tải lại dữ liệu kho nên vị trí mới hiển thị ngay).
+              if (!state.isTransferSuccess) return;
+
+              onBack(context);
+            },
+            child: _buildContent(),
+          ),
+        ),
+
+        /// ===== LOADING OVERLAY KHI ĐANG SUBMIT =====
+        BlocBuilder<ProductLookupBloc, ProductLookupState>(
+          buildWhen: (p, c) => p.isSubmittingTransfer != c.isSubmittingTransfer,
+          builder: (context, state) {
+            if (!state.isSubmittingTransfer) return const SizedBox.shrink();
+            return Positioned.fill(
+              child: AbsorbPointer(
+                child: Container(
+                  color: Colors.black.withValues(alpha: 0.45),
+                  alignment: Alignment.center,
+                  child: Lottie.asset(
+                    'assets/lotties/Loading.json',
+                    width: 240,
+                    height: 240,
+                    repeat: true,
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ],
     );
   }
 
   /// Nội dung màn: loading / lỗi / form 4 khối + thanh thao tác.
   Widget _buildContent() {
     return blocBuilder((context, state) {
-      if (state.isLoadingTransferQr) {
-        return const Center(
-          child: SizedBox(
-            width: 26,
-            height: 26,
-            child: CircularProgressIndicator(strokeWidth: 2.5),
-          ),
-        );
-      }
-
       return Column(
         children: [
           Expanded(
@@ -120,8 +150,9 @@ class _LocationTransferScreenState extends BaseShareState<
             child: FormActions(
               mode: FormActionMode.edit,
               cancelText: 'Huỷ',
-              saveText: 'Xác nhận chuyển',
+              saveText: 'Lưu',
               saveEnabled:
+                  !state.isSubmittingTransfer &&
                   state.hasSelectedTransferQr &&
                   state.hasSelectedTransferLocation,
               onCancel: () => onBack(context),
@@ -133,25 +164,44 @@ class _LocationTransferScreenState extends BaseShareState<
     });
   }
 
+  /// Số mã QR hiển thị mặc định khi danh sách dài — phần còn lại ẩn sau
+  /// nút "Xem thêm".
+  static const int _previewQrCount = 5;
+
+  /// Khối "Sản phẩm cần chuyển" đang mở rộng hay đang thu gọn hoàn toàn.
+  bool _isProductExpanded = true;
+
+  /// Đang hiển thị toàn bộ danh sách mã QR hay chỉ phần xem trước.
+  bool _showAllQr = false;
+
   /// Thẻ "Sản phẩm cần chuyển" — danh sách mã QR của phạm vi vị trí.
   Widget _buildProductSection(ProductLookupState state) {
     final items = state.transferQrItems;
     final selectedCount = state.selectedTransferQrLabels.length;
+    final isAllSelected = selectedCount == items.length && items.isNotEmpty;
+
+    /// Danh sách rút gọn: chỉ hiện vài thẻ đầu khi danh sách quá dài.
+    final visibleItems = _showAllQr
+        ? items
+        : items.take(_previewQrCount).toList(growable: false);
+    final hiddenCount = items.length - visibleItems.length;
 
     return _SectionCard(
-      title: 'Sản phẩm cần chuyển',
+      title: 'Sản phẩm cần chuyển (${items.length})',
       icon: Icons.qr_code_2_rounded,
-      count: items.length,
-      trailing: selectedCount > 0
-          ? Text(
-              '$selectedCount/${items.length} đã chọn',
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: AppColors.primaryERP,
-              ),
-            )
-          : null,
+      isExpanded: _isProductExpanded,
+      onToggleExpanded: () =>
+          setState(() => _isProductExpanded = !_isProductExpanded),
+      trailing: _SelectionCounter(
+        selectedCount: selectedCount,
+        totalCount: items.length,
+        isAllSelected: isAllSelected,
+        onTap: () => bloc.add(
+          isAllSelected
+              ? const ProductLookupEvent.clearAllTransferQr()
+              : const ProductLookupEvent.selectAllTransferQr(),
+        ),
+      ),
       child: items.isEmpty
           ? const Padding(
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 4),
@@ -164,7 +214,7 @@ class _LocationTransferScreenState extends BaseShareState<
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
-                for (final item in items)
+                for (final item in visibleItems)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: LocationTransferQrCard(
@@ -176,6 +226,16 @@ class _LocationTransferScreenState extends BaseShareState<
                         ProductLookupEvent.toggleTransferQr(item.qrLabel),
                       ),
                     ),
+                  ),
+
+                /// ===== NÚT MỞ RỘNG / THU GỌN DANH SÁCH =====
+                if (hiddenCount > 0 || _showAllQr)
+                  _ExpandButton(
+                    label: _showAllQr
+                        ? 'Thu gọn danh sách'
+                        : 'Xem thêm $hiddenCount sản phẩm',
+                    isExpanded: _showAllQr,
+                    onTap: () => setState(() => _showAllQr = !_showAllQr),
                   ),
               ],
             ),
@@ -191,8 +251,10 @@ class _LocationTransferScreenState extends BaseShareState<
       icon: Icons.place_outlined,
       trailing: Text(
         selectedCount > 0 ? 'Đã chọn $selectedCount vị trí' : 'Chưa chọn vị trí',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 11.5,
           fontWeight: FontWeight.w700,
           color: selectedCount > 0 ? AppColors.primaryERP : AppColors.gray,
         ),
@@ -230,6 +292,8 @@ class _LocationTransferScreenState extends BaseShareState<
             shelvesByRack: state.shelvesByRack,
             locationsByShelf: state.locationsByShelf,
             selectedLocationIds: state.selectedTransferLocationIds,
+            excludedLocationIds: state.transferCurrentLocationIds,
+            otherLocations: state.unassignedLocations,
             onToggleLocation: (id) =>
                 bloc.add(ProductLookupEvent.toggleTransferLocation(id)),
           ),
@@ -245,8 +309,9 @@ class _SectionCard extends StatelessWidget {
     required this.title,
     required this.icon,
     required this.child,
-    this.count,
     this.trailing,
+    this.isExpanded = true,
+    this.onToggleExpanded,
   });
 
   /// Tiêu đề khối.
@@ -258,11 +323,14 @@ class _SectionCard extends StatelessWidget {
   /// Nội dung khối.
   final Widget child;
 
-  /// Số lượng hiển thị trong badge (null = không hiện).
-  final int? count;
-
   /// Nội dung hiển thị ở cuối dòng tiêu đề (null = không hiện).
   final Widget? trailing;
+
+  /// Khối đang mở rộng hay đang thu gọn.
+  final bool isExpanded;
+
+  /// Bấm mũi tên để mở rộng / thu gọn (null = không có nút).
+  final VoidCallback? onToggleExpanded;
 
   @override
   Widget build(BuildContext context) {
@@ -282,43 +350,149 @@ class _SectionCard extends StatelessWidget {
             children: [
               Icon(icon, size: 15, color: AppColors.gray),
               const SizedBox(width: 6),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.enableText,
-                  height: 1.2,
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.enableText,
+                    height: 1.2,
+                  ),
                 ),
               ),
-              if (count != null) ...[
-                const SizedBox(width: 6),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryERP.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    '$count',
-                    style: const TextStyle(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primaryERP,
+              if (trailing != null) ...[
+                const SizedBox(width: 8),
+                trailing!,
+              ],
+              if (onToggleExpanded != null) ...[
+                const SizedBox(width: 2),
+                InkWell(
+                  onTap: onToggleExpanded,
+                  borderRadius: BorderRadius.circular(8),
+                  child: Padding(
+                    padding: const EdgeInsets.all(3),
+                    child: Icon(
+                      isExpanded
+                          ? Icons.keyboard_arrow_up_rounded
+                          : Icons.keyboard_arrow_down_rounded,
+                      size: 18,
+                      color: AppColors.gray,
                     ),
                   ),
                 ),
               ],
-              const Spacer(),
-              if (trailing != null) trailing!,
             ],
           ),
-          const SizedBox(height: 10),
-          child,
+          if (isExpanded) ...[
+            const SizedBox(height: 10),
+            child,
+          ],
         ],
+      ),
+    );
+  }
+}
+
+/// Nút mở rộng / thu gọn danh sách sản phẩm.
+class _ExpandButton extends StatelessWidget {
+  const _ExpandButton({
+    required this.label,
+    required this.isExpanded,
+    required this.onTap,
+  });
+
+  /// Nhãn hiển thị trên nút.
+  final String label;
+
+  /// Danh sách đang mở rộng hay không.
+  final bool isExpanded;
+
+  /// Bấm nút.
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(10),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(10),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 7),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                isExpanded
+                    ? Icons.keyboard_arrow_up_rounded
+                    : Icons.expand_more_rounded,
+                size: 15,
+                color: AppColors.primaryERP,
+              ),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primaryERP,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Đếm số sản phẩm đã chọn — bấm để chọn / bỏ chọn tất cả.
+class _SelectionCounter extends StatelessWidget {
+  const _SelectionCounter({
+    required this.selectedCount,
+    required this.totalCount,
+    required this.isAllSelected,
+    required this.onTap,
+  });
+
+  /// Số sản phẩm đang chọn.
+  final int selectedCount;
+
+  /// Tổng số sản phẩm trong danh sách.
+  final int totalCount;
+
+  /// Đang chọn hết danh sách hay không.
+  final bool isAllSelected;
+
+  /// Bấm để chọn / bỏ chọn tất cả.
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    /// Chưa chọn gì → gợi ý chọn tất cả; đã chọn hết → gợi ý bỏ chọn tất cả.
+    final label = selectedCount == 0
+        ? 'Chọn tất cả'
+        : isAllSelected
+        ? 'Bỏ chọn tất cả'
+        : '$selectedCount/$totalCount đã chọn';
+
+    return InkWell(
+      onTap: totalCount == 0 ? null : onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(
+          fontSize: 11.5,
+          fontWeight: FontWeight.w700,
+          color: AppColors.primaryERP,
+        ),
       ),
     );
   }

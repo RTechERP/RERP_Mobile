@@ -82,9 +82,17 @@ abstract class _$ProductLookupStateCWProxy {
   ProductLookupState selectedTransferLocationIds(
       Set<int> selectedTransferLocationIds);
 
-  ProductLookupState isLoadingTransferQr(bool isLoadingTransferQr);
+  ProductLookupState transferCurrentLocationIds(
+      Set<int> transferCurrentLocationIds);
+
+  ProductLookupState isLoadingTransferLocations(
+      bool isLoadingTransferLocations);
+
+  ProductLookupState isSubmittingTransfer(bool isSubmittingTransfer);
 
   ProductLookupState transferMessage(String? transferMessage);
+
+  ProductLookupState isTransferSuccess(bool isTransferSuccess);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ProductLookupState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -128,8 +136,11 @@ abstract class _$ProductLookupStateCWProxy {
     List<ProductLocationQr>? transferQrItems,
     Set<String>? selectedTransferQrLabels,
     Set<int>? selectedTransferLocationIds,
-    bool? isLoadingTransferQr,
+    Set<int>? transferCurrentLocationIds,
+    bool? isLoadingTransferLocations,
+    bool? isSubmittingTransfer,
     String? transferMessage,
+    bool? isTransferSuccess,
   });
 }
 
@@ -284,12 +295,26 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
       this(selectedTransferLocationIds: selectedTransferLocationIds);
 
   @override
-  ProductLookupState isLoadingTransferQr(bool isLoadingTransferQr) =>
-      this(isLoadingTransferQr: isLoadingTransferQr);
+  ProductLookupState transferCurrentLocationIds(
+          Set<int> transferCurrentLocationIds) =>
+      this(transferCurrentLocationIds: transferCurrentLocationIds);
+
+  @override
+  ProductLookupState isLoadingTransferLocations(
+          bool isLoadingTransferLocations) =>
+      this(isLoadingTransferLocations: isLoadingTransferLocations);
+
+  @override
+  ProductLookupState isSubmittingTransfer(bool isSubmittingTransfer) =>
+      this(isSubmittingTransfer: isSubmittingTransfer);
 
   @override
   ProductLookupState transferMessage(String? transferMessage) =>
       this(transferMessage: transferMessage);
+
+  @override
+  ProductLookupState isTransferSuccess(bool isTransferSuccess) =>
+      this(isTransferSuccess: isTransferSuccess);
 
   @override
 
@@ -335,8 +360,11 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
     Object? transferQrItems = const $CopyWithPlaceholder(),
     Object? selectedTransferQrLabels = const $CopyWithPlaceholder(),
     Object? selectedTransferLocationIds = const $CopyWithPlaceholder(),
-    Object? isLoadingTransferQr = const $CopyWithPlaceholder(),
+    Object? transferCurrentLocationIds = const $CopyWithPlaceholder(),
+    Object? isLoadingTransferLocations = const $CopyWithPlaceholder(),
+    Object? isSubmittingTransfer = const $CopyWithPlaceholder(),
     Object? transferMessage = const $CopyWithPlaceholder(),
+    Object? isTransferSuccess = const $CopyWithPlaceholder(),
   }) {
     return ProductLookupState(
       status: status == const $CopyWithPlaceholder() || status == null
@@ -507,16 +535,33 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
               ? _value.selectedTransferLocationIds
               // ignore: cast_nullable_to_non_nullable
               : selectedTransferLocationIds as Set<int>,
-      isLoadingTransferQr:
-          isLoadingTransferQr == const $CopyWithPlaceholder() ||
-                  isLoadingTransferQr == null
-              ? _value.isLoadingTransferQr
+      transferCurrentLocationIds:
+          transferCurrentLocationIds == const $CopyWithPlaceholder() ||
+                  transferCurrentLocationIds == null
+              ? _value.transferCurrentLocationIds
               // ignore: cast_nullable_to_non_nullable
-              : isLoadingTransferQr as bool,
+              : transferCurrentLocationIds as Set<int>,
+      isLoadingTransferLocations:
+          isLoadingTransferLocations == const $CopyWithPlaceholder() ||
+                  isLoadingTransferLocations == null
+              ? _value.isLoadingTransferLocations
+              // ignore: cast_nullable_to_non_nullable
+              : isLoadingTransferLocations as bool,
+      isSubmittingTransfer:
+          isSubmittingTransfer == const $CopyWithPlaceholder() ||
+                  isSubmittingTransfer == null
+              ? _value.isSubmittingTransfer
+              // ignore: cast_nullable_to_non_nullable
+              : isSubmittingTransfer as bool,
       transferMessage: transferMessage == const $CopyWithPlaceholder()
           ? _value.transferMessage
           // ignore: cast_nullable_to_non_nullable
           : transferMessage as String?,
+      isTransferSuccess: isTransferSuccess == const $CopyWithPlaceholder() ||
+              isTransferSuccess == null
+          ? _value.isTransferSuccess
+          // ignore: cast_nullable_to_non_nullable
+          : isTransferSuccess as bool,
     );
   }
 }

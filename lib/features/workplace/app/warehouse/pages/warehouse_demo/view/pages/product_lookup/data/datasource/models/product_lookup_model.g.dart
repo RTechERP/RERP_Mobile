@@ -243,3 +243,25 @@ Map<String, dynamic> _$$ProductLocationQrImplToJson(
       'ModulaLocationName': instance.modulaLocationName,
       'currentLocation': instance.currentLocation,
     };
+
+_$AssignQrcodeLocationsRequestImpl _$$AssignQrcodeLocationsRequestImplFromJson(
+        Map<String, dynamic> json) =>
+    _$AssignQrcodeLocationsRequestImpl(
+      warehouseID: (json['warehouseID'] as num).toInt(),
+      productRTCQRCodeIDs: (json['productRTCQRCodeIDs'] as List<dynamic>)
+          .map((e) => (e as num).toInt())
+          .toList(),
+      locationIDs: (json['locationIDs'] as List<dynamic>)
+          .map((e) => (e as num).toInt())
+          .toList(),
+      replaceExisting: json['replaceExisting'] as bool,
+    );
+
+Map<String, dynamic> _$$AssignQrcodeLocationsRequestImplToJson(
+        _$AssignQrcodeLocationsRequestImpl instance) =>
+    <String, dynamic>{
+      'warehouseID': instance.warehouseID,
+      'productRTCQRCodeIDs': instance.productRTCQRCodeIDs,
+      'locationIDs': instance.locationIDs,
+      'replaceExisting': instance.replaceExisting,
+    };

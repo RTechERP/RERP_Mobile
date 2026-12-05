@@ -77,16 +77,34 @@ class ProductLookupRepoImpl implements ProductLookupRepo {
   }
 
   @override
-  Future<Either<BaseError, List<ProductLocationQr>>> getProductAndQrCode({
-    required int warehouseId,
-    String filterText = '',
+  Future<Either<BaseError, List<int>>> getQrcodeLocations({
+    required int qrCodeId,
   }) async {
     try {
-      final res = await _service.getProductAndQrCode(
+      final res = await _service.getQrcodeLocations(qrCodeId: qrCodeId);
+      return right(res.data ?? const <int>[]);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<BaseError, bool>> assignQrcodeLocations({
+    required int warehouseId,
+    required List<int> productQrCodeIds,
+    required List<int> locationIds,
+    bool replaceExisting = true,
+  }) async {
+    try {
+      final res = await _service.assignQrcodeLocations(
         warehouseId: warehouseId,
-        filterText: filterText,
+        productQrCodeIds: productQrCodeIds,
+        locationIds: locationIds,
+        replaceExisting: replaceExisting,
       );
-      return right(res.data ?? const <ProductLocationQr>[]);
+      return right(res.data ?? false);
     } on DioException catch (e) {
       return left(e.baseError);
     } catch (e) {

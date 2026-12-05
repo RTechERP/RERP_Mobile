@@ -630,6 +630,29 @@ class ProductLocationQr with _$ProductLocationQr {
       _$ProductLocationQrFromJson(json);
 }
 
+/// Payload gán mã QR sản phẩm sang vị trí mới.
+///
+/// Gửi lên API `POST /ProductLocationtechnical/assign-qrcode-locations`.
+@freezed
+class AssignQrcodeLocationsRequest with _$AssignQrcodeLocationsRequest {
+  const factory AssignQrcodeLocationsRequest({
+    /// Id kho (kho demo dùng `1`).
+    @JsonKey(name: 'warehouseID') required int warehouseID,
+
+    /// Danh sách id mã QR sản phẩm cần chuyển.
+    @JsonKey(name: 'productRTCQRCodeIDs') required List<int> productRTCQRCodeIDs,
+
+    /// Danh sách id vị trí đích.
+    @JsonKey(name: 'locationIDs') required List<int> locationIDs,
+
+    /// Thay thế các vị trí hiện tại của mã QR hay không.
+    @JsonKey(name: 'replaceExisting') required bool replaceExisting,
+  }) = _AssignQrcodeLocationsRequest;
+
+  factory AssignQrcodeLocationsRequest.fromJson(Map<String, dynamic> json) =>
+      _$AssignQrcodeLocationsRequestFromJson(json);
+}
+
 /// Tạo mã QR từ dòng sản phẩm ở màn tra cứu.
 ///
 /// Dùng làm fallback khi API `get-product-and-qrcode` không trả về bản ghi

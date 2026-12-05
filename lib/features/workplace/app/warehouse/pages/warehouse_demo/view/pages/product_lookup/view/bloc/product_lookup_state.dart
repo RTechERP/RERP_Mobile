@@ -108,8 +108,7 @@ class ProductLookupState extends BaseBlocState {
 
   /// Danh sách mã QR thuộc phạm vi vị trí đang chuyển.
   ///
-  /// Lấy từ API `get-product-and-qrcode` rồi lọc lại theo
-  /// [productsInSelectedScope] — chỉ giữ mã QR thuộc đúng vị trí được chọn.
+  /// Dựng từ [productsInSelectedScope] — 1 sản phẩm = 1 mã QR.
   final List<ProductLocationQr> transferQrItems;
 
   /// Tập mã QR sản phẩm đang được chọn để chuyển vị trí.
@@ -118,11 +117,23 @@ class ProductLookupState extends BaseBlocState {
   /// Tập id vị trí đang được chọn làm vị trí đích.
   final Set<int> selectedTransferLocationIds;
 
-  /// Đang tải danh sách mã QR cho màn chuyển vị trí.
-  final bool isLoadingTransferQr;
+  /// Tập id vị trí hiện tại của các mã QR đang chọn.
+  ///
+  /// Lấy từ API `get-qrcode-locations/{qrCodeId}` — dùng để loại các vị trí
+  /// đang đứng khỏi cây chọn vị trí đích (không cho chuyển vào chính ô đó).
+  final Set<int> transferCurrentLocationIds;
+
+  /// Đang tải id vị trí hiện tại của các mã QR vừa chọn.
+  final bool isLoadingTransferLocations;
+
+  /// Đang gọi API xác nhận chuyển vị trí.
+  final bool isSubmittingTransfer;
 
   /// One-shot: thông báo kết quả xác nhận chuyển vị trí.
   final String? transferMessage;
+
+  /// One-shot: thông báo kết quả là thành công hay lỗi.
+  final bool isTransferSuccess;
 
   /// Id kho demo dùng cho màn tra cứu.
   static const int warehouseId = 1;
@@ -166,8 +177,11 @@ class ProductLookupState extends BaseBlocState {
     this.transferQrItems = const [],
     this.selectedTransferQrLabels = const {},
     this.selectedTransferLocationIds = const {},
-    this.isLoadingTransferQr = false,
+    this.transferCurrentLocationIds = const {},
+    this.isLoadingTransferLocations = false,
+    this.isSubmittingTransfer = false,
     this.transferMessage,
+    this.isTransferSuccess = false,
   });
 
   /// Trạng thái ban đầu.
@@ -283,21 +297,50 @@ class ProductLookupState extends BaseBlocState {
 
   /// Vị trí hiện tại của sản phẩm đang chuyển.
   ///
-  /// Lấy từ mã QR đầu tiên trong danh sách chọn — các mã QR của cùng một
-  /// phạm vi vị trí đều nằm cùng một chỗ.
+  /// Lấy từ bộ lọc vị trí đã truyền vào từ màn tra cứu (kệ › giá › vị
+  /// trí) — **không** gộp từ các mã QR đang chọn, nên nhãn không bị đổi
+  /// theo từng lần chọn sản phẩm.
   String get transferCurrentLocationLabel {
-    for (final item in transferQrItems) {
-      if (selectedTransferQrLabels.contains(item.qrLabel)) {
-        return item.currentLocationLabel;
-      }
-    }
-    return transferQrItems.isEmpty
-        ? '--'
-        : transferQrItems.first.currentLocationLabel;
+    final location = selectedLocation;
+    final shelf = selectedShelf;
+    final rack = selectedRack;
+
+    final parts = <String>[
+      if (rack != null) rack.nameLabel,
+      if (shelf != null) shelf.nameLabel,
+      if (location != null) location.secondaryLabel,
+    ];
+    if (parts.isNotEmpty) return parts.join(' › ');
+
+    /// Chưa lọc theo vị trí cụ thể → lấy đường dẫn của sản phẩm đầu tiên
+    /// trong phạm vi.
+    final scope = productsInSelectedScope;
+    if (scope.isNotEmpty) return scope.first.locationPath;
+
+    return '--';
   }
 
   /// Số sản phẩm trong phạm vi vị trí đang chuyển.
   int get transferProductCount => productsInSelectedScope.length;
+
+  /// Id mã QR sản phẩm (RTC QR code ID) của các mã QR đang chọn.
+  ///
+  /// Lấy từ `ProductRTCQRCodeID` của sản phẩm — đây là giá trị gửi lên
+  /// `assign-qrcode-locations` trong `productRTCQRCodeIDs`.
+  List<int> get selectedTransferQrIds {
+    final ids = <int>[];
+    for (final item in transferQrItems) {
+      if (!selectedTransferQrLabels.contains(item.qrLabel)) continue;
+      final id = item.id;
+      if (id != null && id > 0) ids.add(id);
+    }
+    return ids;
+  }
+
+  /// Id các vị trí đích đang chọn — gửi lên `assign-qrcode-locations` trong
+  /// `locationIDs`.
+  List<int> get selectedTransferLocationIdList =>
+      selectedTransferLocationIds.toList(growable: false);
 
   @override
   List get props => [
@@ -336,7 +379,10 @@ class ProductLookupState extends BaseBlocState {
     transferQrItems,
     selectedTransferQrLabels,
     selectedTransferLocationIds,
-    isLoadingTransferQr,
+    transferCurrentLocationIds,
+    isLoadingTransferLocations,
+    isSubmittingTransfer,
     transferMessage,
+    isTransferSuccess,
   ];
 }

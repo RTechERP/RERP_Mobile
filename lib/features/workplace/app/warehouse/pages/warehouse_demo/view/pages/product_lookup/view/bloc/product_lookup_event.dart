@@ -3,7 +3,11 @@ part of 'product_lookup_bloc.dart';
 @freezed
 class ProductLookupEvent with _$ProductLookupEvent {
   /// Tải (hoặc tải lại) cây kệ / giá / vị trí cùng toàn bộ sản phẩm kho.
-  const factory ProductLookupEvent.fetch() = _Fetch;
+  ///
+  /// [resetFilter] = true → xoá bộ lọc vị trí cũ và quay về mặc định
+  /// "vị trí chưa gán" (dùng khi vào lại màn từ menu chức năng).
+  const factory ProductLookupEvent.fetch({@Default(false) bool resetFilter}) =
+      _Fetch;
 
   /// Lọc theo từ khoá (mã / tên SP, serial, mã QR, mã vị trí).
   const factory ProductLookupEvent.search(String keyword) = _Search;
@@ -46,6 +50,12 @@ class ProductLookupEvent with _$ProductLookupEvent {
   /// Chọn / bỏ chọn 1 mã QR sản phẩm cần chuyển vị trí.
   const factory ProductLookupEvent.toggleTransferQr(String qrLabel) =
       _ToggleTransferQr;
+
+  /// Chọn tất cả mã QR sản phẩm của phạm vi vị trí đang chuyển.
+  const factory ProductLookupEvent.selectAllTransferQr() = _SelectAllTransferQr;
+
+  /// Bỏ chọn tất cả mã QR sản phẩm.
+  const factory ProductLookupEvent.clearAllTransferQr() = _ClearAllTransferQr;
 
   /// Chọn / bỏ chọn 1 vị trí đích.
   const factory ProductLookupEvent.toggleTransferLocation(int locationId) =

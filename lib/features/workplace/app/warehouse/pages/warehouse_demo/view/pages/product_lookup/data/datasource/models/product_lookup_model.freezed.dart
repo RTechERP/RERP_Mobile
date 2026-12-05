@@ -3468,3 +3468,280 @@ abstract class _ProductLocationQr implements ProductLocationQr {
   _$$ProductLocationQrImplCopyWith<_$ProductLocationQrImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+AssignQrcodeLocationsRequest _$AssignQrcodeLocationsRequestFromJson(
+    Map<String, dynamic> json) {
+  return _AssignQrcodeLocationsRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AssignQrcodeLocationsRequest {
+  /// Id kho (kho demo dùng `1`).
+  @JsonKey(name: 'warehouseID')
+  int get warehouseID => throw _privateConstructorUsedError;
+
+  /// Danh sách id mã QR sản phẩm cần chuyển.
+  @JsonKey(name: 'productRTCQRCodeIDs')
+  List<int> get productRTCQRCodeIDs => throw _privateConstructorUsedError;
+
+  /// Danh sách id vị trí đích.
+  @JsonKey(name: 'locationIDs')
+  List<int> get locationIDs => throw _privateConstructorUsedError;
+
+  /// Thay thế các vị trí hiện tại của mã QR hay không.
+  @JsonKey(name: 'replaceExisting')
+  bool get replaceExisting => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $AssignQrcodeLocationsRequestCopyWith<AssignQrcodeLocationsRequest>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AssignQrcodeLocationsRequestCopyWith<$Res> {
+  factory $AssignQrcodeLocationsRequestCopyWith(
+          AssignQrcodeLocationsRequest value,
+          $Res Function(AssignQrcodeLocationsRequest) then) =
+      _$AssignQrcodeLocationsRequestCopyWithImpl<$Res,
+          AssignQrcodeLocationsRequest>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'warehouseID') int warehouseID,
+      @JsonKey(name: 'productRTCQRCodeIDs') List<int> productRTCQRCodeIDs,
+      @JsonKey(name: 'locationIDs') List<int> locationIDs,
+      @JsonKey(name: 'replaceExisting') bool replaceExisting});
+}
+
+/// @nodoc
+class _$AssignQrcodeLocationsRequestCopyWithImpl<$Res,
+        $Val extends AssignQrcodeLocationsRequest>
+    implements $AssignQrcodeLocationsRequestCopyWith<$Res> {
+  _$AssignQrcodeLocationsRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? warehouseID = null,
+    Object? productRTCQRCodeIDs = null,
+    Object? locationIDs = null,
+    Object? replaceExisting = null,
+  }) {
+    return _then(_value.copyWith(
+      warehouseID: null == warehouseID
+          ? _value.warehouseID
+          : warehouseID // ignore: cast_nullable_to_non_nullable
+              as int,
+      productRTCQRCodeIDs: null == productRTCQRCodeIDs
+          ? _value.productRTCQRCodeIDs
+          : productRTCQRCodeIDs // ignore: cast_nullable_to_non_nullable
+              as List<int>,
+      locationIDs: null == locationIDs
+          ? _value.locationIDs
+          : locationIDs // ignore: cast_nullable_to_non_nullable
+              as List<int>,
+      replaceExisting: null == replaceExisting
+          ? _value.replaceExisting
+          : replaceExisting // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$AssignQrcodeLocationsRequestImplCopyWith<$Res>
+    implements $AssignQrcodeLocationsRequestCopyWith<$Res> {
+  factory _$$AssignQrcodeLocationsRequestImplCopyWith(
+          _$AssignQrcodeLocationsRequestImpl value,
+          $Res Function(_$AssignQrcodeLocationsRequestImpl) then) =
+      __$$AssignQrcodeLocationsRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'warehouseID') int warehouseID,
+      @JsonKey(name: 'productRTCQRCodeIDs') List<int> productRTCQRCodeIDs,
+      @JsonKey(name: 'locationIDs') List<int> locationIDs,
+      @JsonKey(name: 'replaceExisting') bool replaceExisting});
+}
+
+/// @nodoc
+class __$$AssignQrcodeLocationsRequestImplCopyWithImpl<$Res>
+    extends _$AssignQrcodeLocationsRequestCopyWithImpl<$Res,
+        _$AssignQrcodeLocationsRequestImpl>
+    implements _$$AssignQrcodeLocationsRequestImplCopyWith<$Res> {
+  __$$AssignQrcodeLocationsRequestImplCopyWithImpl(
+      _$AssignQrcodeLocationsRequestImpl _value,
+      $Res Function(_$AssignQrcodeLocationsRequestImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? warehouseID = null,
+    Object? productRTCQRCodeIDs = null,
+    Object? locationIDs = null,
+    Object? replaceExisting = null,
+  }) {
+    return _then(_$AssignQrcodeLocationsRequestImpl(
+      warehouseID: null == warehouseID
+          ? _value.warehouseID
+          : warehouseID // ignore: cast_nullable_to_non_nullable
+              as int,
+      productRTCQRCodeIDs: null == productRTCQRCodeIDs
+          ? _value._productRTCQRCodeIDs
+          : productRTCQRCodeIDs // ignore: cast_nullable_to_non_nullable
+              as List<int>,
+      locationIDs: null == locationIDs
+          ? _value._locationIDs
+          : locationIDs // ignore: cast_nullable_to_non_nullable
+              as List<int>,
+      replaceExisting: null == replaceExisting
+          ? _value.replaceExisting
+          : replaceExisting // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AssignQrcodeLocationsRequestImpl
+    implements _AssignQrcodeLocationsRequest {
+  const _$AssignQrcodeLocationsRequestImpl(
+      {@JsonKey(name: 'warehouseID') required this.warehouseID,
+      @JsonKey(name: 'productRTCQRCodeIDs')
+      required final List<int> productRTCQRCodeIDs,
+      @JsonKey(name: 'locationIDs') required final List<int> locationIDs,
+      @JsonKey(name: 'replaceExisting') required this.replaceExisting})
+      : _productRTCQRCodeIDs = productRTCQRCodeIDs,
+        _locationIDs = locationIDs;
+
+  factory _$AssignQrcodeLocationsRequestImpl.fromJson(
+          Map<String, dynamic> json) =>
+      _$$AssignQrcodeLocationsRequestImplFromJson(json);
+
+  /// Id kho (kho demo dùng `1`).
+  @override
+  @JsonKey(name: 'warehouseID')
+  final int warehouseID;
+
+  /// Danh sách id mã QR sản phẩm cần chuyển.
+  final List<int> _productRTCQRCodeIDs;
+
+  /// Danh sách id mã QR sản phẩm cần chuyển.
+  @override
+  @JsonKey(name: 'productRTCQRCodeIDs')
+  List<int> get productRTCQRCodeIDs {
+    if (_productRTCQRCodeIDs is EqualUnmodifiableListView)
+      return _productRTCQRCodeIDs;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_productRTCQRCodeIDs);
+  }
+
+  /// Danh sách id vị trí đích.
+  final List<int> _locationIDs;
+
+  /// Danh sách id vị trí đích.
+  @override
+  @JsonKey(name: 'locationIDs')
+  List<int> get locationIDs {
+    if (_locationIDs is EqualUnmodifiableListView) return _locationIDs;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_locationIDs);
+  }
+
+  /// Thay thế các vị trí hiện tại của mã QR hay không.
+  @override
+  @JsonKey(name: 'replaceExisting')
+  final bool replaceExisting;
+
+  @override
+  String toString() {
+    return 'AssignQrcodeLocationsRequest(warehouseID: $warehouseID, productRTCQRCodeIDs: $productRTCQRCodeIDs, locationIDs: $locationIDs, replaceExisting: $replaceExisting)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AssignQrcodeLocationsRequestImpl &&
+            (identical(other.warehouseID, warehouseID) ||
+                other.warehouseID == warehouseID) &&
+            const DeepCollectionEquality()
+                .equals(other._productRTCQRCodeIDs, _productRTCQRCodeIDs) &&
+            const DeepCollectionEquality()
+                .equals(other._locationIDs, _locationIDs) &&
+            (identical(other.replaceExisting, replaceExisting) ||
+                other.replaceExisting == replaceExisting));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType,
+      warehouseID,
+      const DeepCollectionEquality().hash(_productRTCQRCodeIDs),
+      const DeepCollectionEquality().hash(_locationIDs),
+      replaceExisting);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AssignQrcodeLocationsRequestImplCopyWith<
+          _$AssignQrcodeLocationsRequestImpl>
+      get copyWith => __$$AssignQrcodeLocationsRequestImplCopyWithImpl<
+          _$AssignQrcodeLocationsRequestImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AssignQrcodeLocationsRequestImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _AssignQrcodeLocationsRequest
+    implements AssignQrcodeLocationsRequest {
+  const factory _AssignQrcodeLocationsRequest(
+          {@JsonKey(name: 'warehouseID') required final int warehouseID,
+          @JsonKey(name: 'productRTCQRCodeIDs')
+          required final List<int> productRTCQRCodeIDs,
+          @JsonKey(name: 'locationIDs') required final List<int> locationIDs,
+          @JsonKey(name: 'replaceExisting')
+          required final bool replaceExisting}) =
+      _$AssignQrcodeLocationsRequestImpl;
+
+  factory _AssignQrcodeLocationsRequest.fromJson(Map<String, dynamic> json) =
+      _$AssignQrcodeLocationsRequestImpl.fromJson;
+
+  @override
+
+  /// Id kho (kho demo dùng `1`).
+  @JsonKey(name: 'warehouseID')
+  int get warehouseID;
+  @override
+
+  /// Danh sách id mã QR sản phẩm cần chuyển.
+  @JsonKey(name: 'productRTCQRCodeIDs')
+  List<int> get productRTCQRCodeIDs;
+  @override
+
+  /// Danh sách id vị trí đích.
+  @JsonKey(name: 'locationIDs')
+  List<int> get locationIDs;
+  @override
+
+  /// Thay thế các vị trí hiện tại của mã QR hay không.
+  @JsonKey(name: 'replaceExisting')
+  bool get replaceExisting;
+  @override
+  @JsonKey(ignore: true)
+  _$$AssignQrcodeLocationsRequestImplCopyWith<
+          _$AssignQrcodeLocationsRequestImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}

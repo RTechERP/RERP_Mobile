@@ -18,7 +18,7 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$ProductLookupEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
+    required TResult Function(bool resetFilter) fetch,
     required TResult Function(String keyword) search,
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
@@ -30,13 +30,15 @@ mixin _$ProductLookupEvent {
     required TResult Function() clearScanMessage,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
     required TResult Function(int locationId) toggleTransferLocation,
     required TResult Function() confirmTransfer,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
+    TResult? Function(bool resetFilter)? fetch,
     TResult? Function(String keyword)? search,
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -48,13 +50,15 @@ mixin _$ProductLookupEvent {
     TResult? Function()? clearScanMessage,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
     TResult? Function(int locationId)? toggleTransferLocation,
     TResult? Function()? confirmTransfer,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
+    TResult Function(bool resetFilter)? fetch,
     TResult Function(String keyword)? search,
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -66,6 +70,8 @@ mixin _$ProductLookupEvent {
     TResult Function()? clearScanMessage,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
     TResult Function(int locationId)? toggleTransferLocation,
     TResult Function()? confirmTransfer,
     required TResult orElse(),
@@ -81,6 +87,8 @@ mixin _$ProductLookupEvent {
     required TResult Function(_ClearScanMessage value) clearScanMessage,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
     required TResult Function(_ToggleTransferLocation value)
         toggleTransferLocation,
     required TResult Function(_ConfirmTransfer value) confirmTransfer,
@@ -96,6 +104,8 @@ mixin _$ProductLookupEvent {
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult? Function(_ConfirmTransfer value)? confirmTransfer,
   }) =>
@@ -110,6 +120,8 @@ mixin _$ProductLookupEvent {
     TResult Function(_ClearScanMessage value)? clearScanMessage,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult Function(_ConfirmTransfer value)? confirmTransfer,
     required TResult orElse(),
@@ -140,6 +152,8 @@ abstract class _$$FetchImplCopyWith<$Res> {
   factory _$$FetchImplCopyWith(
           _$FetchImpl value, $Res Function(_$FetchImpl) then) =
       __$$FetchImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({bool resetFilter});
 }
 
 /// @nodoc
@@ -149,31 +163,57 @@ class __$$FetchImplCopyWithImpl<$Res>
   __$$FetchImplCopyWithImpl(
       _$FetchImpl _value, $Res Function(_$FetchImpl) _then)
       : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? resetFilter = null,
+  }) {
+    return _then(_$FetchImpl(
+      resetFilter: null == resetFilter
+          ? _value.resetFilter
+          : resetFilter // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
+  }
 }
 
 /// @nodoc
 
 class _$FetchImpl implements _Fetch {
-  const _$FetchImpl();
+  const _$FetchImpl({this.resetFilter = false});
+
+  @override
+  @JsonKey()
+  final bool resetFilter;
 
   @override
   String toString() {
-    return 'ProductLookupEvent.fetch()';
+    return 'ProductLookupEvent.fetch(resetFilter: $resetFilter)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$FetchImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$FetchImpl &&
+            (identical(other.resetFilter, resetFilter) ||
+                other.resetFilter == resetFilter));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, resetFilter);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FetchImplCopyWith<_$FetchImpl> get copyWith =>
+      __$$FetchImplCopyWithImpl<_$FetchImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
+    required TResult Function(bool resetFilter) fetch,
     required TResult Function(String keyword) search,
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
@@ -185,16 +225,18 @@ class _$FetchImpl implements _Fetch {
     required TResult Function() clearScanMessage,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
     required TResult Function(int locationId) toggleTransferLocation,
     required TResult Function() confirmTransfer,
   }) {
-    return fetch();
+    return fetch(resetFilter);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
+    TResult? Function(bool resetFilter)? fetch,
     TResult? Function(String keyword)? search,
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -206,16 +248,18 @@ class _$FetchImpl implements _Fetch {
     TResult? Function()? clearScanMessage,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
     TResult? Function(int locationId)? toggleTransferLocation,
     TResult? Function()? confirmTransfer,
   }) {
-    return fetch?.call();
+    return fetch?.call(resetFilter);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
+    TResult Function(bool resetFilter)? fetch,
     TResult Function(String keyword)? search,
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -227,12 +271,14 @@ class _$FetchImpl implements _Fetch {
     TResult Function()? clearScanMessage,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
     TResult Function(int locationId)? toggleTransferLocation,
     TResult Function()? confirmTransfer,
     required TResult orElse(),
   }) {
     if (fetch != null) {
-      return fetch();
+      return fetch(resetFilter);
     }
     return orElse();
   }
@@ -248,6 +294,8 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(_ClearScanMessage value) clearScanMessage,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
     required TResult Function(_ToggleTransferLocation value)
         toggleTransferLocation,
     required TResult Function(_ConfirmTransfer value) confirmTransfer,
@@ -266,6 +314,8 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult? Function(_ConfirmTransfer value)? confirmTransfer,
   }) {
@@ -283,6 +333,8 @@ class _$FetchImpl implements _Fetch {
     TResult Function(_ClearScanMessage value)? clearScanMessage,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult Function(_ConfirmTransfer value)? confirmTransfer,
     required TResult orElse(),
@@ -295,7 +347,12 @@ class _$FetchImpl implements _Fetch {
 }
 
 abstract class _Fetch implements ProductLookupEvent {
-  const factory _Fetch() = _$FetchImpl;
+  const factory _Fetch({final bool resetFilter}) = _$FetchImpl;
+
+  bool get resetFilter;
+  @JsonKey(ignore: true)
+  _$$FetchImplCopyWith<_$FetchImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -362,7 +419,7 @@ class _$SearchImpl implements _Search {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
+    required TResult Function(bool resetFilter) fetch,
     required TResult Function(String keyword) search,
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
@@ -374,6 +431,8 @@ class _$SearchImpl implements _Search {
     required TResult Function() clearScanMessage,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
     required TResult Function(int locationId) toggleTransferLocation,
     required TResult Function() confirmTransfer,
   }) {
@@ -383,7 +442,7 @@ class _$SearchImpl implements _Search {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
+    TResult? Function(bool resetFilter)? fetch,
     TResult? Function(String keyword)? search,
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -395,6 +454,8 @@ class _$SearchImpl implements _Search {
     TResult? Function()? clearScanMessage,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
     TResult? Function(int locationId)? toggleTransferLocation,
     TResult? Function()? confirmTransfer,
   }) {
@@ -404,7 +465,7 @@ class _$SearchImpl implements _Search {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
+    TResult Function(bool resetFilter)? fetch,
     TResult Function(String keyword)? search,
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -416,6 +477,8 @@ class _$SearchImpl implements _Search {
     TResult Function()? clearScanMessage,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
     TResult Function(int locationId)? toggleTransferLocation,
     TResult Function()? confirmTransfer,
     required TResult orElse(),
@@ -437,6 +500,8 @@ class _$SearchImpl implements _Search {
     required TResult Function(_ClearScanMessage value) clearScanMessage,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
     required TResult Function(_ToggleTransferLocation value)
         toggleTransferLocation,
     required TResult Function(_ConfirmTransfer value) confirmTransfer,
@@ -455,6 +520,8 @@ class _$SearchImpl implements _Search {
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult? Function(_ConfirmTransfer value)? confirmTransfer,
   }) {
@@ -472,6 +539,8 @@ class _$SearchImpl implements _Search {
     TResult Function(_ClearScanMessage value)? clearScanMessage,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult Function(_ConfirmTransfer value)? confirmTransfer,
     required TResult orElse(),
@@ -589,7 +658,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
+    required TResult Function(bool resetFilter) fetch,
     required TResult Function(String keyword) search,
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
@@ -601,6 +670,8 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     required TResult Function() clearScanMessage,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
     required TResult Function(int locationId) toggleTransferLocation,
     required TResult Function() confirmTransfer,
   }) {
@@ -610,7 +681,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
+    TResult? Function(bool resetFilter)? fetch,
     TResult? Function(String keyword)? search,
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -622,6 +693,8 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     TResult? Function()? clearScanMessage,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
     TResult? Function(int locationId)? toggleTransferLocation,
     TResult? Function()? confirmTransfer,
   }) {
@@ -632,7 +705,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
+    TResult Function(bool resetFilter)? fetch,
     TResult Function(String keyword)? search,
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -644,6 +717,8 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     TResult Function()? clearScanMessage,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
     TResult Function(int locationId)? toggleTransferLocation,
     TResult Function()? confirmTransfer,
     required TResult orElse(),
@@ -665,6 +740,8 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     required TResult Function(_ClearScanMessage value) clearScanMessage,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
     required TResult Function(_ToggleTransferLocation value)
         toggleTransferLocation,
     required TResult Function(_ConfirmTransfer value) confirmTransfer,
@@ -683,6 +760,8 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult? Function(_ConfirmTransfer value)? confirmTransfer,
   }) {
@@ -700,6 +779,8 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     TResult Function(_ClearScanMessage value)? clearScanMessage,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult Function(_ConfirmTransfer value)? confirmTransfer,
     required TResult orElse(),
@@ -821,7 +902,7 @@ class _$ApplyFilterImpl implements _ApplyFilter {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
+    required TResult Function(bool resetFilter) fetch,
     required TResult Function(String keyword) search,
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
@@ -833,6 +914,8 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     required TResult Function() clearScanMessage,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
     required TResult Function(int locationId) toggleTransferLocation,
     required TResult Function() confirmTransfer,
   }) {
@@ -842,7 +925,7 @@ class _$ApplyFilterImpl implements _ApplyFilter {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
+    TResult? Function(bool resetFilter)? fetch,
     TResult? Function(String keyword)? search,
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -854,6 +937,8 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult? Function()? clearScanMessage,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
     TResult? Function(int locationId)? toggleTransferLocation,
     TResult? Function()? confirmTransfer,
   }) {
@@ -863,7 +948,7 @@ class _$ApplyFilterImpl implements _ApplyFilter {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
+    TResult Function(bool resetFilter)? fetch,
     TResult Function(String keyword)? search,
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -875,6 +960,8 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult Function()? clearScanMessage,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
     TResult Function(int locationId)? toggleTransferLocation,
     TResult Function()? confirmTransfer,
     required TResult orElse(),
@@ -896,6 +983,8 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     required TResult Function(_ClearScanMessage value) clearScanMessage,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
     required TResult Function(_ToggleTransferLocation value)
         toggleTransferLocation,
     required TResult Function(_ConfirmTransfer value) confirmTransfer,
@@ -914,6 +1003,8 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult? Function(_ConfirmTransfer value)? confirmTransfer,
   }) {
@@ -931,6 +1022,8 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult Function(_ClearScanMessage value)? clearScanMessage,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult Function(_ConfirmTransfer value)? confirmTransfer,
     required TResult orElse(),
@@ -1022,7 +1115,7 @@ class _$ScanQrImpl implements _ScanQr {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
+    required TResult Function(bool resetFilter) fetch,
     required TResult Function(String keyword) search,
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
@@ -1034,6 +1127,8 @@ class _$ScanQrImpl implements _ScanQr {
     required TResult Function() clearScanMessage,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
     required TResult Function(int locationId) toggleTransferLocation,
     required TResult Function() confirmTransfer,
   }) {
@@ -1043,7 +1138,7 @@ class _$ScanQrImpl implements _ScanQr {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
+    TResult? Function(bool resetFilter)? fetch,
     TResult? Function(String keyword)? search,
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1055,6 +1150,8 @@ class _$ScanQrImpl implements _ScanQr {
     TResult? Function()? clearScanMessage,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
     TResult? Function(int locationId)? toggleTransferLocation,
     TResult? Function()? confirmTransfer,
   }) {
@@ -1064,7 +1161,7 @@ class _$ScanQrImpl implements _ScanQr {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
+    TResult Function(bool resetFilter)? fetch,
     TResult Function(String keyword)? search,
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1076,6 +1173,8 @@ class _$ScanQrImpl implements _ScanQr {
     TResult Function()? clearScanMessage,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
     TResult Function(int locationId)? toggleTransferLocation,
     TResult Function()? confirmTransfer,
     required TResult orElse(),
@@ -1097,6 +1196,8 @@ class _$ScanQrImpl implements _ScanQr {
     required TResult Function(_ClearScanMessage value) clearScanMessage,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
     required TResult Function(_ToggleTransferLocation value)
         toggleTransferLocation,
     required TResult Function(_ConfirmTransfer value) confirmTransfer,
@@ -1115,6 +1216,8 @@ class _$ScanQrImpl implements _ScanQr {
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult? Function(_ConfirmTransfer value)? confirmTransfer,
   }) {
@@ -1132,6 +1235,8 @@ class _$ScanQrImpl implements _ScanQr {
     TResult Function(_ClearScanMessage value)? clearScanMessage,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult Function(_ConfirmTransfer value)? confirmTransfer,
     required TResult orElse(),
@@ -1190,7 +1295,7 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
+    required TResult Function(bool resetFilter) fetch,
     required TResult Function(String keyword) search,
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
@@ -1202,6 +1307,8 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
     required TResult Function() clearScanMessage,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
     required TResult Function(int locationId) toggleTransferLocation,
     required TResult Function() confirmTransfer,
   }) {
@@ -1211,7 +1318,7 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
+    TResult? Function(bool resetFilter)? fetch,
     TResult? Function(String keyword)? search,
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1223,6 +1330,8 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
     TResult? Function()? clearScanMessage,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
     TResult? Function(int locationId)? toggleTransferLocation,
     TResult? Function()? confirmTransfer,
   }) {
@@ -1232,7 +1341,7 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
+    TResult Function(bool resetFilter)? fetch,
     TResult Function(String keyword)? search,
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1244,6 +1353,8 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
     TResult Function()? clearScanMessage,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
     TResult Function(int locationId)? toggleTransferLocation,
     TResult Function()? confirmTransfer,
     required TResult orElse(),
@@ -1265,6 +1376,8 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
     required TResult Function(_ClearScanMessage value) clearScanMessage,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
     required TResult Function(_ToggleTransferLocation value)
         toggleTransferLocation,
     required TResult Function(_ConfirmTransfer value) confirmTransfer,
@@ -1283,6 +1396,8 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult? Function(_ConfirmTransfer value)? confirmTransfer,
   }) {
@@ -1300,6 +1415,8 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
     TResult Function(_ClearScanMessage value)? clearScanMessage,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult Function(_ConfirmTransfer value)? confirmTransfer,
     required TResult orElse(),
@@ -1353,7 +1470,7 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
+    required TResult Function(bool resetFilter) fetch,
     required TResult Function(String keyword) search,
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
@@ -1365,6 +1482,8 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
     required TResult Function() clearScanMessage,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
     required TResult Function(int locationId) toggleTransferLocation,
     required TResult Function() confirmTransfer,
   }) {
@@ -1374,7 +1493,7 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
+    TResult? Function(bool resetFilter)? fetch,
     TResult? Function(String keyword)? search,
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1386,6 +1505,8 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
     TResult? Function()? clearScanMessage,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
     TResult? Function(int locationId)? toggleTransferLocation,
     TResult? Function()? confirmTransfer,
   }) {
@@ -1395,7 +1516,7 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
+    TResult Function(bool resetFilter)? fetch,
     TResult Function(String keyword)? search,
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1407,6 +1528,8 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
     TResult Function()? clearScanMessage,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
     TResult Function(int locationId)? toggleTransferLocation,
     TResult Function()? confirmTransfer,
     required TResult orElse(),
@@ -1428,6 +1551,8 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
     required TResult Function(_ClearScanMessage value) clearScanMessage,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
     required TResult Function(_ToggleTransferLocation value)
         toggleTransferLocation,
     required TResult Function(_ConfirmTransfer value) confirmTransfer,
@@ -1446,6 +1571,8 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult? Function(_ConfirmTransfer value)? confirmTransfer,
   }) {
@@ -1463,6 +1590,8 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
     TResult Function(_ClearScanMessage value)? clearScanMessage,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult Function(_ConfirmTransfer value)? confirmTransfer,
     required TResult orElse(),
@@ -1543,7 +1672,7 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
+    required TResult Function(bool resetFilter) fetch,
     required TResult Function(String keyword) search,
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
@@ -1555,6 +1684,8 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
     required TResult Function() clearScanMessage,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
     required TResult Function(int locationId) toggleTransferLocation,
     required TResult Function() confirmTransfer,
   }) {
@@ -1564,7 +1695,7 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
+    TResult? Function(bool resetFilter)? fetch,
     TResult? Function(String keyword)? search,
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1576,6 +1707,8 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
     TResult? Function()? clearScanMessage,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
     TResult? Function(int locationId)? toggleTransferLocation,
     TResult? Function()? confirmTransfer,
   }) {
@@ -1585,7 +1718,7 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
+    TResult Function(bool resetFilter)? fetch,
     TResult Function(String keyword)? search,
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1597,6 +1730,8 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
     TResult Function()? clearScanMessage,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
     TResult Function(int locationId)? toggleTransferLocation,
     TResult Function()? confirmTransfer,
     required TResult orElse(),
@@ -1618,6 +1753,8 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
     required TResult Function(_ClearScanMessage value) clearScanMessage,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
     required TResult Function(_ToggleTransferLocation value)
         toggleTransferLocation,
     required TResult Function(_ConfirmTransfer value) confirmTransfer,
@@ -1636,6 +1773,8 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult? Function(_ConfirmTransfer value)? confirmTransfer,
   }) {
@@ -1653,6 +1792,8 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
     TResult Function(_ClearScanMessage value)? clearScanMessage,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult Function(_ConfirmTransfer value)? confirmTransfer,
     required TResult orElse(),
@@ -1672,6 +1813,357 @@ abstract class _ToggleTransferQr implements ProductLookupEvent {
   @JsonKey(ignore: true)
   _$$ToggleTransferQrImplCopyWith<_$ToggleTransferQrImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$SelectAllTransferQrImplCopyWith<$Res> {
+  factory _$$SelectAllTransferQrImplCopyWith(_$SelectAllTransferQrImpl value,
+          $Res Function(_$SelectAllTransferQrImpl) then) =
+      __$$SelectAllTransferQrImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$SelectAllTransferQrImplCopyWithImpl<$Res>
+    extends _$ProductLookupEventCopyWithImpl<$Res, _$SelectAllTransferQrImpl>
+    implements _$$SelectAllTransferQrImplCopyWith<$Res> {
+  __$$SelectAllTransferQrImplCopyWithImpl(_$SelectAllTransferQrImpl _value,
+      $Res Function(_$SelectAllTransferQrImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$SelectAllTransferQrImpl implements _SelectAllTransferQr {
+  const _$SelectAllTransferQrImpl();
+
+  @override
+  String toString() {
+    return 'ProductLookupEvent.selectAllTransferQr()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SelectAllTransferQrImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(bool resetFilter) fetch,
+    required TResult Function(String keyword) search,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
+        applyLocationFilter,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)
+        applyFilter,
+    required TResult Function(String code) scanQr,
+    required TResult Function() clearScanMessage,
+    required TResult Function() loadTransferQr,
+    required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
+    required TResult Function(int locationId) toggleTransferLocation,
+    required TResult Function() confirmTransfer,
+  }) {
+    return selectAllTransferQr();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(bool resetFilter)? fetch,
+    TResult? Function(String keyword)? search,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
+        applyLocationFilter,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
+    TResult? Function(String code)? scanQr,
+    TResult? Function()? clearScanMessage,
+    TResult? Function()? loadTransferQr,
+    TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
+    TResult? Function(int locationId)? toggleTransferLocation,
+    TResult? Function()? confirmTransfer,
+  }) {
+    return selectAllTransferQr?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(bool resetFilter)? fetch,
+    TResult Function(String keyword)? search,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
+        applyLocationFilter,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
+    TResult Function(String code)? scanQr,
+    TResult Function()? clearScanMessage,
+    TResult Function()? loadTransferQr,
+    TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
+    TResult Function(int locationId)? toggleTransferLocation,
+    TResult Function()? confirmTransfer,
+    required TResult orElse(),
+  }) {
+    if (selectAllTransferQr != null) {
+      return selectAllTransferQr();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_Search value) search,
+    required TResult Function(_ApplyLocationFilter value) applyLocationFilter,
+    required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ScanQr value) scanQr,
+    required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_LoadTransferQr value) loadTransferQr,
+    required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
+    required TResult Function(_ToggleTransferLocation value)
+        toggleTransferLocation,
+    required TResult Function(_ConfirmTransfer value) confirmTransfer,
+  }) {
+    return selectAllTransferQr(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_Search value)? search,
+    TResult? Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ScanQr value)? scanQr,
+    TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_LoadTransferQr value)? loadTransferQr,
+    TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
+    TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
+    TResult? Function(_ConfirmTransfer value)? confirmTransfer,
+  }) {
+    return selectAllTransferQr?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_Search value)? search,
+    TResult Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ScanQr value)? scanQr,
+    TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_LoadTransferQr value)? loadTransferQr,
+    TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
+    TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
+    TResult Function(_ConfirmTransfer value)? confirmTransfer,
+    required TResult orElse(),
+  }) {
+    if (selectAllTransferQr != null) {
+      return selectAllTransferQr(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _SelectAllTransferQr implements ProductLookupEvent {
+  const factory _SelectAllTransferQr() = _$SelectAllTransferQrImpl;
+}
+
+/// @nodoc
+abstract class _$$ClearAllTransferQrImplCopyWith<$Res> {
+  factory _$$ClearAllTransferQrImplCopyWith(_$ClearAllTransferQrImpl value,
+          $Res Function(_$ClearAllTransferQrImpl) then) =
+      __$$ClearAllTransferQrImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$ClearAllTransferQrImplCopyWithImpl<$Res>
+    extends _$ProductLookupEventCopyWithImpl<$Res, _$ClearAllTransferQrImpl>
+    implements _$$ClearAllTransferQrImplCopyWith<$Res> {
+  __$$ClearAllTransferQrImplCopyWithImpl(_$ClearAllTransferQrImpl _value,
+      $Res Function(_$ClearAllTransferQrImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$ClearAllTransferQrImpl implements _ClearAllTransferQr {
+  const _$ClearAllTransferQrImpl();
+
+  @override
+  String toString() {
+    return 'ProductLookupEvent.clearAllTransferQr()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$ClearAllTransferQrImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(bool resetFilter) fetch,
+    required TResult Function(String keyword) search,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
+        applyLocationFilter,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)
+        applyFilter,
+    required TResult Function(String code) scanQr,
+    required TResult Function() clearScanMessage,
+    required TResult Function() loadTransferQr,
+    required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
+    required TResult Function(int locationId) toggleTransferLocation,
+    required TResult Function() confirmTransfer,
+  }) {
+    return clearAllTransferQr();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(bool resetFilter)? fetch,
+    TResult? Function(String keyword)? search,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
+        applyLocationFilter,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
+    TResult? Function(String code)? scanQr,
+    TResult? Function()? clearScanMessage,
+    TResult? Function()? loadTransferQr,
+    TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
+    TResult? Function(int locationId)? toggleTransferLocation,
+    TResult? Function()? confirmTransfer,
+  }) {
+    return clearAllTransferQr?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(bool resetFilter)? fetch,
+    TResult Function(String keyword)? search,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
+        applyLocationFilter,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
+    TResult Function(String code)? scanQr,
+    TResult Function()? clearScanMessage,
+    TResult Function()? loadTransferQr,
+    TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
+    TResult Function(int locationId)? toggleTransferLocation,
+    TResult Function()? confirmTransfer,
+    required TResult orElse(),
+  }) {
+    if (clearAllTransferQr != null) {
+      return clearAllTransferQr();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_Search value) search,
+    required TResult Function(_ApplyLocationFilter value) applyLocationFilter,
+    required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ScanQr value) scanQr,
+    required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_LoadTransferQr value) loadTransferQr,
+    required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
+    required TResult Function(_ToggleTransferLocation value)
+        toggleTransferLocation,
+    required TResult Function(_ConfirmTransfer value) confirmTransfer,
+  }) {
+    return clearAllTransferQr(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_Search value)? search,
+    TResult? Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ScanQr value)? scanQr,
+    TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_LoadTransferQr value)? loadTransferQr,
+    TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
+    TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
+    TResult? Function(_ConfirmTransfer value)? confirmTransfer,
+  }) {
+    return clearAllTransferQr?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_Search value)? search,
+    TResult Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ScanQr value)? scanQr,
+    TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_LoadTransferQr value)? loadTransferQr,
+    TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
+    TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
+    TResult Function(_ConfirmTransfer value)? confirmTransfer,
+    required TResult orElse(),
+  }) {
+    if (clearAllTransferQr != null) {
+      return clearAllTransferQr(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ClearAllTransferQr implements ProductLookupEvent {
+  const factory _ClearAllTransferQr() = _$ClearAllTransferQrImpl;
 }
 
 /// @nodoc
@@ -1742,7 +2234,7 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
+    required TResult Function(bool resetFilter) fetch,
     required TResult Function(String keyword) search,
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
@@ -1754,6 +2246,8 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
     required TResult Function() clearScanMessage,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
     required TResult Function(int locationId) toggleTransferLocation,
     required TResult Function() confirmTransfer,
   }) {
@@ -1763,7 +2257,7 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
+    TResult? Function(bool resetFilter)? fetch,
     TResult? Function(String keyword)? search,
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1775,6 +2269,8 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
     TResult? Function()? clearScanMessage,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
     TResult? Function(int locationId)? toggleTransferLocation,
     TResult? Function()? confirmTransfer,
   }) {
@@ -1784,7 +2280,7 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
+    TResult Function(bool resetFilter)? fetch,
     TResult Function(String keyword)? search,
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1796,6 +2292,8 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
     TResult Function()? clearScanMessage,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
     TResult Function(int locationId)? toggleTransferLocation,
     TResult Function()? confirmTransfer,
     required TResult orElse(),
@@ -1817,6 +2315,8 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
     required TResult Function(_ClearScanMessage value) clearScanMessage,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
     required TResult Function(_ToggleTransferLocation value)
         toggleTransferLocation,
     required TResult Function(_ConfirmTransfer value) confirmTransfer,
@@ -1835,6 +2335,8 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult? Function(_ConfirmTransfer value)? confirmTransfer,
   }) {
@@ -1852,6 +2354,8 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
     TResult Function(_ClearScanMessage value)? clearScanMessage,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult Function(_ConfirmTransfer value)? confirmTransfer,
     required TResult orElse(),
@@ -1911,7 +2415,7 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
+    required TResult Function(bool resetFilter) fetch,
     required TResult Function(String keyword) search,
     required TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
@@ -1923,6 +2427,8 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
     required TResult Function() clearScanMessage,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
     required TResult Function(int locationId) toggleTransferLocation,
     required TResult Function() confirmTransfer,
   }) {
@@ -1932,7 +2438,7 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
+    TResult? Function(bool resetFilter)? fetch,
     TResult? Function(String keyword)? search,
     TResult? Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1944,6 +2450,8 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
     TResult? Function()? clearScanMessage,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
     TResult? Function(int locationId)? toggleTransferLocation,
     TResult? Function()? confirmTransfer,
   }) {
@@ -1953,7 +2461,7 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
+    TResult Function(bool resetFilter)? fetch,
     TResult Function(String keyword)? search,
     TResult Function(
             int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
@@ -1965,6 +2473,8 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
     TResult Function()? clearScanMessage,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
     TResult Function(int locationId)? toggleTransferLocation,
     TResult Function()? confirmTransfer,
     required TResult orElse(),
@@ -1986,6 +2496,8 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
     required TResult Function(_ClearScanMessage value) clearScanMessage,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
     required TResult Function(_ToggleTransferLocation value)
         toggleTransferLocation,
     required TResult Function(_ConfirmTransfer value) confirmTransfer,
@@ -2004,6 +2516,8 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult? Function(_ConfirmTransfer value)? confirmTransfer,
   }) {
@@ -2021,6 +2535,8 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
     TResult Function(_ClearScanMessage value)? clearScanMessage,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
     TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
     TResult Function(_ConfirmTransfer value)? confirmTransfer,
     required TResult orElse(),

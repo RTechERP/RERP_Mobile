@@ -43,7 +43,10 @@ class _ProductLookupScreenState
   @override
   void initState() {
     super.initState();
-    bloc.add(const ProductLookupEvent.fetch());
+
+    /// Bloc là singleton dùng chung giữa các màn → vào lại màn từ menu chức
+    /// năng phải xoá bộ lọc vị trí cũ để quay về mặc định "vị trí chưa gán".
+    bloc.add(const ProductLookupEvent.fetch(resetFilter: true));
   }
 
   /// Mở drawer sơ đồ vị trí kho.
