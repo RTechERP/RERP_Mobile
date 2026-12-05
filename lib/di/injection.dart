@@ -106,6 +106,7 @@ import '../features/workplace/app/borrow_history/data/datasource/service/borrow_
 import '../features/workplace/app/borrow_history/data/repository/borrow_history_repo.dart';
 import '../features/workplace/app/borrow_history/data/repository/borrow_history_repo_impl.dart';
 import '../features/workplace/app/borrow_history/view/bloc/borrow_history_bloc.dart';
+import '../features/workplace/app/borrow_history/view/bloc/borrow_return_qr_bloc.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/datasource/service/leave_service.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/repository/leave_repo.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/repository/leave_repo_impl.dart';
@@ -1001,6 +1002,13 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
     () => BorrowHistoryBloc(
       getIt<BorrowHistoryRepo>(),
       getIt<AuthRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<BorrowReturnQrBloc>(
+    () => BorrowReturnQrBloc(
+      getIt<BorrowHistoryRepo>(),
       getIt<LogUtils>(),
     ),
   );

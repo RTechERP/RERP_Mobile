@@ -203,6 +203,9 @@ class RouteNames {
   /// Lịch sử mượn sản phẩm (phần "Cá nhân") — phiếu đang mượn / đăng ký trả.
   static const borrowHistory = '/borrow_history';
 
+  /// Đăng ký trả sản phẩm có quét QR (mở từ lịch sử mượn).
+  static const borrowReturnQr = '/borrow_history/return_qr';
+
   static const stationery = '/reg_general/stationery';
 
   static const stationeryAdd = '/reg_general/stationery/add';

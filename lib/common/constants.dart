@@ -599,6 +599,11 @@ class ApiEndPoint {
   /// API: POST /borrow/return-productrtc
   static const String returnBorrowProductRtc = '/borrow/return-productrtc';
 
+  /// Trả sản phẩm có QR — lấy danh sách sản phẩm trả theo các id phiếu.
+  /// API: POST /HistoryProductRTC/get-return-items-by-history-ids
+  static const String getReturnItemsByHistoryIds =
+      '/HistoryProductRTC/get-return-items-by-history-ids';
+
   /// Tra cứu vị trí kho — danh sách kệ & giá để đồ.
   /// API: GET /ProductLocationtechnical/get-rack-shelves?warehouseID=&warehouseType=
   static const String getProductLocationRackShelves =

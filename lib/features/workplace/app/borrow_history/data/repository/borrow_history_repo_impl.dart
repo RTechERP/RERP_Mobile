@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:rtc_erp/base/network/errors/error.dart';
 import 'package:rtc_erp/base/network/errors/extension.dart';
 import 'package:rtc_erp/features/workplace/app/borrow_history/data/datasource/models/borrow_history_model.dart';
+import 'package:rtc_erp/features/workplace/app/borrow_history/data/datasource/models/borrow_return_qr_model.dart';
 import 'package:rtc_erp/features/workplace/app/borrow_history/data/datasource/service/borrow_history_service.dart';
 import 'package:rtc_erp/features/workplace/app/borrow_history/data/repository/borrow_history_repo.dart';
 
@@ -41,6 +42,38 @@ class BorrowHistoryRepoImpl implements BorrowHistoryRepo {
         size: size,
       );
       return right(res.data ?? const <BorrowHistoryItem>[]);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<BaseError, List<BorrowReturnItem>>> getReturnItemsByHistoryIds({
+    required List<int> historyIds,
+    required int warehouseId,
+  }) async {
+    try {
+      final res = await _service.getReturnItemsByHistoryIds(
+        historyIds: historyIds,
+        warehouseId: warehouseId,
+      );
+      return right(res.data ?? const <BorrowReturnItem>[]);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<BaseError, List<BorrowReturnLocation>>> getReturnLocations({
+    required int warehouseId,
+  }) async {
+    try {
+      final res = await _service.getReturnLocations(warehouseId: warehouseId);
+      return right(res.data ?? const <BorrowReturnLocation>[]);
     } on DioException catch (e) {
       return left(e.baseError);
     } catch (e) {

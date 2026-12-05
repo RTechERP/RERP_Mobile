@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:rtc_erp/base/network/errors/error.dart';
 import 'package:rtc_erp/features/workplace/app/borrow_history/data/datasource/models/borrow_history_model.dart';
+import 'package:rtc_erp/features/workplace/app/borrow_history/data/datasource/models/borrow_return_qr_model.dart';
 
 /// Contract truy xuất lịch sử mượn sản phẩm.
 abstract class BorrowHistoryRepo {
@@ -19,6 +20,22 @@ abstract class BorrowHistoryRepo {
     int warehouseType = 0,
     int page = 1,
     int size = 9999999,
+  });
+
+  /// Lấy danh sách sản phẩm trả theo các id phiếu mượn đã chọn.
+  ///
+  /// - [historyIds] danh sách id phiếu mượn.
+  /// - [warehouseId] id kho.
+  Future<Either<BaseError, List<BorrowReturnItem>>> getReturnItemsByHistoryIds({
+    required List<int> historyIds,
+    required int warehouseId,
+  });
+
+  /// Lấy danh sách toàn bộ vị trí trong kho.
+  ///
+  /// - [warehouseId] id kho.
+  Future<Either<BaseError, List<BorrowReturnLocation>>> getReturnLocations({
+    required int warehouseId,
   });
 
   /// Đăng ký trả sản phẩm (không cần QR).

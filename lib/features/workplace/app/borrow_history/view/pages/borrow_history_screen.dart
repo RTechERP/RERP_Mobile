@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:rtc_erp/base/bloc/bloc_status.dart';
 import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
@@ -18,6 +19,7 @@ import 'package:rtc_erp/features/workplace/app/borrow_history/view/widgets/borro
 import 'package:rtc_erp/features/workplace/app/borrow_history/view/widgets/borrow_history_selection_bar.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/widgets/sale_gdn_empty_view.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/widgets/sale_gdn_error_view.dart';
+import 'package:rtc_erp/routes/route_names.dart';
 
 /// Màn "Lịch sử mượn": danh sách sản phẩm người dùng đang mượn / đã đăng ký
 /// trả, lấy theo `userID` của người đang đăng nhập.
@@ -228,11 +230,7 @@ class _BorrowHistoryScreenState
     }
 
     if (hasQr) {
-      showMessage(
-        context,
-        'Đăng ký trả có QR: cần quét mã QR xác nhận vị trí trả',
-        type: SnackBarType.info,
-      );
+      await _openReturnQrScreen(state.selectedIds.toList());
       return;
     }
 
@@ -245,6 +243,18 @@ class _BorrowHistoryScreenState
     if (!mounted) return;
 
     _showReturnResult();
+  }
+
+  /// Mở màn đăng ký trả có quét QR cho các phiếu đã chọn.
+  ///
+  /// Quay lại màn lịch sử mượn thì tải lại danh sách để cập nhật trạng thái.
+  Future<void> _openReturnQrScreen(List<int> historyIds) async {
+    if (historyIds.isEmpty) return;
+
+    await context.push(RouteNames.borrowReturnQr, extra: historyIds);
+    if (!mounted) return;
+
+    bloc.add(const BorrowHistoryEvent.fetch());
   }
 
   /// Dialog xác nhận đăng ký trả.

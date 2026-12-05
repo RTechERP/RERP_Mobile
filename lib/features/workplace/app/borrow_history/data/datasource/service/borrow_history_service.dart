@@ -3,6 +3,7 @@ import 'package:rtc_erp/base/network/dio/dio_base_api_service.dart';
 import 'package:rtc_erp/base/network/models/base_data.dart';
 import 'package:rtc_erp/common/constants.dart';
 import 'package:rtc_erp/features/workplace/app/borrow_history/data/datasource/models/borrow_history_model.dart';
+import 'package:rtc_erp/features/workplace/app/borrow_history/data/datasource/models/borrow_return_qr_model.dart';
 
 /// Service gọi API lịch sử mượn sản phẩm của người dùng.
 ///
@@ -71,6 +72,49 @@ class BorrowHistoryService extends DioBaseApiService {
             .whereType<Map<String, dynamic>>()
             .map(BorrowHistoryItem.fromJson)
             .toList(),
+    );
+  }
+
+  /// Lấy danh sách sản phẩm trả theo các id phiếu mượn đã chọn.
+  ///
+  /// API: `POST /HistoryProductRTC/get-return-items-by-history-ids`.
+  ///
+  /// - [historyIds] danh sách id phiếu mượn (`HistoryProductRTCID`).
+  /// - [warehouseId] id kho (1 = kho HN).
+  Future<BaseData<List<BorrowReturnItem>>> getReturnItemsByHistoryIds({
+    required List<int> historyIds,
+    required int warehouseId,
+  }) async {
+    return post<BaseData<List<BorrowReturnItem>>>(
+      ApiEndPoint.getReturnItemsByHistoryIds,
+      body: historyIds,
+      query: {'warehouseId': warehouseId},
+      parser: (json) => BaseData<List<BorrowReturnItem>>()
+        ..data = _extractList(json)
+            .whereType<Map<String, dynamic>>()
+            .map(BorrowReturnItem.fromJson)
+            .toList()
+        ..status = _extractStatus(json),
+    );
+  }
+
+  /// Lấy danh sách toàn bộ vị trí trong kho.
+  ///
+  /// API: `GET /ProductLocationtechnical/get-all`.
+  ///
+  /// - [warehouseId] id kho (1 = kho HN).
+  Future<BaseData<List<BorrowReturnLocation>>> getReturnLocations({
+    required int warehouseId,
+  }) async {
+    return get<BaseData<List<BorrowReturnLocation>>>(
+      ApiEndPoint.getProductLocationAll,
+      query: {'warehouseID': warehouseId},
+      parser: (json) => BaseData<List<BorrowReturnLocation>>()
+        ..data = _extractList(json)
+            .whereType<Map<String, dynamic>>()
+            .map(BorrowReturnLocation.fromJson)
+            .toList()
+        ..status = _extractStatus(json),
     );
   }
 
