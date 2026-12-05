@@ -200,6 +200,9 @@ class RouteNames {
   static const personalPropertyDetail =
       '/reg_general/personal_asset/property/detail';
 
+  /// Lịch sử mượn sản phẩm (phần "Cá nhân") — phiếu đang mượn / đăng ký trả.
+  static const borrowHistory = '/borrow_history';
+
   static const stationery = '/reg_general/stationery';
 
   static const stationeryAdd = '/reg_general/stationery/add';

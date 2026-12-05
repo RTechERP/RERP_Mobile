@@ -64,6 +64,7 @@ import '../features/workplace/app/personal_approve/view/pages/personal_approve_m
 import '../features/workplace/app/personal_approve/view/pages/personal_approve_timesheet_menu_screen.dart';
 import '../features/more/view/pages/avatar_viewer_screen.dart';
 import '../features/workplace/app/general_form/view/bloc/general_form_bloc.dart';
+import '../features/workplace/app/borrow_history/view/pages/borrow_history_screen.dart';
 import '../features/workplace/app/reg_general/view/pages/booking_guest_house/view/pages/booking_guest_house_add_screen.dart';
 import '../features/workplace/app/reg_general/view/pages/booking_guest_house/view/pages/booking_guest_house_advance_request_screen.dart';
 import '../features/workplace/app/reg_general/view/pages/booking_guest_house/view/pages/booking_guest_house_settlement_screen.dart';
@@ -1197,6 +1198,12 @@ class AppRouter {
             },
           ),
         ],
+      ),
+
+      //---(Borrow History - Cá nhân)---//
+      GoRoute(
+        path: RouteNames.borrowHistory,
+        builder: (context, state) => const BorrowHistoryScreen(),
       ),
 
       //---(Stationery)---//

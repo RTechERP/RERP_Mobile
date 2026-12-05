@@ -102,6 +102,10 @@ import '../features/workplace/app/general_form/data/datasource/service/general_f
 import '../features/workplace/app/general_form/data/repository/general_form_repo.dart';
 import '../features/workplace/app/general_form/data/repository/general_form_repo_impl.dart';
 import '../features/workplace/app/general_form/view/bloc/general_form_bloc.dart';
+import '../features/workplace/app/borrow_history/data/datasource/service/borrow_history_service.dart';
+import '../features/workplace/app/borrow_history/data/repository/borrow_history_repo.dart';
+import '../features/workplace/app/borrow_history/data/repository/borrow_history_repo_impl.dart';
+import '../features/workplace/app/borrow_history/view/bloc/borrow_history_bloc.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/datasource/service/leave_service.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/repository/leave_repo.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/repository/leave_repo_impl.dart';
@@ -417,6 +421,10 @@ void configureDependencies() {
     () => ProductLookupService(getIt<Dio>()),
   );
 
+  getIt.registerLazySingleton<BorrowHistoryService>(
+    () => BorrowHistoryService(getIt<Dio>()),
+  );
+
   getIt.registerLazySingleton<SignatureService>(
     () => SignatureService(getIt<Dio>()),
   );
@@ -611,6 +619,10 @@ void configureDependencies() {
 
   getIt.registerLazySingleton<ProductLookupRepo>(
     () => ProductLookupRepoImpl(getIt<ProductLookupService>()),
+  );
+
+  getIt.registerLazySingleton<BorrowHistoryRepo>(
+    () => BorrowHistoryRepoImpl(getIt<BorrowHistoryService>()),
   );
 
   getIt.registerLazySingleton<SignatureRepo>(
@@ -981,6 +993,14 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
   getIt.registerLazySingleton<ProductLookupBloc>(
     () => ProductLookupBloc(
       getIt<ProductLookupRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<BorrowHistoryBloc>(
+    () => BorrowHistoryBloc(
+      getIt<BorrowHistoryRepo>(),
+      getIt<AuthRepo>(),
       getIt<LogUtils>(),
     ),
   );

@@ -256,6 +256,12 @@ class _WorkPlaceScreenState
                         route: RouteNames.report,
                         imageUrl: AppImages.app_menu_report,
                       ),
+                      AppItemModel(
+                        id: 'borrow_history',
+                        iconCodePoint: Icons.history_toggle_off_outlined.codePoint,
+                        name: 'Lịch sử mượn',
+                        route: RouteNames.borrowHistory,
+                      ),
                     ],
                   ),
 

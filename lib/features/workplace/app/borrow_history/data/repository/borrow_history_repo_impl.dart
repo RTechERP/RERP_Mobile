@@ -1,0 +1,50 @@
+import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
+import 'package:rtc_erp/base/network/errors/error.dart';
+import 'package:rtc_erp/base/network/errors/extension.dart';
+import 'package:rtc_erp/features/workplace/app/borrow_history/data/datasource/models/borrow_history_model.dart';
+import 'package:rtc_erp/features/workplace/app/borrow_history/data/datasource/service/borrow_history_service.dart';
+import 'package:rtc_erp/features/workplace/app/borrow_history/data/repository/borrow_history_repo.dart';
+
+/// Triển khai [BorrowHistoryRepo]: gọi service và map lỗi về [BaseError].
+@LazySingleton(as: BorrowHistoryRepo)
+class BorrowHistoryRepoImpl implements BorrowHistoryRepo {
+  final BorrowHistoryService _service;
+
+  BorrowHistoryRepoImpl(this._service);
+
+  @override
+  Future<Either<BaseError, List<BorrowHistoryItem>>> getBorrowHistory({
+    required int userId,
+    required String dateStart,
+    required String dateEnd,
+    String keyWords = '',
+    int warehouseId = 0,
+    String status = '1,4',
+    int isDeleted = 0,
+    int warehouseType = 0,
+    int page = 1,
+    int size = 9999999,
+  }) async {
+    try {
+      final res = await _service.getBorrowHistory(
+        userId: userId,
+        dateStart: dateStart,
+        dateEnd: dateEnd,
+        keyWords: keyWords,
+        warehouseId: warehouseId,
+        status: status,
+        isDeleted: isDeleted,
+        warehouseType: warehouseType,
+        page: page,
+        size: size,
+      );
+      return right(res.data ?? const <BorrowHistoryItem>[]);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
+}
