@@ -178,6 +178,9 @@ class ProductLookupLocation with _$ProductLookupLocation {
     /// Mã vị trí gốc (chưa qua xử lý chuẩn hoá).
     @JsonKey(name: 'RawLocationCode') String? rawLocationCode,
 
+    /// Mã E-Ink gắn tại vị trí (dùng để đối chiếu khi quét tem E-Ink).
+    @JsonKey(name: 'EInkCode') String? eInkCode,
+
     /// Loại vị trí (số).
     @JsonKey(name: 'LocationType') int? locationType,
 

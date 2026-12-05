@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:rtc_erp/base/bloc/index.dart';
 import 'package:rtc_erp/base/network/errors/extension.dart';
+import 'package:rtc_erp/common/helpers/location_code_helper.dart';
 import 'package:rtc_erp/common/logger/index.dart';
 
 import '../../data/datasource/models/product_lookup_model.dart';
@@ -426,19 +427,24 @@ class ProductLookupBloc
 
   /// Tìm vị trí trong kho theo mã quét được.
   ///
-  /// So khớp theo mã vị trí, mã hiển thị, mã gốc và tên vị trí.
+  /// Mã quét có thể là tem QR vị trí (có prefix `LOC:`) hoặc mã E-Ink —
+  /// dùng [LocationCodeHelper] để chuẩn hoá rồi đối chiếu với mã vị trí,
+  /// mã hiển thị, mã gốc và tên vị trí trong kho.
   ProductLookupLocation? _findLocationByCode(String code) {
-    final key = code.toLowerCase();
+    final candidates = <MapEntry<String, ProductLookupLocation>>[];
     for (final location in state.locationList) {
-      final candidates = <String>[
-        (location.locationCode ?? '').trim(),
-        (location.locationCodeDisplay ?? '').trim(),
-        (location.rawLocationCode ?? '').trim(),
-        (location.locationName ?? '').trim(),
-      ];
-      if (candidates.any((e) => e.toLowerCase() == key)) return location;
+      for (final value in [
+        location.locationCode,
+        location.locationCodeDisplay,
+        location.rawLocationCode,
+        location.eInkCode,
+      ]) {
+        final text = (value ?? '').trim();
+        if (text.isNotEmpty) candidates.add(MapEntry(text, location));
+      }
     }
-    return null;
+
+    return LocationCodeHelper.findBest(code, candidates);
   }
 
   /// Tìm sản phẩm theo mã QR / mã sản phẩm / serial.

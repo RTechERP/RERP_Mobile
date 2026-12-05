@@ -599,6 +599,10 @@ mixin _$ProductLookupLocation {
   @JsonKey(name: 'RawLocationCode')
   String? get rawLocationCode => throw _privateConstructorUsedError;
 
+  /// Mã E-Ink gắn tại vị trí (dùng để đối chiếu khi quét tem E-Ink).
+  @JsonKey(name: 'EInkCode')
+  String? get eInkCode => throw _privateConstructorUsedError;
+
   /// Loại vị trí (số).
   @JsonKey(name: 'LocationType')
   int? get locationType => throw _privateConstructorUsedError;
@@ -667,6 +671,7 @@ abstract class $ProductLookupLocationCopyWith<$Res> {
       @JsonKey(name: 'FullPathText') String? fullPathText,
       @JsonKey(name: 'LocationCodeDisplay') String? locationCodeDisplay,
       @JsonKey(name: 'RawLocationCode') String? rawLocationCode,
+      @JsonKey(name: 'EInkCode') String? eInkCode,
       @JsonKey(name: 'LocationType') int? locationType,
       @JsonKey(name: 'LocationTypeText') String? locationTypeText,
       @JsonKey(name: 'CoordinatesX') double? coordinatesX,
@@ -708,6 +713,7 @@ class _$ProductLookupLocationCopyWithImpl<$Res,
     Object? fullPathText = freezed,
     Object? locationCodeDisplay = freezed,
     Object? rawLocationCode = freezed,
+    Object? eInkCode = freezed,
     Object? locationType = freezed,
     Object? locationTypeText = freezed,
     Object? coordinatesX = freezed,
@@ -780,6 +786,10 @@ class _$ProductLookupLocationCopyWithImpl<$Res,
           ? _value.rawLocationCode
           : rawLocationCode // ignore: cast_nullable_to_non_nullable
               as String?,
+      eInkCode: freezed == eInkCode
+          ? _value.eInkCode
+          : eInkCode // ignore: cast_nullable_to_non_nullable
+              as String?,
       locationType: freezed == locationType
           ? _value.locationType
           : locationType // ignore: cast_nullable_to_non_nullable
@@ -846,6 +856,7 @@ abstract class _$$ProductLookupLocationImplCopyWith<$Res>
       @JsonKey(name: 'FullPathText') String? fullPathText,
       @JsonKey(name: 'LocationCodeDisplay') String? locationCodeDisplay,
       @JsonKey(name: 'RawLocationCode') String? rawLocationCode,
+      @JsonKey(name: 'EInkCode') String? eInkCode,
       @JsonKey(name: 'LocationType') int? locationType,
       @JsonKey(name: 'LocationTypeText') String? locationTypeText,
       @JsonKey(name: 'CoordinatesX') double? coordinatesX,
@@ -885,6 +896,7 @@ class __$$ProductLookupLocationImplCopyWithImpl<$Res>
     Object? fullPathText = freezed,
     Object? locationCodeDisplay = freezed,
     Object? rawLocationCode = freezed,
+    Object? eInkCode = freezed,
     Object? locationType = freezed,
     Object? locationTypeText = freezed,
     Object? coordinatesX = freezed,
@@ -957,6 +969,10 @@ class __$$ProductLookupLocationImplCopyWithImpl<$Res>
           ? _value.rawLocationCode
           : rawLocationCode // ignore: cast_nullable_to_non_nullable
               as String?,
+      eInkCode: freezed == eInkCode
+          ? _value.eInkCode
+          : eInkCode // ignore: cast_nullable_to_non_nullable
+              as String?,
       locationType: freezed == locationType
           ? _value.locationType
           : locationType // ignore: cast_nullable_to_non_nullable
@@ -1017,6 +1033,7 @@ class _$ProductLookupLocationImpl implements _ProductLookupLocation {
       @JsonKey(name: 'FullPathText') this.fullPathText,
       @JsonKey(name: 'LocationCodeDisplay') this.locationCodeDisplay,
       @JsonKey(name: 'RawLocationCode') this.rawLocationCode,
+      @JsonKey(name: 'EInkCode') this.eInkCode,
       @JsonKey(name: 'LocationType') this.locationType,
       @JsonKey(name: 'LocationTypeText') this.locationTypeText,
       @JsonKey(name: 'CoordinatesX') this.coordinatesX,
@@ -1106,6 +1123,11 @@ class _$ProductLookupLocationImpl implements _ProductLookupLocation {
   @JsonKey(name: 'RawLocationCode')
   final String? rawLocationCode;
 
+  /// Mã E-Ink gắn tại vị trí (dùng để đối chiếu khi quét tem E-Ink).
+  @override
+  @JsonKey(name: 'EInkCode')
+  final String? eInkCode;
+
   /// Loại vị trí (số).
   @override
   @JsonKey(name: 'LocationType')
@@ -1158,7 +1180,7 @@ class _$ProductLookupLocationImpl implements _ProductLookupLocation {
 
   @override
   String toString() {
-    return 'ProductLookupLocation(id: $id, warehouseId: $warehouseId, warehouseType: $warehouseType, rackId: $rackId, rackCode: $rackCode, rackName: $rackName, shelfId: $shelfId, shelfCode: $shelfCode, shelfName: $shelfName, locationCode: $locationCode, locationName: $locationName, oldLocationName: $oldLocationName, fullPathText: $fullPathText, locationCodeDisplay: $locationCodeDisplay, rawLocationCode: $rawLocationCode, locationType: $locationType, locationTypeText: $locationTypeText, coordinatesX: $coordinatesX, coordinatesY: $coordinatesY, createdDate: $createdDate, createdBy: $createdBy, updatedDate: $updatedDate, updatedBy: $updatedBy, stt: $stt, isDeleted: $isDeleted)';
+    return 'ProductLookupLocation(id: $id, warehouseId: $warehouseId, warehouseType: $warehouseType, rackId: $rackId, rackCode: $rackCode, rackName: $rackName, shelfId: $shelfId, shelfCode: $shelfCode, shelfName: $shelfName, locationCode: $locationCode, locationName: $locationName, oldLocationName: $oldLocationName, fullPathText: $fullPathText, locationCodeDisplay: $locationCodeDisplay, rawLocationCode: $rawLocationCode, eInkCode: $eInkCode, locationType: $locationType, locationTypeText: $locationTypeText, coordinatesX: $coordinatesX, coordinatesY: $coordinatesY, createdDate: $createdDate, createdBy: $createdBy, updatedDate: $updatedDate, updatedBy: $updatedBy, stt: $stt, isDeleted: $isDeleted)';
   }
 
   @override
@@ -1193,6 +1215,8 @@ class _$ProductLookupLocationImpl implements _ProductLookupLocation {
                 other.locationCodeDisplay == locationCodeDisplay) &&
             (identical(other.rawLocationCode, rawLocationCode) ||
                 other.rawLocationCode == rawLocationCode) &&
+            (identical(other.eInkCode, eInkCode) ||
+                other.eInkCode == eInkCode) &&
             (identical(other.locationType, locationType) ||
                 other.locationType == locationType) &&
             (identical(other.locationTypeText, locationTypeText) ||
@@ -1232,6 +1256,7 @@ class _$ProductLookupLocationImpl implements _ProductLookupLocation {
         fullPathText,
         locationCodeDisplay,
         rawLocationCode,
+        eInkCode,
         locationType,
         locationTypeText,
         coordinatesX,
@@ -1276,6 +1301,7 @@ abstract class _ProductLookupLocation implements ProductLookupLocation {
       @JsonKey(name: 'FullPathText') final String? fullPathText,
       @JsonKey(name: 'LocationCodeDisplay') final String? locationCodeDisplay,
       @JsonKey(name: 'RawLocationCode') final String? rawLocationCode,
+      @JsonKey(name: 'EInkCode') final String? eInkCode,
       @JsonKey(name: 'LocationType') final int? locationType,
       @JsonKey(name: 'LocationTypeText') final String? locationTypeText,
       @JsonKey(name: 'CoordinatesX') final double? coordinatesX,
@@ -1366,6 +1392,11 @@ abstract class _ProductLookupLocation implements ProductLookupLocation {
   /// Mã vị trí gốc (chưa qua xử lý chuẩn hoá).
   @JsonKey(name: 'RawLocationCode')
   String? get rawLocationCode;
+  @override
+
+  /// Mã E-Ink gắn tại vị trí (dùng để đối chiếu khi quét tem E-Ink).
+  @JsonKey(name: 'EInkCode')
+  String? get eInkCode;
   @override
 
   /// Loại vị trí (số).
