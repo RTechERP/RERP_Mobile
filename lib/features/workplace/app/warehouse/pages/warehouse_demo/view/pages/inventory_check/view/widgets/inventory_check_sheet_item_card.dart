@@ -103,7 +103,7 @@ class InventoryCountSheetItemCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          '${_text(item.productCode)}  •  ${_text(item.productCodeRtc)}',
+                          _text(item.productCode),
                           style: const TextStyle(
                             fontSize: 11.5,
                             color: AppColors.gray,
@@ -144,21 +144,21 @@ class InventoryCountSheetItemCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _MetricCell(
-                        label: 'Tồn trong kho',
+                        label: 'Tồn',
                         value: _formatQty(item.numberInStore),
                       ),
                     ),
                     const _MetricDivider(),
                     Expanded(
                       child: _MetricCell(
-                        label: 'Đang mượn',
+                        label: 'Mượn',
                         value: _formatQty(item.numberBorrowing),
                       ),
                     ),
                     const _MetricDivider(),
                     Expanded(
                       child: _MetricCell(
-                        label: 'Khách mượn',
+                        label: 'KH mượn',
                         value: _formatQty(item.quantityExportMuon),
                       ),
                     ),
@@ -179,7 +179,7 @@ class InventoryCountSheetItemCard extends StatelessWidget {
                     const _MetricDivider(),
                     Expanded(
                       child: _MetricCell(
-                        label: 'Chênh lệch',
+                        label: 'Lệch',
                         value: _formatQty(difference),
                         color: _differenceColor(difference),
                       ),

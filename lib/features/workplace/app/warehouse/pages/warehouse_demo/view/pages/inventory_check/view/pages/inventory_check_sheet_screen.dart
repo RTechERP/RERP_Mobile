@@ -652,27 +652,27 @@ class _InventoryCheckSheetScreenState
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.stateWarningColor.withValues(alpha: 0.12),
+                      color: _sheetFilterColor(state).withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: AppColors.stateWarningColor.withValues(alpha: 0.4),
+                        color: _sheetFilterColor(state).withValues(alpha: 0.4),
                       ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.filter_alt,
                           size: 11,
-                          color: AppColors.stateWarningColor,
+                          color: _sheetFilterColor(state),
                         ),
                         const SizedBox(width: 4),
                         Text(
                           _sheetFilterLabel(state)!,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.stateWarningColor,
+                            color: _sheetFilterColor(state),
                           ),
                         ),
                       ],
@@ -1042,6 +1042,17 @@ class _InventoryCheckSheetScreenState
       InventoryCheckSheetFilter.counted => 'Đã kiểm',
       InventoryCheckSheetFilter.notCounted => 'Chưa kiểm',
       InventoryCheckSheetFilter.difference => 'Chênh lệch',
+    };
+  }
+
+  /// Màu của chip bộ lọc trạng thái — theo đúng nghĩa của trạng thái:
+  /// đã kiểm (xanh), chưa kiểm (vàng), chênh lệch (đỏ), tất cả (xám).
+  Color _sheetFilterColor(InventoryCheckState state) {
+    return switch (state.sheetFilter) {
+      InventoryCheckSheetFilter.counted => AppColors.stateSuccessColor,
+      InventoryCheckSheetFilter.notCounted => AppColors.stateWarningColor,
+      InventoryCheckSheetFilter.difference => AppColors.stateErrorColor,
+      _ => AppColors.gray,
     };
   }
 

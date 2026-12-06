@@ -325,9 +325,9 @@ class _InventoryCheckSheetItemEditSheetState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Cập nhật kết quả kiểm kê',
-                  style: TextStyle(
+                Text(
+                _orDash(item.productName),
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: AppColors.enableText,
@@ -336,7 +336,7 @@ class _InventoryCheckSheetItemEditSheetState
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  '${_orDash(item.productName)}  •  ${_orDash(item.productCode)}',
+                  _orDash(item.productCode),
                   style: const TextStyle(fontSize: 12, color: AppColors.gray),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -375,25 +375,25 @@ class _InventoryCheckSheetItemEditSheetState
         children: [
           Expanded(
             child: _InfoCell(
-              label: 'Tồn trong kho',
+              label: 'Tồn',
               value: _formatQty(item.numberInStore),
             ),
           ),
           Expanded(
             child: _InfoCell(
-              label: 'Đang mượn',
+              label: 'Mượn',
               value: _formatQty(item.numberBorrowing),
             ),
           ),
           Expanded(
             child: _InfoCell(
-              label: 'Khách mượn',
+              label: 'KH mượn',
               value: _formatQty(item.quantityExportMuon),
             ),
           ),
           Expanded(
             child: _InfoCell(
-              label: 'Chênh lệch',
+              label: 'Lệch',
               value: difference == null ? '--' : _formatQty(difference),
               valueColor: _differenceColor(difference),
             ),
