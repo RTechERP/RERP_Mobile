@@ -80,6 +80,7 @@ class PdaHelper {
     'rt1',
     'sd8',
     'm9',
+    'm92',
     'm93',
   ];
 

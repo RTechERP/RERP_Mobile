@@ -17,11 +17,14 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.EventChannel
 
 /**
- * Bridge kết nối tới phần cứng quét mã của máy PDA Mobydata M93.
+ * Bridge kết nối tới phần cứng quét mã của máy PDA Mobydata (M92 / M93).
  *
- * Ba nút quét vật lý của máy có scanCode gốc là 315 / 310 / 311 (xem
- * `/system/usr/keylayout/gpio-keys.kl`). Sau khi hệ thống remap keymap, chúng
- * đến app dưới dạng `keyCode = KEYCODE_BARCODE` (1003) kèm `scanCode` gốc.
+ * Ba nút quét vật lý của máy có scanCode gốc:
+ * - M93: 315 / 310 / 311 (xem `/system/usr/keylayout/gpio-keys.kl`).
+ * - M92: 310 / 311 / 314 / 317 / 476 (xem `/system/usr/keylayout/mtk-kpd.kl`).
+ *
+ * Sau khi hệ thống remap keymap, chúng đến app dưới dạng
+ * `keyCode = KEYCODE_BARCODE` (1003) kèm `scanCode` gốc.
  *
  * Cơ chế hoạt động:
  * - Phím quét vật lý đến app dưới dạng `keyCode = KEYCODE_BARCODE` (1003)
@@ -97,9 +100,6 @@ class ScannerBridge(private val context: Context, messenger: BinaryMessenger) {
         // Giao dịch `setPropertyString(int, String)`.
         private const val SDK_SET_PROPERTY_STRING = 21
 
-        // Giao dịch `getPropertyInt(int)`.
-        private const val SDK_GET_PROPERTY_INT = 23
-
         // Giao dịch `onBarcodeDataReceived(String, int, byte[])` của listener.
         private const val READ_ON_BARCODE_DATA = 1
 
@@ -110,25 +110,17 @@ class ScannerBridge(private val context: Context, messenger: BinaryMessenger) {
         // `ILLUM_MODE` — màu LED chiếu sáng: 1 = trắng, 2 = đỏ, 4 = xanh.
         //
         // Đây là bitmask chọn màu chứ không phải công tắc bật/tắt. Đặt 0 sẽ
-        // bị máy bỏ qua, nên đèn được bật/tắt bằng
-        // [PROP_SET_CONTROL_ILLULEVEL].
+        // bị máy bỏ qua.
         private const val PROP_ILLUM_MODE = 4
 
         // Màu LED trắng trong [PROP_ILLUM_MODE].
         private const val ILLUM_MODE_WHITE = 1
 
-        // `SET_CONTROL_ILLULEVEL` — mức sáng của đèn chiếu sáng.
+        // `ILLUMINATION_ENABLE` — công tắc bật/tắt đèn chiếu sáng.
         //
-        // Máy M93 nhận giá trị 1..20 cho các mức sáng, 128 cho chế độ tự
-        // động và 512 cho trạng thái tắt (xem mảng
-        // `illumination_brightness_values` của app ScanSettings của máy).
-        private const val PROP_SET_CONTROL_ILLULEVEL = 327713
-
-        // Giá trị của [PROP_SET_CONTROL_ILLULEVEL] tương ứng với đèn sáng.
-        //
-        // Máy M93 nhận giá trị 1..20 cho các mức sáng. Chọn mức vừa phải để
-        // đọc được mã trong kho tối mà không chói màn hình.
-        private const val ILLUM_LEVEL_ON = 10
+        // Máy M92 không có `SET_CONTROL_ILLULEVEL` (id 327713) nên phải dùng
+        // thuộc tính này để bật đèn.
+        private const val PROP_ILLUMINATION_ENABLE = 7
 
         // `AUTO_SCAN_ENABLE` — quét liên tục.
         private const val PROP_AUTO_SCAN_ENABLE = 98
@@ -154,13 +146,45 @@ class ScannerBridge(private val context: Context, messenger: BinaryMessenger) {
         // START_ACTIVITY = 0, START_SERVICE = 1, BROADCAST = 2.
         private const val INTENT_DELIVERY_MODE_BROADCAST = 2
 
+        // ----- Đường cấu hình dự phòng cho M92 -----
+        //
+        // Trên M92, `ScannerServer.setPropertyInt` ném exception cho các
+        // PropertyID thuộc nhóm `device` (70000, 200000, ...) vì bảng ánh xạ
+        // `PropertyIDConversion` của máy không có các ID đó. Lỗi trả về là
+        // -131067 (int) / -131068 (string).
+        //
+        // App ScanSettings của máy lại có đường cấu hình khác: nhận broadcast
+        // `com.android.action.setPropertyInt` / `com.android.action.setPropertyString`
+        // rồi ghi vào DB cấu hình và áp dụng xuống SDK. Đường này chạy được
+        // trên cả M92 và M93 nên được dùng làm dự phòng khi setProperty thất bại.
+
+        // Action đặt thuộc tính số của máy quét.
+        private const val ACTION_SET_PROPERTY_INT = "com.android.action.setPropertyInt"
+
+        // Action đặt thuộc tính chuỗi của máy quét.
+        private const val ACTION_SET_PROPERTY_STRING = "com.android.action.setPropertyString"
+
+        // Extra chứa PropertyID trong broadcast đặt thuộc tính.
+        private const val EXTRA_PROPERTY_ID = "PropertyID"
+
+        // Extra chứa giá trị số trong broadcast đặt thuộc tính.
+        private const val EXTRA_PROPERTY_INT = "PropertyInt"
+
+        // Extra chứa giá trị chuỗi trong broadcast đặt thuộc tính.
+        private const val EXTRA_PROPERTY_STRING = "PropertyString"
+
         /**
-         * ScanCode gốc của 3 nút quét vật lý trên M93.
+         * ScanCode gốc của các nút quét vật lý trên PDA Mobydata.
          *
-         * Lấy từ `/system/usr/keylayout/gpio-keys.kl` của máy: 315 là nút K1,
-         * 310 và 311 là hai nút quét trái/phải.
+         * - M93: 310 / 311 / 315 (xem `/system/usr/keylayout/gpio-keys.kl`).
+         * - M92: 310 / 311 / 314 / 317 / 476 (xem `/system/usr/keylayout/mtk-kpd.kl`).
+         *
+         * Lưu ý: trên M92 các phím này đều bị remap về `KEYCODE_BARCODE`
+         * (1003) nên `scanCode` khi đến app thường là 0 — điều kiện nhận dạng
+         * chính là `keyCode == KEYCODE_BARCODE`. Danh sách này chỉ là dự phòng
+         * cho trường hợp hệ thống không remap.
          */
-        private val SCAN_TRIGGER_SCAN_CODES = setOf(315, 310, 311, 522)
+        private val SCAN_TRIGGER_SCAN_CODES = setOf(310, 311, 314, 315, 317, 476, 522)
 
         /**
          * Keycode mà hệ thống remap cả 3 nút quét về cùng.
@@ -368,35 +392,79 @@ class ScannerBridge(private val context: Context, messenger: BinaryMessenger) {
 
     /**
      * Bật/tắt một thuộc tính số của máy quét.
+     *
+     * Gọi trực tiếp `setPropertyInt` của SDK trước. Nếu máy báo lỗi (M92
+     * không hỗ trợ các PropertyID nhóm `device`) thì chuyển sang đường cấu
+     * hình qua broadcast của app ScanSettings.
+     *
+     * @return `true` nếu đặt được thuộc tính.
      */
-    private fun setPropertyInt(propertyId: Int, value: Int) {
-        val binder = sdkService ?: return
+    private fun setPropertyInt(propertyId: Int, value: Int): Boolean {
+        val binder = sdkService ?: return false
         val result = transactInt(SDK_SET_PROPERTY_INT, DESCRIPTOR_SDK, binder) { parcel ->
             parcel.writeInt(propertyId)
             parcel.writeInt(value)
         }
-        Log.i(TAG, "setPropertyInt($propertyId, $value) -> $result")
+
+        if (result >= 0) {
+            Log.i(TAG, "setPropertyInt($propertyId, $value) -> $result")
+            return true
+        }
+
+        Log.w(TAG, "setPropertyInt($propertyId, $value) lỗi $result — dùng broadcast")
+        return setPropertyViaBroadcast(ACTION_SET_PROPERTY_INT, propertyId, value)
     }
 
     /**
      * Đặt một thuộc tính chuỗi của máy quét.
+     *
+     * Cùng cơ chế dự phòng qua broadcast như [setPropertyInt].
+     *
+     * @return `true` nếu đặt được thuộc tính.
      */
-    private fun setPropertyString(propertyId: Int, value: String) {
-        val binder = sdkService ?: return
+    private fun setPropertyString(propertyId: Int, value: String): Boolean {
+        val binder = sdkService ?: return false
         val result = transactInt(SDK_SET_PROPERTY_STRING, DESCRIPTOR_SDK, binder) { parcel ->
             parcel.writeInt(propertyId)
             parcel.writeString(value)
         }
-        Log.i(TAG, "setPropertyString($propertyId, $value) -> $result")
+
+        if (result >= 0) {
+            Log.i(TAG, "setPropertyString($propertyId, $value) -> $result")
+            return true
+        }
+
+        Log.w(TAG, "setPropertyString($propertyId, $value) lỗi $result — dùng broadcast")
+        return setPropertyViaBroadcast(ACTION_SET_PROPERTY_STRING, propertyId, value)
     }
 
     /**
-     * Đọc giá trị hiện tại của một thuộc tính số của máy quét.
+     * Đặt thuộc tính máy quét qua broadcast của app ScanSettings.
+     *
+     * App ScanSettings trên máy nhận các broadcast này rồi ghi vào DB cấu
+     * hình và áp dụng xuống SDK máy quét. Đây là đường dự phòng cho các
+     * máy mà `setPropertyInt`/`setPropertyString` của SDK không hỗ trợ.
+     *
+     * @param action action nhận thuộc tính số hoặc chuỗi.
+     * @param propertyId id của thuộc tính.
+     * @param value giá trị cần đặt.
+     * @return `true` nếu broadcast gửi thành công.
      */
-    private fun getPropertyInt(propertyId: Int): Int {
-        val binder = sdkService ?: return -1
-        return transactInt(SDK_GET_PROPERTY_INT, DESCRIPTOR_SDK, binder) { parcel ->
-            parcel.writeInt(propertyId)
+    private fun setPropertyViaBroadcast(action: String, propertyId: Int, value: Any): Boolean {
+        return try {
+            val intent = Intent(action).apply {
+                putExtra(EXTRA_PROPERTY_ID, propertyId)
+                when (value) {
+                    is Int -> putExtra(EXTRA_PROPERTY_INT, value)
+                    is String -> putExtra(EXTRA_PROPERTY_STRING, value)
+                }
+            }
+            context.sendBroadcast(intent)
+            Log.i(TAG, "broadcast $action($propertyId) -> ok")
+            true
+        } catch (e: Throwable) {
+            Log.w(TAG, "broadcast $action($propertyId) lỗi: ${e.message}")
+            false
         }
     }
 
@@ -413,14 +481,11 @@ class ScannerBridge(private val context: Context, messenger: BinaryMessenger) {
         // Chọn đèn trắng.
         setPropertyInt(PROP_ILLUM_MODE, ILLUM_MODE_WHITE)
 
-        // Bật đèn ở mức sáng vừa phải.
-        setPropertyInt(PROP_SET_CONTROL_ILLULEVEL, ILLUM_LEVEL_ON)
+        // Bật đèn. Máy M92 không có thuộc tính mức sáng nên chỉ có công tắc.
+        setPropertyInt(PROP_ILLUMINATION_ENABLE, 1)
 
         // `ILLUM_MODE` chỉ có hiệu lực sau khi commit.
         transactInt(SDK_COMMIT_PROPERTIES, DESCRIPTOR_SDK, binder) {}
-
-        val level = getPropertyInt(PROP_SET_CONTROL_ILLULEVEL)
-        Log.i(TAG, "đèn chiếu sáng: mức sáng=$level (bật=$ILLUM_LEVEL_ON)")
     }
 
     /**
@@ -429,15 +494,20 @@ class ScannerBridge(private val context: Context, messenger: BinaryMessenger) {
     private fun registerReceiver() {
         if (receiver != null) return
 
+        // Không thêm category vào filter.
+        //
+        // Máy M92 gửi broadcast kết quả quét **không kèm category** (xem
+        // `IntentWedgeThread` của `MtkAdService`), nên filter có category sẽ
+        // không match. Bỏ category thì match được cả M92 (không category) và
+        // M93 (có category).
         val filter = IntentFilter(DEFAULT_DECODE_ACTION)
-        filter.addCategory(DEFAULT_DECODE_CATEGORY)
 
         val broadcastReceiver = object : BroadcastReceiver() {
             override fun onReceive(ctx: Context?, intent: Intent?) {
                 if (intent == null) return
                 val text = intent.getStringExtra(EXTRA_BARCODE_STRING).orEmpty()
-                val type = intent.getStringExtra(EXTRA_BARCODE_TYPE).orEmpty()
-                Log.i(TAG, "onReceive action=${intent.action} barcode='$text'")
+                val type = readBarcodeType(intent)
+                Log.i(TAG, "onReceive action=${intent.action} barcode='$text' type=$type")
                 if (text.isEmpty()) return
                 emitScan(text, type)
             }
@@ -460,6 +530,18 @@ class ScannerBridge(private val context: Context, messenger: BinaryMessenger) {
             Log.e(TAG, "registerReceiver failed: ${e.message}")
             receiver = null
         }
+    }
+
+    /**
+     * Đọc loại mã từ extra của broadcast kết quả quét.
+     *
+     * Máy M92 gửi extra `barcode_type` dạng chuỗi (tên loại mã), còn M93 gửi
+     * dạng số. Đọc cả hai để tương thích với cả 2 máy.
+     */
+    private fun readBarcodeType(intent: Intent): String {
+        val stringValue = intent.getStringExtra(EXTRA_BARCODE_TYPE)
+        if (!stringValue.isNullOrEmpty()) return stringValue
+        return intent.getIntExtra(EXTRA_BARCODE_TYPE, 0).toString()
     }
 
     /**
