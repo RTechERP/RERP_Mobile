@@ -415,6 +415,745 @@ abstract class _BorrowReturnLocation implements BorrowReturnLocation {
       get copyWith => throw _privateConstructorUsedError;
 }
 
+BorrowReturnLocationVerify _$BorrowReturnLocationVerifyFromJson(
+    Map<String, dynamic> json) {
+  return _BorrowReturnLocationVerify.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BorrowReturnLocationVerify {
+  /// Vị trí quét có đúng vị trí quy định hay không.
+  @JsonKey(name: 'IsValid')
+  bool? get isValid => throw _privateConstructorUsedError;
+
+  /// Có cần tự gán vị trí quét cho sản phẩm hay không.
+  @JsonKey(name: 'ShouldAutoAssignLocation')
+  bool? get shouldAutoAssignLocation => throw _privateConstructorUsedError;
+
+  /// Thông báo kết quả (tiếng Việt, sẵn để hiển thị).
+  @JsonKey(name: 'Message')
+  String? get message => throw _privateConstructorUsedError;
+
+  /// Id vị trí đã quét.
+  @JsonKey(name: 'ScannedLocationID')
+  int? get scannedLocationId => throw _privateConstructorUsedError;
+
+  /// Mã vị trí đã quét.
+  @JsonKey(name: 'ScannedLocationCode')
+  String? get scannedLocationCode => throw _privateConstructorUsedError;
+
+  /// Tên vị trí đã quét.
+  @JsonKey(name: 'ScannedLocationName')
+  String? get scannedLocationName => throw _privateConstructorUsedError;
+
+  /// Danh sách id vị trí quy định.
+  @JsonKey(name: 'ExpectedLocationIDs')
+  List<int>? get expectedLocationIds => throw _privateConstructorUsedError;
+
+  /// Danh sách mã vị trí quy định.
+  @JsonKey(name: 'ExpectedLocationCodes')
+  List<String>? get expectedLocationCodes => throw _privateConstructorUsedError;
+
+  /// Tên đầy đủ vị trí quy định.
+  @JsonKey(name: 'ExpectedLocationNames')
+  String? get expectedLocationNames => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $BorrowReturnLocationVerifyCopyWith<BorrowReturnLocationVerify>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BorrowReturnLocationVerifyCopyWith<$Res> {
+  factory $BorrowReturnLocationVerifyCopyWith(BorrowReturnLocationVerify value,
+          $Res Function(BorrowReturnLocationVerify) then) =
+      _$BorrowReturnLocationVerifyCopyWithImpl<$Res,
+          BorrowReturnLocationVerify>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'IsValid') bool? isValid,
+      @JsonKey(name: 'ShouldAutoAssignLocation') bool? shouldAutoAssignLocation,
+      @JsonKey(name: 'Message') String? message,
+      @JsonKey(name: 'ScannedLocationID') int? scannedLocationId,
+      @JsonKey(name: 'ScannedLocationCode') String? scannedLocationCode,
+      @JsonKey(name: 'ScannedLocationName') String? scannedLocationName,
+      @JsonKey(name: 'ExpectedLocationIDs') List<int>? expectedLocationIds,
+      @JsonKey(name: 'ExpectedLocationCodes')
+      List<String>? expectedLocationCodes,
+      @JsonKey(name: 'ExpectedLocationNames') String? expectedLocationNames});
+}
+
+/// @nodoc
+class _$BorrowReturnLocationVerifyCopyWithImpl<$Res,
+        $Val extends BorrowReturnLocationVerify>
+    implements $BorrowReturnLocationVerifyCopyWith<$Res> {
+  _$BorrowReturnLocationVerifyCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? isValid = freezed,
+    Object? shouldAutoAssignLocation = freezed,
+    Object? message = freezed,
+    Object? scannedLocationId = freezed,
+    Object? scannedLocationCode = freezed,
+    Object? scannedLocationName = freezed,
+    Object? expectedLocationIds = freezed,
+    Object? expectedLocationCodes = freezed,
+    Object? expectedLocationNames = freezed,
+  }) {
+    return _then(_value.copyWith(
+      isValid: freezed == isValid
+          ? _value.isValid
+          : isValid // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      shouldAutoAssignLocation: freezed == shouldAutoAssignLocation
+          ? _value.shouldAutoAssignLocation
+          : shouldAutoAssignLocation // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      message: freezed == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
+      scannedLocationId: freezed == scannedLocationId
+          ? _value.scannedLocationId
+          : scannedLocationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      scannedLocationCode: freezed == scannedLocationCode
+          ? _value.scannedLocationCode
+          : scannedLocationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      scannedLocationName: freezed == scannedLocationName
+          ? _value.scannedLocationName
+          : scannedLocationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      expectedLocationIds: freezed == expectedLocationIds
+          ? _value.expectedLocationIds
+          : expectedLocationIds // ignore: cast_nullable_to_non_nullable
+              as List<int>?,
+      expectedLocationCodes: freezed == expectedLocationCodes
+          ? _value.expectedLocationCodes
+          : expectedLocationCodes // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      expectedLocationNames: freezed == expectedLocationNames
+          ? _value.expectedLocationNames
+          : expectedLocationNames // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$BorrowReturnLocationVerifyImplCopyWith<$Res>
+    implements $BorrowReturnLocationVerifyCopyWith<$Res> {
+  factory _$$BorrowReturnLocationVerifyImplCopyWith(
+          _$BorrowReturnLocationVerifyImpl value,
+          $Res Function(_$BorrowReturnLocationVerifyImpl) then) =
+      __$$BorrowReturnLocationVerifyImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'IsValid') bool? isValid,
+      @JsonKey(name: 'ShouldAutoAssignLocation') bool? shouldAutoAssignLocation,
+      @JsonKey(name: 'Message') String? message,
+      @JsonKey(name: 'ScannedLocationID') int? scannedLocationId,
+      @JsonKey(name: 'ScannedLocationCode') String? scannedLocationCode,
+      @JsonKey(name: 'ScannedLocationName') String? scannedLocationName,
+      @JsonKey(name: 'ExpectedLocationIDs') List<int>? expectedLocationIds,
+      @JsonKey(name: 'ExpectedLocationCodes')
+      List<String>? expectedLocationCodes,
+      @JsonKey(name: 'ExpectedLocationNames') String? expectedLocationNames});
+}
+
+/// @nodoc
+class __$$BorrowReturnLocationVerifyImplCopyWithImpl<$Res>
+    extends _$BorrowReturnLocationVerifyCopyWithImpl<$Res,
+        _$BorrowReturnLocationVerifyImpl>
+    implements _$$BorrowReturnLocationVerifyImplCopyWith<$Res> {
+  __$$BorrowReturnLocationVerifyImplCopyWithImpl(
+      _$BorrowReturnLocationVerifyImpl _value,
+      $Res Function(_$BorrowReturnLocationVerifyImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? isValid = freezed,
+    Object? shouldAutoAssignLocation = freezed,
+    Object? message = freezed,
+    Object? scannedLocationId = freezed,
+    Object? scannedLocationCode = freezed,
+    Object? scannedLocationName = freezed,
+    Object? expectedLocationIds = freezed,
+    Object? expectedLocationCodes = freezed,
+    Object? expectedLocationNames = freezed,
+  }) {
+    return _then(_$BorrowReturnLocationVerifyImpl(
+      isValid: freezed == isValid
+          ? _value.isValid
+          : isValid // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      shouldAutoAssignLocation: freezed == shouldAutoAssignLocation
+          ? _value.shouldAutoAssignLocation
+          : shouldAutoAssignLocation // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      message: freezed == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
+      scannedLocationId: freezed == scannedLocationId
+          ? _value.scannedLocationId
+          : scannedLocationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      scannedLocationCode: freezed == scannedLocationCode
+          ? _value.scannedLocationCode
+          : scannedLocationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      scannedLocationName: freezed == scannedLocationName
+          ? _value.scannedLocationName
+          : scannedLocationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      expectedLocationIds: freezed == expectedLocationIds
+          ? _value._expectedLocationIds
+          : expectedLocationIds // ignore: cast_nullable_to_non_nullable
+              as List<int>?,
+      expectedLocationCodes: freezed == expectedLocationCodes
+          ? _value._expectedLocationCodes
+          : expectedLocationCodes // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      expectedLocationNames: freezed == expectedLocationNames
+          ? _value.expectedLocationNames
+          : expectedLocationNames // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BorrowReturnLocationVerifyImpl implements _BorrowReturnLocationVerify {
+  const _$BorrowReturnLocationVerifyImpl(
+      {@JsonKey(name: 'IsValid') this.isValid,
+      @JsonKey(name: 'ShouldAutoAssignLocation') this.shouldAutoAssignLocation,
+      @JsonKey(name: 'Message') this.message,
+      @JsonKey(name: 'ScannedLocationID') this.scannedLocationId,
+      @JsonKey(name: 'ScannedLocationCode') this.scannedLocationCode,
+      @JsonKey(name: 'ScannedLocationName') this.scannedLocationName,
+      @JsonKey(name: 'ExpectedLocationIDs')
+      final List<int>? expectedLocationIds,
+      @JsonKey(name: 'ExpectedLocationCodes')
+      final List<String>? expectedLocationCodes,
+      @JsonKey(name: 'ExpectedLocationNames') this.expectedLocationNames})
+      : _expectedLocationIds = expectedLocationIds,
+        _expectedLocationCodes = expectedLocationCodes;
+
+  factory _$BorrowReturnLocationVerifyImpl.fromJson(
+          Map<String, dynamic> json) =>
+      _$$BorrowReturnLocationVerifyImplFromJson(json);
+
+  /// Vị trí quét có đúng vị trí quy định hay không.
+  @override
+  @JsonKey(name: 'IsValid')
+  final bool? isValid;
+
+  /// Có cần tự gán vị trí quét cho sản phẩm hay không.
+  @override
+  @JsonKey(name: 'ShouldAutoAssignLocation')
+  final bool? shouldAutoAssignLocation;
+
+  /// Thông báo kết quả (tiếng Việt, sẵn để hiển thị).
+  @override
+  @JsonKey(name: 'Message')
+  final String? message;
+
+  /// Id vị trí đã quét.
+  @override
+  @JsonKey(name: 'ScannedLocationID')
+  final int? scannedLocationId;
+
+  /// Mã vị trí đã quét.
+  @override
+  @JsonKey(name: 'ScannedLocationCode')
+  final String? scannedLocationCode;
+
+  /// Tên vị trí đã quét.
+  @override
+  @JsonKey(name: 'ScannedLocationName')
+  final String? scannedLocationName;
+
+  /// Danh sách id vị trí quy định.
+  final List<int>? _expectedLocationIds;
+
+  /// Danh sách id vị trí quy định.
+  @override
+  @JsonKey(name: 'ExpectedLocationIDs')
+  List<int>? get expectedLocationIds {
+    final value = _expectedLocationIds;
+    if (value == null) return null;
+    if (_expectedLocationIds is EqualUnmodifiableListView)
+      return _expectedLocationIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  /// Danh sách mã vị trí quy định.
+  final List<String>? _expectedLocationCodes;
+
+  /// Danh sách mã vị trí quy định.
+  @override
+  @JsonKey(name: 'ExpectedLocationCodes')
+  List<String>? get expectedLocationCodes {
+    final value = _expectedLocationCodes;
+    if (value == null) return null;
+    if (_expectedLocationCodes is EqualUnmodifiableListView)
+      return _expectedLocationCodes;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  /// Tên đầy đủ vị trí quy định.
+  @override
+  @JsonKey(name: 'ExpectedLocationNames')
+  final String? expectedLocationNames;
+
+  @override
+  String toString() {
+    return 'BorrowReturnLocationVerify(isValid: $isValid, shouldAutoAssignLocation: $shouldAutoAssignLocation, message: $message, scannedLocationId: $scannedLocationId, scannedLocationCode: $scannedLocationCode, scannedLocationName: $scannedLocationName, expectedLocationIds: $expectedLocationIds, expectedLocationCodes: $expectedLocationCodes, expectedLocationNames: $expectedLocationNames)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BorrowReturnLocationVerifyImpl &&
+            (identical(other.isValid, isValid) || other.isValid == isValid) &&
+            (identical(
+                    other.shouldAutoAssignLocation, shouldAutoAssignLocation) ||
+                other.shouldAutoAssignLocation == shouldAutoAssignLocation) &&
+            (identical(other.message, message) || other.message == message) &&
+            (identical(other.scannedLocationId, scannedLocationId) ||
+                other.scannedLocationId == scannedLocationId) &&
+            (identical(other.scannedLocationCode, scannedLocationCode) ||
+                other.scannedLocationCode == scannedLocationCode) &&
+            (identical(other.scannedLocationName, scannedLocationName) ||
+                other.scannedLocationName == scannedLocationName) &&
+            const DeepCollectionEquality()
+                .equals(other._expectedLocationIds, _expectedLocationIds) &&
+            const DeepCollectionEquality()
+                .equals(other._expectedLocationCodes, _expectedLocationCodes) &&
+            (identical(other.expectedLocationNames, expectedLocationNames) ||
+                other.expectedLocationNames == expectedLocationNames));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType,
+      isValid,
+      shouldAutoAssignLocation,
+      message,
+      scannedLocationId,
+      scannedLocationCode,
+      scannedLocationName,
+      const DeepCollectionEquality().hash(_expectedLocationIds),
+      const DeepCollectionEquality().hash(_expectedLocationCodes),
+      expectedLocationNames);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BorrowReturnLocationVerifyImplCopyWith<_$BorrowReturnLocationVerifyImpl>
+      get copyWith => __$$BorrowReturnLocationVerifyImplCopyWithImpl<
+          _$BorrowReturnLocationVerifyImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BorrowReturnLocationVerifyImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _BorrowReturnLocationVerify
+    implements BorrowReturnLocationVerify {
+  const factory _BorrowReturnLocationVerify(
+      {@JsonKey(name: 'IsValid') final bool? isValid,
+      @JsonKey(name: 'ShouldAutoAssignLocation')
+      final bool? shouldAutoAssignLocation,
+      @JsonKey(name: 'Message') final String? message,
+      @JsonKey(name: 'ScannedLocationID') final int? scannedLocationId,
+      @JsonKey(name: 'ScannedLocationCode') final String? scannedLocationCode,
+      @JsonKey(name: 'ScannedLocationName') final String? scannedLocationName,
+      @JsonKey(name: 'ExpectedLocationIDs')
+      final List<int>? expectedLocationIds,
+      @JsonKey(name: 'ExpectedLocationCodes')
+      final List<String>? expectedLocationCodes,
+      @JsonKey(name: 'ExpectedLocationNames')
+      final String? expectedLocationNames}) = _$BorrowReturnLocationVerifyImpl;
+
+  factory _BorrowReturnLocationVerify.fromJson(Map<String, dynamic> json) =
+      _$BorrowReturnLocationVerifyImpl.fromJson;
+
+  @override
+
+  /// Vị trí quét có đúng vị trí quy định hay không.
+  @JsonKey(name: 'IsValid')
+  bool? get isValid;
+  @override
+
+  /// Có cần tự gán vị trí quét cho sản phẩm hay không.
+  @JsonKey(name: 'ShouldAutoAssignLocation')
+  bool? get shouldAutoAssignLocation;
+  @override
+
+  /// Thông báo kết quả (tiếng Việt, sẵn để hiển thị).
+  @JsonKey(name: 'Message')
+  String? get message;
+  @override
+
+  /// Id vị trí đã quét.
+  @JsonKey(name: 'ScannedLocationID')
+  int? get scannedLocationId;
+  @override
+
+  /// Mã vị trí đã quét.
+  @JsonKey(name: 'ScannedLocationCode')
+  String? get scannedLocationCode;
+  @override
+
+  /// Tên vị trí đã quét.
+  @JsonKey(name: 'ScannedLocationName')
+  String? get scannedLocationName;
+  @override
+
+  /// Danh sách id vị trí quy định.
+  @JsonKey(name: 'ExpectedLocationIDs')
+  List<int>? get expectedLocationIds;
+  @override
+
+  /// Danh sách mã vị trí quy định.
+  @JsonKey(name: 'ExpectedLocationCodes')
+  List<String>? get expectedLocationCodes;
+  @override
+
+  /// Tên đầy đủ vị trí quy định.
+  @JsonKey(name: 'ExpectedLocationNames')
+  String? get expectedLocationNames;
+  @override
+  @JsonKey(ignore: true)
+  _$$BorrowReturnLocationVerifyImplCopyWith<_$BorrowReturnLocationVerifyImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+BorrowReturnQrPayload _$BorrowReturnQrPayloadFromJson(
+    Map<String, dynamic> json) {
+  return _BorrowReturnQrPayload.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BorrowReturnQrPayload {
+  /// Id bản ghi lịch sử trả sản phẩm.
+  @JsonKey(name: 'ID')
+  int? get id => throw _privateConstructorUsedError;
+
+  /// Id mã QR sản phẩm.
+  @JsonKey(name: 'ProductRTCQRCodeID')
+  int? get productRtcQrCodeId => throw _privateConstructorUsedError;
+
+  /// Id sản phẩm RTC.
+  @JsonKey(name: 'ProductRTCID')
+  int? get productRtcId => throw _privateConstructorUsedError;
+
+  /// Id vị trí đã quét (ô Modula trong kho).
+  @JsonKey(name: 'ProductLocationID')
+  int? get productLocationId => throw _privateConstructorUsedError;
+
+  /// Trạng thái đăng ký trả (4 = đăng ký trả).
+  @JsonKey(name: 'Status')
+  int? get status => throw _privateConstructorUsedError;
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $BorrowReturnQrPayloadCopyWith<BorrowReturnQrPayload> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BorrowReturnQrPayloadCopyWith<$Res> {
+  factory $BorrowReturnQrPayloadCopyWith(BorrowReturnQrPayload value,
+          $Res Function(BorrowReturnQrPayload) then) =
+      _$BorrowReturnQrPayloadCopyWithImpl<$Res, BorrowReturnQrPayload>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'ProductRTCQRCodeID') int? productRtcQrCodeId,
+      @JsonKey(name: 'ProductRTCID') int? productRtcId,
+      @JsonKey(name: 'ProductLocationID') int? productLocationId,
+      @JsonKey(name: 'Status') int? status,
+      @JsonKey(name: 'WarehouseID') int? warehouseId});
+}
+
+/// @nodoc
+class _$BorrowReturnQrPayloadCopyWithImpl<$Res,
+        $Val extends BorrowReturnQrPayload>
+    implements $BorrowReturnQrPayloadCopyWith<$Res> {
+  _$BorrowReturnQrPayloadCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? productRtcQrCodeId = freezed,
+    Object? productRtcId = freezed,
+    Object? productLocationId = freezed,
+    Object? status = freezed,
+    Object? warehouseId = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productRtcQrCodeId: freezed == productRtcQrCodeId
+          ? _value.productRtcQrCodeId
+          : productRtcQrCodeId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productRtcId: freezed == productRtcId
+          ? _value.productRtcId
+          : productRtcId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productLocationId: freezed == productLocationId
+          ? _value.productLocationId
+          : productLocationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as int?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$BorrowReturnQrPayloadImplCopyWith<$Res>
+    implements $BorrowReturnQrPayloadCopyWith<$Res> {
+  factory _$$BorrowReturnQrPayloadImplCopyWith(
+          _$BorrowReturnQrPayloadImpl value,
+          $Res Function(_$BorrowReturnQrPayloadImpl) then) =
+      __$$BorrowReturnQrPayloadImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'ProductRTCQRCodeID') int? productRtcQrCodeId,
+      @JsonKey(name: 'ProductRTCID') int? productRtcId,
+      @JsonKey(name: 'ProductLocationID') int? productLocationId,
+      @JsonKey(name: 'Status') int? status,
+      @JsonKey(name: 'WarehouseID') int? warehouseId});
+}
+
+/// @nodoc
+class __$$BorrowReturnQrPayloadImplCopyWithImpl<$Res>
+    extends _$BorrowReturnQrPayloadCopyWithImpl<$Res,
+        _$BorrowReturnQrPayloadImpl>
+    implements _$$BorrowReturnQrPayloadImplCopyWith<$Res> {
+  __$$BorrowReturnQrPayloadImplCopyWithImpl(_$BorrowReturnQrPayloadImpl _value,
+      $Res Function(_$BorrowReturnQrPayloadImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? productRtcQrCodeId = freezed,
+    Object? productRtcId = freezed,
+    Object? productLocationId = freezed,
+    Object? status = freezed,
+    Object? warehouseId = freezed,
+  }) {
+    return _then(_$BorrowReturnQrPayloadImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productRtcQrCodeId: freezed == productRtcQrCodeId
+          ? _value.productRtcQrCodeId
+          : productRtcQrCodeId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productRtcId: freezed == productRtcId
+          ? _value.productRtcId
+          : productRtcId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productLocationId: freezed == productLocationId
+          ? _value.productLocationId
+          : productLocationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as int?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BorrowReturnQrPayloadImpl implements _BorrowReturnQrPayload {
+  const _$BorrowReturnQrPayloadImpl(
+      {@JsonKey(name: 'ID') this.id,
+      @JsonKey(name: 'ProductRTCQRCodeID') this.productRtcQrCodeId,
+      @JsonKey(name: 'ProductRTCID') this.productRtcId,
+      @JsonKey(name: 'ProductLocationID') this.productLocationId,
+      @JsonKey(name: 'Status') this.status,
+      @JsonKey(name: 'WarehouseID') this.warehouseId});
+
+  factory _$BorrowReturnQrPayloadImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BorrowReturnQrPayloadImplFromJson(json);
+
+  /// Id bản ghi lịch sử trả sản phẩm.
+  @override
+  @JsonKey(name: 'ID')
+  final int? id;
+
+  /// Id mã QR sản phẩm.
+  @override
+  @JsonKey(name: 'ProductRTCQRCodeID')
+  final int? productRtcQrCodeId;
+
+  /// Id sản phẩm RTC.
+  @override
+  @JsonKey(name: 'ProductRTCID')
+  final int? productRtcId;
+
+  /// Id vị trí đã quét (ô Modula trong kho).
+  @override
+  @JsonKey(name: 'ProductLocationID')
+  final int? productLocationId;
+
+  /// Trạng thái đăng ký trả (4 = đăng ký trả).
+  @override
+  @JsonKey(name: 'Status')
+  final int? status;
+
+  /// Id kho.
+  @override
+  @JsonKey(name: 'WarehouseID')
+  final int? warehouseId;
+
+  @override
+  String toString() {
+    return 'BorrowReturnQrPayload(id: $id, productRtcQrCodeId: $productRtcQrCodeId, productRtcId: $productRtcId, productLocationId: $productLocationId, status: $status, warehouseId: $warehouseId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BorrowReturnQrPayloadImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.productRtcQrCodeId, productRtcQrCodeId) ||
+                other.productRtcQrCodeId == productRtcQrCodeId) &&
+            (identical(other.productRtcId, productRtcId) ||
+                other.productRtcId == productRtcId) &&
+            (identical(other.productLocationId, productLocationId) ||
+                other.productLocationId == productLocationId) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.warehouseId, warehouseId) ||
+                other.warehouseId == warehouseId));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, productRtcQrCodeId,
+      productRtcId, productLocationId, status, warehouseId);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BorrowReturnQrPayloadImplCopyWith<_$BorrowReturnQrPayloadImpl>
+      get copyWith => __$$BorrowReturnQrPayloadImplCopyWithImpl<
+          _$BorrowReturnQrPayloadImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BorrowReturnQrPayloadImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _BorrowReturnQrPayload implements BorrowReturnQrPayload {
+  const factory _BorrowReturnQrPayload(
+          {@JsonKey(name: 'ID') final int? id,
+          @JsonKey(name: 'ProductRTCQRCodeID') final int? productRtcQrCodeId,
+          @JsonKey(name: 'ProductRTCID') final int? productRtcId,
+          @JsonKey(name: 'ProductLocationID') final int? productLocationId,
+          @JsonKey(name: 'Status') final int? status,
+          @JsonKey(name: 'WarehouseID') final int? warehouseId}) =
+      _$BorrowReturnQrPayloadImpl;
+
+  factory _BorrowReturnQrPayload.fromJson(Map<String, dynamic> json) =
+      _$BorrowReturnQrPayloadImpl.fromJson;
+
+  @override
+
+  /// Id bản ghi lịch sử trả sản phẩm.
+  @JsonKey(name: 'ID')
+  int? get id;
+  @override
+
+  /// Id mã QR sản phẩm.
+  @JsonKey(name: 'ProductRTCQRCodeID')
+  int? get productRtcQrCodeId;
+  @override
+
+  /// Id sản phẩm RTC.
+  @JsonKey(name: 'ProductRTCID')
+  int? get productRtcId;
+  @override
+
+  /// Id vị trí đã quét (ô Modula trong kho).
+  @JsonKey(name: 'ProductLocationID')
+  int? get productLocationId;
+  @override
+
+  /// Trạng thái đăng ký trả (4 = đăng ký trả).
+  @JsonKey(name: 'Status')
+  int? get status;
+  @override
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId;
+  @override
+  @JsonKey(ignore: true)
+  _$$BorrowReturnQrPayloadImplCopyWith<_$BorrowReturnQrPayloadImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
 BorrowReturnItem _$BorrowReturnItemFromJson(Map<String, dynamic> json) {
   return _BorrowReturnItem.fromJson(json);
 }

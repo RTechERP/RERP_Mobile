@@ -23,11 +23,16 @@ class BorrowReturnQrState extends BaseBlocState {
   /// Mã vị trí đã quét của từng phiếu (key = khoá phiếu) — để hiển thị.
   final Map<int, String> scannedLocationTexts;
 
-  /// Lỗi quét mã QR sản phẩm của từng phiếu (key = khoá phiếu).
-  final Map<int, String> productScanErrors;
+  /// Thông báo kết quả quét gần nhất — hiển thị bằng snackbar.
+  final String? scanMessage;
 
-  /// Lỗi quét mã QR vị trí của từng phiếu (key = khoá phiếu).
-  final Map<int, String> locationScanErrors;
+  /// Thông báo quét gần nhất là lỗi hay thông tin.
+  final bool isScanMessageError;
+
+  /// Số lần phát sinh thông báo quét — tăng mỗi lần có thông báo mới.
+  ///
+  /// Dùng để UI nhận biết có thông báo mới cần hiển thị.
+  final int scanMessageRound;
 
   /// Khoá phiếu đang được chọn để quét.
   final int? selectedItemId;
@@ -61,8 +66,9 @@ class BorrowReturnQrState extends BaseBlocState {
     this.scannedProductCodes = const {},
     this.scannedLocationIds = const {},
     this.scannedLocationTexts = const {},
-    this.productScanErrors = const {},
-    this.locationScanErrors = const {},
+    this.scanMessage,
+    this.isScanMessageError = false,
+    this.scanMessageRound = 0,
     this.selectedItemId,
     this.submitError,
     this.isReturning = false,
@@ -119,8 +125,9 @@ class BorrowReturnQrState extends BaseBlocState {
     scannedProductCodes,
     scannedLocationIds,
     scannedLocationTexts,
-    productScanErrors,
-    locationScanErrors,
+    scanMessage,
+    isScanMessageError,
+    scanMessageRound,
     selectedItemId,
     submitError,
     isReturning,

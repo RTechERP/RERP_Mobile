@@ -38,6 +38,30 @@ abstract class BorrowHistoryRepo {
     required int warehouseId,
   });
 
+  /// Đối chiếu mã vị trí quét với vị trí quy định của phiếu.
+  ///
+  /// - [historyId] id lịch sử mượn (phiếu).
+  /// - [productRtcQrCodeId] id mã QR sản phẩm.
+  /// - [productRtcId] id sản phẩm RTC.
+  /// - [scannedLocationCode] mã vị trí đã quét (mã trong DB).
+  /// - [warehouseId] id kho.
+  Future<Either<BaseError, BorrowReturnLocationVerify>> verifyReturnLocation({
+    required int historyId,
+    required int productRtcQrCodeId,
+    required int productRtcId,
+    required String scannedLocationCode,
+    required int warehouseId,
+  });
+
+  /// Đăng ký trả sản phẩm có QR — lưu kèm mã QR sản phẩm + vị trí đã quét.
+  ///
+  /// Trả về thông báo của server khi thành công.
+  ///
+  /// - [payload] danh sách bản ghi cần đăng ký trả (1 bản ghi / sản phẩm).
+  Future<Either<BaseError, String>> saveDataProductQr({
+    required List<BorrowReturnQrPayload> payload,
+  });
+
   /// Đăng ký trả sản phẩm (không cần QR).
   ///
   /// - [historyId] id lịch sử mượn cần đăng ký trả.

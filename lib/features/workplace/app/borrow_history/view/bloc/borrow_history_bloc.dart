@@ -153,16 +153,24 @@ class BorrowHistoryBloc
   //---(Selection)---//
 
   /// Bật / tắt chọn 1 phiếu.
+  ///
+  /// Phiếu đã ở trạng thái `Đăng ký trả` thì bỏ qua, không cho chọn lại.
   void _onToggleSelection(Emitter<BorrowHistoryState> emit, {required int id}) {
     if (id == 0) return;
+    final isReturnRegistered = state.items.any(
+      (e) => e.id == id && e.isReturnRegistered,
+    );
+    if (isReturnRegistered) return;
     final next = Set<int>.from(state.selectedIds);
     if (!next.remove(id)) next.add(id);
     emit(state.copyWith(selectedIds: next));
   }
 
-  /// Chọn tất cả các phiếu đang hiển thị.
+  /// Chọn tất cả các phiếu có thể chọn đang hiển thị.
+  ///
+  /// Bỏ qua các phiếu đã ở trạng thái `Đăng ký trả`.
   void _onSelectAll(Emitter<BorrowHistoryState> emit) {
-    final next = state.visibleItems
+    final next = state.selectableVisibleItems
         .map((item) => item.id ?? 0)
         .where((id) => id != 0)
         .toSet();

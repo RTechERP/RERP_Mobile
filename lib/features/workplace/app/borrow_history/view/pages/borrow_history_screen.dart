@@ -142,7 +142,7 @@ class _BorrowHistoryScreenState
                         return BorrowHistoryCard(
                           item: item,
                           selected: state.selectedIds.contains(id),
-                          selectionEnabled: true,
+                          selectionEnabled: !item.isReturnRegistered,
                           onToggleSelection: () => _toggleSelection(item),
                           onTap: () => _openDetail(item),
                         );
@@ -153,7 +153,7 @@ class _BorrowHistoryScreenState
           if (state.isSelectionMode)
             BorrowHistorySelectionBar(
               selectedCount: state.selectedIds.length,
-              totalCount: items.length,
+              totalCount: state.selectableVisibleItems.length,
               isAllSelected: state.isAllSelected,
               returnTotal: state.returnTotal,
               returnedCount: state.returnedCount,

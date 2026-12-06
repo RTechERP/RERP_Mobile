@@ -12,17 +12,14 @@ class BorrowReturnQrEvent with _$BorrowReturnQrEvent {
   /// chọn.
   const factory BorrowReturnQrEvent.selectItem(int itemId) = _SelectItem;
 
-  /// Người dùng quét mã QR sản phẩm trả của phiếu đang chọn.
-  const factory BorrowReturnQrEvent.scanProductQr({
+  /// Người dùng quét / nhập tay 1 mã QR cho phiếu đang chọn.
+  ///
+  /// Bloc tự nhận diện mã đó là mã sản phẩm hay mã vị trí rồi ghi nhận
+  /// vào đúng ô tương ứng — người dùng không cần chọn trước loại mã.
+  const factory BorrowReturnQrEvent.scanQr({
     required int itemId,
     required String code,
-  }) = _ScanProductQr;
-
-  /// Người dùng quét mã QR vị trí trả của phiếu đang chọn.
-  const factory BorrowReturnQrEvent.scanLocationQr({
-    required int itemId,
-    required String code,
-  }) = _ScanLocationQr;
+  }) = _ScanQr;
 
   /// Đăng ký trả toàn bộ sản phẩm đã xác nhận.
   const factory BorrowReturnQrEvent.submit() = _Submit;

@@ -231,20 +231,43 @@ extension BorrowHistoryItemDisplay on BorrowHistoryItem {
     }
   }
 
-  /// Nhãn tình trạng xác nhận vị trí của sản phẩm.
+  /// Nhãn chip xác nhận vị trí.
   ///
-  /// Chỉ hiển thị khi phiếu ở trạng thái `Đăng ký trả` (`StatusNew` = 4):
-  /// - `LocationConfirmStatus` = `1` / `2` → `Chờ xác nhận vị trí`.
-  /// - còn lại → `Chưa có QR`.
+  /// Chỉ hiển thị khi phiếu ở trạng thái `Đăng ký trả` (`StatusNew` = 4).
+  /// Nhãn lấy theo `LocationConfirmText` của server:
+  /// - `Chờ xác nhận vị trí` → `Vị trí` (màu vàng).
+  /// - `Đã xác nhận vị trí` → `Vị trí` (màu xanh).
+  /// - `Chưa có QR` → giữ nguyên nhãn này (màu xám).
   String? get qrConfirmLabel {
     if ((statusNew ?? status) != 4) return null;
+
+    final text = (locationConfirmText ?? '').trim();
+    if (text == 'Chưa có QR') return text;
+
     switch (locationConfirmStatus) {
       case 1:
       case 2:
-        return 'Xác nhận vị trí';
+        return 'Vị trí';
       default:
-        return 'Chưa có QR';
+        return text.isEmpty ? null : text;
     }
+  }
+
+  /// Vị trí đã được xác nhận hay chưa — dựa trên `LocationConfirmStatus` và
+  /// `LocationConfirmText` của server.
+  bool get isLocationConfirmed {
+    switch (locationConfirmStatus) {
+      case 2:
+        return true;
+      case 1:
+        return false;
+    }
+
+    final text = (locationConfirmText ?? '').trim();
+    if (text == 'Đã xác nhận vị trí') return true;
+    if (text == 'Chờ xác nhận vị trí') return false;
+
+    return false;
   }
 
   /// Nhãn trạng thái duyệt của phiếu.
@@ -258,4 +281,9 @@ extension BorrowHistoryItemDisplay on BorrowHistoryItem {
   /// Dùng làm điều kiện chọn cách đăng ký trả: có QR → chỉ `Trả - QR`,
   /// không có QR → chỉ `Trả - Không QR`.
   bool get hasProductQrCode => (productQrCode ?? '').trim().isNotEmpty;
+
+  /// Phiếu đã ở trạng thái `Đăng ký trả` (`StatusNew` = 4) hay chưa.
+  ///
+  /// Phiếu đã đăng ký trả thì không được chọn thêm để đăng ký trả lần nữa.
+  bool get isReturnRegistered => (statusNew ?? status) == 4;
 }

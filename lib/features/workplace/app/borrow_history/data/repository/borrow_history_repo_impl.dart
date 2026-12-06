@@ -82,6 +82,48 @@ class BorrowHistoryRepoImpl implements BorrowHistoryRepo {
   }
 
   @override
+  Future<Either<BaseError, BorrowReturnLocationVerify>> verifyReturnLocation({
+    required int historyId,
+    required int productRtcQrCodeId,
+    required int productRtcId,
+    required String scannedLocationCode,
+    required int warehouseId,
+  }) async {
+    try {
+      final res = await _service.verifyReturnLocation(
+        historyId: historyId,
+        productRtcQrCodeId: productRtcQrCodeId,
+        productRtcId: productRtcId,
+        scannedLocationCode: scannedLocationCode,
+        warehouseId: warehouseId,
+      );
+      return right(res.data ?? const BorrowReturnLocationVerify());
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<BaseError, String>> saveDataProductQr({
+    required List<BorrowReturnQrPayload> payload,
+  }) async {
+    try {
+      final res = await _service.saveDataProductQr(payload: payload);
+      if (res.status == 1) return right(res.message ?? 'Đăng ký trả thành công');
+
+      return left(
+        BaseError.httpInternalServerError(res.message ?? 'Đăng ký trả thất bại'),
+      );
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
+
+  @override
   Future<Either<BaseError, int>> returnProduct({
     required int historyId,
     bool isAdmin = false,

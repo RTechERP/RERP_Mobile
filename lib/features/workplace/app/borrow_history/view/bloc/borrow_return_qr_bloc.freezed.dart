@@ -20,8 +20,7 @@ mixin _$BorrowReturnQrEvent {
   TResult when<TResult extends Object?>({
     required TResult Function(List<int> historyIds) load,
     required TResult Function(int itemId) selectItem,
-    required TResult Function(int itemId, String code) scanProductQr,
-    required TResult Function(int itemId, String code) scanLocationQr,
+    required TResult Function(int itemId, String code) scanQr,
     required TResult Function() submit,
   }) =>
       throw _privateConstructorUsedError;
@@ -29,8 +28,7 @@ mixin _$BorrowReturnQrEvent {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(List<int> historyIds)? load,
     TResult? Function(int itemId)? selectItem,
-    TResult? Function(int itemId, String code)? scanProductQr,
-    TResult? Function(int itemId, String code)? scanLocationQr,
+    TResult? Function(int itemId, String code)? scanQr,
     TResult? Function()? submit,
   }) =>
       throw _privateConstructorUsedError;
@@ -38,8 +36,7 @@ mixin _$BorrowReturnQrEvent {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(List<int> historyIds)? load,
     TResult Function(int itemId)? selectItem,
-    TResult Function(int itemId, String code)? scanProductQr,
-    TResult Function(int itemId, String code)? scanLocationQr,
+    TResult Function(int itemId, String code)? scanQr,
     TResult Function()? submit,
     required TResult orElse(),
   }) =>
@@ -48,8 +45,7 @@ mixin _$BorrowReturnQrEvent {
   TResult map<TResult extends Object?>({
     required TResult Function(_Load value) load,
     required TResult Function(_SelectItem value) selectItem,
-    required TResult Function(_ScanProductQr value) scanProductQr,
-    required TResult Function(_ScanLocationQr value) scanLocationQr,
+    required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_Submit value) submit,
   }) =>
       throw _privateConstructorUsedError;
@@ -57,8 +53,7 @@ mixin _$BorrowReturnQrEvent {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Load value)? load,
     TResult? Function(_SelectItem value)? selectItem,
-    TResult? Function(_ScanProductQr value)? scanProductQr,
-    TResult? Function(_ScanLocationQr value)? scanLocationQr,
+    TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_Submit value)? submit,
   }) =>
       throw _privateConstructorUsedError;
@@ -66,8 +61,7 @@ mixin _$BorrowReturnQrEvent {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Load value)? load,
     TResult Function(_SelectItem value)? selectItem,
-    TResult Function(_ScanProductQr value)? scanProductQr,
-    TResult Function(_ScanLocationQr value)? scanLocationQr,
+    TResult Function(_ScanQr value)? scanQr,
     TResult Function(_Submit value)? submit,
     required TResult orElse(),
   }) =>
@@ -165,8 +159,7 @@ class _$LoadImpl implements _Load {
   TResult when<TResult extends Object?>({
     required TResult Function(List<int> historyIds) load,
     required TResult Function(int itemId) selectItem,
-    required TResult Function(int itemId, String code) scanProductQr,
-    required TResult Function(int itemId, String code) scanLocationQr,
+    required TResult Function(int itemId, String code) scanQr,
     required TResult Function() submit,
   }) {
     return load(historyIds);
@@ -177,8 +170,7 @@ class _$LoadImpl implements _Load {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(List<int> historyIds)? load,
     TResult? Function(int itemId)? selectItem,
-    TResult? Function(int itemId, String code)? scanProductQr,
-    TResult? Function(int itemId, String code)? scanLocationQr,
+    TResult? Function(int itemId, String code)? scanQr,
     TResult? Function()? submit,
   }) {
     return load?.call(historyIds);
@@ -189,8 +181,7 @@ class _$LoadImpl implements _Load {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(List<int> historyIds)? load,
     TResult Function(int itemId)? selectItem,
-    TResult Function(int itemId, String code)? scanProductQr,
-    TResult Function(int itemId, String code)? scanLocationQr,
+    TResult Function(int itemId, String code)? scanQr,
     TResult Function()? submit,
     required TResult orElse(),
   }) {
@@ -205,8 +196,7 @@ class _$LoadImpl implements _Load {
   TResult map<TResult extends Object?>({
     required TResult Function(_Load value) load,
     required TResult Function(_SelectItem value) selectItem,
-    required TResult Function(_ScanProductQr value) scanProductQr,
-    required TResult Function(_ScanLocationQr value) scanLocationQr,
+    required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_Submit value) submit,
   }) {
     return load(this);
@@ -217,8 +207,7 @@ class _$LoadImpl implements _Load {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Load value)? load,
     TResult? Function(_SelectItem value)? selectItem,
-    TResult? Function(_ScanProductQr value)? scanProductQr,
-    TResult? Function(_ScanLocationQr value)? scanLocationQr,
+    TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_Submit value)? submit,
   }) {
     return load?.call(this);
@@ -229,8 +218,7 @@ class _$LoadImpl implements _Load {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Load value)? load,
     TResult Function(_SelectItem value)? selectItem,
-    TResult Function(_ScanProductQr value)? scanProductQr,
-    TResult Function(_ScanLocationQr value)? scanLocationQr,
+    TResult Function(_ScanQr value)? scanQr,
     TResult Function(_Submit value)? submit,
     required TResult orElse(),
   }) {
@@ -316,8 +304,7 @@ class _$SelectItemImpl implements _SelectItem {
   TResult when<TResult extends Object?>({
     required TResult Function(List<int> historyIds) load,
     required TResult Function(int itemId) selectItem,
-    required TResult Function(int itemId, String code) scanProductQr,
-    required TResult Function(int itemId, String code) scanLocationQr,
+    required TResult Function(int itemId, String code) scanQr,
     required TResult Function() submit,
   }) {
     return selectItem(itemId);
@@ -328,8 +315,7 @@ class _$SelectItemImpl implements _SelectItem {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(List<int> historyIds)? load,
     TResult? Function(int itemId)? selectItem,
-    TResult? Function(int itemId, String code)? scanProductQr,
-    TResult? Function(int itemId, String code)? scanLocationQr,
+    TResult? Function(int itemId, String code)? scanQr,
     TResult? Function()? submit,
   }) {
     return selectItem?.call(itemId);
@@ -340,8 +326,7 @@ class _$SelectItemImpl implements _SelectItem {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(List<int> historyIds)? load,
     TResult Function(int itemId)? selectItem,
-    TResult Function(int itemId, String code)? scanProductQr,
-    TResult Function(int itemId, String code)? scanLocationQr,
+    TResult Function(int itemId, String code)? scanQr,
     TResult Function()? submit,
     required TResult orElse(),
   }) {
@@ -356,8 +341,7 @@ class _$SelectItemImpl implements _SelectItem {
   TResult map<TResult extends Object?>({
     required TResult Function(_Load value) load,
     required TResult Function(_SelectItem value) selectItem,
-    required TResult Function(_ScanProductQr value) scanProductQr,
-    required TResult Function(_ScanLocationQr value) scanLocationQr,
+    required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_Submit value) submit,
   }) {
     return selectItem(this);
@@ -368,8 +352,7 @@ class _$SelectItemImpl implements _SelectItem {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Load value)? load,
     TResult? Function(_SelectItem value)? selectItem,
-    TResult? Function(_ScanProductQr value)? scanProductQr,
-    TResult? Function(_ScanLocationQr value)? scanLocationQr,
+    TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_Submit value)? submit,
   }) {
     return selectItem?.call(this);
@@ -380,8 +363,7 @@ class _$SelectItemImpl implements _SelectItem {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Load value)? load,
     TResult Function(_SelectItem value)? selectItem,
-    TResult Function(_ScanProductQr value)? scanProductQr,
-    TResult Function(_ScanLocationQr value)? scanLocationQr,
+    TResult Function(_ScanQr value)? scanQr,
     TResult Function(_Submit value)? submit,
     required TResult orElse(),
   }) {
@@ -402,20 +384,20 @@ abstract class _SelectItem implements BorrowReturnQrEvent {
 }
 
 /// @nodoc
-abstract class _$$ScanProductQrImplCopyWith<$Res> {
-  factory _$$ScanProductQrImplCopyWith(
-          _$ScanProductQrImpl value, $Res Function(_$ScanProductQrImpl) then) =
-      __$$ScanProductQrImplCopyWithImpl<$Res>;
+abstract class _$$ScanQrImplCopyWith<$Res> {
+  factory _$$ScanQrImplCopyWith(
+          _$ScanQrImpl value, $Res Function(_$ScanQrImpl) then) =
+      __$$ScanQrImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int itemId, String code});
 }
 
 /// @nodoc
-class __$$ScanProductQrImplCopyWithImpl<$Res>
-    extends _$BorrowReturnQrEventCopyWithImpl<$Res, _$ScanProductQrImpl>
-    implements _$$ScanProductQrImplCopyWith<$Res> {
-  __$$ScanProductQrImplCopyWithImpl(
-      _$ScanProductQrImpl _value, $Res Function(_$ScanProductQrImpl) _then)
+class __$$ScanQrImplCopyWithImpl<$Res>
+    extends _$BorrowReturnQrEventCopyWithImpl<$Res, _$ScanQrImpl>
+    implements _$$ScanQrImplCopyWith<$Res> {
+  __$$ScanQrImplCopyWithImpl(
+      _$ScanQrImpl _value, $Res Function(_$ScanQrImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -424,7 +406,7 @@ class __$$ScanProductQrImplCopyWithImpl<$Res>
     Object? itemId = null,
     Object? code = null,
   }) {
-    return _then(_$ScanProductQrImpl(
+    return _then(_$ScanQrImpl(
       itemId: null == itemId
           ? _value.itemId
           : itemId // ignore: cast_nullable_to_non_nullable
@@ -439,8 +421,8 @@ class __$$ScanProductQrImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$ScanProductQrImpl implements _ScanProductQr {
-  const _$ScanProductQrImpl({required this.itemId, required this.code});
+class _$ScanQrImpl implements _ScanQr {
+  const _$ScanQrImpl({required this.itemId, required this.code});
 
   @override
   final int itemId;
@@ -449,14 +431,14 @@ class _$ScanProductQrImpl implements _ScanProductQr {
 
   @override
   String toString() {
-    return 'BorrowReturnQrEvent.scanProductQr(itemId: $itemId, code: $code)';
+    return 'BorrowReturnQrEvent.scanQr(itemId: $itemId, code: $code)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ScanProductQrImpl &&
+            other is _$ScanQrImpl &&
             (identical(other.itemId, itemId) || other.itemId == itemId) &&
             (identical(other.code, code) || other.code == code));
   }
@@ -467,19 +449,18 @@ class _$ScanProductQrImpl implements _ScanProductQr {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$ScanProductQrImplCopyWith<_$ScanProductQrImpl> get copyWith =>
-      __$$ScanProductQrImplCopyWithImpl<_$ScanProductQrImpl>(this, _$identity);
+  _$$ScanQrImplCopyWith<_$ScanQrImpl> get copyWith =>
+      __$$ScanQrImplCopyWithImpl<_$ScanQrImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function(List<int> historyIds) load,
     required TResult Function(int itemId) selectItem,
-    required TResult Function(int itemId, String code) scanProductQr,
-    required TResult Function(int itemId, String code) scanLocationQr,
+    required TResult Function(int itemId, String code) scanQr,
     required TResult Function() submit,
   }) {
-    return scanProductQr(itemId, code);
+    return scanQr(itemId, code);
   }
 
   @override
@@ -487,11 +468,10 @@ class _$ScanProductQrImpl implements _ScanProductQr {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(List<int> historyIds)? load,
     TResult? Function(int itemId)? selectItem,
-    TResult? Function(int itemId, String code)? scanProductQr,
-    TResult? Function(int itemId, String code)? scanLocationQr,
+    TResult? Function(int itemId, String code)? scanQr,
     TResult? Function()? submit,
   }) {
-    return scanProductQr?.call(itemId, code);
+    return scanQr?.call(itemId, code);
   }
 
   @override
@@ -499,13 +479,12 @@ class _$ScanProductQrImpl implements _ScanProductQr {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(List<int> historyIds)? load,
     TResult Function(int itemId)? selectItem,
-    TResult Function(int itemId, String code)? scanProductQr,
-    TResult Function(int itemId, String code)? scanLocationQr,
+    TResult Function(int itemId, String code)? scanQr,
     TResult Function()? submit,
     required TResult orElse(),
   }) {
-    if (scanProductQr != null) {
-      return scanProductQr(itemId, code);
+    if (scanQr != null) {
+      return scanQr(itemId, code);
     }
     return orElse();
   }
@@ -515,11 +494,10 @@ class _$ScanProductQrImpl implements _ScanProductQr {
   TResult map<TResult extends Object?>({
     required TResult Function(_Load value) load,
     required TResult Function(_SelectItem value) selectItem,
-    required TResult Function(_ScanProductQr value) scanProductQr,
-    required TResult Function(_ScanLocationQr value) scanLocationQr,
+    required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_Submit value) submit,
   }) {
-    return scanProductQr(this);
+    return scanQr(this);
   }
 
   @override
@@ -527,11 +505,10 @@ class _$ScanProductQrImpl implements _ScanProductQr {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Load value)? load,
     TResult? Function(_SelectItem value)? selectItem,
-    TResult? Function(_ScanProductQr value)? scanProductQr,
-    TResult? Function(_ScanLocationQr value)? scanLocationQr,
+    TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_Submit value)? submit,
   }) {
-    return scanProductQr?.call(this);
+    return scanQr?.call(this);
   }
 
   @override
@@ -539,190 +516,25 @@ class _$ScanProductQrImpl implements _ScanProductQr {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Load value)? load,
     TResult Function(_SelectItem value)? selectItem,
-    TResult Function(_ScanProductQr value)? scanProductQr,
-    TResult Function(_ScanLocationQr value)? scanLocationQr,
+    TResult Function(_ScanQr value)? scanQr,
     TResult Function(_Submit value)? submit,
     required TResult orElse(),
   }) {
-    if (scanProductQr != null) {
-      return scanProductQr(this);
+    if (scanQr != null) {
+      return scanQr(this);
     }
     return orElse();
   }
 }
 
-abstract class _ScanProductQr implements BorrowReturnQrEvent {
-  const factory _ScanProductQr(
-      {required final int itemId,
-      required final String code}) = _$ScanProductQrImpl;
+abstract class _ScanQr implements BorrowReturnQrEvent {
+  const factory _ScanQr(
+      {required final int itemId, required final String code}) = _$ScanQrImpl;
 
   int get itemId;
   String get code;
   @JsonKey(ignore: true)
-  _$$ScanProductQrImplCopyWith<_$ScanProductQrImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class _$$ScanLocationQrImplCopyWith<$Res> {
-  factory _$$ScanLocationQrImplCopyWith(_$ScanLocationQrImpl value,
-          $Res Function(_$ScanLocationQrImpl) then) =
-      __$$ScanLocationQrImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({int itemId, String code});
-}
-
-/// @nodoc
-class __$$ScanLocationQrImplCopyWithImpl<$Res>
-    extends _$BorrowReturnQrEventCopyWithImpl<$Res, _$ScanLocationQrImpl>
-    implements _$$ScanLocationQrImplCopyWith<$Res> {
-  __$$ScanLocationQrImplCopyWithImpl(
-      _$ScanLocationQrImpl _value, $Res Function(_$ScanLocationQrImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? itemId = null,
-    Object? code = null,
-  }) {
-    return _then(_$ScanLocationQrImpl(
-      itemId: null == itemId
-          ? _value.itemId
-          : itemId // ignore: cast_nullable_to_non_nullable
-              as int,
-      code: null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
-
-/// @nodoc
-
-class _$ScanLocationQrImpl implements _ScanLocationQr {
-  const _$ScanLocationQrImpl({required this.itemId, required this.code});
-
-  @override
-  final int itemId;
-  @override
-  final String code;
-
-  @override
-  String toString() {
-    return 'BorrowReturnQrEvent.scanLocationQr(itemId: $itemId, code: $code)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ScanLocationQrImpl &&
-            (identical(other.itemId, itemId) || other.itemId == itemId) &&
-            (identical(other.code, code) || other.code == code));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, itemId, code);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ScanLocationQrImplCopyWith<_$ScanLocationQrImpl> get copyWith =>
-      __$$ScanLocationQrImplCopyWithImpl<_$ScanLocationQrImpl>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(List<int> historyIds) load,
-    required TResult Function(int itemId) selectItem,
-    required TResult Function(int itemId, String code) scanProductQr,
-    required TResult Function(int itemId, String code) scanLocationQr,
-    required TResult Function() submit,
-  }) {
-    return scanLocationQr(itemId, code);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<int> historyIds)? load,
-    TResult? Function(int itemId)? selectItem,
-    TResult? Function(int itemId, String code)? scanProductQr,
-    TResult? Function(int itemId, String code)? scanLocationQr,
-    TResult? Function()? submit,
-  }) {
-    return scanLocationQr?.call(itemId, code);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<int> historyIds)? load,
-    TResult Function(int itemId)? selectItem,
-    TResult Function(int itemId, String code)? scanProductQr,
-    TResult Function(int itemId, String code)? scanLocationQr,
-    TResult Function()? submit,
-    required TResult orElse(),
-  }) {
-    if (scanLocationQr != null) {
-      return scanLocationQr(itemId, code);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Load value) load,
-    required TResult Function(_SelectItem value) selectItem,
-    required TResult Function(_ScanProductQr value) scanProductQr,
-    required TResult Function(_ScanLocationQr value) scanLocationQr,
-    required TResult Function(_Submit value) submit,
-  }) {
-    return scanLocationQr(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Load value)? load,
-    TResult? Function(_SelectItem value)? selectItem,
-    TResult? Function(_ScanProductQr value)? scanProductQr,
-    TResult? Function(_ScanLocationQr value)? scanLocationQr,
-    TResult? Function(_Submit value)? submit,
-  }) {
-    return scanLocationQr?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Load value)? load,
-    TResult Function(_SelectItem value)? selectItem,
-    TResult Function(_ScanProductQr value)? scanProductQr,
-    TResult Function(_ScanLocationQr value)? scanLocationQr,
-    TResult Function(_Submit value)? submit,
-    required TResult orElse(),
-  }) {
-    if (scanLocationQr != null) {
-      return scanLocationQr(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _ScanLocationQr implements BorrowReturnQrEvent {
-  const factory _ScanLocationQr(
-      {required final int itemId,
-      required final String code}) = _$ScanLocationQrImpl;
-
-  int get itemId;
-  String get code;
-  @JsonKey(ignore: true)
-  _$$ScanLocationQrImplCopyWith<_$ScanLocationQrImpl> get copyWith =>
+  _$$ScanQrImplCopyWith<_$ScanQrImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -766,8 +578,7 @@ class _$SubmitImpl implements _Submit {
   TResult when<TResult extends Object?>({
     required TResult Function(List<int> historyIds) load,
     required TResult Function(int itemId) selectItem,
-    required TResult Function(int itemId, String code) scanProductQr,
-    required TResult Function(int itemId, String code) scanLocationQr,
+    required TResult Function(int itemId, String code) scanQr,
     required TResult Function() submit,
   }) {
     return submit();
@@ -778,8 +589,7 @@ class _$SubmitImpl implements _Submit {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(List<int> historyIds)? load,
     TResult? Function(int itemId)? selectItem,
-    TResult? Function(int itemId, String code)? scanProductQr,
-    TResult? Function(int itemId, String code)? scanLocationQr,
+    TResult? Function(int itemId, String code)? scanQr,
     TResult? Function()? submit,
   }) {
     return submit?.call();
@@ -790,8 +600,7 @@ class _$SubmitImpl implements _Submit {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(List<int> historyIds)? load,
     TResult Function(int itemId)? selectItem,
-    TResult Function(int itemId, String code)? scanProductQr,
-    TResult Function(int itemId, String code)? scanLocationQr,
+    TResult Function(int itemId, String code)? scanQr,
     TResult Function()? submit,
     required TResult orElse(),
   }) {
@@ -806,8 +615,7 @@ class _$SubmitImpl implements _Submit {
   TResult map<TResult extends Object?>({
     required TResult Function(_Load value) load,
     required TResult Function(_SelectItem value) selectItem,
-    required TResult Function(_ScanProductQr value) scanProductQr,
-    required TResult Function(_ScanLocationQr value) scanLocationQr,
+    required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_Submit value) submit,
   }) {
     return submit(this);
@@ -818,8 +626,7 @@ class _$SubmitImpl implements _Submit {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Load value)? load,
     TResult? Function(_SelectItem value)? selectItem,
-    TResult? Function(_ScanProductQr value)? scanProductQr,
-    TResult? Function(_ScanLocationQr value)? scanLocationQr,
+    TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_Submit value)? submit,
   }) {
     return submit?.call(this);
@@ -830,8 +637,7 @@ class _$SubmitImpl implements _Submit {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Load value)? load,
     TResult Function(_SelectItem value)? selectItem,
-    TResult Function(_ScanProductQr value)? scanProductQr,
-    TResult Function(_ScanLocationQr value)? scanLocationQr,
+    TResult Function(_ScanQr value)? scanQr,
     TResult Function(_Submit value)? submit,
     required TResult orElse(),
   }) {

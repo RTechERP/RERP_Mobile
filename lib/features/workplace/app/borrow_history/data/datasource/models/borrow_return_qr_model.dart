@@ -42,6 +42,76 @@ class BorrowReturnLocation with _$BorrowReturnLocation {
       _$BorrowReturnLocationFromJson(json);
 }
 
+/// Kết quả đối chiếu mã vị trí quét với vị trí quy định — trả về từ
+/// `GET /HistoryProductRTC/verify-return-location`.
+///
+/// Server là nguồn chuẩn xác định vị trí quét có đúng vị trí quy định hay không,
+/// kèm thông báo tiếng Việt sẵn để hiển thị cho người dùng.
+@freezed
+class BorrowReturnLocationVerify with _$BorrowReturnLocationVerify {
+  const factory BorrowReturnLocationVerify({
+    /// Vị trí quét có đúng vị trí quy định hay không.
+    @JsonKey(name: 'IsValid') bool? isValid,
+
+    /// Có cần tự gán vị trí quét cho sản phẩm hay không.
+    @JsonKey(name: 'ShouldAutoAssignLocation') bool? shouldAutoAssignLocation,
+
+    /// Thông báo kết quả (tiếng Việt, sẵn để hiển thị).
+    @JsonKey(name: 'Message') String? message,
+
+    /// Id vị trí đã quét.
+    @JsonKey(name: 'ScannedLocationID') int? scannedLocationId,
+
+    /// Mã vị trí đã quét.
+    @JsonKey(name: 'ScannedLocationCode') String? scannedLocationCode,
+
+    /// Tên vị trí đã quét.
+    @JsonKey(name: 'ScannedLocationName') String? scannedLocationName,
+
+    /// Danh sách id vị trí quy định.
+    @JsonKey(name: 'ExpectedLocationIDs') List<int>? expectedLocationIds,
+
+    /// Danh sách mã vị trí quy định.
+    @JsonKey(name: 'ExpectedLocationCodes') List<String>? expectedLocationCodes,
+
+    /// Tên đầy đủ vị trí quy định.
+    @JsonKey(name: 'ExpectedLocationNames') String? expectedLocationNames,
+  }) = _BorrowReturnLocationVerify;
+
+  factory BorrowReturnLocationVerify.fromJson(Map<String, dynamic> json) =>
+      _$BorrowReturnLocationVerifyFromJson(json);
+}
+
+/// Payload đăng ký trả sản phẩm có QR — gửi lên
+/// `POST /HistoryProductRTC/save-data-product-qr`.
+///
+/// Mỗi sản phẩm đã quét đủ mã QR sản phẩm + mã QR vị trí tạo ra 1 bản ghi.
+@freezed
+class BorrowReturnQrPayload with _$BorrowReturnQrPayload {
+  const factory BorrowReturnQrPayload({
+    /// Id bản ghi lịch sử trả sản phẩm.
+    @JsonKey(name: 'ID') int? id,
+
+    /// Id mã QR sản phẩm.
+    @JsonKey(name: 'ProductRTCQRCodeID') int? productRtcQrCodeId,
+
+    /// Id sản phẩm RTC.
+    @JsonKey(name: 'ProductRTCID') int? productRtcId,
+
+    /// Id vị trí đã quét (ô Modula trong kho).
+    @JsonKey(name: 'ProductLocationID') int? productLocationId,
+
+    /// Trạng thái đăng ký trả (4 = đăng ký trả).
+    @JsonKey(name: 'Status') int? status,
+
+    /// Id kho.
+    @JsonKey(name: 'WarehouseID') int? warehouseId,
+  }) = _BorrowReturnQrPayload;
+
+  factory BorrowReturnQrPayload.fromJson(Map<String, dynamic> json) =>
+      _$BorrowReturnQrPayloadFromJson(json);
+}
+
 /// Một sản phẩm cần quét QR để đăng ký trả — trả về từ
 /// `POST /HistoryProductRTC/get-return-items-by-history-ids`.
 ///

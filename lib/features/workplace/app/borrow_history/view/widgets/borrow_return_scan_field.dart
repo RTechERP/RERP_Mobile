@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 
-/// Ô quét / nhập tay 1 mã QR — bố cục 1 dòng gọn.
+/// Ô quét / nhập tay mã QR — bố cục gọn, 1 dòng.
 ///
-/// Gồm 2 nút icon nhỏ: camera (quét) và bàn phím (nhập tay).
+/// Gồm 2 nút icon + chữ: quét (camera) và nhập tay (bàn phím).
 class BorrowReturnScanField extends StatelessWidget {
   const BorrowReturnScanField({
     super.key,
@@ -14,7 +14,6 @@ class BorrowReturnScanField extends StatelessWidget {
     required this.onScan,
     required this.onManualInput,
     this.isDone = false,
-    this.errorText,
     this.doneText,
   });
 
@@ -36,15 +35,11 @@ class BorrowReturnScanField extends StatelessWidget {
   /// Đã quét xong phần này hay chưa.
   final bool isDone;
 
-  /// Lỗi hiển thị dưới ô (vd. mã không khớp).
-  final String? errorText;
-
   /// Nội dung đã quét (hiển thị khi hoàn tất).
   final String? doneText;
 
   @override
   Widget build(BuildContext context) {
-    final hasError = (errorText ?? '').isNotEmpty;
     final value = isDone ? (doneText ?? '').trim() : '';
 
     return Container(
@@ -53,117 +48,103 @@ class BorrowReturnScanField extends StatelessWidget {
         color: AppColors.white,
         borderRadius: BorderRadius.circular(11),
         border: Border.all(
-          color: hasError
-              ? AppColors.stateErrorColor.withValues(alpha: 0.5)
-              : (isDone
-                    ? AppColors.stateSuccessColor.withValues(alpha: 0.4)
-                    : AppColors.borderColor),
+          color: AppColors.borderColor,
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Row(
-            children: [
-              Icon(
-                isDone ? Icons.check_circle : icon,
-                size: 15,
-                color: isDone ? AppColors.stateSuccessColor : AppColors.gray,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: isDone ? AppColors.stateSuccessColor : AppColors.heading,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  value.isEmpty ? 'Chờ quét' : value,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: value.isEmpty ? AppColors.disableText : AppColors.enableText,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.right,
-                ),
-              ),
-              const SizedBox(width: 6),
-              _IconAction(
-                icon: Icons.qr_code_scanner_rounded,
-                tooltip: 'Quét',
-                isDone: isDone,
-                onTap: onScan,
-              ),
-              const SizedBox(width: 6),
-              _IconAction(
-                icon: Icons.keyboard_alt_outlined,
-                tooltip: 'Nhập tay',
-                isDone: isDone,
-                onTap: onManualInput,
-              ),
-            ],
+          Icon(
+            icon,
+            size: 15,
+            color: AppColors.gray,
           ),
-          if (hasError) ...[
-            const SizedBox(height: 5),
-            Padding(
-              padding: const EdgeInsets.only(left: 21),
-              child: Text(
-                errorText!,
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: AppColors.stateErrorColor,
-                  height: 1.25,
-                ),
-              ),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: AppColors.heading,
             ),
-          ],
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              value.isEmpty ? 'Chờ quét' : value,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: value.isEmpty
+                    ? AppColors.disableText
+                    : AppColors.enableText,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.right,
+            ),
+          ),
+          const SizedBox(width: 6),
+          _TextAction(
+            icon: Icons.qr_code_scanner_rounded,
+            text: 'Quét QR',
+            onTap: onScan,
+          ),
+          const SizedBox(width: 6),
+          _TextAction(
+            icon: Icons.keyboard_alt_outlined,
+            text: 'Nhập tay',
+            onTap: onManualInput,
+          ),
         ],
       ),
     );
   }
 }
 
-/// Nút icon nhỏ cho quét / nhập tay.
-class _IconAction extends StatelessWidget {
-  const _IconAction({
+/// Nút nhỏ có icon + chữ cho quét / nhập tay.
+class _TextAction extends StatelessWidget {
+  const _TextAction({
     required this.icon,
-    required this.tooltip,
-    required this.isDone,
+    required this.text,
     required this.onTap,
   });
 
   final IconData icon;
-  final String tooltip;
-  final bool isDone;
+  final String text;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final color = isDone ? AppColors.stateSuccessColor : AppColors.primaryERP;
+    const color = AppColors.primaryERP;
 
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: color.withValues(alpha: 0.08),
+    return Material(
+      color: color.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(8),
+      child: InkWell(
+        onTap: onTap,
         borderRadius: BorderRadius.circular(8),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(8),
-          child: Container(
-            width: 32,
-            height: 32,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: color.withValues(alpha: 0.3)),
-            ),
-            child: Icon(icon, size: 16, color: color),
+        child: Container(
+          height: 32,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: color.withValues(alpha: 0.3)),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 15, color: color),
+              const SizedBox(width: 5),
+              Text(
+                text,
+                style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: color,
+                ),
+              ),
+            ],
           ),
         ),
       ),

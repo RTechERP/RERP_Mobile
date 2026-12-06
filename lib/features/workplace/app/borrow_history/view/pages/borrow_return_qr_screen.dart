@@ -36,10 +36,30 @@ class _BorrowReturnQrScreenState
           BorrowReturnQrState,
           BorrowReturnQrBloc
         > {
+  /// Lần phát sinh thông báo quét đã hiển thị — tránh hiện lại khi state
+  /// thay đổi vì lý do khác.
+  int _shownScanRound = 0;
+
   @override
   void initState() {
     super.initState();
     bloc.add(BorrowReturnQrEvent.load(historyIds: widget.historyIds));
+  }
+
+  /// Bắt thông báo kết quả quét để hiển thị bằng snackbar.
+  @override
+  void listener(BuildContext context, BorrowReturnQrState state) {
+    if (state.scanMessageRound == _shownScanRound) return;
+
+    final message = state.scanMessage;
+    if (message == null || message.isEmpty) return;
+
+    _shownScanRound = state.scanMessageRound;
+    showMessage(
+      context,
+      message,
+      type: state.isScanMessageError ? SnackBarType.error : SnackBarType.success,
+    );
   }
 
   @override
@@ -49,6 +69,14 @@ class _BorrowReturnQrScreenState
         centerTitle: false,
         title: const Text('Đăng ký trả - Quét QR'),
         onBackTap: () => onBack(context),
+        actions: [
+          blocBuilder(
+            (context, state) => _ReadyCounter(
+              ready: state.readyCount,
+              total: state.items.length,
+            ),
+          ),
+        ],
       ),
       body: _buildContent(),
     );
@@ -90,8 +118,6 @@ class _BorrowReturnQrScreenState
             child: ListView(
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
               children: [
-                _ProgressHeader(state: state),
-                const SizedBox(height: 10),
                 for (var i = 0; i < state.items.length; i++)
                   BorrowReturnQrItemCard(
                     item: state.items[i],
@@ -116,10 +142,8 @@ class _BorrowReturnQrScreenState
           ),
           _ScanPanel(
             state: state,
-            onScanProduct: _scanProductQr,
-            onManualProduct: _manualProductQr,
-            onScanLocation: _scanLocationQr,
-            onManualLocation: _manualLocationQr,
+            onScan: _scanQr,
+            onManualInput: _manualQr,
             onSubmit: _submit,
           ),
         ],
@@ -127,62 +151,35 @@ class _BorrowReturnQrScreenState
     });
   }
 
-  /// Quét mã QR sản phẩm trả của phiếu đang chọn.
-  Future<void> _scanProductQr() async {
+  /// Quét mã QR (sản phẩm hoặc vị trí) của phiếu đang chọn.
+  ///
+  /// Hệ thống tự nhận diện loại mã sau khi quét.
+  Future<void> _scanQr() async {
     final itemId = bloc.state.selectedItemId;
     if (itemId == null) return;
 
     final code = await QrBarcodeScannerPage.open(
       context,
       scanMode: ScanMode.all,
-      title: 'Quét mã QR sản phẩm trả',
+      title: 'Quét mã QR',
     );
     if (!mounted || code == null) return;
-    bloc.add(BorrowReturnQrEvent.scanProductQr(itemId: itemId, code: code));
+    bloc.add(BorrowReturnQrEvent.scanQr(itemId: itemId, code: code));
   }
 
-  /// Nhập tay mã QR sản phẩm trả của phiếu đang chọn.
-  Future<void> _manualProductQr() async {
+  /// Nhập tay mã QR (sản phẩm hoặc vị trí) của phiếu đang chọn.
+  Future<void> _manualQr() async {
     final itemId = bloc.state.selectedItemId;
     if (itemId == null) return;
 
     final code = await BorrowReturnManualInputDialog.show(
       context,
-      title: 'Nhập mã QR sản phẩm trả',
-      hint: 'Nhập mã QR sản phẩm',
-      helperText: 'Ví dụ: 103093',
+      title: 'Nhập mã QR',
+      hint: 'Nhập mã QR sản phẩm hoặc vị trí',
+      helperText: 'Ví dụ: 103093 hoặc LOC:HN.DEMO.K2.T6.VT2',
     );
     if (!mounted || code == null) return;
-    bloc.add(BorrowReturnQrEvent.scanProductQr(itemId: itemId, code: code));
-  }
-
-  /// Quét mã QR vị trí trả của phiếu đang chọn.
-  Future<void> _scanLocationQr() async {
-    final itemId = bloc.state.selectedItemId;
-    if (itemId == null) return;
-
-    final code = await QrBarcodeScannerPage.open(
-      context,
-      scanMode: ScanMode.all,
-      title: 'Quét mã QR vị trí trả',
-    );
-    if (!mounted || code == null) return;
-    bloc.add(BorrowReturnQrEvent.scanLocationQr(itemId: itemId, code: code));
-  }
-
-  /// Nhập tay mã QR vị trí trả của phiếu đang chọn.
-  Future<void> _manualLocationQr() async {
-    final itemId = bloc.state.selectedItemId;
-    if (itemId == null) return;
-
-    final code = await BorrowReturnManualInputDialog.show(
-      context,
-      title: 'Nhập mã QR vị trí trả',
-      hint: 'Nhập mã vị trí',
-      helperText: 'Ví dụ: LOC:HN.DEMO.K2.T6.VT2',
-    );
-    if (!mounted || code == null) return;
-    bloc.add(BorrowReturnQrEvent.scanLocationQr(itemId: itemId, code: code));
+    bloc.add(BorrowReturnQrEvent.scanQr(itemId: itemId, code: code));
   }
 
   /// Đăng ký trả toàn bộ sản phẩm đã quét đủ.
@@ -214,17 +211,23 @@ class _BorrowReturnQrScreenState
     if (!mounted) return;
 
     final result = bloc.state;
+    final message = (result.returnMessage ?? '').trim();
+
     if (result.returnFailedCount > 0) {
       showMessage(
         context,
-        'Đăng ký trả ${result.returnedCount} sản phẩm thành công, '
-        '${result.returnFailedCount} sản phẩm thất bại',
+        message.isEmpty
+            ? 'Đăng ký trả ${result.returnedCount} sản phẩm thành công, '
+                  '${result.returnFailedCount} sản phẩm thất bại'
+            : message,
         type: SnackBarType.error,
       );
     } else {
       showMessage(
         context,
-        'Đăng ký trả ${result.returnedCount} sản phẩm thành công',
+        message.isEmpty
+            ? 'Đăng ký trả ${result.returnedCount} sản phẩm thành công'
+            : message,
       );
     }
 
@@ -232,93 +235,89 @@ class _BorrowReturnQrScreenState
   }
 }
 
-/// Header tiến trình quét — 1 dòng gọn.
-class _ProgressHeader extends StatelessWidget {
-  const _ProgressHeader({required this.state});
+/// Badge đếm số phiếu đã quét đủ, hiển thị ở appBar.
+class _ReadyCounter extends StatelessWidget {
+  const _ReadyCounter({required this.ready, required this.total});
 
-  final BorrowReturnQrState state;
+  /// Số phiếu đã quét đủ cả mã QR sản phẩm + mã QR vị trí.
+  final int ready;
+
+  /// Tổng số phiếu cần quét.
+  final int total;
 
   @override
   Widget build(BuildContext context) {
-    final total = state.items.length;
-    final ready = state.readyCount;
     final isDone = total > 0 && ready == total;
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: isDone
-            ? AppColors.stateSuccessColor.withValues(alpha: 0.08)
-            : AppColors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isDone
-              ? AppColors.stateSuccessColor.withValues(alpha: 0.35)
-              : AppColors.borderColor,
-        ),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            isDone ? Icons.task_alt_rounded : Icons.qr_code_scanner_rounded,
-            size: 17,
-            color: isDone ? AppColors.stateSuccessColor : AppColors.primaryERP,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              'Đã quét đủ $ready/$total phiếu',
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w700,
-                color: isDone ? AppColors.stateSuccessColor : AppColors.heading,
-              ),
+    return Padding(
+      padding: const EdgeInsets.only(right: 12),
+      child: Center(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+          decoration: BoxDecoration(
+            color: isDone
+                ? AppColors.stateSuccessColor.withValues(alpha: 0.1)
+                : AppColors.primaryERP.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: isDone
+                  ? AppColors.stateSuccessColor.withValues(alpha: 0.35)
+                  : AppColors.primaryERP.withValues(alpha: 0.25),
             ),
           ),
-          SizedBox(
-            width: 80,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: total == 0 ? 0 : ready / total,
-                minHeight: 5,
-                backgroundColor: AppColors.borderColor,
-                valueColor: AlwaysStoppedAnimation(
-                  isDone ? AppColors.stateSuccessColor : AppColors.primaryERP,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                isDone ? Icons.task_alt_rounded : Icons.qr_code_scanner_rounded,
+                size: 14,
+                color: isDone
+                    ? AppColors.stateSuccessColor
+                    : AppColors.primaryERP,
+              ),
+              const SizedBox(width: 5),
+              Text(
+                '$ready/$total',
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: isDone ? AppColors.stateSuccessColor : AppColors.heading,
                 ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// Panel quét 2 loại mã của phiếu đang chọn + nút đăng ký trả.
+/// Panel quét mã của phiếu đang chọn + nút đăng ký trả.
 class _ScanPanel extends StatelessWidget {
   const _ScanPanel({
     required this.state,
-    required this.onScanProduct,
-    required this.onManualProduct,
-    required this.onScanLocation,
-    required this.onManualLocation,
+    required this.onScan,
+    required this.onManualInput,
     required this.onSubmit,
   });
 
   final BorrowReturnQrState state;
-  final VoidCallback onScanProduct;
-  final VoidCallback onManualProduct;
-  final VoidCallback onScanLocation;
-  final VoidCallback onManualLocation;
+  final VoidCallback onScan;
+  final VoidCallback onManualInput;
   final VoidCallback onSubmit;
 
   @override
   Widget build(BuildContext context) {
     final selected = state.selectedItem;
     final itemKey = selected?.key ?? 0;
-    final productCode = state.scannedProductCodes[itemKey] ?? '';
-    final locationText = state.scannedLocationTexts[itemKey] ?? '';
+    final productCode = (state.scannedProductCodes[itemKey] ?? '').trim();
+    final locationText = (state.scannedLocationTexts[itemKey] ?? '').trim();
+
+    /// Gộp 2 mã đã quét để hiển thị gọn trên 1 ô.
+    final scanned = [
+      if (productCode.isNotEmpty) productCode,
+      if (locationText.isNotEmpty) locationText,
+    ].join(' · ');
 
     return Container(
       decoration: BoxDecoration(
@@ -343,25 +342,13 @@ class _ScanPanel extends StatelessWidget {
             _SelectedBar(item: selected),
             const SizedBox(height: 8),
             BorrowReturnScanField(
-              label: 'Mã QR sản phẩm',
-              hint: 'Nhập mã QR sản phẩm',
-              icon: Icons.qr_code_2_rounded,
-              onScan: onScanProduct,
-              onManualInput: onManualProduct,
-              isDone: productCode.isNotEmpty,
-              doneText: productCode,
-              errorText: state.productScanErrors[itemKey],
-            ),
-            const SizedBox(height: 8),
-            BorrowReturnScanField(
-              label: 'Mã QR vị trí',
-              hint: 'Nhập mã vị trí',
-              icon: Icons.place_rounded,
-              onScan: onScanLocation,
-              onManualInput: onManualLocation,
-              isDone: locationText.isNotEmpty,
-              doneText: locationText,
-              errorText: state.locationScanErrors[itemKey],
+              label: 'QR sản phẩm/vị trí',
+              hint: 'Nhập mã QR sản phẩm hoặc vị trí',
+              icon: Icons.qr_code_scanner_rounded,
+              onScan: onScan,
+              onManualInput: onManualInput,
+              isDone: scanned.isNotEmpty,
+              doneText: scanned,
             ),
             if (state.isReturning) ...[
               const SizedBox(height: 10),
@@ -371,7 +358,9 @@ class _ScanPanel extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: state.isReturning ? null : onSubmit,
+                onPressed: state.canSubmit && !state.isReturning
+                    ? onSubmit
+                    : null,
                 icon: state.isReturning
                     ? const SizedBox(
                         width: 16,

@@ -79,7 +79,9 @@ class LocationCodeHelper {
       final clean = segment.replaceAll(RegExp(r'[^A-Z0-9]'), '');
       if (clean.isEmpty || clean == 'NEW') continue;
 
-      result.add(RegExp(r'^VT\d+$').hasMatch(clean) ? clean.substring(2) : clean);
+      result.add(
+        RegExp(r'^VT\d+$').hasMatch(clean) ? clean.substring(2) : clean,
+      );
     }
 
     return result;
@@ -87,6 +89,78 @@ class LocationCodeHelper {
 
   /// Đưa mã vị trí về khoá so sánh duy nhất.
   static String canonical(String raw) => segments(raw).join();
+
+  /// Mã kho có trong mã vị trí (vd. `LOC:HN.DEMO.K2.T6.VT2` → `HN`).
+  ///
+  /// Trả về `null` nếu mã không bắt đầu bằng token kho.
+  static String? warehouseCode(String raw) {
+    final text = normalize(raw);
+    if (text.isEmpty) return null;
+
+    final first = text
+        .split(RegExp(r'[.\-_/\s]+'))
+        .firstWhere((segment) => segment.isNotEmpty, orElse: () => '');
+    if (first.isEmpty) return null;
+
+    final clean = first.replaceAll(RegExp(r'[^A-Z0-9]'), '');
+    if (clean.isEmpty) return null;
+
+    return _isWarehouseToken(clean) ? clean : null;
+  }
+
+  /// Mã chỉ chứa thông tin kho, không có vị trí cụ thể (vd. `LOC:HN`).
+  ///
+  /// Tem in ở cấp kho (không gắn vị trí / kệ / giá cụ thể) sẽ ra mã dạng này —
+  /// app không xác định được ô cụ thể, chỉ xác định được kho.
+  static bool isWarehouseOnly(String raw) {
+    final text = normalize(raw);
+    if (text.isEmpty) return false;
+
+    return segments(raw).isEmpty;
+  }
+
+  /// Chuẩn hoá mã kho về dạng so sánh được (vd. `LOC:Hanoi` → `HN`).
+  ///
+  /// Mã kho có thể được in dạng mã (`HN`, `HCM`...) hoặc tên đầy đủ
+  /// (`Hanoi`, `Hồ Chí Minh`...) — cần về cùng một dạng để so khớp.
+  static String? normalizeWarehouse(String raw) {
+    final token = warehouseCode(raw);
+    if (token == null) return null;
+
+    return _warehouseAliases[token] ?? token;
+  }
+
+  /// Các tên kho viết tắt và tên đầy đủ tương ứng.
+  static const Map<String, String> _warehouseAliases = {
+    'HANOI': 'HN',
+    'KOHN': 'HN',
+    'HCM': 'HCM',
+    'HOCHIMINH': 'HCM',
+    'KOHCM': 'HCM',
+    'BN': 'BN',
+    'BAOBANG': 'BN',
+    'KOBN': 'BN',
+    'HP': 'HP',
+    'HAIPHONG': 'HP',
+    'KOHP': 'HP',
+    'DP': 'DP',
+    'DANANG': 'DP',
+    'KODP': 'DP',
+  };
+
+  /// Kho mà mã quét đang trỏ tới có khớp kho đang thao tác hay không.
+  ///
+  /// Dùng cho trường hợp tem QR chỉ có mã kho (`LOC:HN`) — không xác định
+  /// được ô cụ thể nhưng vẫn kiểm tra được tem có đúng thuộc kho này không.
+  static bool matchesWarehouse(String scanned, String? currentWarehouseCode) {
+    final target = normalizeWarehouse(scanned);
+    if (target == null) return false;
+
+    final current = normalizeWarehouse(currentWarehouseCode ?? '');
+    if (current == null) return false;
+
+    return target == current;
+  }
 
   /// So khớp chuỗi quét được với danh sách mã ứng viên của các vị trí.
   ///
@@ -120,7 +194,9 @@ class LocationCodeHelper {
       if (targetSegments.length > candidateSegments.length &&
           _sameSegments(
             candidateSegments,
-            targetSegments.sublist(targetSegments.length - candidateSegments.length),
+            targetSegments.sublist(
+              targetSegments.length - candidateSegments.length,
+            ),
           )) {
         return true;
       }
@@ -207,7 +283,8 @@ class LocationCodeHelper {
   /// Dùng bảng tra cặp ký tự có dấu → ký tự không dấu để không phụ thuộc
   /// độ dài 2 chuỗi song song.
   static String _removeVietnameseDiacritics(String input) {
-    const pairs = 'àa,áa,ảa,ãa,ạa,ằa,ắa,ẳa,ẵa,ặa,ầa,ấa,ẩa,ẫa,ậa,'
+    const pairs =
+        'àa,áa,ảa,ãa,ạa,ằa,ắa,ẳa,ẵa,ặa,ầa,ấa,ẩa,ẫa,ậa,'
         'èe,ée,ẻe,ẽe,ẹe,ềe,ếe,ểe,ễe,ệe,'
         'ìi,íi,ỉi,ĩi,ịi,'
         'òo,óo,ỏo,õo,ọo,ồo,ếo,ổo,ỗo,ộo,ờo,ớo,ởo,ỡo,ợo,'

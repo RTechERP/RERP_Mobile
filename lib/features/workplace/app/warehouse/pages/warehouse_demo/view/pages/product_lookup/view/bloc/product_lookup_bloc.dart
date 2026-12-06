@@ -327,6 +327,19 @@ class ProductLookupBloc
     final location = _findLocationByCode(scanned);
 
     if (location == null) {
+      /// Tem QR chỉ có mã kho (vd. `LOC:HN`) — không có ô cụ thể nên không
+      /// tra cứu được vị trí, báo rõ cho người dùng.
+      if (LocationCodeHelper.isWarehouseOnly(scanned)) {
+        emit(
+          state.copyWith(
+            isScanning: false,
+            scanMessage:
+                'Tem QR "$scanned" chỉ có mã kho, không có mã vị trí cụ thể',
+          ),
+        );
+        return;
+      }
+
       /// Không có vị trí → tìm sản phẩm theo mã QR / mã sản phẩm.
       final product = _findProductByCode(scanned);
       if (product == null) {

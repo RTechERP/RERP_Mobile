@@ -22,9 +22,11 @@ abstract class _$BorrowReturnQrStateCWProxy {
   BorrowReturnQrState scannedLocationTexts(
       Map<int, String> scannedLocationTexts);
 
-  BorrowReturnQrState productScanErrors(Map<int, String> productScanErrors);
+  BorrowReturnQrState scanMessage(String? scanMessage);
 
-  BorrowReturnQrState locationScanErrors(Map<int, String> locationScanErrors);
+  BorrowReturnQrState isScanMessageError(bool isScanMessageError);
+
+  BorrowReturnQrState scanMessageRound(int scanMessageRound);
 
   BorrowReturnQrState selectedItemId(int? selectedItemId);
 
@@ -56,8 +58,9 @@ abstract class _$BorrowReturnQrStateCWProxy {
     Map<int, String>? scannedProductCodes,
     Map<int, int>? scannedLocationIds,
     Map<int, String>? scannedLocationTexts,
-    Map<int, String>? productScanErrors,
-    Map<int, String>? locationScanErrors,
+    String? scanMessage,
+    bool? isScanMessageError,
+    int? scanMessageRound,
     int? selectedItemId,
     String? submitError,
     bool? isReturning,
@@ -103,12 +106,16 @@ class _$BorrowReturnQrStateCWProxyImpl implements _$BorrowReturnQrStateCWProxy {
       this(scannedLocationTexts: scannedLocationTexts);
 
   @override
-  BorrowReturnQrState productScanErrors(Map<int, String> productScanErrors) =>
-      this(productScanErrors: productScanErrors);
+  BorrowReturnQrState scanMessage(String? scanMessage) =>
+      this(scanMessage: scanMessage);
 
   @override
-  BorrowReturnQrState locationScanErrors(Map<int, String> locationScanErrors) =>
-      this(locationScanErrors: locationScanErrors);
+  BorrowReturnQrState isScanMessageError(bool isScanMessageError) =>
+      this(isScanMessageError: isScanMessageError);
+
+  @override
+  BorrowReturnQrState scanMessageRound(int scanMessageRound) =>
+      this(scanMessageRound: scanMessageRound);
 
   @override
   BorrowReturnQrState selectedItemId(int? selectedItemId) =>
@@ -158,8 +165,9 @@ class _$BorrowReturnQrStateCWProxyImpl implements _$BorrowReturnQrStateCWProxy {
     Object? scannedProductCodes = const $CopyWithPlaceholder(),
     Object? scannedLocationIds = const $CopyWithPlaceholder(),
     Object? scannedLocationTexts = const $CopyWithPlaceholder(),
-    Object? productScanErrors = const $CopyWithPlaceholder(),
-    Object? locationScanErrors = const $CopyWithPlaceholder(),
+    Object? scanMessage = const $CopyWithPlaceholder(),
+    Object? isScanMessageError = const $CopyWithPlaceholder(),
+    Object? scanMessageRound = const $CopyWithPlaceholder(),
     Object? selectedItemId = const $CopyWithPlaceholder(),
     Object? submitError = const $CopyWithPlaceholder(),
     Object? isReturning = const $CopyWithPlaceholder(),
@@ -203,16 +211,20 @@ class _$BorrowReturnQrStateCWProxyImpl implements _$BorrowReturnQrStateCWProxy {
               ? _value.scannedLocationTexts
               // ignore: cast_nullable_to_non_nullable
               : scannedLocationTexts as Map<int, String>,
-      productScanErrors: productScanErrors == const $CopyWithPlaceholder() ||
-              productScanErrors == null
-          ? _value.productScanErrors
+      scanMessage: scanMessage == const $CopyWithPlaceholder()
+          ? _value.scanMessage
           // ignore: cast_nullable_to_non_nullable
-          : productScanErrors as Map<int, String>,
-      locationScanErrors: locationScanErrors == const $CopyWithPlaceholder() ||
-              locationScanErrors == null
-          ? _value.locationScanErrors
+          : scanMessage as String?,
+      isScanMessageError: isScanMessageError == const $CopyWithPlaceholder() ||
+              isScanMessageError == null
+          ? _value.isScanMessageError
           // ignore: cast_nullable_to_non_nullable
-          : locationScanErrors as Map<int, String>,
+          : isScanMessageError as bool,
+      scanMessageRound: scanMessageRound == const $CopyWithPlaceholder() ||
+              scanMessageRound == null
+          ? _value.scanMessageRound
+          // ignore: cast_nullable_to_non_nullable
+          : scanMessageRound as int,
       selectedItemId: selectedItemId == const $CopyWithPlaceholder()
           ? _value.selectedItemId
           // ignore: cast_nullable_to_non_nullable

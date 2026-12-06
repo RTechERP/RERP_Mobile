@@ -98,6 +98,63 @@ class BorrowHistoryService extends DioBaseApiService {
     );
   }
 
+  /// Đối chiếu mã vị trí quét với vị trí quy định của phiếu.
+  ///
+  /// API: `GET /HistoryProductRTC/verify-return-location`.
+  ///
+  /// - [historyId] id lịch sử mượn (phiếu).
+  /// - [productRtcQrCodeId] id mã QR sản phẩm.
+  /// - [productRtcId] id sản phẩm RTC.
+  /// - [scannedLocationCode] mã vị trí đã quét (mã trong DB, không có prefix
+  ///   `LOC:`).
+  /// - [warehouseId] id kho (1 = kho HN).
+  Future<BaseData<BorrowReturnLocationVerify>> verifyReturnLocation({
+    required int historyId,
+    required int productRtcQrCodeId,
+    required int productRtcId,
+    required String scannedLocationCode,
+    required int warehouseId,
+  }) async {
+    return get<BaseData<BorrowReturnLocationVerify>>(
+      ApiEndPoint.verifyReturnLocation,
+      query: {
+        'historyId': historyId,
+        'productRTCQRCodeId': productRtcQrCodeId,
+        'productRTCId': productRtcId,
+        'scannedLocationCode': scannedLocationCode,
+        'warehouseId': warehouseId,
+      },
+      parser: (json) {
+        final data = json is Map<String, dynamic> ? json['data'] : null;
+        return BaseData<BorrowReturnLocationVerify>()
+          ..data = data is Map<String, dynamic>
+              ? BorrowReturnLocationVerify.fromJson(data)
+              : const BorrowReturnLocationVerify()
+          ..status = _extractStatus(json);
+      },
+    );
+  }
+
+  /// Đăng ký trả sản phẩm có QR — `POST /HistoryProductRTC/save-data-product-qr`.
+  ///
+  /// Gửi 1 mảng payload, mỗi phần tử là 1 sản phẩm đã quét đủ mã QR sản
+  /// phẩm + mã QR vị trí.
+  Future<BaseData<void>> saveDataProductQr({
+    required List<BorrowReturnQrPayload> payload,
+  }) async {
+    return post<BaseData<void>>(
+      ApiEndPoint.saveDataProductQr,
+      body: payload.map((item) => item.toJson()).toList(),
+      parser: (json) {
+        final status = json is Map<String, dynamic> ? json['status'] : null;
+        final message = json is Map<String, dynamic> ? json['message'] : null;
+        return BaseData<void>()
+          ..status = status is num ? status.toInt() : null
+          ..message = message?.toString();
+      },
+    );
+  }
+
   /// Lấy danh sách toàn bộ vị trí trong kho.
   ///
   /// API: `GET /ProductLocationtechnical/get-all`.

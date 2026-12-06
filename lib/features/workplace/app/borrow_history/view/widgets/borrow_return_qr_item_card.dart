@@ -82,6 +82,7 @@ class BorrowReturnQrItemCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 _Chips(
+                  item: item,
                   isProductScanned: isProductScanned,
                   isLocationScanned: isLocationScanned,
                   scannedProductText: scannedProductText,
@@ -199,12 +200,14 @@ class _IndexBadge extends StatelessWidget {
 /// 2 status chip: mã QR sản phẩm + mã QR vị trí.
 class _Chips extends StatelessWidget {
   const _Chips({
+    required this.item,
     required this.isProductScanned,
     required this.isLocationScanned,
     required this.scannedProductText,
     required this.scannedLocationText,
   });
 
+  final BorrowReturnItem item;
   final bool isProductScanned;
   final bool isLocationScanned;
 
@@ -223,6 +226,7 @@ class _Chips extends StatelessWidget {
             value: isProductScanned && scannedProductText.isNotEmpty
                 ? scannedProductText
                 : null,
+            placeholder: item.qrCode.isEmpty ? 'Chờ' : item.qrCode,
           ),
         ),
         const SizedBox(width: 6),
@@ -233,6 +237,9 @@ class _Chips extends StatelessWidget {
             value: isLocationScanned && scannedLocationText.isNotEmpty
                 ? scannedLocationText
                 : null,
+            placeholder: item.expectedLocationText == '--'
+                ? 'Chờ'
+                : item.expectedLocationText,
           ),
         ),
       ],
@@ -246,6 +253,7 @@ class _StatusChip extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.value,
+    this.placeholder = 'Chờ',
   });
 
   final IconData icon;
@@ -253,6 +261,9 @@ class _StatusChip extends StatelessWidget {
 
   /// Giá trị đã quét (null = chưa quét).
   final String? value;
+
+  /// Gợi ý các mã có thể quét (hiển thị khi chưa quét).
+  final String placeholder;
 
   @override
   Widget build(BuildContext context) {
@@ -291,7 +302,7 @@ class _StatusChip extends StatelessWidget {
           const SizedBox(width: 5),
           Expanded(
             child: Text(
-              isDone ? value! : 'Chờ',
+              isDone ? value! : placeholder,
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
@@ -308,6 +319,8 @@ class _StatusChip extends StatelessWidget {
 }
 
 /// Chi tiết bổ sung: mã nội bộ, mã sản phẩm, vị trí quy định.
+///
+/// Bố trí dạng lưới 2 cột x 2 hàng cho gọn chiều cao.
 class _Detail extends StatelessWidget {
   const _Detail({required this.item});
 
@@ -317,17 +330,40 @@ class _Detail extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _Line(label: 'Mã nội bộ', value: item.productCodeRtc),
-        const SizedBox(height: 3),
-        _Line(label: 'Mã sản phẩm', value: item.productCode),
-        const SizedBox(height: 3),
-        _Line(label: 'Vị trí quy định', value: item.expectedLocationText),
+        // Row(
+        //   crossAxisAlignment: CrossAxisAlignment.start,
+        //   children: [
+        //     Expanded(
+        //       child: _Line(label: 'Mã QR', value: item.qrCode),
+        //     ),
+        //     const SizedBox(width: 8),
+        //     Expanded(
+        //       child: _Line(
+        //         label: 'Vị trí quy định',
+        //         value: item.expectedLocationText,
+        //       ),
+        //     ),
+        //   ],
+        // ),
+        // const SizedBox(height: 3),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: _Line(label: 'Mã nội bộ', value: item.productCodeRtc),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: _Line(label: 'Mã sản phẩm', value: item.productCode),
+            ),
+          ],
+        ),
       ],
     );
   }
 }
 
-/// Dòng "Nhãn: giá trị".
+/// Ô chi tiết "nhãn" + "giá trị", xếp dọc để vừa lưới 2 cột.
 class _Line extends StatelessWidget {
   const _Line({required this.label, required this.value});
 
@@ -338,32 +374,27 @@ class _Line extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = (value ?? '').trim();
 
-    return Row(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          width: 88,
-          child: Text(
-            '$label: ',
-            style: const TextStyle(
-              fontSize: 11,
-              color: AppColors.gray,
-              height: 1.3,
-            ),
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 10.5,
+            color: AppColors.gray,
+            height: 1.3,
           ),
         ),
-        Expanded(
-          child: Text(
-            text.isEmpty ? '--' : text,
-            style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: AppColors.enableText,
-              height: 1.3,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+        Text(
+          text.isEmpty ? '--' : text,
+          style: const TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: AppColors.enableText,
+            height: 1.3,
           ),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
       ],
     );

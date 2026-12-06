@@ -91,6 +91,13 @@ class BorrowHistoryState extends BaseBlocState {
         .toList();
   }
 
+  /// Các phiếu có thể chọn để đăng ký trả.
+  ///
+  /// Phiếu đã ở trạng thái `Đăng ký trả` thì không được chọn lần nữa.
+  List<BorrowHistoryItem> get selectableVisibleItems => visibleItems
+      .where((item) => !item.isReturnRegistered)
+      .toList();
+
   /// Đang có ít nhất một bộ lọc đang áp dụng hay không.
   bool get hasFilter => searchKeyword.trim().isNotEmpty || !_isDefaultStatus;
 
@@ -100,11 +107,11 @@ class BorrowHistoryState extends BaseBlocState {
     return !statuses.contains(1);
   }
 
-  /// Đã chọn đủ tất cả phiếu đang hiển thị hay chưa.
+  /// Đã chọn đủ tất cả phiếu có thể chọn đang hiển thị hay chưa.
   bool get isAllSelected {
-    final visible = visibleItems;
-    if (visible.isEmpty) return false;
-    return visible.every((item) => selectedIds.contains(item.id ?? 0));
+    final selectable = selectableVisibleItems;
+    if (selectable.isEmpty) return false;
+    return selectable.every((item) => selectedIds.contains(item.id ?? 0));
   }
 
   /// Đang ở chế độ chọn nhiều phiếu hay chưa (có ít nhất 1 phiếu được chọn).

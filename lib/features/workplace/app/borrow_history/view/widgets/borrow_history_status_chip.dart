@@ -6,8 +6,9 @@ import 'package:rtc_erp/features/workplace/app/borrow_history/data/datasource/mo
 ///
 /// Bố cục: các chip trạng thái xếp bên trái, chip mã QR nằm ở góc phải:
 /// - Chip phiếu: `Đang mượn` / `Đăng ký trả` / `Đã trả`.
-/// - Chip xác nhận vị trí: `Chờ xác nhận vị trí` / `Chưa có QR` — chỉ hiện khi
-///   phiếu ở trạng thái `Đăng ký trả`.
+/// - Chip xác nhận vị trí: `Vị trí` / `Chưa có QR` — chỉ hiện khi
+///   phiếu ở trạng thái `Đăng ký trả`. Màu xanh khi đã xác nhận vị trí, vàng
+///   khi còn chờ xác nhận.
 /// - Chip duyệt: `Đã duyệt`.
 /// - Chip mã QR: hiển thị `ProductQRCode` của sản phẩm.
 class BorrowHistoryStatusChip extends StatelessWidget {
@@ -30,7 +31,11 @@ class BorrowHistoryStatusChip extends StatelessWidget {
   }
 
   /// Màu nhận diện của chip xác nhận vị trí.
+  ///
+  /// Đã xác nhận vị trí → xanh, còn chờ xác nhận → vàng.
   Color get _qrColor {
+    if (item.isLocationConfirmed) return AppColors.stateSuccessColor;
+
     switch (item.locationConfirmStatus) {
       case 1:
       case 2:
@@ -52,7 +57,9 @@ class BorrowHistoryStatusChip extends StatelessWidget {
         _Chip(
           label: item.qrConfirmLabel!,
           color: _qrColor,
-          icon: Icons.qr_code_2_outlined,
+          icon: item.isLocationConfirmed
+              ? Icons.check_circle_outline
+              : Icons.schedule_outlined,
         ),
       if (item.approveLabel != null)
         _Chip(

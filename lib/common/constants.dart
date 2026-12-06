@@ -604,6 +604,15 @@ class ApiEndPoint {
   static const String getReturnItemsByHistoryIds =
       '/HistoryProductRTC/get-return-items-by-history-ids';
 
+  /// Trả sản phẩm có QR — đối chiếu mã vị trí quét với vị trí quy định.
+  /// API: GET /HistoryProductRTC/verify-return-location
+  static const String verifyReturnLocation =
+      '/HistoryProductRTC/verify-return-location';
+
+  /// Trả sản phẩm có QR — đăng ký trả kèm mã QR sản phẩm + vị trí đã quét.
+  /// API: POST /HistoryProductRTC/save-data-product-qr
+  static const String saveDataProductQr = '/HistoryProductRTC/save-data-product-qr';
+
   /// Tra cứu vị trí kho — danh sách kệ & giá để đồ.
   /// API: GET /ProductLocationtechnical/get-rack-shelves?warehouseID=&warehouseType=
   static const String getProductLocationRackShelves =

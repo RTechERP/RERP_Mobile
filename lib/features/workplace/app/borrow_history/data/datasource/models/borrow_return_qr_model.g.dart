@@ -34,6 +34,60 @@ Map<String, dynamic> _$$BorrowReturnLocationImplToJson(
       'WarehouseID': instance.warehouseId,
     };
 
+_$BorrowReturnLocationVerifyImpl _$$BorrowReturnLocationVerifyImplFromJson(
+        Map<String, dynamic> json) =>
+    _$BorrowReturnLocationVerifyImpl(
+      isValid: json['IsValid'] as bool?,
+      shouldAutoAssignLocation: json['ShouldAutoAssignLocation'] as bool?,
+      message: json['Message'] as String?,
+      scannedLocationId: (json['ScannedLocationID'] as num?)?.toInt(),
+      scannedLocationCode: json['ScannedLocationCode'] as String?,
+      scannedLocationName: json['ScannedLocationName'] as String?,
+      expectedLocationIds: (json['ExpectedLocationIDs'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList(),
+      expectedLocationCodes: (json['ExpectedLocationCodes'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      expectedLocationNames: json['ExpectedLocationNames'] as String?,
+    );
+
+Map<String, dynamic> _$$BorrowReturnLocationVerifyImplToJson(
+        _$BorrowReturnLocationVerifyImpl instance) =>
+    <String, dynamic>{
+      'IsValid': instance.isValid,
+      'ShouldAutoAssignLocation': instance.shouldAutoAssignLocation,
+      'Message': instance.message,
+      'ScannedLocationID': instance.scannedLocationId,
+      'ScannedLocationCode': instance.scannedLocationCode,
+      'ScannedLocationName': instance.scannedLocationName,
+      'ExpectedLocationIDs': instance.expectedLocationIds,
+      'ExpectedLocationCodes': instance.expectedLocationCodes,
+      'ExpectedLocationNames': instance.expectedLocationNames,
+    };
+
+_$BorrowReturnQrPayloadImpl _$$BorrowReturnQrPayloadImplFromJson(
+        Map<String, dynamic> json) =>
+    _$BorrowReturnQrPayloadImpl(
+      id: (json['ID'] as num?)?.toInt(),
+      productRtcQrCodeId: (json['ProductRTCQRCodeID'] as num?)?.toInt(),
+      productRtcId: (json['ProductRTCID'] as num?)?.toInt(),
+      productLocationId: (json['ProductLocationID'] as num?)?.toInt(),
+      status: (json['Status'] as num?)?.toInt(),
+      warehouseId: (json['WarehouseID'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$$BorrowReturnQrPayloadImplToJson(
+        _$BorrowReturnQrPayloadImpl instance) =>
+    <String, dynamic>{
+      'ID': instance.id,
+      'ProductRTCQRCodeID': instance.productRtcQrCodeId,
+      'ProductRTCID': instance.productRtcId,
+      'ProductLocationID': instance.productLocationId,
+      'Status': instance.status,
+      'WarehouseID': instance.warehouseId,
+    };
+
 _$BorrowReturnItemImpl _$$BorrowReturnItemImplFromJson(
         Map<String, dynamic> json) =>
     _$BorrowReturnItemImpl(
