@@ -18,6 +18,7 @@ class InventoryCheckSheetFilterSheet extends StatefulWidget {
     required this.initialFilter,
     required this.productGroups,
     required this.initialProductGroupId,
+    required this.filterCounts,
     required this.onApply,
   });
 
@@ -29,6 +30,12 @@ class InventoryCheckSheetFilterSheet extends StatefulWidget {
 
   /// Id nhóm sản phẩm đang được chọn (null = không lọc theo nhóm).
   final int? initialProductGroupId;
+
+  /// Số lượng sản phẩm ứng với từng trạng thái kiểm kê trong phạm vi đang xem.
+  ///
+  /// Hiển thị cạnh nhãn trạng thái để người dùng biết mỗi bộ lọc có bao nhiêu
+  /// sản phẩm.
+  final Map<InventoryCheckSheetFilter, int> filterCounts;
 
   /// Áp dụng bộ lọc. [filter] null = không lọc trạng thái (hiển thị tất cả),
   /// [productGroupId] null = không lọc theo nhóm sản phẩm.
@@ -44,6 +51,7 @@ class InventoryCheckSheetFilterSheet extends StatefulWidget {
     required InventoryCheckSheetFilter initialFilter,
     required List<InventoryProductGroupRtc> productGroups,
     required int? initialProductGroupId,
+    required Map<InventoryCheckSheetFilter, int> filterCounts,
     required void Function({
       required InventoryCheckSheetFilter? filter,
       required int? productGroupId,
@@ -58,6 +66,7 @@ class InventoryCheckSheetFilterSheet extends StatefulWidget {
         initialFilter: initialFilter,
         productGroups: productGroups,
         initialProductGroupId: initialProductGroupId,
+        filterCounts: filterCounts,
         onApply: onApply,
       ),
     );
@@ -84,10 +93,9 @@ class _InventoryCheckSheetFilterSheetState
 
   /// Áp dụng bộ lọc và đóng sheet.
   void _apply() {
-    widget.onApply(
-      filter: _filter == InventoryCheckSheetFilter.all ? null : _filter,
-      productGroupId: _productGroupId,
-    );
+    // Giữ đúng 4 trạng thái để tiêu đề danh sách hiển thị tương ứng
+    // (kể cả "Tất cả" cũng được lưu lại).
+    widget.onApply(filter: _filter, productGroupId: _productGroupId);
     context.pop();
   }
 
@@ -114,6 +122,15 @@ class _InventoryCheckSheetFilterSheetState
       initialSelectedItem: selected,
       onSelected: (item) => setState(() => _productGroupId = item.id),
     );
+  }
+
+  /// Nhãn trạng thái kèm số lượng sản phẩm tương ứng (vd "Chưa kiểm (12)").
+  ///
+  /// Trạng thái không có số liệu thì chỉ hiện nhãn.
+  String _countLabel(InventoryCheckSheetFilter filter, String label) {
+    final count = widget.filterCounts[filter];
+    if (count == null) return label;
+    return '$label ($count)';
   }
 
   /// Nhãn nhóm sản phẩm đang chọn.
@@ -233,25 +250,37 @@ class _InventoryCheckSheetFilterSheetState
                       icon: Icons.filter_alt_outlined,
                       initialValue: _filter,
                       columns: 2,
-                      options: const [
+                      options: [
                         FormChoiceOption(
                           value: InventoryCheckSheetFilter.all,
-                          label: 'Tất cả',
+                          label: _countLabel(
+                            InventoryCheckSheetFilter.all,
+                            'Tất cả',
+                          ),
                           selectedColor: AppColors.primaryERP,
                         ),
                         FormChoiceOption(
                           value: InventoryCheckSheetFilter.counted,
-                          label: 'Đã kiểm',
+                          label: _countLabel(
+                            InventoryCheckSheetFilter.counted,
+                            'Đã kiểm',
+                          ),
                           selectedColor: AppColors.primaryERP,
                         ),
                         FormChoiceOption(
                           value: InventoryCheckSheetFilter.notCounted,
-                          label: 'Chưa kiểm',
+                          label: _countLabel(
+                            InventoryCheckSheetFilter.notCounted,
+                            'Chưa kiểm',
+                          ),
                           selectedColor: AppColors.primaryERP,
                         ),
                         FormChoiceOption(
                           value: InventoryCheckSheetFilter.difference,
-                          label: 'Chênh lệch',
+                          label: _countLabel(
+                            InventoryCheckSheetFilter.difference,
+                            'Chênh lệch',
+                          ),
                           selectedColor: AppColors.primaryERP,
                         ),
                       ],
@@ -272,7 +301,11 @@ class _InventoryCheckSheetFilterSheetState
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () {
-                        widget.onApply(filter: null, productGroupId: null);
+                        // Xóa lọc → trạng thái trở về "Tất cả", bỏ nhóm sản phẩm.
+                        widget.onApply(
+                          filter: InventoryCheckSheetFilter.all,
+                          productGroupId: null,
+                        );
                         context.pop();
                       },
                       style: OutlinedButton.styleFrom(

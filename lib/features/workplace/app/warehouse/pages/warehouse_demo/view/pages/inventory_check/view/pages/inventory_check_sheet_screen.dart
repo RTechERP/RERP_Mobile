@@ -233,7 +233,11 @@ class _InventoryCheckSheetScreenState
             prev.modulaLocationDetailId != curr.modulaLocationDetailId ||
             prev.stagedCountEdits != curr.stagedCountEdits ||
             prev.scannedItemKeys != curr.scannedItemKeys ||
-            prev.visibleCountedCount != curr.visibleCountedCount,
+            prev.scopedItemCount != curr.scopedItemCount ||
+            prev.scopedDifferenceQuantity != curr.scopedDifferenceQuantity ||
+            prev.filteredCountedCount != curr.filteredCountedCount ||
+            prev.filteredCountedDifferenceCount !=
+                curr.filteredCountedDifferenceCount,
         builder: (context, state) {
           if (_tab == _SheetTab.locations) {
             return _buildLocationsTab(context, state);
@@ -482,7 +486,7 @@ class _InventoryCheckSheetScreenState
   /// Xử lý bấm 1 trong 3 ô của card "Tiến độ theo vị trí".
   ///
   /// - Ô "Chưa có" → nhảy sang tab sản phẩm, lọc sản phẩm chưa có vị trí
-  ///   kho lẫn Modula (danh sách tự sắp xếp chưa kiểm lên trước).
+  ///   kho lẫn Modula.
   /// - Ô "Kho" / "Modula" → chỉ đổi danh sách vị trí bên dưới, không nhảy tab.
   ///   Người dùng bấm 1 vị trí cụ thể mới lọc sản phẩm.
   void _handleLocationGroupSelected(InventoryLocationGroup group) {
@@ -570,11 +574,10 @@ class _InventoryCheckSheetScreenState
 
     setState(() => _tab = tab);
 
-    // Vào tab sản phẩm: bắt đầu nghe mã quét từ phần cứng PDA. Danh sách
-    // không lọc trạng thái — đã được sắp xếp sẵn (chưa kiểm ở trên, đã kiểm
-    // ở dưới).
+    // Vào tab sản phẩm: bắt đầu nghe mã quét từ phần cứng PDA. Bộ lọc
+    // trạng thái mặc định là "Chưa kiểm" (đặt sẵn khi tải phiếu) và giữ
+    // nguyên lựa chọn của người dùng nếu đã đổi.
     if (tab == _SheetTab.products) {
-      bloc.add(const InventoryCheckEvent.filterSheet(null));
       _startScanListening();
       return;
     }
@@ -623,9 +626,9 @@ class _InventoryCheckSheetScreenState
                   color: AppColors.secondaryERP,
                 ),
                 const SizedBox(width: 6),
-                const Text(
-                  'Sản phẩm đã kiểm kê',
-                  style: TextStyle(
+                Text(
+                  _sheetTitle(state),
+                  style: const TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.enableText,
@@ -633,7 +636,7 @@ class _InventoryCheckSheetScreenState
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  '(${state.visibleCountedCount}/${items.length})',
+                  _sheetCountLabel(state),
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -1035,11 +1038,53 @@ class _InventoryCheckSheetScreenState
   String? _sheetFilterLabel(InventoryCheckState state) {
     return switch (state.sheetFilter) {
       null => null,
-      InventoryCheckSheetFilter.all => null,
+      InventoryCheckSheetFilter.all => 'Tất cả',
       InventoryCheckSheetFilter.counted => 'Đã kiểm',
       InventoryCheckSheetFilter.notCounted => 'Chưa kiểm',
       InventoryCheckSheetFilter.difference => 'Chênh lệch',
     };
+  }
+
+  /// Tiêu đề danh sách sản phẩm theo bộ lọc trạng thái đang áp dụng.
+  ///
+  /// `null` (không lọc trạng thái) và "Tất cả" đều hiển thị "Sản phẩm" — trạng
+  /// thái đang áp dụng đã hiện ở chip bộ lọc cạnh bên.
+  String _sheetTitle(InventoryCheckState state) {
+    return switch (state.sheetFilter) {
+      null => 'Sản phẩm',
+      InventoryCheckSheetFilter.all => 'Sản phẩm',
+      InventoryCheckSheetFilter.counted => 'Sản phẩm đã kiểm',
+      InventoryCheckSheetFilter.notCounted => 'Sản phẩm chưa kiểm',
+      InventoryCheckSheetFilter.difference => 'Sản phẩm chênh lệch',
+    };
+  }
+
+  /// Số liệu hiển thị cạnh tiêu đề danh sách sản phẩm.
+  ///
+  /// - "Tất cả" → tổng số sản phẩm trong phạm vi (vd "26").
+  /// - "Đã kiểm" / "Chưa kiểm" → số đã kiểm / tổng của nhóm đang lọc
+  ///   (vd "6/6", "0/20").
+  /// - "Chênh lệch" → số dòng đã đối chiếu / tổng lượng chênh lệch
+  ///   (vd "0/8").
+  String _sheetCountLabel(InventoryCheckState state) {
+    switch (state.sheetFilter) {
+      case null:
+      case InventoryCheckSheetFilter.all:
+        return '(${state.scopedItemCount})';
+      case InventoryCheckSheetFilter.counted:
+      case InventoryCheckSheetFilter.notCounted:
+        return '(${state.filteredCountedCount}/${state.visibleSheetItems.length})';
+      case InventoryCheckSheetFilter.difference:
+        final total = _formatQty(state.scopedDifferenceQuantity);
+        return '(${state.filteredCountedDifferenceCount}/$total)';
+    }
+  }
+
+  /// Format số lượng — bỏ phần thập phân `,00` nếu là số nguyên.
+  static String _formatQty(num? value) {
+    if (value == null) return '0';
+    if (value == value.roundToDouble()) return value.toStringAsFixed(0);
+    return value.toStringAsFixed(2);
   }
 
   /// Mở bottom sheet bộ lọc sản phẩm (trạng thái, nhóm SP).
@@ -1050,6 +1095,7 @@ class _InventoryCheckSheetScreenState
       initialFilter: state.sheetFilter ?? InventoryCheckSheetFilter.all,
       productGroups: state.productGroupsRtc,
       initialProductGroupId: state.sheetProductGroupId,
+      filterCounts: state.scopedFilterCounts,
       onApply: ({
         required InventoryCheckSheetFilter? filter,
         required int? productGroupId,

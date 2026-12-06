@@ -129,6 +129,13 @@ enum InventoryCheckSheetFilter {
 
   /// Nhãn hiển thị trên tab lọc.
   final String label;
+
+  /// Bộ lọc mặc định khi vào tab sản phẩm.
+  ///
+  /// Mặc định là "Chưa kiểm" vì người kiểm kê chỉ cần làm việc với những
+  /// sản phẩm còn lại, không phải xem lại toàn bộ danh sách.
+  static const InventoryCheckSheetFilter defaultFilter =
+      InventoryCheckSheetFilter.notCounted;
 }
 
 /// State của màn danh sách đợt kiểm kê kho.
@@ -279,8 +286,7 @@ class InventoryCheckState extends BaseBlocState {
   /// Khoá của các dòng sản phẩm đã được quét mã trong phiếu (chưa lưu lên
   /// server).
   ///
-  /// Dùng để hiển thị chip "Đã quét" và đẩy dòng đã quét xuống cuối danh
-  /// sách — những dòng chưa quét và chưa kiểm nằm lên đầu.
+  /// Dùng để hiển thị chip "Đã quét" trên card sản phẩm.
   final Set<String> scannedItemKeys;
 
   /// Đợt kiểm kê cần mở sau khi quét mã đợt (one-shot, UI điều hướng rồi
@@ -415,21 +421,15 @@ class InventoryCheckState extends BaseBlocState {
     );
   }
 
-  /// Sản phẩm trong phiếu sau khi lọc theo từ khoá (mã sản phẩm, mã nội bộ,
-  /// tên sản phẩm, vị trí kho, nhóm sản phẩm) và bộ lọc trạng thái đang chọn.
+  /// Sản phẩm trong phạm vi đang xem (lọc theo từ khoá, nhóm sản phẩm, vị trí
+  /// Modula) — chưa áp dụng bộ lọc trạng thái kiểm kê.
   ///
-  /// Được sắp xếp theo 3 nhóm: sản phẩm **chưa quét & chưa kiểm** nằm trên
-  /// cùng, sản phẩm **đã quét** nằm giữa, sản phẩm **đã kiểm** nằm dưới cùng
-  /// — trong mỗi nhóm giữ nguyên thứ tự API trả về.
-  ///
-  /// Dòng đã nhập số lượng thực tế trong nháp (chưa gửi lên server) cũng được
-  /// coi là đã kiểm nên bị đẩy xuống dưới.
-  List<InventoryCountSheetItem> get visibleSheetItems {
+  /// Giữ nguyên thứ tự API trả về — không sắp xếp lại.
+  List<InventoryCountSheetItem> get _scopedSheetItems {
     final items = sheet?.items ?? const <InventoryCountSheetItem>[];
     final keyword = sheetKeyword.toLowerCase().trim();
 
-    final filtered = items.where((item) {
-      if (!_matchSheetFilter(item)) return false;
+    return items.where((item) {
       final groupId = sheetProductGroupId;
       if (groupId != null && item.productGroupRtcId != groupId) return false;
       if (locationScope == InventoryLocationGroup.modula &&
@@ -439,39 +439,59 @@ class InventoryCheckState extends BaseBlocState {
       if (keyword.isEmpty) return true;
       return _matchesSheetKeyword(item, keyword);
     }).toList();
-
-    // Sắp xếp chưa quét lên đầu, đã quét ở giữa, đã kiểm xuống dưới (giữ thứ
-    // tự cũ trong mỗi nhóm bằng cách so sánh chỉ số khi nhóm bằng nhau).
-    final indexed = filtered.asMap().entries.toList();
-    indexed.sort((a, b) {
-      final aTier = _sortTier(a.value);
-      final bTier = _sortTier(b.value);
-      if (aTier != bTier) return aTier.compareTo(bTier);
-      return a.key.compareTo(b.key);
-    });
-
-    return indexed.map((e) => e.value).toList();
   }
 
-  /// Nhóm hiển thị của một dòng sản phẩm trong danh sách.
+  /// Sản phẩm trong phiếu sau khi lọc theo từ khoá (mã sản phẩm, mã nội bộ,
+  /// tên sản phẩm, vị trí kho, nhóm sản phẩm) và bộ lọc trạng thái đang chọn.
   ///
-  /// 0 = chưa quét & chưa kiểm (lên đầu), 1 = đã quét, 2 = đã kiểm (cuối).
-  int _sortTier(InventoryCountSheetItem item) {
-    if (isCounted(item)) return 2;
-    if (isScanned(item)) return 1;
-    return 0;
+  /// Giữ nguyên thứ tự API trả về — không sắp xếp lại.
+  List<InventoryCountSheetItem> get visibleSheetItems =>
+      _scopedSheetItems.where(_matchSheetFilter).toList();
+
+  /// Tổng số sản phẩm trong phạm vi đang xem (bỏ qua bộ lọc trạng thái).
+  int get scopedItemCount => _scopedSheetItems.length;
+
+  /// Tổng lượng chênh lệch (cộng dồn giá trị tuyệt đối) trong phạm vi đang xem.
+  ///
+  /// Dùng làm mẫu số khi hiển thị số liệu cho bộ lọc "Chênh lệch".
+  double get scopedDifferenceQuantity =>
+      _scopedSheetItems.fold(0, (sum, item) {
+        final difference = differenceOf(item);
+        if (difference == null || difference == 0) return sum;
+        return sum + difference.abs();
+      });
+
+  /// Số sản phẩm đã kiểm trong danh sách đang lọc theo trạng thái.
+  int get filteredCountedCount => visibleSheetItems.where(isCounted).length;
+
+  /// Số dòng chênh lệch đã được đối chiếu trong danh sách đang lọc.
+  ///
+  /// Dùng làm tử số cho bộ lọc "Chênh lệch".
+  int get filteredCountedDifferenceCount =>
+      visibleSheetItems.where(isCounted).length;
+
+  /// Số lượng sản phẩm ứng với từng trạng thái kiểm kê trong phạm vi đang xem.
+  ///
+  /// Dùng để hiển thị số lượng cạnh nhãn trong sheet bộ lọc — người dùng thấy
+  /// được ngay mỗi trạng thái có bao nhiêu sản phẩm.
+  Map<InventoryCheckSheetFilter, int> get scopedFilterCounts {
+    final items = _scopedSheetItems;
+    return {
+      InventoryCheckSheetFilter.all: items.length,
+      InventoryCheckSheetFilter.counted: items.where(isCounted).length,
+      InventoryCheckSheetFilter.notCounted:
+          items.where((item) => !isCounted(item)).length,
+      InventoryCheckSheetFilter.difference: items.where((item) {
+        final difference = differenceOf(item);
+        return difference != null && difference != 0;
+      }).length,
+    };
   }
 
   /// Dòng sản phẩm đã được quét mã hay chưa.
   bool isScanned(InventoryCountSheetItem item) {
     return scannedItemKeys.contains(item.stagedKey);
   }
-
-  /// Số sản phẩm đã kiểm kê trong danh sách đang xem.
-  ///
-  /// Đã kiểm kê khi server đã trả kết quả ([InventoryCountSheetItem.hasCounted])
-  /// hoặc khi người dùng đã nhập/quét số lượng thực tế trong nháp.
-  int get visibleCountedCount => visibleSheetItems.where(isCounted).length;
 
   /// Dòng sản phẩm đã được kiểm hay chưa.
   ///

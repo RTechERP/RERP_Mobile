@@ -354,7 +354,7 @@ class InventoryCheckBloc
         sheet: null,
         sheetCountId: countId,
         sheetKeyword: '',
-        sheetFilter: null,
+        sheetFilter: InventoryCheckSheetFilter.defaultFilter,
         scannedItemKeys: const {},
       ),
     );
