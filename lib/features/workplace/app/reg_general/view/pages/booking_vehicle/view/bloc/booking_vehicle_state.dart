@@ -67,6 +67,13 @@ class BookingVehicleState extends BaseBlocState {
   /// Approver được chọn từ bottom sheet — dùng thẳng cho ApprovedTBP payload.
   final int? selectedApproverEmployeeId;
 
+  /// Nhóm quyền (mã Nxx) của user hiện tại, lấy từ `userInfo.Permissions`
+  /// và đã loại trừ N2/N34.
+  ///
+  /// Dùng để quyết định hiển thị ô "Người duyệt" + "Lý do phát sinh" ở
+  /// chức năng Đặt xe khi đăng ký sau 20:00.
+  final Set<String> extraApprovePermissionGroups;
+
   /// Danh sách ID phòng ban Sale, lấy từ API `/BusinessConfig/get-department-ids?configType=1`.
   /// Nếu departmentId của user nằm trong danh sách này → được phép chọn "Chủ động phương tiện".
   final List<int> saleDepartmentIds;
@@ -106,6 +113,7 @@ class BookingVehicleState extends BaseBlocState {
     this.infoFieldValues = const {},
     this.bookingTypeGroup = 0,
     this.selectedApproverEmployeeId,
+    this.extraApprovePermissionGroups = const {},
     this.saleDepartmentIds = const [],
   });
 
@@ -141,6 +149,7 @@ class BookingVehicleState extends BaseBlocState {
     infoFieldValues: {},
     bookingTypeGroup: 0,
     selectedApproverEmployeeId: null,
+    extraApprovePermissionGroups: const {},
     saleDepartmentIds: const [],
   );
 
@@ -178,6 +187,7 @@ class BookingVehicleState extends BaseBlocState {
     infoFieldValues,
     bookingTypeGroup,
     selectedApproverEmployeeId,
+    extraApprovePermissionGroups,
     saleDepartmentIds,
   ];
 }

@@ -80,4 +80,9 @@ class PermissionGroups {
 
   /// Mã quyền miễn validate Hạng mục công việc khi đăng ký làm thêm.
   static const skipProjectItemValidate = ['N80'];
+
+  /// Mã quyền bị loại trừ khỏi nhóm quyền dùng để quyết định hiển thị
+  /// ô "Người duyệt" + "Lý do phát sinh" ở chức năng Đặt xe
+  /// (đăng ký sau 20:00 cần duyệt bổ sung).
+  static const bookingVehicleExtraApproveExcluded = ['N2', 'N34'];
 }

@@ -179,19 +179,24 @@ class _BookingVehicleAddScreenState
   }
 
   /// Tính visible của card Người duyệt / Lý do phát sinh từ bloc state.
-  /// Add mode: hiện khi không phải người về và time_need_present == hôm nay.
-  /// Edit mode: hiện khi bản ghi đang sửa là case phát sinh sẵn.
+  ///
+  /// Dùng chung [ValidateHelper.bookingVehicleNeedsExtraApprove] với phần build
+  /// payload để cờ `IsProblemArises` luôn khớp với những gì UI hiển thị.
+  ///
+  /// Ngoài ra form "Đăng ký người về" không hiện card này.
+  /// Edit mode: hiện thêm khi bản ghi đang sửa là case phát sinh sẵn.
   bool _shouldShowProblemRuleCard(BookingVehicleState bvState) {
     if (_bookingTypeGroupEnum(bvState.bookingTypeGroup) ==
         _BookingVehicleTypeGroup.passengerReturn) {
       return false;
     }
 
+    // Edit: bản ghi đã là case phát sinh → luôn hiện để xem / sửa lý do.
     if (_isEditMode) {
       final item = widget.existingBookingItem;
       if (item == null) return false;
       final hasProblemArises = (item.problemArises ?? '').trim().isNotEmpty;
-      return item.isProblemArises == true || hasProblemArises;
+      if (item.isProblemArises == true || hasProblemArises) return true;
     }
 
     final group = _bookingTypeGroupEnum(bvState.bookingTypeGroup);
@@ -203,8 +208,10 @@ class _BookingVehicleAddScreenState
     }
 
     final needArrive = bvState.formFieldValues[needArriveField] as DateTime?;
-    return ValidateHelper.bookingVehicleProblemArisesCardVisibleForUi(
-      needArrive,
+    return ValidateHelper.bookingVehicleNeedsExtraApprove(
+      timeNeedPresent: needArrive,
+      hasExtraApprovePermissionGroups:
+          bvState.extraApprovePermissionGroups.isNotEmpty,
     );
   }
 
@@ -615,6 +622,8 @@ class _BookingVehicleAddScreenState
                       prev.provinceDeparture != curr.provinceDeparture ||
                       prev.provinceArrives != curr.provinceArrives ||
                       prev.approver != curr.approver ||
+                      prev.extraApprovePermissionGroups !=
+                          curr.extraApprovePermissionGroups ||
                       prev.formFieldValues != curr.formFieldValues ||
                       prev.employee != curr.employee ||
                       prev.currentEmployee != curr.currentEmployee ||
@@ -758,6 +767,8 @@ class _BookingVehicleAddScreenState
                                   >(
                                     buildWhen: (prev, curr) =>
                                         prev.approver != curr.approver ||
+                                        prev.extraApprovePermissionGroups !=
+                                            curr.extraApprovePermissionGroups ||
                                         prev.formFieldValues !=
                                             curr.formFieldValues ||
                                         prev.infoFieldValues !=
@@ -834,48 +845,34 @@ class _BookingVehicleAddScreenState
                                             ),
 
                                             /// --- Lý do phát sinh ---
-                                            if (!_isEditMode ||
-                                                ((widget
-                                                            .existingBookingItem
-                                                            ?.isProblemArises ==
-                                                        true) ||
-                                                    (widget
-                                                            .existingBookingItem
-                                                            ?.problemArises
-                                                            ?.trim()
-                                                            .isNotEmpty ==
-                                                        true)))
-                                              Column(
-                                                children: [
-                                                  const SizedBox(height: 12),
-                                                  FormBuilderField<String>(
-                                                    name: 'problem_field',
-                                                    validator: (value) {
-                                                      if (value == null ||
-                                                          value
-                                                              .trim()
-                                                              .isEmpty) {
-                                                        return 'Vui lòng nhập lý do phát sinh';
-                                                      }
-                                                      return null;
-                                                    },
-                                                    builder: (field) {
-                                                      return FormInputField(
-                                                        nameForm:
-                                                            'problem_rule_reason',
-                                                        nameTextField:
-                                                            'problem_rule_reason_text',
-                                                        label:
-                                                            'Lý do phát sinh',
-                                                        icon: Icons
-                                                            .report_problem_outlined,
-                                                        isRequired: true,
-                                                        autoExpand: true,
-                                                      );
-                                                    },
-                                                  ),
-                                                ],
-                                              ),
+                                            Column(
+                                              children: [
+                                                const SizedBox(height: 12),
+                                                FormBuilderField<String>(
+                                                  name: 'problem_field',
+                                                  validator: (value) {
+                                                    if (value == null ||
+                                                        value.trim().isEmpty) {
+                                                      return 'Vui lòng nhập lý do phát sinh';
+                                                    }
+                                                    return null;
+                                                  },
+                                                  builder: (field) {
+                                                    return FormInputField(
+                                                      nameForm:
+                                                          'problem_rule_reason',
+                                                      nameTextField:
+                                                          'problem_rule_reason_text',
+                                                      label: 'Lý do phát sinh',
+                                                      icon: Icons
+                                                          .report_problem_outlined,
+                                                      isRequired: true,
+                                                      autoExpand: true,
+                                                    );
+                                                  },
+                                                ),
+                                              ],
+                                            ),
                                           ],
                                         ),
                                       );
