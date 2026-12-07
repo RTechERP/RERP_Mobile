@@ -1366,14 +1366,15 @@ class TechBloc extends BaseBloc<TechEvent, TechState> {
       endTime: endTime,
       // Địa điểm mặc định theo nơi làm việc đang chọn ở màn báo cáo.
       location: TechLocation.overtimeLocationOf(state.locationType),
-      // Ca 1 (bắt đầu 18:00) mặc định có phụ cấp ăn tối.
-      overnight: shiftIndex == 0,
+      // Phụ cấp ăn tối: ca kéo dài tới 20:00 trở đi.
+      overnight: OvertimeSession.isDinnerShift(timeStart, endTime),
     );
   }
 
   /// Khung giờ mặc định cho ca làm thêm mới.
   ///
-  /// - Ca 1: `18:00` → thời điểm hiện tại (`DateTime.now`).
+  /// - Ca 1: `18:00` → `20:00` (nếu giờ hiện tại đã quá `20:00` thì lấy giờ
+  ///   hiện tại).
   /// - Ca 2: thời điểm hiện tại → hiện tại + 2 giờ.
   /// - Ca 3: giờ kết thúc Ca 2 → `23:59`.
   ///
@@ -1387,6 +1388,7 @@ class TechBloc extends BaseBloc<TechEvent, TechState> {
   }) {
     final dayEnd = dayStart.add(const Duration(hours: 23, minutes: 59));
     final shift1Start = dayStart.add(const Duration(hours: 18));
+    final shift1End = dayStart.add(const Duration(hours: 20));
     final windowEnd = dayStart.add(
       const Duration(days: 1, hours: OvertimeSession.maxOvertimeOverflowHours),
     );
@@ -1419,11 +1421,9 @@ class TechBloc extends BaseBloc<TechEvent, TechState> {
     DateTime end;
 
     if (shiftIndex <= 0) {
-      // Ca 1: 18:00 → hiện tại; nếu chưa qua 18:00 thì mặc định 1 giờ.
+      // Ca 1: 18:00 → 20:00; nếu hiện tại đã quá 20:00 thì lấy giờ hiện tại.
       start = shift1Start;
-      end = anchor.isAfter(shift1Start)
-          ? anchor
-          : shift1Start.add(const Duration(hours: 1));
+      end = anchor.isAfter(shift1End) ? anchor : shift1End;
     } else if (shiftIndex == 1) {
       // Ca 2: hiện tại → hiện tại + 2 giờ.
       start = anchor;
@@ -1553,14 +1553,15 @@ class TechBloc extends BaseBloc<TechEvent, TechState> {
     // Tự tính lại số giờ thực tế mỗi khi giờ bắt đầu/kết thúc thay đổi.
     final computed = OvertimeSession.computeHours(newStart, newEnd);
 
-    // Ca 18:00 - 20:00 mặc định được tích phụ cấp ăn tối.
+    // Phụ cấp ăn tối được tự động bật/tắc theo khung giờ: ca kéo dài tới
+    // 20:00 trở đi → bật, kết thúc trước 20:00 → tắt.
     // Chỉ tự động áp dụng khi khung giờ thay đổi — không ghi đè lựa chọn
     // thủ công của người dùng khi họ bỏ tick ở các lần cập nhật khác.
     final timeChanged = timeStart != null || endTime != null;
     final newOvernight =
         overnight ??
-        (timeChanged && OvertimeSession.isDinnerShift(newStart, newEnd)
-            ? true
+        (timeChanged
+            ? OvertimeSession.isDinnerShift(newStart, newEnd)
             : old.overnight);
 
     sessions[sessionIndex] = old.copyWith(
