@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/common/helpers/location_code_helper.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/datasource/models/product_lookup_model.dart';
@@ -146,12 +147,35 @@ class _ProductLookupLocationDrawerState
   /// Cache kết quả tìm kiếm của drawer.
   _SearchCache? _searchCacheValue;
 
+  /// Scroll controller của cây vị trí — dùng để cuộn tới vị trí đang chọn.
+  final ScrollController _scrollController = ScrollController();
+
+  /// Key của dòng vị trí đang được chọn — dùng để cuộn tới khi mở drawer.
+  final GlobalKey _selectedLocationKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
     _expandedRackId = widget.selectedRackId;
     _expandedShelfId = widget.selectedShelfId;
     _applyInitialKeyword();
+
+    /// Drawer được build lại mỗi lần mở → cuộn tới vị trí đang chọn.
+    ///
+    /// Phải đợi animation mở của drawer kết thúc thì cây vị trí mới có
+    /// layout đúng (vị trí đang chọn có thể nằm sâu trong nhóm "chưa gán").
+    _scheduleScrollToSelectedLocation();
+  }
+
+  /// Hẹn giờ cuộn tới vị trí đang chọn.
+  ///
+  /// Chờ animation mở drawer kết thúc rồi mới cuộn — gọi sớm thì render
+  /// object chưa đúng vị trí nên cuộn sai hoặc không cuộn.
+  void _scheduleScrollToSelectedLocation() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _scrollToSelectedLocation();
+    });
   }
 
   @override
@@ -180,6 +204,43 @@ class _ProductLookupLocationDrawerState
     if (oldWidget.searchRequestId != widget.searchRequestId) {
       _applyInitialKeyword();
     }
+
+    /// Vị trí đang chọn thay đổi → cuộn tới vị trí đó.
+    if (oldWidget.selectedLocationId != widget.selectedLocationId) {
+      _scheduleScrollToSelectedLocation();
+    }
+  }
+
+  /// Cuộn cây vị trí tới dòng của vị trí đang được chọn.
+  ///
+  /// Drawer được build lại mỗi lần mở nên cần cuộn lại sau khi cây dựng xong
+  /// — vị trí đang chọn có thể nằm sâu trong nhóm "Vị trí chưa gán".
+  void _scrollToSelectedLocation() {
+    final locationId = widget.selectedLocationId;
+    if (locationId == null) return;
+
+    final context = _selectedLocationKey.currentContext;
+    if (context == null) return;
+
+    final renderObject = context.findRenderObject();
+    if (renderObject == null) return;
+
+    /// `getOffsetToReveal` tính offset để đưa vị trí vào giữa khung nhìn —
+    /// `ensureVisible` chỉ cuộn tới mép viewport.
+    final viewport = RenderAbstractViewport.maybeOf(renderObject);
+    if (viewport == null) return;
+
+    final reveal = viewport.getOffsetToReveal(renderObject, 0.5);
+    if (!reveal.offset.isFinite) return;
+
+    final target = reveal.offset.clamp(
+      _scrollController.position.minScrollExtent,
+      _scrollController.position.maxScrollExtent,
+    );
+
+    /// Cuộn ngay (không animation) để vị trí đang chọn luôn nằm trong khung
+    /// khi drawer mở — người dùng không phải tìm lại vị trí vừa chọn.
+    _scrollController.jumpTo(target);
   }
 
   /// Điền mã đã quét vào ô tìm kiếm của drawer.
@@ -223,6 +284,7 @@ class _ProductLookupLocationDrawerState
   void dispose() {
     _searchDebounce?.cancel();
     _searchController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -489,6 +551,7 @@ class _ProductLookupLocationDrawerState
     if (_isSearching) return _buildSearchResults();
 
     return ListView.builder(
+      controller: _scrollController,
       padding: const EdgeInsets.only(top: 12, bottom: 16),
       itemCount: widget.racks.length + 2,
       itemBuilder: (context, index) {
@@ -550,6 +613,9 @@ class _ProductLookupLocationDrawerState
                   children: [
                     for (final location in widget.unassignedLocations)
                       ProductLocationTreeRow(
+                        key: widget.selectedLocationId == location.id
+                            ? _selectedLocationKey
+                            : null,
                         label: _locationLabel(location),
                         count: widget.productCountOfLocation(location.id),
                         depth: 1,
@@ -801,6 +867,9 @@ class _ProductLookupLocationDrawerState
             children: [
               for (final location in locations)
                 ProductLocationTreeRow(
+                  key: widget.selectedLocationId == location.id
+                      ? _selectedLocationKey
+                      : null,
                   label: _locationLabel(location),
                   count: widget.productCountOfLocation(location.id),
                   depth: 2,
