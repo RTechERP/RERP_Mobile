@@ -116,15 +116,13 @@ class _WorkCategoryAddScreenState
   Future<void> _openProjectSheet() async {
     final form = _formKey.currentState;
     if (form == null) return;
-    final items = bloc.state.projects;
-    if (items.isEmpty) {
-      showMessage(context, 'Chưa có dữ liệu dự án', type: SnackBarType.error);
-      return;
-    }
     await openSelectBottomSheet<WorkProjectItem>(
       context: context,
       title: 'Chọn dự án',
-      items: items,
+      itemsStream: projectItemsStream(
+        bloc,
+        selectItems: (state) => state.projects,
+      ),
       displayText: (p) => '${p.projectCode} - ${p.projectName}',
       onSelected: (p) {
         form.fields[kProjectId]?.didChange('${p.id}');

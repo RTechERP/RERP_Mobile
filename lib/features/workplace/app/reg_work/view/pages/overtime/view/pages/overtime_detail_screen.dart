@@ -192,16 +192,16 @@ class _OvertimeDetailScreenPageState
   Future<void> _openProjectSheet(String slipKey) async {
     final form = _formKey.currentState;
     if (form == null) return;
-    final items =
-        bloc.state.overtimeProjects.where((e) => e.isDeleted != true).toList();
-    if (items.isEmpty) {
-      context.showMessage('Chưa có dự án', type: SnackBarType.error);
-      return;
-    }
     await openSelectBottomSheet<OvertimeProject>(
       context: context,
       title: 'Chọn dự án',
-      items: items,
+      itemsStream: projectItemsStream(
+        bloc,
+        selectItems: (state) =>
+            state.overtimeProjects.where((e) => e.isDeleted != true).toList(),
+        // Bloc gán danh sách dự án cùng lúc với status success.
+        isLoaded: (state) => state.status == BaseStateStatus.success,
+      ),
       displayText: (p) =>
           '${p.projectCode ?? ''} - ${p.projectName ?? ''}'.trim(),
       onSelected: (p) {

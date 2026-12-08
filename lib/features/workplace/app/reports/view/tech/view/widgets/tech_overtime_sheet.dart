@@ -608,28 +608,6 @@ class _OvertimeShiftFormState extends State<_OvertimeShiftForm> {
     _syncLabel(_approverController, _approverNameOf(widget.session.approvedId));
     _syncLabel(_typeController, _typeLabelOf(widget.session.typeId));
     _syncLabel(_locationController, _locationLabelOf(widget.session.location));
-
-    // Đồng bộ tick "Phụ cấp ăn tối" khi bloc tự động bật (Ca 1 — bắt đầu 18:00).
-    _syncOvernight(oldWidget.session.overnight, widget.session.overnight);
-  }
-
-  /// Đồng bộ trạng thái tick phụ cấp ăn tối với giá trị trong bloc.
-  ///
-  /// `initialValue` của form field chỉ áp dụng lúc đăng ký field nên khi bloc
-  /// tự động bật tick (ca 18:00 - 20:00) cần gán lại giá trị cho field.
-  void _syncOvernight(bool oldValue, bool newValue) {
-    if (oldValue == newValue) return;
-
-    final name =
-        'tech_ot_sheet_overnight_${widget.workIndex}_${widget.sessionIndex}';
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final field = FormBuilder.of(context)?.fields[name];
-      if (field == null) return;
-      if (field.value == newValue) return;
-      field.setValue(newValue);
-    });
   }
 
   /// Cập nhật text của controller khi khác với giá trị mong muốn.
@@ -911,29 +889,54 @@ class _OvertimeShiftFormState extends State<_OvertimeShiftForm> {
           },
         ),
         const SizedBox(height: 14),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: FormCheckbox(
-            name: 'tech_ot_sheet_overnight_$suffix',
-            title: const Text(
-              'Phụ cấp ăn tối',
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
-            ),
-            initialValue: session.overnight,
-            onChanged: (value) {
-              bloc.add(
-                TechEvent.updateOvertimeSession(
-                  index: widget.workIndex,
-                  sessionIndex: widget.sessionIndex,
-                  overnight: value ?? false,
+        // Phụ cấp ăn tối chỉ áp dụng cho ca kéo dài tới 20:00 trở đi.
+        // Ca kết thúc trong khung 18:00 - 19:59 → disable toggle.
+        Builder(
+          builder: (context) {
+            final canPickDinner = OvertimeSession.isDinnerShift(
+              session.timeStart,
+              session.endTime,
+            );
+
+            return Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              // Dùng `CheckboxListTile` (giá trị lấy trực tiếp từ bloc) thay vì
+              // `FormCheckbox` — `initialValue` của form field chỉ áp dụng lúc
+              // đăng ký field nên tick không cập nhật ngay khi bloc tự bật/tắt.
+              child: CheckboxListTile(
+                value: session.overnight,
+                onChanged: canPickDinner
+                    ? (value) {
+                        bloc.add(
+                          TechEvent.updateOvertimeSession(
+                            index: widget.workIndex,
+                            sessionIndex: widget.sessionIndex,
+                            overnight: value ?? false,
+                          ),
+                        );
+                      }
+                    : null,
+                title: Text(
+                  'Phụ cấp ăn tối',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: canPickDinner ? null : AppColors.hintText,
+                  ),
                 ),
-              );
-            },
-          ),
+                subtitle: null,
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                activeColor: AppColors.primaryERP,
+                checkColor: Colors.white,
+                dense: true,
+              ),
+            );
+          },
         ),
         const SizedBox(height: 14),
         FormInputField(
@@ -946,6 +949,9 @@ class _OvertimeShiftFormState extends State<_OvertimeShiftForm> {
           autoExpand: true,
           controller: _reasonController,
           isRequired: true,
+          // Tap ra ngoài → đóng bàn phím (mặc định Flutter không unfocus
+          // khi tap ra ngoài trên mobile).
+          onTapOutside: (_) => FocusScope.of(context).unfocus(),
           onChanged: (value) {
             bloc.add(
               TechEvent.updateOvertimeSession(

@@ -170,18 +170,16 @@ class _WorkTripAddScreenPageState
     final form = _formKey.currentState;
     if (form == null) return;
 
-    final items = bloc.state.workTripProjects
-        .where((e) => e.isDeleted != true)
-        .toList();
-    if (items.isEmpty) {
-      context.showMessage('Chưa có danh sách dự án', type: SnackBarType.error);
-      return;
-    }
-
     await openSelectBottomSheet<WorkTripProject>(
       context: context,
       title: 'Chọn dự án',
-      items: items,
+      itemsStream: projectItemsStream(
+        bloc,
+        selectItems: (state) =>
+            state.workTripProjects.where((e) => e.isDeleted != true).toList(),
+        // Bloc gán danh sách dự án cùng lúc với status success.
+        isLoaded: (state) => state.status == BaseStateStatus.success,
+      ),
       displayText: (p) =>
           '${p.projectCode ?? ''} - ${p.projectName ?? ''}'.trim(),
       onSelected: (p) {

@@ -14,6 +14,7 @@ import '../../../../../../../../../common/app_theme/index.dart';
 import '../../../../../../../../../common/widgets/form/form_date_time_picker.dart';
 import '../../../../../../../../../common/widgets/form/form_input_field.dart';
 import '../../../../../../../../../common/helpers/multi_select_employee_sheet.dart';
+import '../../../../../../../../../common/helpers/project_items_stream_helper.dart';
 import '../../../../../../../../../common/helpers/select_bottom_sheet_helper.dart';
 import '../../../../../../../../../common/utils/snack_bar_helper.dart';
 import '../../../../../../common/widgets/form/index.dart';
@@ -353,6 +354,10 @@ class _WeekPlanAddScreenState
           WeekPlanProjectCard(
             selectedId: state.headerProjectId,
             projects: state.projects,
+            projectsStream: projectItemsStream(
+              bloc,
+              selectItems: (state) => state.projects,
+            ),
             onChanged: (project) {
               bloc.add(
                 WeekPlanEvent.updateHeaderProject(

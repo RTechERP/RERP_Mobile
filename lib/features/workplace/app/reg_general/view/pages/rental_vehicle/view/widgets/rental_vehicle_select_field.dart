@@ -16,6 +16,7 @@ class RentalVehicleSelectField<T> extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.items,
+    this.itemsStream,
     required this.onSelected,
     required this.displayText,
     required this.sheetTitle,
@@ -35,6 +36,12 @@ class RentalVehicleSelectField<T> extends StatelessWidget {
 
   /// Danh sách item hiển thị trong bottom-sheet.
   final List<T> items;
+
+  /// Stream danh sách item - sheet tự cập nhật khi stream phát dữ liệu.
+  ///
+  /// Dùng khi danh sách được tải bất đồng bộ: sheet mở ngay và hiện loading
+  /// thay vì bị chặn bởi snackbar.
+  final Stream<List<T>>? itemsStream;
 
   /// Title của bottom-sheet.
   final String sheetTitle;
@@ -62,6 +69,7 @@ class RentalVehicleSelectField<T> extends StatelessWidget {
           context: context,
           title: sheetTitle,
           items: items,
+          itemsStream: itemsStream,
           onSelected: onSelected,
           displayText: displayText,
           initialSelectedItem: initialSelectedItem,

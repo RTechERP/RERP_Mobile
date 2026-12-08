@@ -226,7 +226,10 @@ class _AgvAddWorkItemState extends State<AgvAddWorkItem> {
                       openSelectBottomSheet(
                         context: context,
                         title: 'Chọn dự án',
-                        items: state.projects,
+                        itemsStream: projectItemsStream(
+                          context.read<AgvBloc>(),
+                          selectItems: (state) => state.projects,
+                        ),
                         displayText: (v) =>
                             '${v.projectCode} - ${v.projectName}',
                         onSelected: (item) {

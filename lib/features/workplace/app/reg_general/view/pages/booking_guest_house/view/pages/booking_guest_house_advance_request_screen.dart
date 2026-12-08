@@ -371,20 +371,15 @@ class _BookingGuestHouseAdvanceRequestScreenState
 
   /// Mở bottom sheet chọn dự án từ `BookingGuestHouseState.projects`.
   Future<void> _pickProject() async {
-    final state = context.read<BookingGuestHouseBloc>().state;
-    if (state.projects.isEmpty) {
-      // loadFilters chưa chạy (deep link vào settlement) → thử trigger.
-      context.read<BookingGuestHouseBloc>().add(
-        const BookingGuestHouseEvent.loadFilters(),
-      );
-      _showNoDataHint(context, 'dự án');
-      return;
-    }
+    final bloc = context.read<BookingGuestHouseBloc>();
     await openSelectBottomSheet<ProjectFilterItem>(
       context: context,
       title: 'Chọn dự án',
       hintText: 'Tìm theo mã / tên dự án',
-      items: state.projects,
+      itemsStream: projectItemsStream(
+        bloc,
+        selectItems: (state) => state.projects,
+      ),
       initialSelectedItem: _projectSelected,
       displayText: (p) {
         if (p.projectCode != null && p.projectCode!.isNotEmpty) {

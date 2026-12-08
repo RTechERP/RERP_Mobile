@@ -165,7 +165,13 @@ class _TechEditScreenState
                     Expanded(
                       child: FormBuilder(
                         key: _screenFormKey,
-                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        // Dữ liệu được nạp bất đồng bộ từ API nên các field
+                        // register với giá trị null ở frame đầu. Bật
+                        // onUserInteraction sẽ khiến 1 field khác gọi didChange
+                        // (mọi field đều validate lại) → field "Kế hoạch ngày
+                        // tiếp theo" bị báo lỗi dù đã có dữ liệu.
+                        // Validate chỉ chạy khi bấm "Cập nhật" (saveAndValidate).
+                        autovalidateMode: AutovalidateMode.disabled,
                         initialValue: {'location_type': state.locationType},
                         child: ListView(
                           padding: const EdgeInsets.all(8),
@@ -283,8 +289,12 @@ class _TechEditScreenState
                                             openSelectBottomSheet(
                                               context: context,
                                               title: 'Chọn dự án',
-                                              items: state
-                                                  .rtcProject, // List<Project>
+                                              itemsStream: projectItemsStream(
+                                                bloc,
+                                                selectItems: (state) =>
+                                                    state.rtcProject,
+                                                // mới hiện danh sách thay vì
+                                              ),
                                               displayText: (v) =>
                                                   '${v.projectCode} - ${v.projectName}',
                                               onSelected: (v) {
@@ -381,6 +391,11 @@ class _TechEditScreenState
                                 textInputAction: TextInputAction
                                     .newline, // ⬅ Enter xuống dòng
                                 controller: _planNextDayController,
+                                // Truyền initialValue để field đăng ký trong form
+                                // với giá trị xác định (không phải null) ngay từ
+                                // frame đầu, tránh validator bị kích hoạt khi
+                                // dữ liệu API chưa kịp về.
+                                initialValue: state.planNextDay ?? '',
                                 isRequired: true,
                                 validator: (v) {
                                   if (v == null || v.trim().isEmpty) {

@@ -79,6 +79,9 @@ abstract class _$BookingVehicleStateCWProxy {
   BookingVehicleState selectedApproverEmployeeId(
       int? selectedApproverEmployeeId);
 
+  BookingVehicleState extraApprovePermissionGroups(
+      Set<String> extraApprovePermissionGroups);
+
   BookingVehicleState saleDepartmentIds(List<int> saleDepartmentIds);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BookingVehicleState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -120,6 +123,7 @@ abstract class _$BookingVehicleStateCWProxy {
     Map<String, dynamic>? infoFieldValues,
     int? bookingTypeGroup,
     int? selectedApproverEmployeeId,
+    Set<String>? extraApprovePermissionGroups,
     List<int>? saleDepartmentIds,
   });
 }
@@ -268,6 +272,11 @@ class _$BookingVehicleStateCWProxyImpl implements _$BookingVehicleStateCWProxy {
       this(selectedApproverEmployeeId: selectedApproverEmployeeId);
 
   @override
+  BookingVehicleState extraApprovePermissionGroups(
+          Set<String> extraApprovePermissionGroups) =>
+      this(extraApprovePermissionGroups: extraApprovePermissionGroups);
+
+  @override
   BookingVehicleState saleDepartmentIds(List<int> saleDepartmentIds) =>
       this(saleDepartmentIds: saleDepartmentIds);
 
@@ -313,6 +322,7 @@ class _$BookingVehicleStateCWProxyImpl implements _$BookingVehicleStateCWProxy {
     Object? infoFieldValues = const $CopyWithPlaceholder(),
     Object? bookingTypeGroup = const $CopyWithPlaceholder(),
     Object? selectedApproverEmployeeId = const $CopyWithPlaceholder(),
+    Object? extraApprovePermissionGroups = const $CopyWithPlaceholder(),
     Object? saleDepartmentIds = const $CopyWithPlaceholder(),
   }) {
     return BookingVehicleState(
@@ -474,6 +484,12 @@ class _$BookingVehicleStateCWProxyImpl implements _$BookingVehicleStateCWProxy {
               ? _value.selectedApproverEmployeeId
               // ignore: cast_nullable_to_non_nullable
               : selectedApproverEmployeeId as int?,
+      extraApprovePermissionGroups:
+          extraApprovePermissionGroups == const $CopyWithPlaceholder() ||
+                  extraApprovePermissionGroups == null
+              ? _value.extraApprovePermissionGroups
+              // ignore: cast_nullable_to_non_nullable
+              : extraApprovePermissionGroups as Set<String>,
       saleDepartmentIds: saleDepartmentIds == const $CopyWithPlaceholder() ||
               saleDepartmentIds == null
           ? _value.saleDepartmentIds

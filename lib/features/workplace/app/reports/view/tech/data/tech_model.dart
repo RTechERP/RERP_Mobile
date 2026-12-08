@@ -177,15 +177,27 @@ class OvertimeSession extends Equatable {
     return (hours * 100).round() / 100;
   }
 
-  /// Ca làm thêm `18:00 - 20:00` — mặc định được tích phụ cấp ăn tối.
+  /// Giờ kết thúc (20:00) bắt đầu được hưởng phụ cấp ăn tối.
+  static const int dinnerAllowanceHour = 20;
+
+  /// `true` khi ca làm thêm đủ điều kiện hưởng phụ cấp ăn tối.
   ///
-  /// Dùng để tự động bật [overnight] khi ca trùng khung giờ này.
+  /// Điều kiện: ca kéo dài **tới 20:00 trở đi** ("Làm thêm đến 20:00 được hưởng
+  /// phụ cấp ăn tối"). Ca kết thúc trong khung `18:00 - 19:59` thì không đủ
+  /// điều kiện.
+  ///
+  /// Ca kéo sang rạng sáng hôm sau (VD `18:00 - 01:30`) vẫn đủ điều kiện vì
+  /// mốc `20:00` được neo vào ngày bắt đầu của ca.
   static bool isDinnerShift(DateTime? start, DateTime? end) {
     if (start == null || end == null) return false;
-    return start.hour == 18 &&
-        start.minute == 0 &&
-        end.hour == 20 &&
-        end.minute == 0;
+
+    final dinnerMoment = DateTime(
+      start.year,
+      start.month,
+      start.day,
+      dinnerAllowanceHour,
+    );
+    return !end.isBefore(dinnerMoment);
   }
 
   /// Kiểm tra tính hợp lệ của 1 ca làm thêm.

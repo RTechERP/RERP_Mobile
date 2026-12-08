@@ -300,7 +300,11 @@ class _TechAddScreenState
                                               openSelectBottomSheet(
                                                 context: context,
                                                 title: 'Chọn dự án',
-                                                items: state.rtcProject,
+                                                itemsStream: projectItemsStream(
+                                                  bloc,
+                                                  selectItems: (state) =>
+                                                      state.rtcProject,
+                                                ),
                                                 displayText: (v) =>
                                                     '${v.projectCode} - ${v.projectName}',
                                                 onSelected: (v) {

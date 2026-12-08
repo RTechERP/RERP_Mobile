@@ -28,6 +28,12 @@ class FormInputField extends StatefulWidget {
   final FormFieldValidator<String>? validator;
   final ValueChanged<String?>? onSubmitted;
 
+  /// Callback khi người dùng tap ra ngoài vùng của field.
+  ///
+  /// Mặc định Flutter không unfocus khi tap ra ngoài trên mobile → bàn phím
+  /// không đóng. Truyền callback (VD gọi `focusNode.unfocus()`) để đóng bàn phím.
+  final TapRegionCallback? onTapOutside;
+
   final int? maxLines;
 
   final bool enabled;
@@ -75,6 +81,7 @@ class FormInputField extends StatefulWidget {
     this.textInputAction = TextInputAction.next,
     this.validator,
     this.onSubmitted,
+    this.onTapOutside,
     this.maxLines,
     this.enabled = true,
     this.readOnly = false,
@@ -178,6 +185,7 @@ class _FormInputFieldState extends State<FormInputField> {
           controller: controller,
           readOnly: widget.readOnly,
           onTap: widget.onTap,
+          onTapOutside: widget.onTapOutside,
           enabled: widget.enabled,
           focusNode: fNode,
           obscureText: isObscured,

@@ -623,13 +623,23 @@ class ValidateHelper {
     );
   }
 
-  /// Hiển thị card «Vấn đề phát sinh / TBP» khi:
-  /// - Ngày đặt (cần đến) là hôm nay → luôn hiển thị.
-  /// - Hoặc ngày đặt là hôm sau/tương lai VÀ giờ hiện tại >= 20:00.
+  /// Hiện ô "Người duyệt" + "Lý do phát sinh" cho phiếu đặt xe.
   ///
-  /// Áp dụng cho cả hiển thị UI và validation submit.
-  static bool bookingVehicleProblemArisesCardVisibleForUi(DateTime? timeNeedPresent) {
+  /// - Đặt trong ngày (cần đến = hôm nay) → luôn phát sinh.
+  /// - Đặt ngày mai (cần đến > hôm nay) → phát sinh khi giờ máy ≥ 20:00.
+  /// - Đặt ngày hôm trước → không phát sinh.
+  ///
+  /// Ngoài ra user phải có nhóm quyền (lấy từ `userInfo`, đã loại N2/N34).
+  ///
+  /// Dùng chung cho hiển thị UI và cờ `IsProblemArises` trong payload để 2 bên
+  /// không lệch nhau.
+  static bool bookingVehicleNeedsExtraApprove({
+    required DateTime? timeNeedPresent,
+    required bool hasExtraApprovePermissionGroups,
+  }) {
+    if (!hasExtraApprovePermissionGroups) return false;
     if (timeNeedPresent == null) return false;
+
     final n = DateTime.now();
     final today = DateTime(n.year, n.month, n.day);
     final needDay = DateTime(
@@ -637,8 +647,44 @@ class ValidateHelper {
       timeNeedPresent.month,
       timeNeedPresent.day,
     );
+
+    // Đặt trong ngày → luôn phát sinh.
     if (needDay == today) return true;
-    if (needDay.isAfter(today)) return n.hour >= 20;
+
+    // Đặt ngày mai (hoặc xa hơn) → chỉ phát sinh khi giờ máy ≥ 20:00.
+    if (needDay.isAfter(today)) return bookingVehicleDeviceTimeFrom20();
+
+    return false;
+  }
+
+  /// Giờ trên thiết bị đã từ 20:00 trở đi (ngày hôm nay) → phiếu đăng ký
+  /// cần duyệt bổ sung.
+  static bool bookingVehicleDeviceTimeFrom20() {
+    final n = DateTime.now();
+    final secondsNow = n.hour * 3600 + n.minute * 60 + n.second;
+    return secondsNow >= 20 * 3600;
+  }
+
+  /// Hiển thị card «Vấn đề phát sinh / TBP»:
+  /// - Đặt trong ngày (cần đến = hôm nay) → luôn hiển thị.
+  /// - Đặt ngày mai (cần đến > hôm nay) → chỉ hiển thị khi giờ máy ≥ 20:00.
+  ///
+  /// Áp dụng cho cả hiển thị UI và validation submit.
+  static bool bookingVehicleProblemArisesCardVisibleForUi(
+    DateTime? timeNeedPresent,
+  ) {
+    if (timeNeedPresent == null) return false;
+
+    final n = DateTime.now();
+    final today = DateTime(n.year, n.month, n.day);
+    final needDay = DateTime(
+      timeNeedPresent.year,
+      timeNeedPresent.month,
+      timeNeedPresent.day,
+    );
+
+    if (needDay == today) return true;
+    if (needDay.isAfter(today)) return bookingVehicleDeviceTimeFrom20();
     return false;
   }
 

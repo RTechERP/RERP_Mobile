@@ -12,6 +12,7 @@ import '../../../../../../../../../base/widgets/base_widget.dart';
 import '../../../../../../../../../common/app_theme/index.dart';
 import '../../../../../../../../../common/enums/index.dart';
 import '../../../../../../../../../common/helpers/form_helper.dart';
+import '../../../../../../../../../common/helpers/project_items_stream_helper.dart';
 import '../../../../../../../../../common/utils/snack_bar_helper.dart';
 import '../../../../../../../../../common/widgets/form/index.dart';
 import '../../data/datasource/models/rental_vehicle_model.dart';
@@ -102,6 +103,9 @@ class _RentalVehicleUpdateScreenState
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _formKey.currentState?.patchValue(_buildInitialFormValues(item));
     });
+
+    // Màn update dùng bloc riêng nên phải tự tải danh sách dự án cho sheet chọn.
+    bloc.add(const RentalVehicleEvent.loadProjects());
   }
 
   /// Format số: nếu là số nguyên thì bỏ `.0`, giữ nguyên thập phân nếu có.
@@ -313,6 +317,10 @@ class _RentalVehicleUpdateScreenState
                               const SizedBox(height: 8),
                               RentalVehicleCargoInfoSection(
                                 projects: widget.projects,
+                                projectsStream: projectItemsStream(
+                                  bloc,
+                                  selectItems: (state) => state.projects,
+                                ),
                                 selectedProject: _selectedProject,
                                 onProjectChanged: _onProjectChanged,
                               ),

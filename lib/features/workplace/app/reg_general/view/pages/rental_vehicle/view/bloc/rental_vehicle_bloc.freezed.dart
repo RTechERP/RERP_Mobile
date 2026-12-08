@@ -30,6 +30,7 @@ mixin _$RentalVehicleEvent {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -51,6 +52,7 @@ mixin _$RentalVehicleEvent {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -71,6 +73,7 @@ mixin _$RentalVehicleEvent {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -91,6 +94,7 @@ mixin _$RentalVehicleEvent {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -110,6 +114,7 @@ mixin _$RentalVehicleEvent {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -129,6 +134,7 @@ mixin _$RentalVehicleEvent {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -206,6 +212,7 @@ class _$InitImpl implements _Init {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -230,6 +237,7 @@ class _$InitImpl implements _Init {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -253,6 +261,7 @@ class _$InitImpl implements _Init {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -279,6 +288,7 @@ class _$InitImpl implements _Init {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -301,6 +311,7 @@ class _$InitImpl implements _Init {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -323,6 +334,7 @@ class _$InitImpl implements _Init {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -427,6 +439,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -451,6 +464,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -474,6 +488,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -500,6 +515,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -522,6 +538,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -544,6 +561,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -646,6 +664,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -670,6 +689,7 @@ class _$SearchImpl implements _Search {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -693,6 +713,7 @@ class _$SearchImpl implements _Search {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -719,6 +740,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -741,6 +763,7 @@ class _$SearchImpl implements _Search {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -763,6 +786,7 @@ class _$SearchImpl implements _Search {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -836,6 +860,7 @@ class _$LoadAllImpl implements _LoadAll {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -860,6 +885,7 @@ class _$LoadAllImpl implements _LoadAll {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -883,6 +909,7 @@ class _$LoadAllImpl implements _LoadAll {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -909,6 +936,7 @@ class _$LoadAllImpl implements _LoadAll {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -931,6 +959,7 @@ class _$LoadAllImpl implements _LoadAll {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -953,6 +982,7 @@ class _$LoadAllImpl implements _LoadAll {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -1067,6 +1097,7 @@ class _$LoadEmployeesImpl implements _LoadEmployees {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -1091,6 +1122,7 @@ class _$LoadEmployeesImpl implements _LoadEmployees {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -1114,6 +1146,7 @@ class _$LoadEmployeesImpl implements _LoadEmployees {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -1140,6 +1173,7 @@ class _$LoadEmployeesImpl implements _LoadEmployees {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -1162,6 +1196,7 @@ class _$LoadEmployeesImpl implements _LoadEmployees {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -1184,6 +1219,7 @@ class _$LoadEmployeesImpl implements _LoadEmployees {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -1262,6 +1298,7 @@ class _$LoadDepartmentsImpl implements _LoadDepartments {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -1286,6 +1323,7 @@ class _$LoadDepartmentsImpl implements _LoadDepartments {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -1309,6 +1347,7 @@ class _$LoadDepartmentsImpl implements _LoadDepartments {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -1335,6 +1374,7 @@ class _$LoadDepartmentsImpl implements _LoadDepartments {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -1357,6 +1397,7 @@ class _$LoadDepartmentsImpl implements _LoadDepartments {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -1379,6 +1420,7 @@ class _$LoadDepartmentsImpl implements _LoadDepartments {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -1475,6 +1517,7 @@ class _$SelectDepartmentImpl implements _SelectDepartment {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -1499,6 +1542,7 @@ class _$SelectDepartmentImpl implements _SelectDepartment {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -1522,6 +1566,7 @@ class _$SelectDepartmentImpl implements _SelectDepartment {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -1548,6 +1593,7 @@ class _$SelectDepartmentImpl implements _SelectDepartment {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -1570,6 +1616,7 @@ class _$SelectDepartmentImpl implements _SelectDepartment {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -1592,6 +1639,7 @@ class _$SelectDepartmentImpl implements _SelectDepartment {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -1694,6 +1742,7 @@ class _$SelectRequesterImpl implements _SelectRequester {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -1718,6 +1767,7 @@ class _$SelectRequesterImpl implements _SelectRequester {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -1741,6 +1791,7 @@ class _$SelectRequesterImpl implements _SelectRequester {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -1767,6 +1818,7 @@ class _$SelectRequesterImpl implements _SelectRequester {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -1789,6 +1841,7 @@ class _$SelectRequesterImpl implements _SelectRequester {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -1811,6 +1864,7 @@ class _$SelectRequesterImpl implements _SelectRequester {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -1911,6 +1965,7 @@ class _$SelectBookerImpl implements _SelectBooker {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -1935,6 +1990,7 @@ class _$SelectBookerImpl implements _SelectBooker {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -1958,6 +2014,7 @@ class _$SelectBookerImpl implements _SelectBooker {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -1984,6 +2041,7 @@ class _$SelectBookerImpl implements _SelectBooker {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -2006,6 +2064,7 @@ class _$SelectBookerImpl implements _SelectBooker {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -2028,6 +2087,7 @@ class _$SelectBookerImpl implements _SelectBooker {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -2101,6 +2161,7 @@ class _$InitAddImpl implements _InitAdd {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -2125,6 +2186,7 @@ class _$InitAddImpl implements _InitAdd {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -2148,6 +2210,7 @@ class _$InitAddImpl implements _InitAdd {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -2174,6 +2237,7 @@ class _$InitAddImpl implements _InitAdd {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -2196,6 +2260,7 @@ class _$InitAddImpl implements _InitAdd {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -2218,6 +2283,7 @@ class _$InitAddImpl implements _InitAdd {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -2234,6 +2300,197 @@ class _$InitAddImpl implements _InitAdd {
 
 abstract class _InitAdd implements RentalVehicleEvent {
   const factory _InitAdd() = _$InitAddImpl;
+}
+
+/// @nodoc
+abstract class _$$LoadProjectsImplCopyWith<$Res> {
+  factory _$$LoadProjectsImplCopyWith(
+          _$LoadProjectsImpl value, $Res Function(_$LoadProjectsImpl) then) =
+      __$$LoadProjectsImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$LoadProjectsImplCopyWithImpl<$Res>
+    extends _$RentalVehicleEventCopyWithImpl<$Res, _$LoadProjectsImpl>
+    implements _$$LoadProjectsImplCopyWith<$Res> {
+  __$$LoadProjectsImplCopyWithImpl(
+      _$LoadProjectsImpl _value, $Res Function(_$LoadProjectsImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$LoadProjectsImpl implements _LoadProjects {
+  const _$LoadProjectsImpl();
+
+  @override
+  String toString() {
+    return 'RentalVehicleEvent.loadProjects()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$LoadProjectsImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() init,
+    required TResult Function(DateTime dateStart, DateTime dateEnd)
+        changeDateRange,
+    required TResult Function(String keyword) search,
+    required TResult Function() loadAll,
+    required TResult Function(int status, int departmentId, String keyword)
+        loadEmployees,
+    required TResult Function() loadDepartments,
+    required TResult Function(int departmentId) selectDepartment,
+    required TResult Function(int employeeId) selectRequester,
+    required TResult Function(int employeeId) selectBooker,
+    required TResult Function() initAdd,
+    required TResult Function() loadProjects,
+    required TResult Function(int employeeId) selectRequesterOnAdd,
+    required TResult Function(Map<String, dynamic> formValues) submitAdd,
+    required TResult Function() clearSubmitResult,
+    required TResult Function(int id) delete,
+    required TResult Function(int id, Map<String, dynamic> formValues)
+        submitUpdate,
+  }) {
+    return loadProjects();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? init,
+    TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult? Function(String keyword)? search,
+    TResult? Function()? loadAll,
+    TResult? Function(int status, int departmentId, String keyword)?
+        loadEmployees,
+    TResult? Function()? loadDepartments,
+    TResult? Function(int departmentId)? selectDepartment,
+    TResult? Function(int employeeId)? selectRequester,
+    TResult? Function(int employeeId)? selectBooker,
+    TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
+    TResult? Function(int employeeId)? selectRequesterOnAdd,
+    TResult? Function(Map<String, dynamic> formValues)? submitAdd,
+    TResult? Function()? clearSubmitResult,
+    TResult? Function(int id)? delete,
+    TResult? Function(int id, Map<String, dynamic> formValues)? submitUpdate,
+  }) {
+    return loadProjects?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? init,
+    TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult Function(String keyword)? search,
+    TResult Function()? loadAll,
+    TResult Function(int status, int departmentId, String keyword)?
+        loadEmployees,
+    TResult Function()? loadDepartments,
+    TResult Function(int departmentId)? selectDepartment,
+    TResult Function(int employeeId)? selectRequester,
+    TResult Function(int employeeId)? selectBooker,
+    TResult Function()? initAdd,
+    TResult Function()? loadProjects,
+    TResult Function(int employeeId)? selectRequesterOnAdd,
+    TResult Function(Map<String, dynamic> formValues)? submitAdd,
+    TResult Function()? clearSubmitResult,
+    TResult Function(int id)? delete,
+    TResult Function(int id, Map<String, dynamic> formValues)? submitUpdate,
+    required TResult orElse(),
+  }) {
+    if (loadProjects != null) {
+      return loadProjects();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Init value) init,
+    required TResult Function(_ChangeDateRange value) changeDateRange,
+    required TResult Function(_Search value) search,
+    required TResult Function(_LoadAll value) loadAll,
+    required TResult Function(_LoadEmployees value) loadEmployees,
+    required TResult Function(_LoadDepartments value) loadDepartments,
+    required TResult Function(_SelectDepartment value) selectDepartment,
+    required TResult Function(_SelectRequester value) selectRequester,
+    required TResult Function(_SelectBooker value) selectBooker,
+    required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
+    required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
+    required TResult Function(_SubmitAdd value) submitAdd,
+    required TResult Function(_ClearSubmitResult value) clearSubmitResult,
+    required TResult Function(_Delete value) delete,
+    required TResult Function(_SubmitUpdate value) submitUpdate,
+  }) {
+    return loadProjects(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Init value)? init,
+    TResult? Function(_ChangeDateRange value)? changeDateRange,
+    TResult? Function(_Search value)? search,
+    TResult? Function(_LoadAll value)? loadAll,
+    TResult? Function(_LoadEmployees value)? loadEmployees,
+    TResult? Function(_LoadDepartments value)? loadDepartments,
+    TResult? Function(_SelectDepartment value)? selectDepartment,
+    TResult? Function(_SelectRequester value)? selectRequester,
+    TResult? Function(_SelectBooker value)? selectBooker,
+    TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
+    TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
+    TResult? Function(_SubmitAdd value)? submitAdd,
+    TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
+    TResult? Function(_Delete value)? delete,
+    TResult? Function(_SubmitUpdate value)? submitUpdate,
+  }) {
+    return loadProjects?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Init value)? init,
+    TResult Function(_ChangeDateRange value)? changeDateRange,
+    TResult Function(_Search value)? search,
+    TResult Function(_LoadAll value)? loadAll,
+    TResult Function(_LoadEmployees value)? loadEmployees,
+    TResult Function(_LoadDepartments value)? loadDepartments,
+    TResult Function(_SelectDepartment value)? selectDepartment,
+    TResult Function(_SelectRequester value)? selectRequester,
+    TResult Function(_SelectBooker value)? selectBooker,
+    TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
+    TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
+    TResult Function(_SubmitAdd value)? submitAdd,
+    TResult Function(_ClearSubmitResult value)? clearSubmitResult,
+    TResult Function(_Delete value)? delete,
+    TResult Function(_SubmitUpdate value)? submitUpdate,
+    required TResult orElse(),
+  }) {
+    if (loadProjects != null) {
+      return loadProjects(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _LoadProjects implements RentalVehicleEvent {
+  const factory _LoadProjects() = _$LoadProjectsImpl;
 }
 
 /// @nodoc
@@ -2315,6 +2572,7 @@ class _$SelectRequesterOnAddImpl implements _SelectRequesterOnAdd {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -2339,6 +2597,7 @@ class _$SelectRequesterOnAddImpl implements _SelectRequesterOnAdd {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -2362,6 +2621,7 @@ class _$SelectRequesterOnAddImpl implements _SelectRequesterOnAdd {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -2388,6 +2648,7 @@ class _$SelectRequesterOnAddImpl implements _SelectRequesterOnAdd {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -2410,6 +2671,7 @@ class _$SelectRequesterOnAddImpl implements _SelectRequesterOnAdd {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -2432,6 +2694,7 @@ class _$SelectRequesterOnAddImpl implements _SelectRequesterOnAdd {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -2540,6 +2803,7 @@ class _$SubmitAddImpl implements _SubmitAdd {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -2564,6 +2828,7 @@ class _$SubmitAddImpl implements _SubmitAdd {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -2587,6 +2852,7 @@ class _$SubmitAddImpl implements _SubmitAdd {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -2613,6 +2879,7 @@ class _$SubmitAddImpl implements _SubmitAdd {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -2635,6 +2902,7 @@ class _$SubmitAddImpl implements _SubmitAdd {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -2657,6 +2925,7 @@ class _$SubmitAddImpl implements _SubmitAdd {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -2731,6 +3000,7 @@ class _$ClearSubmitResultImpl implements _ClearSubmitResult {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -2755,6 +3025,7 @@ class _$ClearSubmitResultImpl implements _ClearSubmitResult {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -2778,6 +3049,7 @@ class _$ClearSubmitResultImpl implements _ClearSubmitResult {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -2804,6 +3076,7 @@ class _$ClearSubmitResultImpl implements _ClearSubmitResult {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -2826,6 +3099,7 @@ class _$ClearSubmitResultImpl implements _ClearSubmitResult {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -2848,6 +3122,7 @@ class _$ClearSubmitResultImpl implements _ClearSubmitResult {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -2942,6 +3217,7 @@ class _$DeleteImpl implements _Delete {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -2966,6 +3242,7 @@ class _$DeleteImpl implements _Delete {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -2989,6 +3266,7 @@ class _$DeleteImpl implements _Delete {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -3015,6 +3293,7 @@ class _$DeleteImpl implements _Delete {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -3037,6 +3316,7 @@ class _$DeleteImpl implements _Delete {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -3059,6 +3339,7 @@ class _$DeleteImpl implements _Delete {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -3175,6 +3456,7 @@ class _$SubmitUpdateImpl implements _SubmitUpdate {
     required TResult Function(int employeeId) selectRequester,
     required TResult Function(int employeeId) selectBooker,
     required TResult Function() initAdd,
+    required TResult Function() loadProjects,
     required TResult Function(int employeeId) selectRequesterOnAdd,
     required TResult Function(Map<String, dynamic> formValues) submitAdd,
     required TResult Function() clearSubmitResult,
@@ -3199,6 +3481,7 @@ class _$SubmitUpdateImpl implements _SubmitUpdate {
     TResult? Function(int employeeId)? selectRequester,
     TResult? Function(int employeeId)? selectBooker,
     TResult? Function()? initAdd,
+    TResult? Function()? loadProjects,
     TResult? Function(int employeeId)? selectRequesterOnAdd,
     TResult? Function(Map<String, dynamic> formValues)? submitAdd,
     TResult? Function()? clearSubmitResult,
@@ -3222,6 +3505,7 @@ class _$SubmitUpdateImpl implements _SubmitUpdate {
     TResult Function(int employeeId)? selectRequester,
     TResult Function(int employeeId)? selectBooker,
     TResult Function()? initAdd,
+    TResult Function()? loadProjects,
     TResult Function(int employeeId)? selectRequesterOnAdd,
     TResult Function(Map<String, dynamic> formValues)? submitAdd,
     TResult Function()? clearSubmitResult,
@@ -3248,6 +3532,7 @@ class _$SubmitUpdateImpl implements _SubmitUpdate {
     required TResult Function(_SelectRequester value) selectRequester,
     required TResult Function(_SelectBooker value) selectBooker,
     required TResult Function(_InitAdd value) initAdd,
+    required TResult Function(_LoadProjects value) loadProjects,
     required TResult Function(_SelectRequesterOnAdd value) selectRequesterOnAdd,
     required TResult Function(_SubmitAdd value) submitAdd,
     required TResult Function(_ClearSubmitResult value) clearSubmitResult,
@@ -3270,6 +3555,7 @@ class _$SubmitUpdateImpl implements _SubmitUpdate {
     TResult? Function(_SelectRequester value)? selectRequester,
     TResult? Function(_SelectBooker value)? selectBooker,
     TResult? Function(_InitAdd value)? initAdd,
+    TResult? Function(_LoadProjects value)? loadProjects,
     TResult? Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult? Function(_SubmitAdd value)? submitAdd,
     TResult? Function(_ClearSubmitResult value)? clearSubmitResult,
@@ -3292,6 +3578,7 @@ class _$SubmitUpdateImpl implements _SubmitUpdate {
     TResult Function(_SelectRequester value)? selectRequester,
     TResult Function(_SelectBooker value)? selectBooker,
     TResult Function(_InitAdd value)? initAdd,
+    TResult Function(_LoadProjects value)? loadProjects,
     TResult Function(_SelectRequesterOnAdd value)? selectRequesterOnAdd,
     TResult Function(_SubmitAdd value)? submitAdd,
     TResult Function(_ClearSubmitResult value)? clearSubmitResult,
