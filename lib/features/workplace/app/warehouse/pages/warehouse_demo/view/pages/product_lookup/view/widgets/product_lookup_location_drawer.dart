@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/common/helpers/location_code_helper.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/datasource/models/product_lookup_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/widgets/product_lookup_drawer_skeleton.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/widgets/product_lookup_location_tree.dart';
@@ -31,6 +32,9 @@ class ProductLookupLocationDrawer extends StatefulWidget {
     required this.onlyUnassigned,
     required this.isLoading,
     required this.onSelect,
+    this.initialSearchKeyword,
+    this.searchRequestId = 0,
+    this.onSearchApplied,
   });
 
   /// Danh sách kệ (cấp 1).
@@ -96,6 +100,21 @@ class ProductLookupLocationDrawer extends StatefulWidget {
   })
   onSelect;
 
+  /// Mã đã quét cần điền sẵn vào ô tìm kiếm của drawer.
+  ///
+  /// Chỉ dùng để điền từ khoá tìm kiếm — không tự chọn vị trí nào.
+  final String? initialSearchKeyword;
+
+  /// Bộ đếm yêu cầu điền từ khoá tìm kiếm.
+  ///
+  /// Tăng mỗi lần cần điền lại → drawer nhận biết yêu cầu mới.
+  final int searchRequestId;
+
+  /// Callback báo đã áp dụng xong từ khoá tìm kiếm.
+  ///
+  /// Gọi sau khi từ khoá đã được điền vào ô → bloc xoá mã điền sẵn.
+  final VoidCallback? onSearchApplied;
+
   @override
   State<ProductLookupLocationDrawer> createState() =>
       _ProductLookupLocationDrawerState();
@@ -132,6 +151,7 @@ class _ProductLookupLocationDrawerState
     super.initState();
     _expandedRackId = widget.selectedRackId;
     _expandedShelfId = widget.selectedShelfId;
+    _applyInitialKeyword();
   }
 
   @override
@@ -155,6 +175,33 @@ class _ProductLookupLocationDrawerState
           widget.unassignedLocations.any((e) => e.id == locationId);
       if (isUnassigned) _unassignedExpanded = true;
     }
+
+    /// Yêu cầu mới điền từ khoá tìm kiếm (vd. quét mã trùng vị trí).
+    if (oldWidget.searchRequestId != widget.searchRequestId) {
+      _applyInitialKeyword();
+    }
+  }
+
+  /// Điền mã đã quét vào ô tìm kiếm của drawer.
+  ///
+  /// Chỉ điền từ khoá — KHÔNG tự chọn vị trí nào, người dùng tự chọn trong
+  /// danh sách kết quả. Vẽ xong mới báo cho bloc biết để xoá mã điền sẵn.
+  void _applyInitialKeyword() {
+    final keyword = widget.initialSearchKeyword?.trim() ?? '';
+    if (keyword.isEmpty) return;
+
+    _searchController.text = keyword;
+    _keyword = keyword.toLowerCase();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      /// Vẽ lại để danh sách kết quả lọc theo từ khoá mới (trường hợp
+      /// drawer đang mở sẵn khi quét mã).
+      setState(() {});
+
+      widget.onSearchApplied?.call();
+    });
   }
 
   /// Nhóm "Vị trí chưa gán" có đang mở xuống không.
@@ -280,6 +327,18 @@ class _ProductLookupLocationDrawerState
     return text.isNotEmpty && text.contains(_keyword);
   }
 
+  /// Kiểm tra mã kệ / giá có khớp từ khoá không.
+  ///
+  /// So theo kiểu "chuỗi chứa" sau khi bỏ ký tự đặc biệt — nên `K2-T6.2`
+  /// vẫn ra kết quả của `K2.T6.2` nhưng không khớp nhầm mã thiếu cấp.
+  bool _matchesCode(String? value) {
+    final key = LocationCodeHelper.searchKey(_keyword);
+    if (key.isEmpty) return false;
+
+    final text = LocationCodeHelper.searchKey(value ?? '');
+    return text.isNotEmpty && text.contains(key);
+  }
+
   /// Danh sách kệ khớp từ khoá (theo tên hoặc mã).
   List<ProductLookupRackShelf> get _matchedRacks => _searchCache.racks;
 
@@ -296,24 +355,18 @@ class _ProductLookupLocationDrawerState
     final result = _SearchCache(
       keyword: _keyword,
       racks: widget.racks
-          .where((e) => _matches(e.name) || _matches(e.code))
+          .where((e) => _matches(e.name) || _matchesCode(e.code))
           .toList(growable: false),
       shelves: widget.shelves
           .where(
             (e) =>
-                _matches(e.name) || _matches(e.code) || _matches(e.parentName),
+                _matches(e.name) ||
+                _matchesCode(e.code) ||
+                _matches(e.parentName),
           )
           .toList(growable: false),
       locations: widget.locations
-          .where(
-            (e) =>
-                _matches(e.locationName) ||
-                _matches(e.locationCode) ||
-                _matches(e.locationCodeDisplay) ||
-                _matches(e.rawLocationCode) ||
-                _matches(e.rackName) ||
-                _matches(e.shelfName),
-          )
+          .where((e) => isLocationMatching(e, _keyword))
           .toList(growable: false),
     );
     _searchCacheValue = result;
@@ -566,7 +619,7 @@ class _ProductLookupLocationDrawerState
           if (index <= racks.length) {
             final rack = racks[index - 1];
             return ProductLocationTreeRow(
-              label: rack.nameLabel,
+              label: rack.codeNameLabel,
               count: widget.productCountOfRack(rack.id),
               depth: 0,
               icon: Icons.warehouse_outlined,
@@ -657,12 +710,12 @@ class _ProductLookupLocationDrawerState
     );
   }
 
-  /// Nhãn hiển thị của node vị trí — dùng tên vị trí đầy đủ (`Vị trí 8`),
-  /// không dùng mã viết tắt.
+  /// Nhãn hiển thị của node vị trí — chỉ tên (`Vị trí 2`).
+  ///
+  /// Mã đầy đủ đã hiện ở node kệ cha nên không cần lặp lại ở cấp con.
   String _locationLabel(ProductLookupLocation location) => location.nameLabel;
 
-  /// Nhãn hiển thị của node giá để đồ — dùng tên giá (`Tầng 3`),
-  /// không dùng mã viết tắt (`K9.T4`).
+  /// Nhãn hiển thị của node giá để đồ — chỉ tên (`Tầng 6`).
   String _shelfLabel(ProductLookupRackShelf shelf) => shelf.nameLabel;
 
   /// Node kệ — bấm để xổ xuống danh sách giá bên dưới.
@@ -677,7 +730,7 @@ class _ProductLookupLocationDrawerState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ProductLocationTreeRow(
-          label: rack.nameLabel,
+          label: rack.codeNameLabel,
           count: count,
           depth: 0,
           icon: Icons.warehouse_outlined,

@@ -28,6 +28,7 @@ mixin _$ProductLookupEvent {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -48,6 +49,7 @@ mixin _$ProductLookupEvent {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -68,6 +70,7 @@ mixin _$ProductLookupEvent {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -85,6 +88,7 @@ mixin _$ProductLookupEvent {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -102,6 +106,7 @@ mixin _$ProductLookupEvent {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -118,6 +123,7 @@ mixin _$ProductLookupEvent {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -223,6 +229,7 @@ class _$FetchImpl implements _Fetch {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -246,6 +253,7 @@ class _$FetchImpl implements _Fetch {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -269,6 +277,7 @@ class _$FetchImpl implements _Fetch {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -292,6 +301,7 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -312,6 +322,7 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -331,6 +342,7 @@ class _$FetchImpl implements _Fetch {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -429,6 +441,7 @@ class _$SearchImpl implements _Search {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -452,6 +465,7 @@ class _$SearchImpl implements _Search {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -475,6 +489,7 @@ class _$SearchImpl implements _Search {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -498,6 +513,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -518,6 +534,7 @@ class _$SearchImpl implements _Search {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -537,6 +554,7 @@ class _$SearchImpl implements _Search {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -668,6 +686,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -691,6 +710,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -715,6 +735,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -738,6 +759,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -758,6 +780,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -777,6 +800,7 @@ class _$ApplyLocationFilterImpl implements _ApplyLocationFilter {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -912,6 +936,7 @@ class _$ApplyFilterImpl implements _ApplyFilter {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -935,6 +960,7 @@ class _$ApplyFilterImpl implements _ApplyFilter {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -958,6 +984,7 @@ class _$ApplyFilterImpl implements _ApplyFilter {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -981,6 +1008,7 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -1001,6 +1029,7 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -1020,6 +1049,7 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -1125,6 +1155,7 @@ class _$ScanQrImpl implements _ScanQr {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -1148,6 +1179,7 @@ class _$ScanQrImpl implements _ScanQr {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -1171,6 +1203,7 @@ class _$ScanQrImpl implements _ScanQr {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -1194,6 +1227,7 @@ class _$ScanQrImpl implements _ScanQr {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -1214,6 +1248,7 @@ class _$ScanQrImpl implements _ScanQr {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -1233,6 +1268,7 @@ class _$ScanQrImpl implements _ScanQr {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -1305,6 +1341,7 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -1328,6 +1365,7 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -1351,6 +1389,7 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -1374,6 +1413,7 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -1394,6 +1434,7 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -1413,6 +1454,7 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -1430,6 +1472,187 @@ class _$ClearScanMessageImpl implements _ClearScanMessage {
 
 abstract class _ClearScanMessage implements ProductLookupEvent {
   const factory _ClearScanMessage() = _$ClearScanMessageImpl;
+}
+
+/// @nodoc
+abstract class _$$ClearDrawerSearchImplCopyWith<$Res> {
+  factory _$$ClearDrawerSearchImplCopyWith(_$ClearDrawerSearchImpl value,
+          $Res Function(_$ClearDrawerSearchImpl) then) =
+      __$$ClearDrawerSearchImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$ClearDrawerSearchImplCopyWithImpl<$Res>
+    extends _$ProductLookupEventCopyWithImpl<$Res, _$ClearDrawerSearchImpl>
+    implements _$$ClearDrawerSearchImplCopyWith<$Res> {
+  __$$ClearDrawerSearchImplCopyWithImpl(_$ClearDrawerSearchImpl _value,
+      $Res Function(_$ClearDrawerSearchImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$ClearDrawerSearchImpl implements _ClearDrawerSearch {
+  const _$ClearDrawerSearchImpl();
+
+  @override
+  String toString() {
+    return 'ProductLookupEvent.clearDrawerSearch()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$ClearDrawerSearchImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(bool resetFilter) fetch,
+    required TResult Function(String keyword) search,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)
+        applyLocationFilter,
+    required TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)
+        applyFilter,
+    required TResult Function(String code) scanQr,
+    required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
+    required TResult Function() loadTransferQr,
+    required TResult Function(String qrLabel) toggleTransferQr,
+    required TResult Function() selectAllTransferQr,
+    required TResult Function() clearAllTransferQr,
+    required TResult Function(int locationId) toggleTransferLocation,
+    required TResult Function() confirmTransfer,
+  }) {
+    return clearDrawerSearch();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(bool resetFilter)? fetch,
+    TResult? Function(String keyword)? search,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
+        applyLocationFilter,
+    TResult? Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
+    TResult? Function(String code)? scanQr,
+    TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
+    TResult? Function()? loadTransferQr,
+    TResult? Function(String qrLabel)? toggleTransferQr,
+    TResult? Function()? selectAllTransferQr,
+    TResult? Function()? clearAllTransferQr,
+    TResult? Function(int locationId)? toggleTransferLocation,
+    TResult? Function()? confirmTransfer,
+  }) {
+    return clearDrawerSearch?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(bool resetFilter)? fetch,
+    TResult Function(String keyword)? search,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, bool onlyUnassigned)?
+        applyLocationFilter,
+    TResult Function(
+            int? rackId, int? shelfId, int? locationId, String keyword)?
+        applyFilter,
+    TResult Function(String code)? scanQr,
+    TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
+    TResult Function()? loadTransferQr,
+    TResult Function(String qrLabel)? toggleTransferQr,
+    TResult Function()? selectAllTransferQr,
+    TResult Function()? clearAllTransferQr,
+    TResult Function(int locationId)? toggleTransferLocation,
+    TResult Function()? confirmTransfer,
+    required TResult orElse(),
+  }) {
+    if (clearDrawerSearch != null) {
+      return clearDrawerSearch();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_Search value) search,
+    required TResult Function(_ApplyLocationFilter value) applyLocationFilter,
+    required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_ScanQr value) scanQr,
+    required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
+    required TResult Function(_LoadTransferQr value) loadTransferQr,
+    required TResult Function(_ToggleTransferQr value) toggleTransferQr,
+    required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
+    required TResult Function(_ClearAllTransferQr value) clearAllTransferQr,
+    required TResult Function(_ToggleTransferLocation value)
+        toggleTransferLocation,
+    required TResult Function(_ConfirmTransfer value) confirmTransfer,
+  }) {
+    return clearDrawerSearch(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_Search value)? search,
+    TResult? Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_ScanQr value)? scanQr,
+    TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
+    TResult? Function(_LoadTransferQr value)? loadTransferQr,
+    TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult? Function(_ClearAllTransferQr value)? clearAllTransferQr,
+    TResult? Function(_ToggleTransferLocation value)? toggleTransferLocation,
+    TResult? Function(_ConfirmTransfer value)? confirmTransfer,
+  }) {
+    return clearDrawerSearch?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_Search value)? search,
+    TResult Function(_ApplyLocationFilter value)? applyLocationFilter,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_ScanQr value)? scanQr,
+    TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
+    TResult Function(_LoadTransferQr value)? loadTransferQr,
+    TResult Function(_ToggleTransferQr value)? toggleTransferQr,
+    TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
+    TResult Function(_ClearAllTransferQr value)? clearAllTransferQr,
+    TResult Function(_ToggleTransferLocation value)? toggleTransferLocation,
+    TResult Function(_ConfirmTransfer value)? confirmTransfer,
+    required TResult orElse(),
+  }) {
+    if (clearDrawerSearch != null) {
+      return clearDrawerSearch(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ClearDrawerSearch implements ProductLookupEvent {
+  const factory _ClearDrawerSearch() = _$ClearDrawerSearchImpl;
 }
 
 /// @nodoc
@@ -1480,6 +1703,7 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -1503,6 +1727,7 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -1526,6 +1751,7 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -1549,6 +1775,7 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -1569,6 +1796,7 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -1588,6 +1816,7 @@ class _$LoadTransferQrImpl implements _LoadTransferQr {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -1682,6 +1911,7 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -1705,6 +1935,7 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -1728,6 +1959,7 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -1751,6 +1983,7 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -1771,6 +2004,7 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -1790,6 +2024,7 @@ class _$ToggleTransferQrImpl implements _ToggleTransferQr {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -1864,6 +2099,7 @@ class _$SelectAllTransferQrImpl implements _SelectAllTransferQr {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -1887,6 +2123,7 @@ class _$SelectAllTransferQrImpl implements _SelectAllTransferQr {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -1910,6 +2147,7 @@ class _$SelectAllTransferQrImpl implements _SelectAllTransferQr {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -1933,6 +2171,7 @@ class _$SelectAllTransferQrImpl implements _SelectAllTransferQr {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -1953,6 +2192,7 @@ class _$SelectAllTransferQrImpl implements _SelectAllTransferQr {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -1972,6 +2212,7 @@ class _$SelectAllTransferQrImpl implements _SelectAllTransferQr {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -2039,6 +2280,7 @@ class _$ClearAllTransferQrImpl implements _ClearAllTransferQr {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -2062,6 +2304,7 @@ class _$ClearAllTransferQrImpl implements _ClearAllTransferQr {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -2085,6 +2328,7 @@ class _$ClearAllTransferQrImpl implements _ClearAllTransferQr {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -2108,6 +2352,7 @@ class _$ClearAllTransferQrImpl implements _ClearAllTransferQr {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -2128,6 +2373,7 @@ class _$ClearAllTransferQrImpl implements _ClearAllTransferQr {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -2147,6 +2393,7 @@ class _$ClearAllTransferQrImpl implements _ClearAllTransferQr {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -2244,6 +2491,7 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -2267,6 +2515,7 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -2290,6 +2539,7 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -2313,6 +2563,7 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -2333,6 +2584,7 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -2352,6 +2604,7 @@ class _$ToggleTransferLocationImpl implements _ToggleTransferLocation {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -2425,6 +2678,7 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
         applyFilter,
     required TResult Function(String code) scanQr,
     required TResult Function() clearScanMessage,
+    required TResult Function() clearDrawerSearch,
     required TResult Function() loadTransferQr,
     required TResult Function(String qrLabel) toggleTransferQr,
     required TResult Function() selectAllTransferQr,
@@ -2448,6 +2702,7 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
         applyFilter,
     TResult? Function(String code)? scanQr,
     TResult? Function()? clearScanMessage,
+    TResult? Function()? clearDrawerSearch,
     TResult? Function()? loadTransferQr,
     TResult? Function(String qrLabel)? toggleTransferQr,
     TResult? Function()? selectAllTransferQr,
@@ -2471,6 +2726,7 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
         applyFilter,
     TResult Function(String code)? scanQr,
     TResult Function()? clearScanMessage,
+    TResult Function()? clearDrawerSearch,
     TResult Function()? loadTransferQr,
     TResult Function(String qrLabel)? toggleTransferQr,
     TResult Function()? selectAllTransferQr,
@@ -2494,6 +2750,7 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
     required TResult Function(_ApplyFilter value) applyFilter,
     required TResult Function(_ScanQr value) scanQr,
     required TResult Function(_ClearScanMessage value) clearScanMessage,
+    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
     required TResult Function(_LoadTransferQr value) loadTransferQr,
     required TResult Function(_ToggleTransferQr value) toggleTransferQr,
     required TResult Function(_SelectAllTransferQr value) selectAllTransferQr,
@@ -2514,6 +2771,7 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_ScanQr value)? scanQr,
     TResult? Function(_ClearScanMessage value)? clearScanMessage,
+    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult? Function(_LoadTransferQr value)? loadTransferQr,
     TResult? Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult? Function(_SelectAllTransferQr value)? selectAllTransferQr,
@@ -2533,6 +2791,7 @@ class _$ConfirmTransferImpl implements _ConfirmTransfer {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_ScanQr value)? scanQr,
     TResult Function(_ClearScanMessage value)? clearScanMessage,
+    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     TResult Function(_LoadTransferQr value)? loadTransferQr,
     TResult Function(_ToggleTransferQr value)? toggleTransferQr,
     TResult Function(_SelectAllTransferQr value)? selectAllTransferQr,

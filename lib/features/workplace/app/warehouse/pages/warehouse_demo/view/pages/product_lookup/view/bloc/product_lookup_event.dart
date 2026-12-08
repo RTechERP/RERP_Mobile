@@ -41,6 +41,11 @@ class ProductLookupEvent with _$ProductLookupEvent {
   /// Xoá thông báo kết quả quét (sau khi đã hiển thị).
   const factory ProductLookupEvent.clearScanMessage() = _ClearScanMessage;
 
+  /// Xoá mã điền sẵn vào ô tìm kiếm của drawer sơ đồ vị trí.
+  ///
+  /// Được gọi sau khi drawer đã nhận & áp dụng mã → không điền lại lần sau.
+  const factory ProductLookupEvent.clearDrawerSearch() = _ClearDrawerSearch;
+
   /// Tải danh sách mã QR của phạm vi vị trí đang chọn (màn chuyển vị trí).
   ///
   /// Gọi API `get-product-and-qrcode` rồi lọc lại theo [productsInSelectedScope]

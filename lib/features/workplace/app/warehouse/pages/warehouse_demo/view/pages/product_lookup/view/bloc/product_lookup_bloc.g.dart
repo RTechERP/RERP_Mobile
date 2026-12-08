@@ -72,6 +72,10 @@ abstract class _$ProductLookupStateCWProxy {
 
   ProductLookupState scanMessage(String? scanMessage);
 
+  ProductLookupState drawerSearchKeyword(String? drawerSearchKeyword);
+
+  ProductLookupState drawerSearchRequestId(int drawerSearchRequestId);
+
   ProductLookupState scannedLocationId(int? scannedLocationId);
 
   ProductLookupState transferQrItems(List<ProductLocationQr> transferQrItems);
@@ -132,6 +136,8 @@ abstract class _$ProductLookupStateCWProxy {
     Map<int, int>? shelfCounts,
     bool? isScanning,
     String? scanMessage,
+    String? drawerSearchKeyword,
+    int? drawerSearchRequestId,
     int? scannedLocationId,
     List<ProductLocationQr>? transferQrItems,
     Set<String>? selectedTransferQrLabels,
@@ -277,6 +283,14 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
       this(scanMessage: scanMessage);
 
   @override
+  ProductLookupState drawerSearchKeyword(String? drawerSearchKeyword) =>
+      this(drawerSearchKeyword: drawerSearchKeyword);
+
+  @override
+  ProductLookupState drawerSearchRequestId(int drawerSearchRequestId) =>
+      this(drawerSearchRequestId: drawerSearchRequestId);
+
+  @override
   ProductLookupState scannedLocationId(int? scannedLocationId) =>
       this(scannedLocationId: scannedLocationId);
 
@@ -356,6 +370,8 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
     Object? shelfCounts = const $CopyWithPlaceholder(),
     Object? isScanning = const $CopyWithPlaceholder(),
     Object? scanMessage = const $CopyWithPlaceholder(),
+    Object? drawerSearchKeyword = const $CopyWithPlaceholder(),
+    Object? drawerSearchRequestId = const $CopyWithPlaceholder(),
     Object? scannedLocationId = const $CopyWithPlaceholder(),
     Object? transferQrItems = const $CopyWithPlaceholder(),
     Object? selectedTransferQrLabels = const $CopyWithPlaceholder(),
@@ -514,6 +530,16 @@ class _$ProductLookupStateCWProxyImpl implements _$ProductLookupStateCWProxy {
           ? _value.scanMessage
           // ignore: cast_nullable_to_non_nullable
           : scanMessage as String?,
+      drawerSearchKeyword: drawerSearchKeyword == const $CopyWithPlaceholder()
+          ? _value.drawerSearchKeyword
+          // ignore: cast_nullable_to_non_nullable
+          : drawerSearchKeyword as String?,
+      drawerSearchRequestId:
+          drawerSearchRequestId == const $CopyWithPlaceholder() ||
+                  drawerSearchRequestId == null
+              ? _value.drawerSearchRequestId
+              // ignore: cast_nullable_to_non_nullable
+              : drawerSearchRequestId as int,
       scannedLocationId: scannedLocationId == const $CopyWithPlaceholder()
           ? _value.scannedLocationId
           // ignore: cast_nullable_to_non_nullable

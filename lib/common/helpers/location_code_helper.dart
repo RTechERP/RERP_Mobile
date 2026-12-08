@@ -40,6 +40,19 @@ class LocationCodeHelper {
     'AGV',
   };
 
+  /// Kiểm tra chuỗi có bắt đầu bằng tiền tố tường minh `LOC:` hay không.
+  ///
+  /// Tem QR vị trí chính thức có tiền tố này; mã in tay / mã legacy
+  /// (vd. `K2-T6.2`) thì không có.
+  static bool isLocationPrefix(String raw) {
+    return raw.trim().toUpperCase().startsWith(locationPrefix);
+  }
+
+  static String searchKey(String raw) {
+    final text = normalize(raw);
+    return text.replaceAll(RegExp(r'[^A-Z0-9]'), '');
+  }
+
   /// Chuẩn hoá chuỗi đọc được từ máy quét: bỏ ký tự điều khiển, khoảng
   /// trắng thừa, bỏ prefix `LOC:` và chuyển chữ hoa không dấu.
   ///

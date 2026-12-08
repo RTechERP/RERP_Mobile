@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:rtc_erp/common/helpers/location_code_helper.dart';
 
 part 'product_lookup_model.freezed.dart';
 part 'product_lookup_model.g.dart';
@@ -119,6 +120,18 @@ extension ProductLookupRackShelfX on ProductLookupRackShelf {
     final secondary = secondaryLabel;
     if (secondary.isEmpty) return primaryLabel;
     return '$primaryLabel ($secondary)';
+  }
+
+  /// Nhãn hiển thị gộp mã + tên (vd. `HN.DEMO.K1 - Kệ 1`).
+  ///
+  /// Dùng cho cây vị trí để người dùng thấy được cả mã đầy đủ lẫn tên.
+  String get codeNameLabel {
+    final displayCode = (code ?? '').trim();
+    final displayName = (name ?? '').trim();
+
+    if (displayCode.isEmpty) return displayName.isEmpty ? '--' : displayName;
+    if (displayName.isEmpty) return displayCode;
+    return '$displayCode - $displayName';
   }
 
   /// Chuỗi tìm kiếm gộp mã + tên + tên cha.
@@ -291,6 +304,77 @@ extension ProductLookupLocationX on ProductLookupLocation {
       '${(locationCode ?? '').trim()} ${(locationCodeDisplay ?? '').trim()} '
       '${(rawLocationCode ?? '').trim()} ${(locationName ?? '').trim()} '
       '${(rackName ?? '').trim()} ${(shelfName ?? '').trim()}';
+}
+
+/// Kiểm tra 1 vị trí có khớp từ khoá tìm kiếm hay không.
+///
+/// - Tên / tên kệ / tên giá: so khớp chuỗi chứa (không phân biệt hoa thường).
+/// - Mã vị trí: so khớp theo [isLocationCodeMatching] (nhận diện được các biến
+///   thể cùng một ô, vd. `K2-T6.2` ↔ `K2.T6.2`).
+bool isLocationMatching(ProductLookupLocation location, String keyword) {
+  final key = keyword.trim();
+  if (key.isEmpty) return true;
+
+  final lowerKey = key.toLowerCase();
+
+  final texts = [
+    location.locationName,
+    location.rackName,
+    location.shelfName,
+  ];
+
+  final isTextMatch = texts.any((text) {
+    final value = (text ?? '').trim().toLowerCase();
+    return value.isNotEmpty && value.contains(lowerKey);
+  });
+  if (isTextMatch) return true;
+
+  return isLocationCodeMatching(location, key);
+}
+
+/// Kiểm tra mã của 1 vị trí có khớp chuỗi đã quét hay không.
+///
+/// Chỉ so trên các mã của vị trí (`LocationCode`, `LocationCodeDisplay`,
+/// `RawLocationCode`, `EInkCode`) theo kiểu "chuỗi chứa" — dùng
+/// [LocationCodeHelper.searchKey] nên các biến thể cùng một ô vẫn khớp nhau
+/// (vd. `K2-T6.2` ↔ `K2.T6.2`) nhưng KHÔNG khớp nhầm mã thiếu cấp
+/// (vd. `K2-T6.2` không khớp `T6.2`).
+bool isLocationCodeMatching(ProductLookupLocation location, String keyword) {
+  final key = LocationCodeHelper.searchKey(keyword);
+  if (key.isEmpty) return false;
+
+  return [
+    location.locationCode,
+    location.locationCodeDisplay,
+    location.rawLocationCode,
+    location.eInkCode,
+  ].any((code) {
+    final value = LocationCodeHelper.searchKey(code ?? '');
+    return value.isNotEmpty && value.contains(key);
+  });
+}
+
+/// Tìm các vị trí trong kho có mã khớp chuỗi đã quét.
+///
+/// Dùng để phát hiện mã quét khớp nhiều vị trí — mỗi vị trí chỉ được tính
+/// 1 lần dù khớp qua nhiều mã.
+List<ProductLookupLocation> findLocationsByKeyword(
+  List<ProductLookupLocation> locations,
+  String keyword,
+) {
+  final key = keyword.trim();
+  if (key.isEmpty) return const [];
+
+  final matched = <int, ProductLookupLocation>{};
+
+  for (final location in locations) {
+    if (!isLocationCodeMatching(location, key)) continue;
+
+    final id = location.id;
+    if (id != null) matched[id] = location;
+  }
+
+  return matched.values.toList(growable: false);
 }
 
 /// Một dòng sản phẩm tra cứu theo vị trí.

@@ -99,6 +99,17 @@ class ProductLookupState extends BaseBlocState {
   /// One-shot: thông báo kết quả quét (không tìm thấy vị trí, v.v).
   final String? scanMessage;
 
+  /// One-shot: mã đã quét cần mở drawer sơ đồ vị trí và điền vào ô tìm kiếm.
+  ///
+  /// Giá trị này được xóa ngay sau khi drawer áp dụng xong để tránh điền lại.
+  final String? drawerSearchKeyword;
+
+  /// Bộ đếm yêu cầu mở drawer sơ đồ vị trí.
+  ///
+  /// Tăng mỗi lần cần mở drawer → drawer nhận biết yêu cầu mới để điền lại
+  /// mã đã quét vào ô tìm kiếm.
+  final int drawerSearchRequestId;
+
   /// Id vị trí đã quét thành công (null = chưa quét được vị trí nào).
   ///
   /// Dùng để đổi màu icon quét QR trên AppBar.
@@ -173,6 +184,8 @@ class ProductLookupState extends BaseBlocState {
     this.shelfCounts = const {},
     this.isScanning = false,
     this.scanMessage,
+    this.drawerSearchKeyword,
+    this.drawerSearchRequestId = 0,
     this.scannedLocationId,
     this.transferQrItems = const [],
     this.selectedTransferQrLabels = const {},
@@ -375,6 +388,8 @@ class ProductLookupState extends BaseBlocState {
     shelfCounts,
     isScanning,
     scanMessage,
+    drawerSearchKeyword,
+    drawerSearchRequestId,
     scannedLocationId,
     transferQrItems,
     selectedTransferQrLabels,

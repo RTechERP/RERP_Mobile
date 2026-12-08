@@ -50,6 +50,7 @@ class ProductLookupBloc
             ),
         scanQr: (code) async => _onScanQr(emit, code: code),
         clearScanMessage: () async => _onClearScanMessage(emit),
+        clearDrawerSearch: () async => _onClearDrawerSearch(emit),
         loadTransferQr: () async => _onLoadTransferQr(emit),
         toggleTransferQr: (qrLabel) async =>
             _onToggleTransferQr(emit, qrLabel: qrLabel),
@@ -296,6 +297,11 @@ class ProductLookupBloc
     emit(state.copyWith(scanMessage: null));
   }
 
+  /// Xoá mã đã điền vào ô tìm kiếm của drawer sau khi drawer áp dụng xong.
+  void _onClearDrawerSearch(Emitter<ProductLookupState> emit) {
+    emit(state.copyWith(drawerSearchKeyword: null));
+  }
+
   /// Quét mã QR / mã vị trí rồi tải danh sách sản phẩm của vị trí đó.
   ///
   /// Luồng xử lý:
@@ -324,6 +330,28 @@ class ProductLookupBloc
     emit(state.copyWith(isScanning: true, scanMessage: null));
 
     /// ===== Tìm vị trí theo mã quét được =====
+    ///
+    /// Mã quét dạng `LOC:...` là tem QR vị trí chính thức → đi theo luồng
+    /// quét chuẩn (tìm vị trí rồi mở danh sách sản phẩm).
+    ///
+    /// Mã quét dạng text thô (vd. `K2-T6.2`) là mã in trên tem / nhãn vị trí
+    /// → có thể trùng ở nhiều ô. Nếu khớp từ 2 vị trí trở lên thì không tự
+    /// chọn, mở drawer sơ đồ vị trí và điền thẳng mã đã quét vào ô tìm kiếm
+    /// để người dùng tự chọn.
+    if (!LocationCodeHelper.isLocationPrefix(scanned)) {
+      final matched = findLocationsByKeyword(state.locationList, scanned);
+      if (matched.length >= 2) {
+        emit(
+          state.copyWith(
+            isScanning: false,
+            drawerSearchKeyword: scanned,
+            drawerSearchRequestId: state.drawerSearchRequestId + 1,
+          ),
+        );
+        return;
+      }
+    }
+
     final location = _findLocationByCode(scanned);
 
     if (location == null) {

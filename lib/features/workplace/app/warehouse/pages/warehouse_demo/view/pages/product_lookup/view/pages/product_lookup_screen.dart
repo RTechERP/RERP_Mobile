@@ -40,6 +40,12 @@ class _ProductLookupScreenState
   /// Key của Scaffold — dùng để mở drawer vị trí tự động khi vào màn.
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
+  /// Yêu cầu mở drawer sơ đồ vị trí đã xử lý gần nhất.
+  ///
+  /// Dùng để không mở lại drawer khi state đổi vì lý do khác (vd. hiện thông
+  /// báo kết quả quét).
+  int _handledDrawerRequestId = 0;
+
   @override
   void initState() {
     super.initState();
@@ -183,7 +189,9 @@ class _ProductLookupScreenState
             prev.selectedRackId != curr.selectedRackId ||
             prev.selectedShelfId != curr.selectedShelfId ||
             prev.selectedLocationId != curr.selectedLocationId ||
-            prev.onlyUnassigned != curr.onlyUnassigned,
+            prev.onlyUnassigned != curr.onlyUnassigned ||
+            prev.drawerSearchKeyword != curr.drawerSearchKeyword ||
+            prev.drawerSearchRequestId != curr.drawerSearchRequestId,
         builder: (context, state) => ProductLookupLocationDrawer(
           racks: state.racks,
           shelves: state.allShelves,
@@ -202,6 +210,10 @@ class _ProductLookupScreenState
           selectedLocationId: state.selectedLocationId,
           onlyUnassigned: state.onlyUnassigned,
           isLoading: state.status == BaseStateStatus.loading,
+          initialSearchKeyword: state.drawerSearchKeyword,
+          searchRequestId: state.drawerSearchRequestId,
+          onSearchApplied: () =>
+              bloc.add(const ProductLookupEvent.clearDrawerSearch()),
           onSelect:
               ({
                 required int? rackId,
@@ -250,12 +262,23 @@ class _ProductLookupScreenState
         bloc: bloc,
         listenWhen: (prev, curr) =>
             prev.scanMessage != curr.scanMessage ||
-            prev.isScanning != curr.isScanning,
+            prev.isScanning != curr.isScanning ||
+            prev.drawerSearchRequestId != curr.drawerSearchRequestId,
         listener: (context, state) {
           final message = state.scanMessage;
           if (message != null && message.isNotEmpty) {
             context.showMessage(message, type: SnackBarType.error);
             bloc.add(const ProductLookupEvent.clearScanMessage());
+          }
+
+          /// Mã quét khớp nhiều vị trí → mở drawer sơ đồ vị trí, mã đã quét
+          /// được điền sẵn vào ô tìm kiếm (không tự chọn vị trí nào).
+          if (state.drawerSearchRequestId > _handledDrawerRequestId) {
+            _handledDrawerRequestId = state.drawerSearchRequestId;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (!mounted) return;
+              _openDrawer();
+            });
           }
         },
         child: Stack(
@@ -304,13 +327,16 @@ class _ProductLookupScreenState
 
   /// Đường dẫn vị trí đang áp dụng, hiển thị trong [ListHeader].
   ///
+  /// Chỉ cấp kệ hiện mã đầy đủ (vd. `HN.DEMO.K1 - Kệ 1`), các cấp con
+  /// (tầng, vị trí) chỉ hiện tên vì mã đã có ở node kệ cha.
+  ///
   /// Trả về null khi không có bộ lọc vị trí nào.
   String? _buildLocationLabel(ProductLookupState state) {
     final parts = <String>[
       if (state.onlyUnassigned)
         'Vị trí chưa gán'
       else ...[
-        if (state.selectedRack != null) state.selectedRack!.nameLabel,
+        if (state.selectedRack != null) state.selectedRack!.codeNameLabel,
         if (state.selectedShelf != null) state.selectedShelf!.nameLabel,
         if (state.selectedLocation != null) state.selectedLocation!.nameLabel,
       ],
