@@ -562,6 +562,53 @@ extension ProductLookupItemX on ProductLookupItem {
   /// Sản phẩm đang được khách mượn hay không.
   bool get isBorrowed => borrowCustomer == true;
 
+  /// Các cấp của đường dẫn vị trí, dùng để hiển thị dạng breadcrumb.
+  ///
+  /// Mỗi cấp là 1 phần tử riêng, theo thứ tự từ lớn tới nhỏ:
+  /// `HN.DEMO.K2` › `Kệ 2` › `Tầng 4` › `Vị trí 5`.
+  ///
+  /// Vị trí chưa gán kệ (mã legacy như `K2-T6.2`) chỉ có 1 cấp là tên vị trí.
+  List<String> get locationPathParts {
+    final rackCodeText = (rackCode ?? '').trim();
+    final rackNameText = (rackName ?? '').trim();
+    final shelfNameText = (shelfName ?? '').trim();
+    final locationCodeText = (locationCode ?? '').trim();
+    final locationNameText = (locationName ?? '').trim();
+
+    final parts = <String>[
+      if (rackCodeText.isNotEmpty) rackCodeText,
+      if (rackNameText.isNotEmpty) rackNameText,
+      if (shelfNameText.isNotEmpty) shelfNameText,
+    ];
+
+    /// Tên vị trí trả về đủ đường dẫn (`Kệ 2 - Tầng 4 - Vị trí 5`) — bỏ các
+    /// cấp kệ / tầng ở đầu để chỉ giữ lại tên vị trí (`Vị trí 5`).
+    var leaf = locationNameText;
+    if (leaf.isNotEmpty) {
+      final segments = leaf
+          .split(' - ')
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty)
+          .toList();
+
+      while (segments.isNotEmpty &&
+          (segments.first == rackNameText || segments.first == shelfNameText)) {
+        segments.removeAt(0);
+      }
+
+      /// Tên vị trí trùng với tên kệ / tầng → giữ nguyên tên vị trí.
+      leaf = segments.isEmpty ? locationNameText : segments.join(' - ');
+    }
+
+    if (leaf.isNotEmpty) {
+      parts.add(leaf);
+    } else if (locationCodeText.isNotEmpty) {
+      parts.add(locationCodeText);
+    }
+
+    return parts;
+  }
+
   /// Đường dẫn vị trí đầy đủ: `Kệ 3 › Tầng 6 › New`.
   ///
   /// Ưu tiên [addressBox] (`AddressBox`) vì API trả sẵn địa chỉ đầy đủ

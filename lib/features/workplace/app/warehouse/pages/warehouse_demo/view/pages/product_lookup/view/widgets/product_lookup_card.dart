@@ -141,14 +141,7 @@ class _ProductLookupCardState extends State<ProductLookupCard> {
   /// Chỉ hiển thị 3 cấp: kệ, giá, mã vị trí — mã vị trí giữ nguyên văn
   /// từ API, không cắt bớt ký tự nào.
   static List<String> _fullPathParts(ProductLookupItem item) {
-    final parts = <String>[
-      if ((item.rackName ?? '').trim().isNotEmpty) (item.rackName ?? '').trim(),
-      if ((item.shelfName ?? '').trim().isNotEmpty) (item.shelfName ?? '').trim(),
-    ];
-
-    final locationCode = (item.locationCode ?? '').trim();
-    if (locationCode.isNotEmpty) parts.add(locationCode);
-
+    final parts = item.locationPathParts;
     if (parts.isEmpty) return const ['Chưa gán vị trí'];
     return parts;
   }
