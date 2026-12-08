@@ -248,11 +248,20 @@ class _BorrowHistoryScreenState
   /// Mở màn đăng ký trả có quét QR cho các phiếu đã chọn.
   ///
   /// Quay lại màn lịch sử mượn thì tải lại danh sách để cập nhật trạng thái.
+  /// Nếu màn QR báo đăng ký trả thành công (`result` = true) thì bỏ chọn các
+  /// phiếu đã chọn, tránh giữ số phiếu cũ trên thanh chọn.
   Future<void> _openReturnQrScreen(List<int> historyIds) async {
     if (historyIds.isEmpty) return;
 
-    await context.push(RouteNames.borrowReturnQr, extra: historyIds);
+    final result = await context.push<bool>(
+      RouteNames.borrowReturnQr,
+      extra: historyIds,
+    );
     if (!mounted) return;
+
+    if (result == true) {
+      bloc.add(const BorrowHistoryEvent.clearSelection());
+    }
 
     bloc.add(const BorrowHistoryEvent.fetch());
   }

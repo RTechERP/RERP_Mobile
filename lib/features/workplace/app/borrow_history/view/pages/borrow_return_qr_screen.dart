@@ -231,7 +231,10 @@ class _BorrowReturnQrScreenState
       );
     }
 
-    if (mounted) onBack(context);
+    /// Trả kết quả cho màn lịch sử mượn: true = đã đăng ký trả thành công
+    /// (màn gọi sẽ bỏ chọn các phiếu đã chọn).
+    final succeeded = result.returnFailedCount == 0;
+    if (mounted) onBack(context, result: succeeded);
   }
 }
 
