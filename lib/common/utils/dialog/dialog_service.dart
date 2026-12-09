@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:go_router/go_router.dart';
@@ -186,6 +187,107 @@ class DialogService {
       bottomButtonFunc: () {
         Navigator.of(context, rootNavigator: true).pop();
         ForceUpdateService.exitApp();
+      },
+    );
+  }
+
+  /// Dialog hiển thị nội dung cập nhật sau khi app đã được update.
+  /// [content] là field `Content` lấy từ API version.
+  static Future<void> showUpdateContent({
+    required BuildContext context,
+    required String content,
+  }) {
+    return BaseDialog.oneOptionDialog(
+      context: context,
+      contentWidget: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Icon xác nhận cập nhật thành công (check xanh), tránh gây hiểu nhầm
+          // là app đang cần cập nhật.
+          Center(
+            child: Container(
+              width: 68.w,
+              height: 68.w,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.stateSuccessColor.withValues(alpha: 0.12),
+              ),
+              child: Icon(
+                Icons.check_rounded,
+                size: 38.sp,
+                color: AppColors.stateSuccessColor,
+              ),
+            ),
+          ),
+          SizedBox(height: AppUICommons.mediumVerticalSpacing),
+          Center(
+            child: Text(
+              'Cập nhật thành công',
+              textAlign: TextAlign.center,
+              style: AppStyles.headingTitle6.copyWith(
+                color: AppColors.textSuccessColor,
+              ),
+            ),
+          ),
+          SizedBox(height: AppUICommons.mediumVerticalSpacing),
+
+          // Tiêu đề nhỏ cho phần nội dung.
+          Row(
+            children: [
+              Container(
+                width: 3.w,
+                height: 14.h,
+                decoration: BoxDecoration(
+                  color: AppColors.main,
+                  borderRadius: BorderRadius.circular(2.r),
+                ),
+              ),
+              SizedBox(width: AppUICommons.smallHorizontalSpacing),
+              Text(
+                'Nội dung cập nhật',
+                style: AppStyles.subtitle3.copyWith(
+                  color: AppColors.textSuccessColor,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: AppUICommons.smallVerticalSpacing),
+
+          // Khung nội dung: ôm theo text, scroll khi nội dung vượt quá giới hạn.
+          Container(
+            width: double.infinity,
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * 0.4,
+            ),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppUICommons.smallHorizontalPadding,
+              vertical: AppUICommons.smallVerticalPadding,
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.bgCard,
+              borderRadius: BorderRadius.circular(12.r),
+              border: Border.all(color: AppColors.borderColor),
+            ),
+            child: Scrollbar(
+              child: SingleChildScrollView(
+                child: Text(
+                  content,
+                  textAlign: TextAlign.left,
+                  style: AppStyles.body2.copyWith(
+                    color: AppColors.textSecondaryColor,
+                    height: 1.6,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: AppUICommons.smallVerticalSpacing),
+        ],
+      ),
+      contentButton: 'Đã hiểu',
+      onTapFunc: () {
+        Navigator.of(context, rootNavigator: true).pop();
       },
     );
   }

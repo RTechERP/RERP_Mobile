@@ -16,12 +16,18 @@ class AppVersionConfig {
   static String? _cachedAppVersion;
   static String _minSupportedVersion = '1.1.0';
 
+  /// Nội dung cập nhật (field `Content`) của record version hiện tại trên server.
+  static String? _updateContent;
+
   static String get currentStoreUrl =>
       Platform.isIOS ? iosStoreUrl : androidStoreUrl;
 
   static String get currentAppVersion => _cachedAppVersion ?? '0.0.0';
 
   static String get minSupportedVersion => _minSupportedVersion;
+
+  /// Nội dung cập nhật trả về từ API, dùng để hiển thị dialog sau khi app update.
+  static String? get updateContent => _updateContent;
 
   static Future<void> preloadCurrentVersion() async {
     final info = await PackageInfo.fromPlatform();
@@ -45,6 +51,9 @@ class AppVersionConfig {
     return _isOlderThan(currentAppVersion, _minSupportedVersion);
   }
 
+  /// Load version record của platform hiện tại một lần khi khởi động app.
+  /// Lưu lại minSupportedVersion (phục vụ force update) và content (phục vụ
+  /// dialog "nội dung cập nhật" hiển thị 1 lần sau khi app đã được update).
   static Future<void> loadMinSupportedVersion() async {
     final bloc = getIt<AppVersionBloc>();
     bloc.add(const AppVersionEvent.init());
@@ -52,6 +61,7 @@ class AppVersionConfig {
     await for (final state in bloc.stream) {
       if (state.status == BaseStateStatus.success && state.appVersion != null) {
         _minSupportedVersion = state.appVersion!.minSupportedVersion ?? '';
+        _updateContent = state.appVersion!.content;
         break;
       }
       if (state.status == BaseStateStatus.failed) {
