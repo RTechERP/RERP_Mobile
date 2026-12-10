@@ -362,6 +362,10 @@ class ApiEndPoint {
 
   static const String savePersonalProperty = '/Assets/save-personal-property';
 
+  /// Số lượng biên bản tài sản cá nhân chưa xác nhận.
+  static const String getAssetUnapproveQuantity =
+      '/Assets/get-quantity-unapprove';
+
   static const String getTypeNotification =
       '/notificationtype/get-data-by-userid';
 

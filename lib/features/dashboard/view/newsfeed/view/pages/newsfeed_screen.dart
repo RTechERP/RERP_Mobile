@@ -15,6 +15,8 @@ import '../../../../../../../common/app_theme/index.dart';
 import '../../../../../../../common/utils/dialog/dialog_service.dart';
 import '../../../../../../../di/injection.dart';
 import '../../../../../../base/network/errors/extension.dart';
+import '../../../../../notification/view/bloc/notification_inbox_bloc.dart';
+import '../../../../../notification/view/widgets/notification_inbox_widgets.dart';
 import '../../data/datasource/models/newsfeed_model.dart';
 import '../../data/datasource/models/newsletter_category.dart';
 import '../bloc/newsfeed_bloc.dart';
@@ -38,8 +40,17 @@ class NewsFeedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<NewsfeedBloc>()..add(const NewsfeedEvent.init()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) => getIt<NewsfeedBloc>()..add(const NewsfeedEvent.init()),
+        ),
+        // Chuông thông báo dùng chung cho cả 2 tab nên đặt ở đây.
+        BlocProvider(
+          create: (_) => getIt<NotificationInboxBloc>()
+            ..add(const NotificationInboxEvent.load()),
+        ),
+      ],
       child: const _NewsFeedView(),
     );
   }
@@ -149,6 +160,10 @@ class _NewsFeedViewState extends State<_NewsFeedView>
                   ),
                 ],
               ),
+              actions: [
+                NotificationBellButton(iconColor: palette.onSurface),
+                const SizedBox(width: 8),
+              ],
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(58),
                 child: Padding(

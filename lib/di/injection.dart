@@ -32,6 +32,10 @@ import '../features/dashboard/view/newsfeed/data/datasource/service/newsfeed_ser
 import '../features/dashboard/view/newsfeed/data/repository/newsfeed_repo.dart';
 import '../features/dashboard/view/newsfeed/data/repository/newsfeed_repository.dart';
 import '../features/dashboard/view/newsfeed/view/bloc/newsfeed_bloc.dart';
+import '../features/notification/data/datasource/service/notification_inbox_service.dart';
+import '../features/notification/data/repository/notification_inbox_repo.dart';
+import '../features/notification/data/repository/notification_inbox_repo_impl.dart';
+import '../features/notification/view/bloc/notification_inbox_bloc.dart';
 import '../features/workplace/app/crm/dashboard/data/datasource/service/crm_dashboard_service.dart';
 import '../features/workplace/app/crm/dashboard/data/repo/crm_dashboard_repo.dart';
 import '../features/workplace/app/crm/dashboard/data/repo/crm_dashboard_repo_impl.dart';
@@ -381,6 +385,10 @@ void configureDependencies() {
     () => NewsfeedService(getIt<Dio>()),
   );
 
+  getIt.registerLazySingleton<NotificationInboxService>(
+    () => NotificationInboxService(getIt<Dio>()),
+  );
+
   getIt.registerLazySingleton<AppVersionService>(
     () => AppVersionService(getIt<Dio>()),
   );
@@ -603,6 +611,13 @@ void configureDependencies() {
 
   getIt.registerLazySingleton<NewsfeedRepo>(
     () => NewsfeedRepoImpl(getIt<NewsfeedService>()),
+  );
+
+  getIt.registerLazySingleton<NotificationInboxRepo>(
+    () => NotificationInboxRepoImpl(
+      getIt<NotificationInboxService>(),
+      getIt<LogUtils>(),
+    ),
   );
 
   getIt.registerLazySingleton<AppVersionRepo>(
@@ -926,6 +941,10 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
   );
   getIt.registerFactory<NewsfeedBloc>(
     () => NewsfeedBloc(getIt<NewsfeedRepo>(), getIt<LogUtils>()),
+  );
+
+  getIt.registerFactory<NotificationInboxBloc>(
+    () => NotificationInboxBloc(getIt<NotificationInboxRepo>(), getIt<LogUtils>()),
   );
 
   getIt.registerFactory<AppVersionBloc>(
