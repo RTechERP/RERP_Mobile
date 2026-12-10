@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import '../../../../../../../../../common/app_theme/index.dart';
 import '../../data/datasource/models/personal_asset_model.dart';
 import '../bloc/personal_asset_bloc.dart';
+import '../widgets/property_approval_panel.dart';
 
 class PersonalPropertyDetailScreen extends StatefulWidget {
   const PersonalPropertyDetailScreen({
@@ -36,19 +37,6 @@ class _PersonalPropertyDetailScreenState
             ),
           );
     });
-  }
-
-  _ApproveStatus _headerStatus() {
-    final personal = widget.item.isApprovedPersonalProperty ?? false;
-    final accountant = widget.item.isApproveAccountant ?? false;
-
-    if (personal && accountant) {
-      return _ApproveStatus('Đã duyệt', AppColors.stateSuccessColor);
-    }
-    if (personal) {
-      return _ApproveStatus('Chờ Kế toán', AppColors.stateWarningColor);
-    }
-    return _ApproveStatus('Chờ duyệt', AppColors.stateInfoColor);
   }
 
   @override
@@ -82,6 +70,16 @@ class _PersonalPropertyDetailScreenState
           final details = state.propertyDetailItems;
           final loading = state.isDetailLoading;
 
+          // Lấy lại biên bản mới nhất từ danh sách đã refresh: `widget.item`
+          // là bản chụp truyền qua route nên vẫn giữ trạng thái duyệt cũ,
+          // khiến chip không đổi sau khi bấm Duyệt.
+          final current = state.personalProperty.firstWhere(
+            (e) =>
+                e.assetId == widget.item.assetId &&
+                e.deliverId == widget.item.deliverId,
+            orElse: () => widget.item,
+          );
+
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -89,17 +87,41 @@ class _PersonalPropertyDetailScreenState
               children: [
                 // --- Header: Thông tin biên bản ---
                 _HeaderCard(
-                  item: widget.item,
-                  headerStatus: _headerStatus(),
+                  item: current,
                   departmentId: state.departmentId,
+                  employeeId: state.employeeId,
                   onApprove: (approveType) {
+                    final deliverId = current.deliverId;
+                    final assetId = current.assetId;
+                    // Không gửi id rỗng lên API.
+                    if (deliverId == null ||
+                        deliverId <= 0 ||
+                        assetId == null ||
+                        assetId <= 0) {
+                      return;
+                    }
                     context.read<PersonalAssetBloc>().add(
                           PersonalAssetEvent.approveProperty(
-                            deliverId: widget.item.deliverId ?? 0,
-                            assetId: widget.item.assetId ?? 0,
+                            deliverId: deliverId,
+                            assetId: assetId,
                             approveType: approveType,
                           ),
                         );
+                  },
+                  onChangeApproveStatus: (isApprove) {
+                    final assetId = current.assetId;
+                    final assetCategory = current.assetCategory;
+                    if (assetId != null &&
+                        assetId > 0 &&
+                        assetCategory != null) {
+                      context.read<PersonalAssetBloc>().add(
+                            PersonalAssetEvent.changeApproveStatus(
+                              assetId: assetId,
+                              assetCategory: assetCategory,
+                              isApprove: isApprove,
+                            ),
+                          );
+                    }
                   },
                   isApproving: state.isApproving,
                 ),
@@ -107,7 +129,7 @@ class _PersonalPropertyDetailScreenState
 
                 // --- Chi tiết cấp phát ---
                 _AssetDetailSection(
-                  title: 'Chi tiết cấp phát: ${widget.item.assetCode}',
+                  title: 'Chi tiết ${current.assetCategoryText?.toLowerCase() ?? 'cấp phát'}: ${current.assetCode}',
                   items: details,
                   isLoading: loading,
                 ),
@@ -127,17 +149,19 @@ class _PersonalPropertyDetailScreenState
 class _HeaderCard extends StatelessWidget {
   const _HeaderCard({
     required this.item,
-    required this.headerStatus,
     required this.onApprove,
+    required this.onChangeApproveStatus,
     required this.isApproving,
     required this.departmentId,
+    required this.employeeId,
   });
 
   final PersonalPropertyItem item;
-  final _ApproveStatus headerStatus;
   final void Function(int approveType) onApprove;
+  final void Function(bool isApprove) onChangeApproveStatus;
   final bool isApproving;
   final int? departmentId;
+  final int? employeeId;
 
   static final _dateFmt = DateFormat('dd/MM/yyyy');
 
@@ -188,6 +212,8 @@ class _HeaderCard extends StatelessWidget {
                     children: [
                       Text(
                         item.assetCode ?? '',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
@@ -203,26 +229,6 @@ class _HeaderCard extends StatelessWidget {
                         ),
                       ),
                     ],
-                  ),
-                ),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: headerStatus.color.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: headerStatus.color.withValues(alpha: 0.4),
-                      width: 0.8,
-                    ),
-                  ),
-                  child: Text(
-                    headerStatus.label,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: headerStatus.color,
-                    ),
                   ),
                 ),
               ],
@@ -283,159 +289,19 @@ class _HeaderCard extends StatelessWidget {
 
           const Divider(height: 1, color: AppColors.borderColor),
 
-          // --- Trạng thái duyệt ---
+          // --- Trạng thái duyệt (một khối duy nhất) ---
           Padding(
             padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Trạng thái duyệt',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.heading,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    _ApproveChip(
-                      label: 'Bản thân',
-                      isApproved: item.isApprovedPersonalProperty ?? false,
-                      isApproving: isApproving,
-                      showButton: !(item.isApprovedPersonalProperty ?? false),
-                      onApprove: () => onApprove(1),
-                    ),
-                    const SizedBox(width: 10),
-                    _ApproveChip(
-                      label: 'HR',
-                      isApproved: item.isApproved ?? false,
-                      isApproving: isApproving,
-                      showButton: departmentId == 6 && !(item.isApproved ?? false),
-                      onApprove: () => onApprove(3),
-                    ),
-                    const SizedBox(width: 10),
-                    _ApproveChip(
-                      label: 'Kế toán',
-                      isApproved: item.isApproveAccountant ?? false,
-                      isApproving: isApproving,
-                      showButton:
-                          departmentId == 5 && !(item.isApproveAccountant ?? false),
-                      onApprove: () => onApprove(2),
-                    ),
-                  ],
-                ),
-              ],
+            child: PropertyApprovalPanel(
+              item: item,
+              isApproving: isApproving,
+              departmentId: departmentId,
+              employeeId: employeeId,
+              onApprove: onApprove,
+              onChangeApproveStatus: onChangeApproveStatus,
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Approve Chip
-// ---------------------------------------------------------------------------
-
-class _ApproveChip extends StatelessWidget {
-  const _ApproveChip({
-    required this.label,
-    required this.isApproved,
-    required this.isApproving,
-    required this.showButton,
-    required this.onApprove,
-  });
-
-  final String label;
-  final bool isApproved;
-  final bool isApproving;
-  final bool showButton;
-  final VoidCallback onApprove;
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-        decoration: BoxDecoration(
-          color: isApproved
-              ? AppColors.stateSuccessColor.withValues(alpha: 0.08)
-              : AppColors.bgCard,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: isApproved
-                ? AppColors.stateSuccessColor.withValues(alpha: 0.3)
-                : AppColors.borderColor,
-            width: 1,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  isApproved ? Icons.check_circle : Icons.pending_outlined,
-                  size: 16,
-                  color: isApproved ? AppColors.stateSuccessColor : AppColors.gray,
-                ),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color:
-                          isApproved ? AppColors.stateSuccessColor : AppColors.heading,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-            ),
-            if (showButton) ...[
-              const SizedBox(height: 6),
-              SizedBox(
-                height: 26,
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: isApproving ? null : onApprove,
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    minimumSize: Size.zero,
-                    side:
-                        const BorderSide(color: AppColors.primaryERP, width: 1),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                  ),
-                  child: isApproving
-                      ? const SizedBox(
-                          width: 12,
-                          height: 12,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppColors.primaryERP,
-                          ),
-                        )
-                      : const Text(
-                          'Duyệt',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primaryERP,
-                          ),
-                        ),
-                ),
-              ),
-            ],
-          ],
-        ),
       ),
     );
   }
@@ -770,14 +636,4 @@ class _SubInfoRow extends StatelessWidget {
       ],
     );
   }
-}
-
-// ---------------------------------------------------------------------------
-// Approve Status
-// ---------------------------------------------------------------------------
-
-class _ApproveStatus {
-  const _ApproveStatus(this.label, this.color);
-  final String label;
-  final Color color;
 }

@@ -27,6 +27,8 @@ mixin _$PersonalAssetEvent {
         fetchPropertyDetail,
     required TResult Function(int deliverId, int assetId, int approveType)
         approveProperty,
+    required TResult Function(int assetId, int assetCategory, bool isApprove)
+        changeApproveStatus,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -39,6 +41,8 @@ mixin _$PersonalAssetEvent {
     TResult? Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult? Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult? Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -51,6 +55,8 @@ mixin _$PersonalAssetEvent {
     TResult Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -64,6 +70,7 @@ mixin _$PersonalAssetEvent {
         filterPropertyCategory,
     required TResult Function(_FetchPropertyDetail value) fetchPropertyDetail,
     required TResult Function(_ApproveProperty value) approveProperty,
+    required TResult Function(_ChangeApproveStatus value) changeApproveStatus,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -75,6 +82,7 @@ mixin _$PersonalAssetEvent {
     TResult? Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult? Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult? Function(_ApproveProperty value)? approveProperty,
+    TResult? Function(_ChangeApproveStatus value)? changeApproveStatus,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -86,6 +94,7 @@ mixin _$PersonalAssetEvent {
     TResult Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult Function(_ApproveProperty value)? approveProperty,
+    TResult Function(_ChangeApproveStatus value)? changeApproveStatus,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -155,6 +164,8 @@ class _$InitImpl implements _Init {
         fetchPropertyDetail,
     required TResult Function(int deliverId, int assetId, int approveType)
         approveProperty,
+    required TResult Function(int assetId, int assetCategory, bool isApprove)
+        changeApproveStatus,
   }) {
     return init();
   }
@@ -170,6 +181,8 @@ class _$InitImpl implements _Init {
     TResult? Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult? Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult? Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
   }) {
     return init?.call();
   }
@@ -185,6 +198,8 @@ class _$InitImpl implements _Init {
     TResult Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
     required TResult orElse(),
   }) {
     if (init != null) {
@@ -204,6 +219,7 @@ class _$InitImpl implements _Init {
         filterPropertyCategory,
     required TResult Function(_FetchPropertyDetail value) fetchPropertyDetail,
     required TResult Function(_ApproveProperty value) approveProperty,
+    required TResult Function(_ChangeApproveStatus value) changeApproveStatus,
   }) {
     return init(this);
   }
@@ -218,6 +234,7 @@ class _$InitImpl implements _Init {
     TResult? Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult? Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult? Function(_ApproveProperty value)? approveProperty,
+    TResult? Function(_ChangeApproveStatus value)? changeApproveStatus,
   }) {
     return init?.call(this);
   }
@@ -232,6 +249,7 @@ class _$InitImpl implements _Init {
     TResult Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult Function(_ApproveProperty value)? approveProperty,
+    TResult Function(_ChangeApproveStatus value)? changeApproveStatus,
     required TResult orElse(),
   }) {
     if (init != null) {
@@ -292,6 +310,8 @@ class _$FetchAssetsImpl implements _FetchAssets {
         fetchPropertyDetail,
     required TResult Function(int deliverId, int assetId, int approveType)
         approveProperty,
+    required TResult Function(int assetId, int assetCategory, bool isApprove)
+        changeApproveStatus,
   }) {
     return fetchAssets();
   }
@@ -307,6 +327,8 @@ class _$FetchAssetsImpl implements _FetchAssets {
     TResult? Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult? Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult? Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
   }) {
     return fetchAssets?.call();
   }
@@ -322,6 +344,8 @@ class _$FetchAssetsImpl implements _FetchAssets {
     TResult Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
     required TResult orElse(),
   }) {
     if (fetchAssets != null) {
@@ -341,6 +365,7 @@ class _$FetchAssetsImpl implements _FetchAssets {
         filterPropertyCategory,
     required TResult Function(_FetchPropertyDetail value) fetchPropertyDetail,
     required TResult Function(_ApproveProperty value) approveProperty,
+    required TResult Function(_ChangeApproveStatus value) changeApproveStatus,
   }) {
     return fetchAssets(this);
   }
@@ -355,6 +380,7 @@ class _$FetchAssetsImpl implements _FetchAssets {
     TResult? Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult? Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult? Function(_ApproveProperty value)? approveProperty,
+    TResult? Function(_ChangeApproveStatus value)? changeApproveStatus,
   }) {
     return fetchAssets?.call(this);
   }
@@ -369,6 +395,7 @@ class _$FetchAssetsImpl implements _FetchAssets {
     TResult Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult Function(_ApproveProperty value)? approveProperty,
+    TResult Function(_ChangeApproveStatus value)? changeApproveStatus,
     required TResult orElse(),
   }) {
     if (fetchAssets != null) {
@@ -429,6 +456,8 @@ class _$FetchPropertiesImpl implements _FetchProperties {
         fetchPropertyDetail,
     required TResult Function(int deliverId, int assetId, int approveType)
         approveProperty,
+    required TResult Function(int assetId, int assetCategory, bool isApprove)
+        changeApproveStatus,
   }) {
     return fetchProperties();
   }
@@ -444,6 +473,8 @@ class _$FetchPropertiesImpl implements _FetchProperties {
     TResult? Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult? Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult? Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
   }) {
     return fetchProperties?.call();
   }
@@ -459,6 +490,8 @@ class _$FetchPropertiesImpl implements _FetchProperties {
     TResult Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
     required TResult orElse(),
   }) {
     if (fetchProperties != null) {
@@ -478,6 +511,7 @@ class _$FetchPropertiesImpl implements _FetchProperties {
         filterPropertyCategory,
     required TResult Function(_FetchPropertyDetail value) fetchPropertyDetail,
     required TResult Function(_ApproveProperty value) approveProperty,
+    required TResult Function(_ChangeApproveStatus value) changeApproveStatus,
   }) {
     return fetchProperties(this);
   }
@@ -492,6 +526,7 @@ class _$FetchPropertiesImpl implements _FetchProperties {
     TResult? Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult? Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult? Function(_ApproveProperty value)? approveProperty,
+    TResult? Function(_ChangeApproveStatus value)? changeApproveStatus,
   }) {
     return fetchProperties?.call(this);
   }
@@ -506,6 +541,7 @@ class _$FetchPropertiesImpl implements _FetchProperties {
     TResult Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult Function(_ApproveProperty value)? approveProperty,
+    TResult Function(_ChangeApproveStatus value)? changeApproveStatus,
     required TResult orElse(),
   }) {
     if (fetchProperties != null) {
@@ -593,6 +629,8 @@ class _$SearchAssetsImpl implements _SearchAssets {
         fetchPropertyDetail,
     required TResult Function(int deliverId, int assetId, int approveType)
         approveProperty,
+    required TResult Function(int assetId, int assetCategory, bool isApprove)
+        changeApproveStatus,
   }) {
     return searchAssets(filterText);
   }
@@ -608,6 +646,8 @@ class _$SearchAssetsImpl implements _SearchAssets {
     TResult? Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult? Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult? Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
   }) {
     return searchAssets?.call(filterText);
   }
@@ -623,6 +663,8 @@ class _$SearchAssetsImpl implements _SearchAssets {
     TResult Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
     required TResult orElse(),
   }) {
     if (searchAssets != null) {
@@ -642,6 +684,7 @@ class _$SearchAssetsImpl implements _SearchAssets {
         filterPropertyCategory,
     required TResult Function(_FetchPropertyDetail value) fetchPropertyDetail,
     required TResult Function(_ApproveProperty value) approveProperty,
+    required TResult Function(_ChangeApproveStatus value) changeApproveStatus,
   }) {
     return searchAssets(this);
   }
@@ -656,6 +699,7 @@ class _$SearchAssetsImpl implements _SearchAssets {
     TResult? Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult? Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult? Function(_ApproveProperty value)? approveProperty,
+    TResult? Function(_ChangeApproveStatus value)? changeApproveStatus,
   }) {
     return searchAssets?.call(this);
   }
@@ -670,6 +714,7 @@ class _$SearchAssetsImpl implements _SearchAssets {
     TResult Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult Function(_ApproveProperty value)? approveProperty,
+    TResult Function(_ChangeApproveStatus value)? changeApproveStatus,
     required TResult orElse(),
   }) {
     if (searchAssets != null) {
@@ -766,6 +811,8 @@ class _$FilterPropertyCategoryImpl implements _FilterPropertyCategory {
         fetchPropertyDetail,
     required TResult Function(int deliverId, int assetId, int approveType)
         approveProperty,
+    required TResult Function(int assetId, int assetCategory, bool isApprove)
+        changeApproveStatus,
   }) {
     return filterPropertyCategory(category);
   }
@@ -781,6 +828,8 @@ class _$FilterPropertyCategoryImpl implements _FilterPropertyCategory {
     TResult? Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult? Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult? Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
   }) {
     return filterPropertyCategory?.call(category);
   }
@@ -796,6 +845,8 @@ class _$FilterPropertyCategoryImpl implements _FilterPropertyCategory {
     TResult Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
     required TResult orElse(),
   }) {
     if (filterPropertyCategory != null) {
@@ -815,6 +866,7 @@ class _$FilterPropertyCategoryImpl implements _FilterPropertyCategory {
         filterPropertyCategory,
     required TResult Function(_FetchPropertyDetail value) fetchPropertyDetail,
     required TResult Function(_ApproveProperty value) approveProperty,
+    required TResult Function(_ChangeApproveStatus value) changeApproveStatus,
   }) {
     return filterPropertyCategory(this);
   }
@@ -829,6 +881,7 @@ class _$FilterPropertyCategoryImpl implements _FilterPropertyCategory {
     TResult? Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult? Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult? Function(_ApproveProperty value)? approveProperty,
+    TResult? Function(_ChangeApproveStatus value)? changeApproveStatus,
   }) {
     return filterPropertyCategory?.call(this);
   }
@@ -843,6 +896,7 @@ class _$FilterPropertyCategoryImpl implements _FilterPropertyCategory {
     TResult Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult Function(_ApproveProperty value)? approveProperty,
+    TResult Function(_ChangeApproveStatus value)? changeApproveStatus,
     required TResult orElse(),
   }) {
     if (filterPropertyCategory != null) {
@@ -946,6 +1000,8 @@ class _$FetchPropertyDetailImpl implements _FetchPropertyDetail {
         fetchPropertyDetail,
     required TResult Function(int deliverId, int assetId, int approveType)
         approveProperty,
+    required TResult Function(int assetId, int assetCategory, bool isApprove)
+        changeApproveStatus,
   }) {
     return fetchPropertyDetail(assetId, assetCategory);
   }
@@ -961,6 +1017,8 @@ class _$FetchPropertyDetailImpl implements _FetchPropertyDetail {
     TResult? Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult? Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult? Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
   }) {
     return fetchPropertyDetail?.call(assetId, assetCategory);
   }
@@ -976,6 +1034,8 @@ class _$FetchPropertyDetailImpl implements _FetchPropertyDetail {
     TResult Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
     required TResult orElse(),
   }) {
     if (fetchPropertyDetail != null) {
@@ -995,6 +1055,7 @@ class _$FetchPropertyDetailImpl implements _FetchPropertyDetail {
         filterPropertyCategory,
     required TResult Function(_FetchPropertyDetail value) fetchPropertyDetail,
     required TResult Function(_ApproveProperty value) approveProperty,
+    required TResult Function(_ChangeApproveStatus value) changeApproveStatus,
   }) {
     return fetchPropertyDetail(this);
   }
@@ -1009,6 +1070,7 @@ class _$FetchPropertyDetailImpl implements _FetchPropertyDetail {
     TResult? Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult? Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult? Function(_ApproveProperty value)? approveProperty,
+    TResult? Function(_ChangeApproveStatus value)? changeApproveStatus,
   }) {
     return fetchPropertyDetail?.call(this);
   }
@@ -1023,6 +1085,7 @@ class _$FetchPropertyDetailImpl implements _FetchPropertyDetail {
     TResult Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult Function(_ApproveProperty value)? approveProperty,
+    TResult Function(_ChangeApproveStatus value)? changeApproveStatus,
     required TResult orElse(),
   }) {
     if (fetchPropertyDetail != null) {
@@ -1139,6 +1202,8 @@ class _$ApprovePropertyImpl implements _ApproveProperty {
         fetchPropertyDetail,
     required TResult Function(int deliverId, int assetId, int approveType)
         approveProperty,
+    required TResult Function(int assetId, int assetCategory, bool isApprove)
+        changeApproveStatus,
   }) {
     return approveProperty(deliverId, assetId, approveType);
   }
@@ -1154,6 +1219,8 @@ class _$ApprovePropertyImpl implements _ApproveProperty {
     TResult? Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult? Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult? Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
   }) {
     return approveProperty?.call(deliverId, assetId, approveType);
   }
@@ -1169,6 +1236,8 @@ class _$ApprovePropertyImpl implements _ApproveProperty {
     TResult Function(int assetId, int assetCategory)? fetchPropertyDetail,
     TResult Function(int deliverId, int assetId, int approveType)?
         approveProperty,
+    TResult Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
     required TResult orElse(),
   }) {
     if (approveProperty != null) {
@@ -1188,6 +1257,7 @@ class _$ApprovePropertyImpl implements _ApproveProperty {
         filterPropertyCategory,
     required TResult Function(_FetchPropertyDetail value) fetchPropertyDetail,
     required TResult Function(_ApproveProperty value) approveProperty,
+    required TResult Function(_ChangeApproveStatus value) changeApproveStatus,
   }) {
     return approveProperty(this);
   }
@@ -1202,6 +1272,7 @@ class _$ApprovePropertyImpl implements _ApproveProperty {
     TResult? Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult? Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult? Function(_ApproveProperty value)? approveProperty,
+    TResult? Function(_ChangeApproveStatus value)? changeApproveStatus,
   }) {
     return approveProperty?.call(this);
   }
@@ -1216,6 +1287,7 @@ class _$ApprovePropertyImpl implements _ApproveProperty {
     TResult Function(_FilterPropertyCategory value)? filterPropertyCategory,
     TResult Function(_FetchPropertyDetail value)? fetchPropertyDetail,
     TResult Function(_ApproveProperty value)? approveProperty,
+    TResult Function(_ChangeApproveStatus value)? changeApproveStatus,
     required TResult orElse(),
   }) {
     if (approveProperty != null) {
@@ -1236,5 +1308,210 @@ abstract class _ApproveProperty implements PersonalAssetEvent {
   int get approveType;
   @JsonKey(ignore: true)
   _$$ApprovePropertyImplCopyWith<_$ApprovePropertyImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ChangeApproveStatusImplCopyWith<$Res> {
+  factory _$$ChangeApproveStatusImplCopyWith(_$ChangeApproveStatusImpl value,
+          $Res Function(_$ChangeApproveStatusImpl) then) =
+      __$$ChangeApproveStatusImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int assetId, int assetCategory, bool isApprove});
+}
+
+/// @nodoc
+class __$$ChangeApproveStatusImplCopyWithImpl<$Res>
+    extends _$PersonalAssetEventCopyWithImpl<$Res, _$ChangeApproveStatusImpl>
+    implements _$$ChangeApproveStatusImplCopyWith<$Res> {
+  __$$ChangeApproveStatusImplCopyWithImpl(_$ChangeApproveStatusImpl _value,
+      $Res Function(_$ChangeApproveStatusImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? assetId = null,
+    Object? assetCategory = null,
+    Object? isApprove = null,
+  }) {
+    return _then(_$ChangeApproveStatusImpl(
+      assetId: null == assetId
+          ? _value.assetId
+          : assetId // ignore: cast_nullable_to_non_nullable
+              as int,
+      assetCategory: null == assetCategory
+          ? _value.assetCategory
+          : assetCategory // ignore: cast_nullable_to_non_nullable
+              as int,
+      isApprove: null == isApprove
+          ? _value.isApprove
+          : isApprove // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$ChangeApproveStatusImpl implements _ChangeApproveStatus {
+  const _$ChangeApproveStatusImpl(
+      {required this.assetId,
+      required this.assetCategory,
+      required this.isApprove});
+
+  @override
+  final int assetId;
+  @override
+  final int assetCategory;
+  @override
+  final bool isApprove;
+
+  @override
+  String toString() {
+    return 'PersonalAssetEvent.changeApproveStatus(assetId: $assetId, assetCategory: $assetCategory, isApprove: $isApprove)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ChangeApproveStatusImpl &&
+            (identical(other.assetId, assetId) || other.assetId == assetId) &&
+            (identical(other.assetCategory, assetCategory) ||
+                other.assetCategory == assetCategory) &&
+            (identical(other.isApprove, isApprove) ||
+                other.isApprove == isApprove));
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, assetId, assetCategory, isApprove);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ChangeApproveStatusImplCopyWith<_$ChangeApproveStatusImpl> get copyWith =>
+      __$$ChangeApproveStatusImplCopyWithImpl<_$ChangeApproveStatusImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() init,
+    required TResult Function() fetchAssets,
+    required TResult Function() fetchProperties,
+    required TResult Function(String filterText) searchAssets,
+    required TResult Function(int category) filterPropertyCategory,
+    required TResult Function(int assetId, int assetCategory)
+        fetchPropertyDetail,
+    required TResult Function(int deliverId, int assetId, int approveType)
+        approveProperty,
+    required TResult Function(int assetId, int assetCategory, bool isApprove)
+        changeApproveStatus,
+  }) {
+    return changeApproveStatus(assetId, assetCategory, isApprove);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? init,
+    TResult? Function()? fetchAssets,
+    TResult? Function()? fetchProperties,
+    TResult? Function(String filterText)? searchAssets,
+    TResult? Function(int category)? filterPropertyCategory,
+    TResult? Function(int assetId, int assetCategory)? fetchPropertyDetail,
+    TResult? Function(int deliverId, int assetId, int approveType)?
+        approveProperty,
+    TResult? Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
+  }) {
+    return changeApproveStatus?.call(assetId, assetCategory, isApprove);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? init,
+    TResult Function()? fetchAssets,
+    TResult Function()? fetchProperties,
+    TResult Function(String filterText)? searchAssets,
+    TResult Function(int category)? filterPropertyCategory,
+    TResult Function(int assetId, int assetCategory)? fetchPropertyDetail,
+    TResult Function(int deliverId, int assetId, int approveType)?
+        approveProperty,
+    TResult Function(int assetId, int assetCategory, bool isApprove)?
+        changeApproveStatus,
+    required TResult orElse(),
+  }) {
+    if (changeApproveStatus != null) {
+      return changeApproveStatus(assetId, assetCategory, isApprove);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Init value) init,
+    required TResult Function(_FetchAssets value) fetchAssets,
+    required TResult Function(_FetchProperties value) fetchProperties,
+    required TResult Function(_SearchAssets value) searchAssets,
+    required TResult Function(_FilterPropertyCategory value)
+        filterPropertyCategory,
+    required TResult Function(_FetchPropertyDetail value) fetchPropertyDetail,
+    required TResult Function(_ApproveProperty value) approveProperty,
+    required TResult Function(_ChangeApproveStatus value) changeApproveStatus,
+  }) {
+    return changeApproveStatus(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Init value)? init,
+    TResult? Function(_FetchAssets value)? fetchAssets,
+    TResult? Function(_FetchProperties value)? fetchProperties,
+    TResult? Function(_SearchAssets value)? searchAssets,
+    TResult? Function(_FilterPropertyCategory value)? filterPropertyCategory,
+    TResult? Function(_FetchPropertyDetail value)? fetchPropertyDetail,
+    TResult? Function(_ApproveProperty value)? approveProperty,
+    TResult? Function(_ChangeApproveStatus value)? changeApproveStatus,
+  }) {
+    return changeApproveStatus?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Init value)? init,
+    TResult Function(_FetchAssets value)? fetchAssets,
+    TResult Function(_FetchProperties value)? fetchProperties,
+    TResult Function(_SearchAssets value)? searchAssets,
+    TResult Function(_FilterPropertyCategory value)? filterPropertyCategory,
+    TResult Function(_FetchPropertyDetail value)? fetchPropertyDetail,
+    TResult Function(_ApproveProperty value)? approveProperty,
+    TResult Function(_ChangeApproveStatus value)? changeApproveStatus,
+    required TResult orElse(),
+  }) {
+    if (changeApproveStatus != null) {
+      return changeApproveStatus(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ChangeApproveStatus implements PersonalAssetEvent {
+  const factory _ChangeApproveStatus(
+      {required final int assetId,
+      required final int assetCategory,
+      required final bool isApprove}) = _$ChangeApproveStatusImpl;
+
+  int get assetId;
+  int get assetCategory;
+  bool get isApprove;
+  @JsonKey(ignore: true)
+  _$$ChangeApproveStatusImplCopyWith<_$ChangeApproveStatusImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

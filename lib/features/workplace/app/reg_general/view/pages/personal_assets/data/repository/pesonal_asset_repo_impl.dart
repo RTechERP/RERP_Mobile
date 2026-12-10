@@ -72,6 +72,31 @@ class PersonalAssetRepoImpl implements PersonalAssetRepo {
   }
 
   @override
+  Future<Either<BaseError, void>> changeStatusAsset({
+    required int assetId,
+    required int assetCategory,
+    required bool isApprove,
+  }) async {
+    try {
+      final res = await _service.changeStatusAsset(
+        assetId: assetId,
+        assetCategory: assetCategory,
+        isApprove: isApprove,
+      );
+
+      if (res.status == 1) {
+        return right(null);
+      } else {
+        return left(
+          BaseError.httpInternalServerError(res.message ?? 'Có lỗi xảy ra'),
+        );
+      }
+    } on DioException catch (e) {
+      return left(e.baseError);
+    }
+  }
+
+  @override
   Future<Either<BaseError, List<DetailPersonalPropertyItem>>> getPersonalPropertyDetail({
     required Map<String, dynamic> query,
   }) async {

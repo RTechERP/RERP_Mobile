@@ -19,5 +19,12 @@ abstract class PersonalAssetRepo {
   Future<Either<BaseError, void>> approvePersonalProperty({
     required Map<String, dynamic> payload,
   });
+
+  /// Bật/tắt trạng thái duyệt của biên bản ([isApprove] = false là huỷ duyệt).
+  Future<Either<BaseError, void>> changeStatusAsset({
+    required int assetId,
+    required int assetCategory,
+    required bool isApprove,
+  });
 }
 

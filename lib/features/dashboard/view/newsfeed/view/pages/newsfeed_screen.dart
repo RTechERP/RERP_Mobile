@@ -278,6 +278,10 @@ class _NewsfeedTab extends StatelessWidget {
           color: palette.primary,
           onRefresh: () async {
             context.read<NewsfeedBloc>().add(const NewsfeedEvent.refresh());
+            // Kéo để tải lại thì làm mới luôn chuông thông báo.
+            context.read<NotificationInboxBloc>().add(
+              const NotificationInboxEvent.refresh(),
+            );
           },
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -317,6 +321,10 @@ class _WorkingCalendarTab extends StatelessWidget {
           onRefresh: () async {
             context.read<NewsfeedBloc>().add(
               const NewsfeedEvent.refreshCalendar(),
+            );
+            // Kéo để tải lại thì làm mới luôn chuông thông báo.
+            context.read<NotificationInboxBloc>().add(
+              const NotificationInboxEvent.refresh(),
             );
           },
           child: ListView(

@@ -362,6 +362,12 @@ class ApiEndPoint {
 
   static const String savePersonalProperty = '/Assets/save-personal-property';
 
+  /// Bật/tắt trạng thái duyệt của một biên bản tài sản.
+  ///
+  /// Payload: `{AssetID, AssetCategory, IsApprove}`. `IsApprove: true` là duyệt,
+  /// `false` là huỷ duyệt (bấm lại cùng nút).
+  static const String changeStatusAsset = '/Assets/change-status-asset';
+
   /// Số lượng biên bản tài sản cá nhân chưa xác nhận.
   static const String getAssetUnapproveQuantity =
       '/Assets/get-quantity-unapprove';

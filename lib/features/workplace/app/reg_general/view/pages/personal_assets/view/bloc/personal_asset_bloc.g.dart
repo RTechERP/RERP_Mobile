@@ -29,6 +29,8 @@ abstract class _$PersonalAssetStateCWProxy {
 
   PersonalAssetState departmentId(int? departmentId);
 
+  PersonalAssetState employeeId(int? employeeId);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PersonalAssetState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -46,6 +48,7 @@ abstract class _$PersonalAssetStateCWProxy {
     int? propertyCategoryFilter,
     String? assetSearchQuery,
     int? departmentId,
+    int? employeeId,
   });
 }
 
@@ -96,6 +99,10 @@ class _$PersonalAssetStateCWProxyImpl implements _$PersonalAssetStateCWProxy {
       this(departmentId: departmentId);
 
   @override
+  PersonalAssetState employeeId(int? employeeId) =>
+      this(employeeId: employeeId);
+
+  @override
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PersonalAssetState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -114,6 +121,7 @@ class _$PersonalAssetStateCWProxyImpl implements _$PersonalAssetStateCWProxy {
     Object? propertyCategoryFilter = const $CopyWithPlaceholder(),
     Object? assetSearchQuery = const $CopyWithPlaceholder(),
     Object? departmentId = const $CopyWithPlaceholder(),
+    Object? employeeId = const $CopyWithPlaceholder(),
   }) {
     return PersonalAssetState(
       status: status == const $CopyWithPlaceholder() || status == null
@@ -165,6 +173,10 @@ class _$PersonalAssetStateCWProxyImpl implements _$PersonalAssetStateCWProxy {
           ? _value.departmentId
           // ignore: cast_nullable_to_non_nullable
           : departmentId as int?,
+      employeeId: employeeId == const $CopyWithPlaceholder()
+          ? _value.employeeId
+          // ignore: cast_nullable_to_non_nullable
+          : employeeId as int?,
     );
   }
 }
