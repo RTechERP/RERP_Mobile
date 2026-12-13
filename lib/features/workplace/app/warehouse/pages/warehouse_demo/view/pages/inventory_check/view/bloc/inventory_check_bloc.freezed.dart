@@ -49,7 +49,7 @@ mixin _$InventoryCheckEvent {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -86,7 +86,7 @@ mixin _$InventoryCheckEvent {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -122,7 +122,7 @@ mixin _$InventoryCheckEvent {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -163,7 +163,7 @@ mixin _$InventoryCheckEvent {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -197,7 +197,7 @@ mixin _$InventoryCheckEvent {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -231,7 +231,7 @@ mixin _$InventoryCheckEvent {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -327,7 +327,7 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -367,7 +367,7 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -406,7 +406,7 @@ class _$FetchImpl implements _Fetch {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -453,7 +453,7 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -490,7 +490,7 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -527,7 +527,7 @@ class _$FetchImpl implements _Fetch {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -613,7 +613,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -653,7 +653,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -692,7 +692,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -739,7 +739,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -776,7 +776,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -813,7 +813,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -925,7 +925,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -965,7 +965,7 @@ class _$SearchImpl implements _Search {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -1004,7 +1004,7 @@ class _$SearchImpl implements _Search {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -1051,7 +1051,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -1088,7 +1088,7 @@ class _$SearchImpl implements _Search {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -1125,7 +1125,7 @@ class _$SearchImpl implements _Search {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -1244,7 +1244,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -1284,7 +1284,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -1323,7 +1323,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -1370,7 +1370,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -1407,7 +1407,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -1444,7 +1444,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -1564,7 +1564,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -1604,7 +1604,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -1643,7 +1643,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -1690,7 +1690,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -1727,7 +1727,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -1764,7 +1764,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -1892,7 +1892,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -1932,7 +1932,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -1971,7 +1971,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -2018,7 +2018,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -2055,7 +2055,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -2092,7 +2092,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -2212,7 +2212,7 @@ class _$GenerateCodeImpl implements _GenerateCode {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -2252,7 +2252,7 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -2291,7 +2291,7 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -2338,7 +2338,7 @@ class _$GenerateCodeImpl implements _GenerateCode {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -2375,7 +2375,7 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -2412,7 +2412,7 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -2538,7 +2538,7 @@ class _$SaveImpl implements _Save {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -2578,7 +2578,7 @@ class _$SaveImpl implements _Save {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -2617,7 +2617,7 @@ class _$SaveImpl implements _Save {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -2664,7 +2664,7 @@ class _$SaveImpl implements _Save {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -2701,7 +2701,7 @@ class _$SaveImpl implements _Save {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -2738,7 +2738,7 @@ class _$SaveImpl implements _Save {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -2855,7 +2855,7 @@ class _$GetByIdImpl implements _GetById {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -2895,7 +2895,7 @@ class _$GetByIdImpl implements _GetById {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -2934,7 +2934,7 @@ class _$GetByIdImpl implements _GetById {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -2981,7 +2981,7 @@ class _$GetByIdImpl implements _GetById {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -3018,7 +3018,7 @@ class _$GetByIdImpl implements _GetById {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -3055,7 +3055,7 @@ class _$GetByIdImpl implements _GetById {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -3172,7 +3172,7 @@ class _$DeleteImpl implements _Delete {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -3212,7 +3212,7 @@ class _$DeleteImpl implements _Delete {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -3251,7 +3251,7 @@ class _$DeleteImpl implements _Delete {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -3298,7 +3298,7 @@ class _$DeleteImpl implements _Delete {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -3335,7 +3335,7 @@ class _$DeleteImpl implements _Delete {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -3372,7 +3372,7 @@ class _$DeleteImpl implements _Delete {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -3489,7 +3489,7 @@ class _$FetchSheetImpl implements _FetchSheet {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -3529,7 +3529,7 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -3568,7 +3568,7 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -3615,7 +3615,7 @@ class _$FetchSheetImpl implements _FetchSheet {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -3652,7 +3652,7 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -3689,7 +3689,7 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -3842,7 +3842,7 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -3883,7 +3883,7 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -3923,7 +3923,7 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -3971,7 +3971,7 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -4008,7 +4008,7 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -4045,7 +4045,7 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -4170,7 +4170,7 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -4210,7 +4210,7 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -4249,7 +4249,7 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -4296,7 +4296,7 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -4333,7 +4333,7 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -4370,7 +4370,7 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -4491,7 +4491,7 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -4531,7 +4531,7 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -4570,7 +4570,7 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -4617,7 +4617,7 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -4654,7 +4654,7 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -4691,7 +4691,7 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -4812,7 +4812,7 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -4852,7 +4852,7 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -4891,7 +4891,7 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -4938,7 +4938,7 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -4975,7 +4975,7 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -5012,7 +5012,7 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -5135,7 +5135,7 @@ class _$SelectModulaLocationDetailImpl implements _SelectModulaLocationDetail {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -5175,7 +5175,7 @@ class _$SelectModulaLocationDetailImpl implements _SelectModulaLocationDetail {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -5214,7 +5214,7 @@ class _$SelectModulaLocationDetailImpl implements _SelectModulaLocationDetail {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -5261,7 +5261,7 @@ class _$SelectModulaLocationDetailImpl implements _SelectModulaLocationDetail {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -5298,7 +5298,7 @@ class _$SelectModulaLocationDetailImpl implements _SelectModulaLocationDetail {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -5335,7 +5335,7 @@ class _$SelectModulaLocationDetailImpl implements _SelectModulaLocationDetail {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -5428,7 +5428,7 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -5468,7 +5468,7 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -5507,7 +5507,7 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -5554,7 +5554,7 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -5591,7 +5591,7 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -5628,7 +5628,7 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -5740,7 +5740,7 @@ class _$SearchSheetImpl implements _SearchSheet {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -5780,7 +5780,7 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -5819,7 +5819,7 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -5866,7 +5866,7 @@ class _$SearchSheetImpl implements _SearchSheet {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -5903,7 +5903,7 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -5940,7 +5940,7 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -6057,7 +6057,7 @@ class _$FilterSheetImpl implements _FilterSheet {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -6097,7 +6097,7 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -6136,7 +6136,7 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -6183,7 +6183,7 @@ class _$FilterSheetImpl implements _FilterSheet {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -6220,7 +6220,7 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -6257,7 +6257,7 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -6388,7 +6388,7 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -6428,7 +6428,7 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -6467,7 +6467,7 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -6514,7 +6514,7 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -6551,7 +6551,7 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -6588,7 +6588,7 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -6712,7 +6712,7 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -6752,7 +6752,7 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -6791,7 +6791,7 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -6838,7 +6838,7 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -6875,7 +6875,7 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -6912,7 +6912,7 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -7049,7 +7049,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -7089,7 +7089,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -7128,7 +7128,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -7175,7 +7175,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -7212,7 +7212,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -7249,7 +7249,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -7371,7 +7371,7 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -7411,7 +7411,7 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -7450,7 +7450,7 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -7497,7 +7497,7 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -7534,7 +7534,7 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -7571,7 +7571,7 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -7690,7 +7690,7 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -7730,7 +7730,7 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -7769,7 +7769,7 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -7816,7 +7816,7 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -7853,7 +7853,7 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -7890,7 +7890,7 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -7986,7 +7986,7 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -8026,7 +8026,7 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -8065,7 +8065,7 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -8112,7 +8112,7 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -8149,7 +8149,7 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -8186,7 +8186,7 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -8204,65 +8204,75 @@ abstract class _ClearStagedCountDetails implements InventoryCheckEvent {
 }
 
 /// @nodoc
-abstract class _$$MarkItemScannedImplCopyWith<$Res> {
-  factory _$$MarkItemScannedImplCopyWith(_$MarkItemScannedImpl value,
-          $Res Function(_$MarkItemScannedImpl) then) =
-      __$$MarkItemScannedImplCopyWithImpl<$Res>;
+abstract class _$$CountScannedItemImplCopyWith<$Res> {
+  factory _$$CountScannedItemImplCopyWith(_$CountScannedItemImpl value,
+          $Res Function(_$CountScannedItemImpl) then) =
+      __$$CountScannedItemImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({String rowKey});
+  $Res call({InventoryCountSheetItem item});
+
+  $InventoryCountSheetItemCopyWith<$Res> get item;
 }
 
 /// @nodoc
-class __$$MarkItemScannedImplCopyWithImpl<$Res>
-    extends _$InventoryCheckEventCopyWithImpl<$Res, _$MarkItemScannedImpl>
-    implements _$$MarkItemScannedImplCopyWith<$Res> {
-  __$$MarkItemScannedImplCopyWithImpl(
-      _$MarkItemScannedImpl _value, $Res Function(_$MarkItemScannedImpl) _then)
+class __$$CountScannedItemImplCopyWithImpl<$Res>
+    extends _$InventoryCheckEventCopyWithImpl<$Res, _$CountScannedItemImpl>
+    implements _$$CountScannedItemImplCopyWith<$Res> {
+  __$$CountScannedItemImplCopyWithImpl(_$CountScannedItemImpl _value,
+      $Res Function(_$CountScannedItemImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? rowKey = null,
+    Object? item = null,
   }) {
-    return _then(_$MarkItemScannedImpl(
-      null == rowKey
-          ? _value.rowKey
-          : rowKey // ignore: cast_nullable_to_non_nullable
-              as String,
+    return _then(_$CountScannedItemImpl(
+      null == item
+          ? _value.item
+          : item // ignore: cast_nullable_to_non_nullable
+              as InventoryCountSheetItem,
     ));
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $InventoryCountSheetItemCopyWith<$Res> get item {
+    return $InventoryCountSheetItemCopyWith<$Res>(_value.item, (value) {
+      return _then(_value.copyWith(item: value));
+    });
   }
 }
 
 /// @nodoc
 
-class _$MarkItemScannedImpl implements _MarkItemScanned {
-  const _$MarkItemScannedImpl(this.rowKey);
+class _$CountScannedItemImpl implements _CountScannedItem {
+  const _$CountScannedItemImpl(this.item);
 
   @override
-  final String rowKey;
+  final InventoryCountSheetItem item;
 
   @override
   String toString() {
-    return 'InventoryCheckEvent.markItemScanned(rowKey: $rowKey)';
+    return 'InventoryCheckEvent.countScannedItem(item: $item)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$MarkItemScannedImpl &&
-            (identical(other.rowKey, rowKey) || other.rowKey == rowKey));
+            other is _$CountScannedItemImpl &&
+            (identical(other.item, item) || other.item == item));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, rowKey);
+  int get hashCode => Object.hash(runtimeType, item);
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$MarkItemScannedImplCopyWith<_$MarkItemScannedImpl> get copyWith =>
-      __$$MarkItemScannedImplCopyWithImpl<_$MarkItemScannedImpl>(
+  _$$CountScannedItemImplCopyWith<_$CountScannedItemImpl> get copyWith =>
+      __$$CountScannedItemImplCopyWithImpl<_$CountScannedItemImpl>(
           this, _$identity);
 
   @override
@@ -8299,12 +8309,12 @@ class _$MarkItemScannedImpl implements _MarkItemScanned {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
   }) {
-    return markItemScanned(rowKey);
+    return countScannedItem(item);
   }
 
   @override
@@ -8339,12 +8349,12 @@ class _$MarkItemScannedImpl implements _MarkItemScanned {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
   }) {
-    return markItemScanned?.call(rowKey);
+    return countScannedItem?.call(item);
   }
 
   @override
@@ -8378,14 +8388,14 @@ class _$MarkItemScannedImpl implements _MarkItemScanned {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
     required TResult orElse(),
   }) {
-    if (markItemScanned != null) {
-      return markItemScanned(rowKey);
+    if (countScannedItem != null) {
+      return countScannedItem(item);
     }
     return orElse();
   }
@@ -8425,12 +8435,12 @@ class _$MarkItemScannedImpl implements _MarkItemScanned {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
   }) {
-    return markItemScanned(this);
+    return countScannedItem(this);
   }
 
   @override
@@ -8462,12 +8472,12 @@ class _$MarkItemScannedImpl implements _MarkItemScanned {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
   }) {
-    return markItemScanned?.call(this);
+    return countScannedItem?.call(this);
   }
 
   @override
@@ -8499,25 +8509,26 @@ class _$MarkItemScannedImpl implements _MarkItemScanned {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
     required TResult orElse(),
   }) {
-    if (markItemScanned != null) {
-      return markItemScanned(this);
+    if (countScannedItem != null) {
+      return countScannedItem(this);
     }
     return orElse();
   }
 }
 
-abstract class _MarkItemScanned implements InventoryCheckEvent {
-  const factory _MarkItemScanned(final String rowKey) = _$MarkItemScannedImpl;
+abstract class _CountScannedItem implements InventoryCheckEvent {
+  const factory _CountScannedItem(final InventoryCountSheetItem item) =
+      _$CountScannedItemImpl;
 
-  String get rowKey;
+  InventoryCountSheetItem get item;
   @JsonKey(ignore: true)
-  _$$MarkItemScannedImplCopyWith<_$MarkItemScannedImpl> get copyWith =>
+  _$$CountScannedItemImplCopyWith<_$CountScannedItemImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -8617,7 +8628,7 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -8657,7 +8668,7 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -8696,7 +8707,7 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -8743,7 +8754,7 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -8780,7 +8791,7 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -8817,7 +8828,7 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -8909,7 +8920,7 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -8949,7 +8960,7 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -8988,7 +8999,7 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -9035,7 +9046,7 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -9072,7 +9083,7 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -9109,7 +9120,7 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
@@ -9231,7 +9242,7 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
-    required TResult Function(String rowKey) markItemScanned,
+    required TResult Function(InventoryCountSheetItem item) countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -9271,7 +9282,7 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
-    TResult? Function(String rowKey)? markItemScanned,
+    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
@@ -9310,7 +9321,7 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
-    TResult Function(String rowKey)? markItemScanned,
+    TResult Function(InventoryCountSheetItem item)? countScannedItem,
     TResult Function(String code)? findCountByCode,
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
@@ -9357,7 +9368,7 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
         clearStagedCountDetails,
-    required TResult Function(_MarkItemScanned value) markItemScanned,
+    required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
@@ -9394,7 +9405,7 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult? Function(_StageCountDetail value)? stageCountDetail,
     TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_MarkItemScanned value)? markItemScanned,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
@@ -9431,7 +9442,7 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult Function(_StageCountDetail value)? stageCountDetail,
     TResult Function(_UnstageCountDetail value)? unstageCountDetail,
     TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_MarkItemScanned value)? markItemScanned,
+    TResult Function(_CountScannedItem value)? countScannedItem,
     TResult Function(_FindCountByCode value)? findCountByCode,
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,

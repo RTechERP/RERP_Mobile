@@ -93,8 +93,8 @@ class InventoryCheckBloc
         unstageCountDetail: (rowKey) async =>
             _onUnstageCountDetail(emit, rowKey: rowKey),
         clearStagedCountDetails: () async => _onClearStagedCountDetails(emit),
-        markItemScanned: (rowKey) async =>
-            _onMarkItemScanned(emit, rowKey: rowKey),
+        countScannedItem: (item) async =>
+            _onCountScannedItem(emit, item: item),
         findCountByCode: (code) => _onFindCountByCode(emit, code: code),
         clearScanCountResult: () => _onClearScanCountResult(emit),
         confirmComplete: (id, isComplete) =>
@@ -792,16 +792,47 @@ class InventoryCheckBloc
     emit(state.copyWith(stagedCountEdits: const {}));
   }
 
-  /// Đánh dấu 1 dòng sản phẩm đã được quét mã.
-  void _onMarkItemScanned(
+  /// Cộng 1 vào số lượng thực tế của sản phẩm vừa quét (ghi vào nháp) và đánh
+  /// dấu đã quét để card được đưa lên đầu danh sách.
+  ///
+  /// - Chưa có nháp → bắt đầu từ số lượng thực tế đang hiển thị trên phiếu.
+  /// - Đã có nháp → cộng tiếp trên nháp để quét lại cùng mã vẫn tăng đúng.
+  /// - Ghi chú sẵn có trong nháp được giữ nguyên.
+  void _onCountScannedItem(
     Emitter<InventoryCheckState> emit, {
-    required String rowKey,
+    required InventoryCountSheetItem item,
   }) {
-    if (state.scannedItemKeys.contains(rowKey)) return;
+    final productRtcId = item.productRtcId;
+    final rowKey = item.stagedKey;
+
+    // Đưa khoá vừa quét xuống cuối Set (Set giữ thứ tự chèn) để UI hiển thị
+    // card mới quét nhất lên đầu danh sách, kể cả khi quét lại cùng sản phẩm.
+    final scanned = <String>{
+      ...state.scannedItemKeys.where((key) => key != rowKey),
+      rowKey,
+    };
+
+    if (productRtcId == null) {
+      emit(state.copyWith(scannedItemKeys: scanned));
+      return;
+    }
+
+    final current = state.stagedCountEdits[rowKey];
+    final nextQuantity = (current?.quantityActual ?? item.quantityActual ?? 0) + 1;
+
+    final edits = Map<String, InventoryCountStagedEdit>.of(
+      state.stagedCountEdits,
+    );
+    edits[rowKey] = InventoryCountStagedEdit(
+      rowKey: rowKey,
+      itemId: item.id ?? current?.itemId ?? 0,
+      productRtcId: productRtcId,
+      quantityActual: nextQuantity,
+      note: current?.note ?? '',
+    );
+
     emit(
-      state.copyWith(
-        scannedItemKeys: {...state.scannedItemKeys, rowKey},
-      ),
+      state.copyWith(scannedItemKeys: scanned, stagedCountEdits: edits),
     );
   }
 

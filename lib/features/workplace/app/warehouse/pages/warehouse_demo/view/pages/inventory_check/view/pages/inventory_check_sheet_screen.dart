@@ -78,23 +78,19 @@ class _InventoryCheckSheetScreenState
 
   /// Subscription nhận mã quét từ phần cứng PDA ở tab sản phẩm.
   ///
-  /// Màn là nguồn quét duy nhất: mỗi mã quét đúng sản phẩm sẽ mở bottom
-  /// sheet của sản phẩm đó (hoặc tăng số lượng nếu sheet đang mở); mã không
-  /// khớp thì hiện thông báo lỗi.
+  /// Màn là nguồn quét duy nhất: mỗi mã quét khớp sản phẩm sẽ fill mã/tên lên
+  /// ô hiển thị, cộng thẳng 1 vào số lượng thực tế của card và đưa card đó lên
+  /// đầu danh sách. Mã không khớp thì hiện thông báo lỗi.
   StreamSubscription<Map<String, dynamic>>? _scanSub;
 
-  /// Cầu nối điều khiển bottom sheet đang mở trong chế độ quét.
-  final InventoryCheckSheetItemEditController _editController =
-      InventoryCheckSheetItemEditController();
+  /// Ô nhập mã sản phẩm (người dùng gõ tay hoặc quét PDA điền vào).
+  final TextEditingController _scanController = TextEditingController();
 
-  /// Sản phẩm đang mở bottom sheet trong chế độ quét.
-  InventoryCountSheetItem? _scanSheetItem;
+  /// Tên sản phẩm khớp với mã đang nhập — hiển thị dưới ô nhập (chỉ đọc).
+  String? _scanProductName;
 
-  /// Bottom sheet hiện đang mở (chưa bị đóng).
-  bool _scanSheetOpen = false;
-
-  /// Future hoàn tất khi bottom sheet quét đóng lại.
-  Future<void>? _scanSheetDone;
+  /// Lượt quét gần nhất đã khớp mã đã nhập hay chưa (đổi icon sang màu xanh).
+  bool _scanMatched = false;
 
   /// Tên vị trí đang lọc sản phẩm (null = không lọc theo vị trí).
   ///
@@ -112,6 +108,7 @@ class _InventoryCheckSheetScreenState
   @override
   void dispose() {
     _scanSub?.cancel();
+    _scanController.dispose();
     _searchController.dispose();
     _searchFocusNode.dispose();
     super.dispose();
@@ -142,6 +139,9 @@ class _InventoryCheckSheetScreenState
         type: SnackBarType.success,
       );
       // Quay lại tab vị trí, vị trí đang chọn vẫn được giữ nguyên.
+      _scanController.clear();
+      _scanProductName = null;
+      _scanMatched = false;
       _switchTab(_SheetTab.locations);
       return;
     }
@@ -606,6 +606,16 @@ class _InventoryCheckSheetScreenState
           ),
         ),
 
+        /// ===== Ô SẢN PHẨM VỪA QUÉT (mã / tên) =====
+        SliverToBoxAdapter(
+          child: _ScanField(
+            controller: _scanController,
+            productName: _scanProductName,
+            isMatched: _scanMatched,
+            onChanged: _handleScanCodeChanged,
+          ),
+        ),
+
         /// ===== NÚT XÁC NHẬN ĐÃ KIỂM VỊ TRÍ =====
         SliverToBoxAdapter(
           child: _ConfirmLocationButton(
@@ -758,7 +768,7 @@ class _InventoryCheckSheetScreenState
   /// Nháp chỉ được gửi lên server khi người dùng bấm nút
   /// "Xác nhận đã kiểm vị trí".
   Future<void> _openEditItemSheet(InventoryCountSheetItem item) async {
-    final result = await _openItemSheet(item, scanDriven: false);
+    final result = await _openItemSheet(item);
     if (!mounted || result == null) return;
 
     _stageCountEdit(item, result);
@@ -771,52 +781,19 @@ class _InventoryCheckSheetScreenState
 
   /// Mở bottom sheet nhập số lượng cho một sản phẩm.
   ///
-  /// Màn ngoài luôn là nguồn quét duy nhất: bottom sheet không tự nghe phần cứng
-  /// (tránh đếm trùng 2 lần), mọi lượt quét đều do màn ngoài đẩy vào.
-  ///
-  /// - [scanDriven] = `true` → sheet được mở do 1 lượt quét: lượt quét đó
-  ///   được tính vào số lượng.
-  /// - [scanDriven] = `false` → người dùng tự bấm vào sản phẩm: bỏ các lượt
-  ///   tăng còn dư.
-  ///
-  /// Trả về kết quả nhập của bottom sheet (null = người dùng huỷ).
+  /// Chỉ dùng khi người dùng bấm vào card để chỉnh sửa tay (quét mã không mở
+  /// sheet). Trả về kết quả nhập của bottom sheet (null = người dùng huỷ).
   Future<InventoryCountItemEditResult?> _openItemSheet(
-    InventoryCountSheetItem item, {
-    required bool scanDriven,
-  }) {
+    InventoryCountSheetItem item,
+  ) {
     final staged = bloc.state.stagedCountEdits[item.stagedKey];
-    _scanSheetItem = item;
 
-    // Sheet không do màn quét điều khiển → bỏ các lần tăng còn dư.
-    if (!scanDriven) {
-      _editController.resetPending();
-    }
-
-    final completer = Completer<InventoryCountItemEditResult?>();
-    _scanSheetDone = completer.future;
-    _scanSheetOpen = true;
-
-    InventoryCheckSheetItemEditSheet.show(
+    return InventoryCheckSheetItemEditSheet.show(
       context,
       item,
       stagedQuantity: staged?.quantityActual,
       stagedNote: staged?.note,
-      controller: _editController,
-      onScanned: _markItemScanned,
-    ).then((result) {
-      if (identical(_scanSheetItem, item)) {
-        _scanSheetItem = null;
-      }
-      _scanSheetOpen = false;
-      completer.complete(result);
-    });
-
-    return completer.future;
-  }
-
-  /// Đánh dấu dòng sản phẩm là "đã quét" → hiện chip + đẩy xuống cuối.
-  void _markItemScanned(String rowKey) {
-    bloc.add(InventoryCheckEvent.markItemScanned(rowKey));
+    );
   }
 
   /// Lưu kết quả kiểm kê của 1 sản phẩm vào nháp trong phiếu.
@@ -848,23 +825,17 @@ class _InventoryCheckSheetScreenState
 
   /// Bắt đầu nghe mã quét từ phần cứng PDA.
   ///
-  /// Màn là nguồn quét duy nhất ở tab sản phẩm: mỗi mã quét đúng sản phẩm
-  /// sẽ mở bottom sheet của sản phẩm đó và tự tăng số lượng.
+  /// Màn là nguồn quét duy nhất ở tab sản phẩm: mỗi mã quét khớp sản phẩm sẽ
+  /// fill mã/tên lên ô 2 dòng và cộng thẳng vào card, không mở bottom sheet.
   void _startScanListening() {
     if (_scanSub != null) return;
     _scanSub = PdaHelper.scanStream.listen(_handleScanEvent);
   }
 
-  /// Ngừng nghe mã quét + đóng bottom sheet đang mở (lưu nháp trước).
-  Future<void> _stopScanListening() async {
+  /// Ngừng nghe mã quét khi rời tab sản phẩm.
+  void _stopScanListening() {
     _scanSub?.cancel();
     _scanSub = null;
-
-    if (_scanSheetDone == null) return;
-
-    // Lưu nháp sản phẩm đang mở rồi đóng sheet.
-    _saveOpenSheetDraft();
-    await _closeScanSheet();
   }
 
   /// Nhận sự kiện quét từ phần cứng PDA.
@@ -882,21 +853,11 @@ class _InventoryCheckSheetScreenState
 
   /// Xử lý mã vừa quét ở tab sản phẩm.
   ///
-  /// - Đang mở bottom sheet của đúng sản phẩm → tăng số lượng lên 1.
-  /// - Đang mở bottom sheet của sản phẩm khác → lưu nháp sản phẩm cũ rồi mở
-  ///   bottom sheet của sản phẩm mới (người dùng có thể quay lại sản phẩm cũ
-  ///   sau, số liệu đã lưu trong nháp).
-  /// - Chưa mở bottom sheet nào → mở bottom sheet của sản phẩm vừa quét.
-  /// - Mã không khớp sản phẩm nào trong danh sách → báo lỗi, không mở gì.
-  Future<void> _handleScannedCode(String code) async {
-    final openItem = _scanSheetItem;
-
-    if (openItem != null && _matchesItemCode(openItem, code)) {
-      _markItemScanned(openItem.stagedKey);
-      _editController.increment();
-      return;
-    }
-
+  /// Người dùng không cần nhập mã: mã QR quét được tự fill lên ô mã và tên
+  /// sản phẩm tương ứng, đồng thời:
+  /// - cộng 1 vào số lượng thực tế (nháp),
+  /// - đưa card sản phẩm lên đầu danh sách.
+  void _handleScannedCode(String code) {
     final target = _findItemByCode(code);
     if (target == null) {
       context.showMessage(
@@ -906,22 +867,33 @@ class _InventoryCheckSheetScreenState
       return;
     }
 
-    // Lưu nháp sản phẩm đang mở (nếu có số lượng) trước khi chuyển sản phẩm —
-    // số liệu của sản phẩm cũ không bị mất, người dùng quay lại là thấy.
-    final savedQuantity = _saveOpenSheetDraft();
-    await _closeScanSheet();
+    // Fill đúng 2 chỗ: mã sản phẩm (dòng trên) và tên sản phẩm (dòng dưới),
+    // lấy theo dữ liệu danh mục của sản phẩm khớp mã QR vừa quét.
+    final productCode = (target.productCode ?? code).trim();
+    setState(() {
+      _scanProductName = target.productName;
+      _scanMatched = true;
+    });
+    _scanController.value = TextEditingValue(
+      text: productCode,
+      selection: TextSelection.collapsed(offset: productCode.length),
+    );
 
-    if (!mounted) return;
+    // Cộng dồn số lượng + xếp card lên đầu danh sách trong cùng 1 event để
+    // quét liên tiếp không bị mất lượt.
+    bloc.add(InventoryCheckEvent.countScannedItem(target));
+  }
 
-    if (savedQuantity != null && openItem != null) {
-      context.showMessage(
-        'Đã lưu nháp "${openItem.productCode ?? ''}": $savedQuantity — '
-        'chuyển sang "${target.productCode ?? ''}"',
-        type: SnackBarType.info,
-      );
-    }
-
-    await _openScanSheet(target);
+  /// Xử lý khi mã sản phẩm trong ô nhập thay đổi.
+  ///
+  /// Không tự điền tên khi gõ tay: tên chỉ hiện sau khi quét. Sửa mã thì xoá
+  /// tên + tắt icon xanh để tránh hiển thị kết quả không còn đúng.
+  void _handleScanCodeChanged(String value) {
+    if (_scanProductName == null && !_scanMatched) return;
+    setState(() {
+      _scanProductName = null;
+      _scanMatched = false;
+    });
   }
 
   /// Tìm dòng sản phẩm trong danh sách đang xem khớp mã vừa quét.
@@ -957,59 +929,6 @@ class _InventoryCheckSheetScreenState
     return (value ?? '').trim().toLowerCase() == code;
   }
 
-  /// Mở bottom sheet nhập số lượng cho sản phẩm vừa quét (chế độ quét).
-  ///
-  /// Lượt quét đã mở sheet này cũng được tính vào số lượng.
-  Future<void> _openScanSheet(InventoryCountSheetItem item) async {
-    // Huỷ đăng ký callback của sheet vừa đóng (nếu có) — sheet cũ còn sống
-    // tới hết animation đóng nên nếu không huỷ, lượt tăng của sản phẩm mới
-    // sẽ bị sheet cũ nhận mất và sheet mới mở ra vẫn hiển thị 0.
-    _editController.resetAttachment();
-
-    final future = _openItemSheet(item, scanDriven: true);
-
-    // Lượt quét đã mở sheet → cộng 1 (được áp dụng khi sheet mount xong).
-    _markItemScanned(item.stagedKey);
-    _editController.increment();
-
-    final result = await future;
-    if (!mounted || result == null) return;
-
-    _stageCountEdit(item, result);
-  }
-
-  /// Lưu nháp số lượng của sản phẩm đang mở trong bottom sheet.
-  ///
-  /// Trả về số lượng đã lưu (null = sản phẩm đang mở chưa nhập gì).
-  double? _saveOpenSheetDraft() {
-    final item = _scanSheetItem;
-    if (item == null) return null;
-
-    final result = _editController.readResult?.call();
-    if (result == null) return null;
-
-    _stageCountEdit(item, result);
-    return result.quantityActual;
-  }
-
-  /// Đóng bottom sheet đang mở (nếu có) và chờ nó đóng hẳn.
-  Future<void> _closeScanSheet() async {
-    final done = _scanSheetDone;
-    _scanSheetDone = null;
-    _scanSheetItem = null;
-
-    if (done == null) return;
-    if (!mounted) return;
-
-    // Sheet đã đóng (người dùng bấm Lưu / Huỷ) → chỉ cần chờ future hoàn tất.
-    if (!_scanSheetOpen) {
-      await done;
-      return;
-    }
-
-    Navigator.of(context).pop();
-    await done;
-  }
 
   /// Đang có bộ lọc đang áp dụng hay không.
   bool _hasFilter(InventoryCheckState state) =>
@@ -1193,6 +1112,129 @@ class _SelectedLocationBar extends StatelessWidget {
             ),
             tooltip: 'Bỏ lọc vị trí',
             visualDensity: VisualDensity.compact,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Ô hiển thị mã + tên sản phẩm vừa quét (2 dòng, dòng tên chỉ đọc).
+///
+/// Người dùng không cần nhập: mã QR quét được tự fill lên dòng mã, tên sản
+/// phẩm tương ứng hiện ở dòng dưới và icon chuyển màu xanh lá khi khớp.
+class _ScanField extends StatelessWidget {
+  const _ScanField({
+    required this.controller,
+    required this.productName,
+    required this.isMatched,
+    required this.onChanged,
+  });
+
+  /// Controller của ô nhập mã sản phẩm.
+  final TextEditingController controller;
+
+  /// Tên sản phẩm khớp với mã đang nhập (null = chưa khớp).
+  final String? productName;
+
+  /// Lượt quét gần nhất đã khớp mã đã nhập → icon chuyển màu xanh lá.
+  final bool isMatched;
+
+  /// Callback khi mã sản phẩm thay đổi.
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = (productName ?? '').trim();
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      decoration: BoxDecoration(
+        color: AppColors.backgroundLight,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          /// ===== DÒNG NHẬP MÃ SẢN PHẨM =====
+          TextField(
+            controller: controller,
+            onChanged: onChanged,
+            textInputAction: TextInputAction.done,
+            style: const TextStyle(
+              fontSize: 13,
+              color: AppColors.enableText,
+            ),
+            decoration: InputDecoration(
+              isDense: true,
+              hintText: 'Mã sản phẩm',
+              hintStyle: const TextStyle(
+                fontSize: 12.5,
+                color: AppColors.gray,
+              ),
+              prefixIcon: Icon(
+                isMatched ? Icons.check_circle : Icons.qr_code_scanner,
+                size: 16,
+                color: isMatched
+                    ? AppColors.stateSuccessColor
+                    : AppColors.gray,
+              ),
+              prefixIconConstraints: const BoxConstraints(
+                minWidth: 32,
+                minHeight: 32,
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 12,
+              ),
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+            ),
+          ),
+
+          /// ===== TÊN SẢN PHẨM (tự điền, chỉ đọc) =====
+          Container(
+            padding: const EdgeInsets.fromLTRB(0, 8, 10, 10),
+            decoration: const BoxDecoration(
+              border: Border(
+                top: BorderSide(color: AppColors.borderColor),
+              ),
+            ),
+            child: Row(
+              children: [
+                // Cùng bề rộng + cỡ icon với ô mã để 2 dòng thẳng hàng.
+                SizedBox(
+                  width: 32,
+                  child: Icon(
+                    name.isEmpty
+                        ? Icons.inventory_2_outlined
+                        : Icons.check_circle,
+                    size: 16,
+                    color: isMatched
+                        ? AppColors.stateSuccessColor
+                        : AppColors.gray,
+                  ),
+                ),
+                const SizedBox(width: 2),
+                Expanded(
+                  child: Text(
+                    name.isEmpty ? 'Tên sản phẩm' : name,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: name.isEmpty
+                          ? FontWeight.w400
+                          : FontWeight.w700,
+                      color: name.isEmpty
+                          ? AppColors.gray
+                          : AppColors.enableText,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

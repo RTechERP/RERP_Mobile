@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
-import 'package:rtc_erp/common/utils/snack_bar_helper.dart';
 import 'package:rtc_erp/common/widgets/form/index.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/widgets/inventory_check_difference_chip.dart';
 
-import '../../../../../../../../../../../base/network/errors/extension.dart';
 
 /// Kết quả nhập từ bottom sheet cập nhật kết quả kiểm kê.
 class InventoryCountItemEditResult {
@@ -22,117 +20,11 @@ class InventoryCountItemEditResult {
   final String note;
 }
 
-/// Cầu nối để màn ngoài điều khiển bottom sheet nhập số lượng ở tab sản
-/// phẩm.
-///
-/// Màn ngoài dùng controller để:
-/// - đẩy số lần quét vào sheet (sheet tự tăng số lượng và báo kết quả),
-/// - đọc số lượng + ghi chú đang nhập để lưu nháp khi chuyển sang sản phẩm
-///   khác.
-class InventoryCheckSheetItemEditController {
-  /// Bottom sheet đang mở hay không.
-  bool get isOpen => _isOpen;
-  bool _isOpen = false;
-
-  /// Tăng số lượng thực tế của sản phẩm đang mở.
-  void Function()? incrementQuantity;
-
-  /// Đọc số lượng + ghi chú đang nhập (null = chưa nhập gì).
-  InventoryCountItemEditResult? Function()? readResult;
-
-  /// Số lần tăng được gửi trước khi sheet mở (áp dụng ngay khi mở).
-  int _pendingIncrements = 0;
-
-  /// Mã lần đăng ký hiện tại — dùng để sheet cũ không huỷ đăng ký của sheet mới.
-  int _attachmentId = 0;
-
-  /// Màn ngoài gọi để tăng số lượng.
-  ///
-  /// Nếu sheet chưa mở xong thì ghi nhận lại, áp dụng ngay khi sheet mount.
-  void increment() {
-    final callback = incrementQuantity;
-    if (callback == null) {
-      _pendingIncrements++;
-      return;
-    }
-    callback();
-  }
-
-  /// Xoá các lần tăng chưa được áp dụng.
-  void resetPending() {
-    _pendingIncrements = 0;
-  }
-
-  /// Huỷ đăng ký của sheet đang đóng và xoá lượt tăng chờ.
-  ///
-  /// Gọi trước khi mở sheet mới trong chế độ quét nhanh: sheet cũ có thể còn
-  /// giữ callback tăng số lượng (đang chạy animation đóng) → nếu không huỷ,
-  /// lượt tăng của sản phẩm mới sẽ bị sheet cũ nhận mất và sản phẩm mới mở
-  /// ra vẫn là 0.
-  void resetAttachment() {
-    _isOpen = false;
-    incrementQuantity = null;
-    readResult = null;
-    _pendingIncrements = 0;
-  }
-
-  /// Bottom sheet đăng ký callback khi mount.
-  ///
-  /// Trả về mã lần đăng ký — sheet dùng mã này khi huỷ đăng ký để không xoá
-  /// nhầm callback của sheet mới hơn.
-  int _attach({
-    required void Function() increment,
-    required InventoryCountItemEditResult? Function() read,
-  }) {
-    _isOpen = true;
-    _attachmentId++;
-    incrementQuantity = increment;
-    readResult = read;
-
-    final pending = _pendingIncrements;
-    _pendingIncrements = 0;
-    final attachmentId = _attachmentId;
-
-    if (pending > 0) {
-      // Áp dụng sau frame đầu tiên: `_attach` chạy trong `initState` của sheet,
-      // tức đang trong lúc framework build → gọi `increment()` ở đây sẽ
-      // `showTopSnackBar` (insert OverlayEntry) và sinh lỗi
-      // "setState() or markNeedsBuild() called during build".
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        // Sheet đã bị thay thế trong lúc chờ frame → bỏ qua lượt tăng này.
-        if (attachmentId != _attachmentId) return;
-
-        for (var i = 0; i < pending; i++) {
-          increment();
-        }
-      });
-    }
-
-    return _attachmentId;
-  }
-
-  /// Bottom sheet huỷ đăng ký callback khi dispose.
-  ///
-  /// Không xoá [_pendingIncrements] vì lần tăng có thể đã được gửi trước khi
-  /// sheet kịp mount — xoá ở here sẽ làm mất lượt quét đó.
-  ///
-  /// Chỉ huỷ đăng ký khi đây là lần đăng ký mới nhất — trường hợp sheet cũ
-  /// dispose sau khi sheet mới đã mount thì không được xoá callback của sheet
-  /// mới.
-  void _detach(int attachmentId) {
-    if (attachmentId != _attachmentId) return;
-    _isOpen = false;
-    incrementQuantity = null;
-    readResult = null;
-  }
-}
-
 /// Bottom sheet nhập số lượng thực tế và ghi chú cho một dòng sản phẩm trong
 /// phiếu kiểm kê.
 ///
-/// Số lượng được điều khiển bởi màn ngoài (xem
-/// [InventoryCheckSheetItemEditController]) — màn ngoài là nguồn quét duy nhất
-/// nên mỗi lượt quét đúng sản phẩm đang kiểm sẽ tăng số lượng thực tế lên 1.
+/// Quét mã không mở sheet này: mỗi lượt quét được màn ngoài cộng thẳng vào
+/// nháp. Sheet chỉ mở khi người dùng bấm vào card để chỉnh sửa tay.
 ///
 /// Bấm "Lưu" sẽ trả về [InventoryCountItemEditResult] để màn nhập vào nháp
 /// (chưa gửi lên server — server chỉ nhận khi bấm "Xác nhận đã kiểm vị trí").
@@ -142,8 +34,6 @@ class InventoryCheckSheetItemEditSheet extends StatefulWidget {
     required this.item,
     this.stagedQuantity,
     this.stagedNote,
-    this.controller,
-    this.onScanned,
   });
 
   /// Dòng sản phẩm cần cập nhật kết quả kiểm kê.
@@ -155,23 +45,12 @@ class InventoryCheckSheetItemEditSheet extends StatefulWidget {
   /// Ghi chú đã nhập trong nháp (chưa lưu lên server) — hiển thị sẵn.
   final String? stagedNote;
 
-  /// Cầu nối để màn ngoài điều khiển sheet (tăng số lượng khi quét mã).
-  final InventoryCheckSheetItemEditController? controller;
-
-  /// Callback khi quét mã khớp đúng sản phẩm đang kiểm.
-  ///
-  /// Màn ngoài dùng để đánh dấu dòng "đã quét" (chip + đẩy xuống cuối danh
-  /// sách).
-  final void Function(String rowKey)? onScanned;
-
   /// Mở bottom sheet. Trả về kết quả nhập hoặc null nếu người dùng huỷ.
   static Future<InventoryCountItemEditResult?> show(
     BuildContext context,
     InventoryCountSheetItem item, {
     double? stagedQuantity,
     String? stagedNote,
-    InventoryCheckSheetItemEditController? controller,
-    void Function(String rowKey)? onScanned,
   }) {
     return showModalBottomSheet<InventoryCountItemEditResult>(
       context: context,
@@ -181,8 +60,6 @@ class InventoryCheckSheetItemEditSheet extends StatefulWidget {
         item: item,
         stagedQuantity: stagedQuantity,
         stagedNote: stagedNote,
-        controller: controller,
-        onScanned: onScanned,
       ),
     );
   }
@@ -211,9 +88,6 @@ class _InventoryCheckSheetItemEditSheetState
   /// không mất dữ liệu.
   double? _quantity;
 
-  /// Mã lần đăng ký của sheet này với controller (dùng khi huỷ đăng ký).
-  int? _attachmentId;
-
   /// Chênh lệch giữa số lượng thực tế đang nhập và số lượng kỳ vọng.
   ///
   /// `null` = chưa nhập số lượng → chưa hiển thị chênh lệch.
@@ -237,20 +111,10 @@ class _InventoryCheckSheetItemEditSheetState
       text: widget.stagedNote ?? item.note ?? '',
     );
     _quantity = staged;
-
-    // Màn ngoài điều khiển sheet → đăng ký callback.
-    _attachmentId = widget.controller?._attach(
-      increment: _incrementQuantity,
-      read: _readResult,
-    );
   }
 
   @override
   void dispose() {
-    final attachmentId = _attachmentId;
-    if (attachmentId != null) {
-      widget.controller?._detach(attachmentId);
-    }
     _quantityController.dispose();
     _noteController.dispose();
     super.dispose();
@@ -495,37 +359,6 @@ class _InventoryCheckSheetItemEditSheetState
       _quantityError = null;
       _quantityController.text = _formatQty(next);
     });
-  }
-
-  /// Tăng số lượng thực tế lên 1 đơn vị + cập nhật thông báo kết quả quét.
-  ///
-  /// Dùng chung cho cả quét bằng phần cứng lẫn quét nhanh từ màn ngoài.
-  void _incrementQuantity() {
-    if (!mounted) return;
-
-    final next = (_quantity ?? 0) + 1;
-    setState(() {
-      _quantity = next;
-      _quantityError = null;
-      _quantityController.text = _formatQty(next);
-    });
-    context.showMessage(
-      'Đã cộng 1 "${widget.item.productCode ?? ''}" — số lượng thực tế: $next',
-      type: SnackBarType.success,
-    );
-  }
-
-  /// Đọc số lượng + ghi chú đang nhập (null = người dùng chưa nhập/quét gì).
-  ///
-  /// Màn ngoài dùng để lưu nháp sản phẩm đang mở trước khi chuyển sang sản
-  /// phẩm khác.
-  InventoryCountItemEditResult? _readResult() {
-    final quantity = _quantity;
-    if (quantity == null) return null;
-    return InventoryCountItemEditResult(
-      quantityActual: quantity,
-      note: _noteController.text.trim(),
-    );
   }
 
   /// Màu chênh lệch: xanh khi khớp, đỏ khi lệch, xám khi chưa nhập.

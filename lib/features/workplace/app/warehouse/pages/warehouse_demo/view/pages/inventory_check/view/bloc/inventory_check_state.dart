@@ -444,9 +444,31 @@ class InventoryCheckState extends BaseBlocState {
   /// Sản phẩm trong phiếu sau khi lọc theo từ khoá (mã sản phẩm, mã nội bộ,
   /// tên sản phẩm, vị trí kho, nhóm sản phẩm) và bộ lọc trạng thái đang chọn.
   ///
-  /// Giữ nguyên thứ tự API trả về — không sắp xếp lại.
-  List<InventoryCountSheetItem> get visibleSheetItems =>
-      _scopedSheetItems.where(_matchSheetFilter).toList();
+  /// Sản phẩm vừa quét được đưa lên đầu danh sách (theo thứ tự quét mới nhất
+  /// trước) để người dùng thấy ngay kết quả vừa đếm; phần còn lại giữ nguyên
+  /// thứ tự API trả về.
+  List<InventoryCountSheetItem> get visibleSheetItems {
+    final items = _scopedSheetItems.where(_matchSheetFilter).toList();
+    if (!items.any((item) => isScanned(item))) return items;
+
+    // Giữ thứ tự quét: quét sau nằm trước. `scannedItemKeys` là Set nên
+    // thứ tự chèn được bảo toàn, đảo lại để mới nhất lên đầu.
+    final scanOrder = scannedItemKeys.toList().reversed.toList();
+    final rank = <String, int>{
+      for (var i = 0; i < scanOrder.length; i++) scanOrder[i]: i,
+    };
+
+    final sorted = List<InventoryCountSheetItem>.of(items);
+    sorted.sort((a, b) {
+      final rankA = rank[a.stagedKey];
+      final rankB = rank[b.stagedKey];
+      if (rankA == null && rankB == null) return 0;
+      if (rankA == null) return 1;
+      if (rankB == null) return -1;
+      return rankA.compareTo(rankB);
+    });
+    return sorted;
+  }
 
   /// Tổng số sản phẩm trong phạm vi đang xem (bỏ qua bộ lọc trạng thái).
   int get scopedItemCount => _scopedSheetItems.length;
@@ -461,8 +483,12 @@ class InventoryCheckState extends BaseBlocState {
         return sum + difference.abs();
       });
 
-  /// Số sản phẩm đã kiểm trong danh sách đang lọc theo trạng thái.
-  int get filteredCountedCount => visibleSheetItems.where(isCounted).length;
+  /// Số sản phẩm đã xử lý trong danh sách đang lọc theo trạng thái.
+  ///
+  /// Tính cả dòng đã quét (còn trong nháp) để tiêu đề như "(0/10)" cập nhật
+  /// ngay khi quét, dù server chưa lưu kết quả.
+  int get filteredCountedCount =>
+      visibleSheetItems.where((item) => isCounted(item) || isScanned(item)).length;
 
   /// Số dòng chênh lệch đã được đối chiếu trong danh sách đang lọc.
   ///
@@ -495,12 +521,10 @@ class InventoryCheckState extends BaseBlocState {
 
   /// Dòng sản phẩm đã được kiểm hay chưa.
   ///
-  /// Đã kiểm khi server đã trả kết quả ([InventoryCountSheetItem.hasCounted])
-  /// hoặc khi người dùng đã nhập số lượng thực tế trong nháp.
-  bool isCounted(InventoryCountSheetItem item) {
-    if (item.hasCounted) return true;
-    return stagedCountEdits.containsKey(item.stagedKey);
-  }
+  /// Chỉ lấy theo kết quả server trả về ([InventoryCountSheetItem.hasCounted]).
+  /// Sản phẩm vừa quét mã (đang nằm trong nháp) không tính là đã kiểm — nháp
+  /// chỉ thành "đã kiểm" sau khi bấm "Xác nhận đã kiểm vị trí" và server lưu.
+  bool isCounted(InventoryCountSheetItem item) => item.hasCounted;
 
   /// Dòng sản phẩm có đang có vị trí Modula hay không.
   ///

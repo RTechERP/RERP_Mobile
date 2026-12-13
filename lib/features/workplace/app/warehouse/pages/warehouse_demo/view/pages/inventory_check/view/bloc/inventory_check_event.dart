@@ -137,12 +137,14 @@ class InventoryCheckEvent with _$InventoryCheckEvent {
   const factory InventoryCheckEvent.clearStagedCountDetails() =
       _ClearStagedCountDetails;
 
-  /// Đánh dấu 1 dòng sản phẩm đã được quét mã trong phiếu.
+  /// Ghi nhận 1 lượt quét trúng sản phẩm: cộng 1 vào số lượng thực tế trong
+  /// nháp và đưa sản phẩm lên đầu danh sách.
   ///
-  /// Dòng đã quét được hiển thị chip "Đã quét" và bị đẩy xuống cuối danh
-  /// sách (sau nhóm chưa quét, trước nhóm đã kiểm).
-  const factory InventoryCheckEvent.markItemScanned(String rowKey) =
-      _MarkItemScanned;
+  /// Gộp chung một event để phép cộng dồn luôn dựa trên state mới nhất của
+  /// BLoC — đọc state ở UI rồi gửi event riêng sẽ mất lượt khi quét liên tiếp.
+  const factory InventoryCheckEvent.countScannedItem(
+    InventoryCountSheetItem item,
+  ) = _CountScannedItem;
 
   /// Tìm đợt kiểm kê theo mã đợt vừa quét (barcode/QR in trên phiếu).
   ///

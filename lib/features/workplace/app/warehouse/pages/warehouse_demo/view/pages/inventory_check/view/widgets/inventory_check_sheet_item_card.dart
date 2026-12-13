@@ -41,9 +41,11 @@ class InventoryCountSheetItemCard extends StatelessWidget {
     final staged = stagedQuantity;
     final hasStaged = staged != null;
 
-    // Đã nhập số lượng thực tế trong nháp → coi như đã kiểm và tính chênh
-    // lệch theo số lượng vừa nhập.
-    final hasCounted = item.hasCounted || hasStaged;
+    // "Đã kiểm" chỉ lấy theo kết quả server trả về. Nháp (vừa quét / vừa nhập
+    // tay) không tính là đã kiểm — phải bấm "Xác nhận đã kiểm vị trí" để lưu.
+    final hasCounted = item.hasCounted;
+    // Chênh lệch vẫn tính live theo số lượng trong nháp để người dùng thấy
+    // ngay kết quả vừa quét.
     final difference = hasStaged
         ? staged - item.expectedQuantity
         : item.difference;
@@ -64,7 +66,20 @@ class InventoryCountSheetItemCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              /// ===== HEADER: STT + TÊN SẢN PHẨM + CHIP TRẠNG THÁI =====
+              /// ===== HÀNG CHIP TRẠNG THÁI (trên cùng của card) =====
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  if (difference != null)
+                    InventoryCheckDifferenceChip(difference: difference),
+                  if (isScanned) const _ScannedChip(),
+                  _CountedChip(hasCounted: hasCounted, isScanned: isScanned),
+                ],
+              ),
+              const SizedBox(height: 8),
+
+              /// ===== HEADER: STT + MÃ SẢN PHẨM + TÊN SẢN PHẨM =====
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -113,21 +128,6 @@ class InventoryCountSheetItemCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (difference != null) ...[
-                        InventoryCheckDifferenceChip(difference: difference),
-                        const SizedBox(width: 6),
-                      ],
-                      if (isScanned) ...[
-                        const _ScannedChip(),
-                        const SizedBox(width: 6),
-                      ],
-                      _CountedChip(hasCounted: hasCounted),
-                    ],
                   ),
                 ],
               ),
@@ -215,13 +215,13 @@ class InventoryCountSheetItemCard extends StatelessWidget {
   }
 }
 
-/// Chip đánh dấu dòng đã quét mã (chưa lưu kết quả lên server).
+/// Chip đánh dấu dòng đã quét mã (kết quả còn trong nháp, chưa lưu server).
 class _ScannedChip extends StatelessWidget {
   const _ScannedChip();
 
   @override
   Widget build(BuildContext context) {
-    const color = AppColors.primaryERP;
+    const color = AppColors.secondaryERP;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -249,17 +249,33 @@ class _ScannedChip extends StatelessWidget {
   }
 }
 
-/// Chip đánh dấu dòng đã kiểm kê hay chưa.
+/// Chip trạng thái xác nhận của dòng kiểm kê.
+///
+/// - Đã kiểm (server đã lưu) → "Đã kiểm" (xanh).
+/// - Chưa lưu → vàng, cùng nhóm "Chưa kiểm" trong bộ lọc; nếu đã quét thì nhãn
+///   là "Chưa xác nhận" để phân biệt với dòng chưa quét gì.
 class _CountedChip extends StatelessWidget {
-  const _CountedChip({required this.hasCounted});
+  const _CountedChip({required this.hasCounted, required this.isScanned});
 
+  /// Server đã lưu kết quả kiểm kê cho dòng này.
   final bool hasCounted;
+
+  /// Dòng này đã được quét mã (còn nằm trong nháp).
+  final bool isScanned;
 
   @override
   Widget build(BuildContext context) {
+    // Chưa lưu kết quả → vẫn thuộc nhóm "Chưa kiểm" nên dùng màu vàng; chỉ
+    // khác nhãn khi đã quét ("Chưa xác nhận").
     final color = hasCounted
         ? AppColors.stateSuccessColor
         : AppColors.stateWarningColor;
+
+    final label = hasCounted
+        ? 'Đã kiểm'
+        : isScanned
+        ? 'Chưa xác nhận'
+        : 'Chưa kiểm';
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -272,13 +288,17 @@ class _CountedChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            hasCounted ? Icons.check_circle : Icons.pending_outlined,
+            hasCounted
+                ? Icons.check_circle
+                : isScanned
+                ? Icons.help_outline
+                : Icons.pending_outlined,
             size: 12,
             color: color,
           ),
           const SizedBox(width: 4),
           Text(
-            hasCounted ? 'Đã kiểm' : 'Chưa kiểm',
+            label,
             style: TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w700,
