@@ -20,7 +20,7 @@ class SaleLocationNode with _$SaleLocationNode {
     /// Id node cha (`0` = node gốc).
     @JsonKey(name: 'ParentID') int? parentId,
 
-    /// Loại cấp của node (vd. `ROW`).
+    /// Loại cấp của node (`"ROW"`, `"BIN"`...).
     @JsonKey(name: 'LevelType') String? levelType,
 
     /// Id kho.
@@ -94,17 +94,101 @@ class SaleLocationNode with _$SaleLocationNode {
       _$SaleLocationNodeFromJson(json);
 }
 
+/// Một cấp trong cây sơ đồ vị trí đã dựng sẵn.
+///
+/// Cây được dựng từ các cấp của [SaleLocationNode.pathParts]
+/// (`DỰ ÁN > Dãy 1 > Tầng 1 > Kệ A1 > A1.1`), không dựa vào `ParentID` — vì
+/// API trả danh sách phẳng và `ParentID` không phản ánh đúng cấu trúc cấp.
+class SaleLocationTreeItem {
+  const SaleLocationTreeItem({
+    required this.key,
+    required this.label,
+    required this.depth,
+    required this.pathParts,
+    this.zoneName = '',
+    this.rackName = '',
+    this.aisleName = '',
+    this.floorName = '',
+    this.rowName = '',
+    this.locationId,
+    this.productCount,
+    this.children = const [],
+  });
+
+  /// Khoá định danh duy nhất của cấp = đường dẫn đầy đủ của cấp đó.
+  final String key;
+
+  /// Tên hiển thị của cấp (`Kho DỰ ÁN`, `Dãy 1`, `A1.1`...).
+  final String label;
+
+  /// Cấp thụt lề (0 = gốc).
+  final int depth;
+
+  /// Các cấp đường dẫn từ gốc tới node này (`DỰ ÁN`, `Dãy 1`, ...).
+  final List<String> pathParts;
+
+  /// Tên khu vực của cấp này (rỗng nếu cấp nằm ngoài khu vực đó).
+  final String zoneName;
+
+  /// Tên kệ.
+  final String rackName;
+
+  /// Tên dãy.
+  final String aisleName;
+
+  /// Tên tầng.
+  final String floorName;
+
+  /// Tên hàng / pallet.
+  final String rowName;
+
+  /// Id vị trí của node lá (null với các cấp cha).
+  final int? locationId;
+
+  /// Số sản phẩm đang nằm tại vị trí này — giữ nguyên `ProductCount` do API
+  /// trả về (null khi API không trả), cộng dồn nếu nhiều bản ghi trùng đường
+  /// dẫn.
+  final int? productCount;
+
+  /// Các cấp con.
+  final List<SaleLocationTreeItem> children;
+
+  /// Node có nhánh con hay không.
+  bool get hasChildren => children.isNotEmpty;
+
+  /// Node có phải vị trí lá (chứa sản phẩm) hay không.
+  bool get isLeaf => locationId != null;
+
+  /// Tạo bản sao với giá trị mới.
+  SaleLocationTreeItem copyWith({
+    List<SaleLocationTreeItem>? children,
+    int? locationId,
+  }) {
+    return SaleLocationTreeItem(
+      key: key,
+      label: label,
+      depth: depth,
+      pathParts: pathParts,
+      zoneName: zoneName,
+      rackName: rackName,
+      aisleName: aisleName,
+      floorName: floorName,
+      rowName: rowName,
+      locationId: locationId ?? this.locationId,
+      productCount: productCount,
+      children: children ?? this.children,
+    );
+  }
+}
+
 /// Bổ sung thông tin hiển thị cho node vị trí.
 extension SaleLocationNodeX on SaleLocationNode {
   /// Node đã bị xoá hay chưa.
   bool get deleted => isDeleted == true || isDeleted == 1;
 
-  /// Số sản phẩm tại node (0 nếu API không trả).
-  int get productCountValue => productCount ?? 0;
-
   /// Tên cấp sâu nhất mà node có dữ liệu.
   ///
-  /// Thứ tự ưu tiên từ chi tiết nhất tới tổng quát nhất:
+  /// Ưu tiên từ chi tiết nhất tới tổng quát nhất:
   /// vị trí → hàng → tầng → dãy → kệ → khu vực → tên vị trí → mã vị trí.
   String get nodeName {
     for (final value in [
@@ -126,17 +210,17 @@ extension SaleLocationNodeX on SaleLocationNode {
     return code.isEmpty ? '--' : code;
   }
 
-  /// Nhãn cấp của node (Vị trí / Hàng / Tầng / Dãy / Kệ / Khu vực).
+  /// Nhãn cấp của node theo cấu trúc đường dẫn (Kho / Dãy / Tầng / Kệ / Vị trí).
   String get levelLabel {
     if ((binName ?? '').trim().isNotEmpty) return 'Vị trí';
-    if ((rowName ?? '').trim().isNotEmpty) return 'Hàng';
+    if ((rowName ?? '').trim().isNotEmpty) return 'Kệ';
     if ((floorName ?? '').trim().isNotEmpty) return 'Tầng';
     if ((aisleName ?? '').trim().isNotEmpty) return 'Dãy';
     if ((rackName ?? '').trim().isNotEmpty) return 'Kệ';
-    if ((zoneName ?? '').trim().isNotEmpty) return 'Khu vực';
+    if ((zoneName ?? '').trim().isNotEmpty) return 'Kho';
 
     final type = (levelType ?? '').trim();
-    return type.isEmpty ? 'Vị trí' : type;
+    return type.isEmpty ? 'Vị trí' : type.toUpperCase();
   }
 
   /// Các cấp của đường dẫn vị trí (khu vực → ... → vị trí).
@@ -155,7 +239,14 @@ extension SaleLocationNodeX on SaleLocationNode {
     }
 
     final parts = <String>[
-      for (final value in [zoneName, rackName, aisleName, floorName, rowName, binName])
+      for (final value in [
+        zoneName,
+        rackName,
+        aisleName,
+        floorName,
+        rowName,
+        binName,
+      ])
         if ((value ?? '').trim().isNotEmpty) (value ?? '').trim(),
     ];
     if (parts.isNotEmpty) return parts;
@@ -171,18 +262,22 @@ extension SaleLocationNodeX on SaleLocationNode {
   String get displayLabel => nodeName;
 
   /// Chuỗi tìm kiếm gộp mọi trường có thể tìm của node.
-  String get searchText => [
-    locationCode,
-    locationName,
-    fullPathText,
-    zoneName,
-    rackName,
-    aisleName,
-    floorName,
-    rowName,
-    binName,
-    productGroupName,
-  ].map((e) => (e ?? '').trim().toLowerCase()).where((e) => e.isNotEmpty).join(' ');
+  String get searchText =>
+      [
+            locationCode,
+            locationName,
+            fullPathText,
+            zoneName,
+            rackName,
+            aisleName,
+            floorName,
+            rowName,
+            binName,
+            productGroupName,
+          ]
+          .map((e) => (e ?? '').trim().toLowerCase())
+          .where((e) => e.isNotEmpty)
+          .join(' ');
 }
 
 /// Một dòng sản phẩm tra cứu theo vị trí kho sale.
@@ -354,7 +449,14 @@ extension SaleProductX on SaleProduct {
     if (address.isNotEmpty) return [address];
 
     final parts = <String>[
-      for (final value in [zoneName, rackName, aisleName, floorName, rowName, binName])
+      for (final value in [
+        zoneName,
+        rackName,
+        aisleName,
+        floorName,
+        rowName,
+        binName,
+      ])
         if ((value ?? '').trim().isNotEmpty) (value ?? '').trim(),
     ];
     if (parts.isNotEmpty) return parts;
@@ -374,22 +476,28 @@ extension SaleProductX on SaleProduct {
     final parts = locationPathParts;
     final zone = (zoneName ?? '').trim().toLowerCase();
 
-    if (parts.length > 1 && zone.isNotEmpty && parts.first.toLowerCase() == zone) {
+    if (parts.length > 1 &&
+        zone.isNotEmpty &&
+        parts.first.toLowerCase() == zone) {
       return parts.sublist(1);
     }
     return parts;
   }
 
   /// Chuỗi tìm kiếm gộp các trường định danh của sản phẩm.
-  String get searchText => [
-    productCode,
-    productNewCode,
-    productName,
-    qCode,
-    manufacturerName,
-    specifications,
-    locationCode,
-    locationName,
-    fullPathText,
-  ].map((e) => (e ?? '').trim().toLowerCase()).where((e) => e.isNotEmpty).join(' ');
+  String get searchText =>
+      [
+            productCode,
+            productNewCode,
+            productName,
+            qCode,
+            manufacturerName,
+            specifications,
+            locationCode,
+            locationName,
+            fullPathText,
+          ]
+          .map((e) => (e ?? '').trim().toLowerCase())
+          .where((e) => e.isNotEmpty)
+          .join(' ');
 }

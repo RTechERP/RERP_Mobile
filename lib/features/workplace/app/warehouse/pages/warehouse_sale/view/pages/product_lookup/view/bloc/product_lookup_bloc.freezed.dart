@@ -25,9 +25,6 @@ mixin _$ProductLookupSaleEvent {
         applyFilter,
     required TResult Function(String keyword) search,
     required TResult Function() toggleIncludeUnassigned,
-    required TResult Function(String code) scanQr,
-    required TResult Function() clearScanMessage,
-    required TResult Function() clearDrawerSearch,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -39,9 +36,6 @@ mixin _$ProductLookupSaleEvent {
         applyFilter,
     TResult? Function(String keyword)? search,
     TResult? Function()? toggleIncludeUnassigned,
-    TResult? Function(String code)? scanQr,
-    TResult? Function()? clearScanMessage,
-    TResult? Function()? clearDrawerSearch,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -53,9 +47,6 @@ mixin _$ProductLookupSaleEvent {
         applyFilter,
     TResult Function(String keyword)? search,
     TResult Function()? toggleIncludeUnassigned,
-    TResult Function(String code)? scanQr,
-    TResult Function()? clearScanMessage,
-    TResult Function()? clearDrawerSearch,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -67,9 +58,6 @@ mixin _$ProductLookupSaleEvent {
     required TResult Function(_Search value) search,
     required TResult Function(_ToggleIncludeUnassigned value)
         toggleIncludeUnassigned,
-    required TResult Function(_ScanQr value) scanQr,
-    required TResult Function(_ClearScanMessage value) clearScanMessage,
-    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -79,9 +67,6 @@ mixin _$ProductLookupSaleEvent {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_Search value)? search,
     TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult? Function(_ScanQr value)? scanQr,
-    TResult? Function(_ClearScanMessage value)? clearScanMessage,
-    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -91,9 +76,6 @@ mixin _$ProductLookupSaleEvent {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_Search value)? search,
     TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult Function(_ScanQr value)? scanQr,
-    TResult Function(_ClearScanMessage value)? clearScanMessage,
-    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -191,9 +173,6 @@ class _$FetchImpl implements _Fetch {
         applyFilter,
     required TResult Function(String keyword) search,
     required TResult Function() toggleIncludeUnassigned,
-    required TResult Function(String code) scanQr,
-    required TResult Function() clearScanMessage,
-    required TResult Function() clearDrawerSearch,
   }) {
     return fetch(resetFilter);
   }
@@ -208,9 +187,6 @@ class _$FetchImpl implements _Fetch {
         applyFilter,
     TResult? Function(String keyword)? search,
     TResult? Function()? toggleIncludeUnassigned,
-    TResult? Function(String code)? scanQr,
-    TResult? Function()? clearScanMessage,
-    TResult? Function()? clearDrawerSearch,
   }) {
     return fetch?.call(resetFilter);
   }
@@ -225,9 +201,6 @@ class _$FetchImpl implements _Fetch {
         applyFilter,
     TResult Function(String keyword)? search,
     TResult Function()? toggleIncludeUnassigned,
-    TResult Function(String code)? scanQr,
-    TResult Function()? clearScanMessage,
-    TResult Function()? clearDrawerSearch,
     required TResult orElse(),
   }) {
     if (fetch != null) {
@@ -245,9 +218,6 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(_Search value) search,
     required TResult Function(_ToggleIncludeUnassigned value)
         toggleIncludeUnassigned,
-    required TResult Function(_ScanQr value) scanQr,
-    required TResult Function(_ClearScanMessage value) clearScanMessage,
-    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
   }) {
     return fetch(this);
   }
@@ -260,9 +230,6 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_Search value)? search,
     TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult? Function(_ScanQr value)? scanQr,
-    TResult? Function(_ClearScanMessage value)? clearScanMessage,
-    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
   }) {
     return fetch?.call(this);
   }
@@ -275,9 +242,6 @@ class _$FetchImpl implements _Fetch {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_Search value)? search,
     TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult Function(_ScanQr value)? scanQr,
-    TResult Function(_ClearScanMessage value)? clearScanMessage,
-    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     required TResult orElse(),
   }) {
     if (fetch != null) {
@@ -369,9 +333,6 @@ class _$SelectLocationImpl implements _SelectLocation {
         applyFilter,
     required TResult Function(String keyword) search,
     required TResult Function() toggleIncludeUnassigned,
-    required TResult Function(String code) scanQr,
-    required TResult Function() clearScanMessage,
-    required TResult Function() clearDrawerSearch,
   }) {
     return selectLocation(locationId);
   }
@@ -386,9 +347,6 @@ class _$SelectLocationImpl implements _SelectLocation {
         applyFilter,
     TResult? Function(String keyword)? search,
     TResult? Function()? toggleIncludeUnassigned,
-    TResult? Function(String code)? scanQr,
-    TResult? Function()? clearScanMessage,
-    TResult? Function()? clearDrawerSearch,
   }) {
     return selectLocation?.call(locationId);
   }
@@ -403,9 +361,6 @@ class _$SelectLocationImpl implements _SelectLocation {
         applyFilter,
     TResult Function(String keyword)? search,
     TResult Function()? toggleIncludeUnassigned,
-    TResult Function(String code)? scanQr,
-    TResult Function()? clearScanMessage,
-    TResult Function()? clearDrawerSearch,
     required TResult orElse(),
   }) {
     if (selectLocation != null) {
@@ -423,9 +378,6 @@ class _$SelectLocationImpl implements _SelectLocation {
     required TResult Function(_Search value) search,
     required TResult Function(_ToggleIncludeUnassigned value)
         toggleIncludeUnassigned,
-    required TResult Function(_ScanQr value) scanQr,
-    required TResult Function(_ClearScanMessage value) clearScanMessage,
-    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
   }) {
     return selectLocation(this);
   }
@@ -438,9 +390,6 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_Search value)? search,
     TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult? Function(_ScanQr value)? scanQr,
-    TResult? Function(_ClearScanMessage value)? clearScanMessage,
-    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
   }) {
     return selectLocation?.call(this);
   }
@@ -453,9 +402,6 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_Search value)? search,
     TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult Function(_ScanQr value)? scanQr,
-    TResult Function(_ClearScanMessage value)? clearScanMessage,
-    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     required TResult orElse(),
   }) {
     if (selectLocation != null) {
@@ -581,9 +527,6 @@ class _$ApplyFilterImpl implements _ApplyFilter {
         applyFilter,
     required TResult Function(String keyword) search,
     required TResult Function() toggleIncludeUnassigned,
-    required TResult Function(String code) scanQr,
-    required TResult Function() clearScanMessage,
-    required TResult Function() clearDrawerSearch,
   }) {
     return applyFilter(locationId, productGroupId, keyword, includeUnassigned);
   }
@@ -598,9 +541,6 @@ class _$ApplyFilterImpl implements _ApplyFilter {
         applyFilter,
     TResult? Function(String keyword)? search,
     TResult? Function()? toggleIncludeUnassigned,
-    TResult? Function(String code)? scanQr,
-    TResult? Function()? clearScanMessage,
-    TResult? Function()? clearDrawerSearch,
   }) {
     return applyFilter?.call(
         locationId, productGroupId, keyword, includeUnassigned);
@@ -616,9 +556,6 @@ class _$ApplyFilterImpl implements _ApplyFilter {
         applyFilter,
     TResult Function(String keyword)? search,
     TResult Function()? toggleIncludeUnassigned,
-    TResult Function(String code)? scanQr,
-    TResult Function()? clearScanMessage,
-    TResult Function()? clearDrawerSearch,
     required TResult orElse(),
   }) {
     if (applyFilter != null) {
@@ -637,9 +574,6 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     required TResult Function(_Search value) search,
     required TResult Function(_ToggleIncludeUnassigned value)
         toggleIncludeUnassigned,
-    required TResult Function(_ScanQr value) scanQr,
-    required TResult Function(_ClearScanMessage value) clearScanMessage,
-    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
   }) {
     return applyFilter(this);
   }
@@ -652,9 +586,6 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_Search value)? search,
     TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult? Function(_ScanQr value)? scanQr,
-    TResult? Function(_ClearScanMessage value)? clearScanMessage,
-    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
   }) {
     return applyFilter?.call(this);
   }
@@ -667,9 +598,6 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_Search value)? search,
     TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult Function(_ScanQr value)? scanQr,
-    TResult Function(_ClearScanMessage value)? clearScanMessage,
-    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     required TResult orElse(),
   }) {
     if (applyFilter != null) {
@@ -766,9 +694,6 @@ class _$SearchImpl implements _Search {
         applyFilter,
     required TResult Function(String keyword) search,
     required TResult Function() toggleIncludeUnassigned,
-    required TResult Function(String code) scanQr,
-    required TResult Function() clearScanMessage,
-    required TResult Function() clearDrawerSearch,
   }) {
     return search(keyword);
   }
@@ -783,9 +708,6 @@ class _$SearchImpl implements _Search {
         applyFilter,
     TResult? Function(String keyword)? search,
     TResult? Function()? toggleIncludeUnassigned,
-    TResult? Function(String code)? scanQr,
-    TResult? Function()? clearScanMessage,
-    TResult? Function()? clearDrawerSearch,
   }) {
     return search?.call(keyword);
   }
@@ -800,9 +722,6 @@ class _$SearchImpl implements _Search {
         applyFilter,
     TResult Function(String keyword)? search,
     TResult Function()? toggleIncludeUnassigned,
-    TResult Function(String code)? scanQr,
-    TResult Function()? clearScanMessage,
-    TResult Function()? clearDrawerSearch,
     required TResult orElse(),
   }) {
     if (search != null) {
@@ -820,9 +739,6 @@ class _$SearchImpl implements _Search {
     required TResult Function(_Search value) search,
     required TResult Function(_ToggleIncludeUnassigned value)
         toggleIncludeUnassigned,
-    required TResult Function(_ScanQr value) scanQr,
-    required TResult Function(_ClearScanMessage value) clearScanMessage,
-    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
   }) {
     return search(this);
   }
@@ -835,9 +751,6 @@ class _$SearchImpl implements _Search {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_Search value)? search,
     TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult? Function(_ScanQr value)? scanQr,
-    TResult? Function(_ClearScanMessage value)? clearScanMessage,
-    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
   }) {
     return search?.call(this);
   }
@@ -850,9 +763,6 @@ class _$SearchImpl implements _Search {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_Search value)? search,
     TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult Function(_ScanQr value)? scanQr,
-    TResult Function(_ClearScanMessage value)? clearScanMessage,
-    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     required TResult orElse(),
   }) {
     if (search != null) {
@@ -920,9 +830,6 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
         applyFilter,
     required TResult Function(String keyword) search,
     required TResult Function() toggleIncludeUnassigned,
-    required TResult Function(String code) scanQr,
-    required TResult Function() clearScanMessage,
-    required TResult Function() clearDrawerSearch,
   }) {
     return toggleIncludeUnassigned();
   }
@@ -937,9 +844,6 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
         applyFilter,
     TResult? Function(String keyword)? search,
     TResult? Function()? toggleIncludeUnassigned,
-    TResult? Function(String code)? scanQr,
-    TResult? Function()? clearScanMessage,
-    TResult? Function()? clearDrawerSearch,
   }) {
     return toggleIncludeUnassigned?.call();
   }
@@ -954,9 +858,6 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
         applyFilter,
     TResult Function(String keyword)? search,
     TResult Function()? toggleIncludeUnassigned,
-    TResult Function(String code)? scanQr,
-    TResult Function()? clearScanMessage,
-    TResult Function()? clearDrawerSearch,
     required TResult orElse(),
   }) {
     if (toggleIncludeUnassigned != null) {
@@ -974,9 +875,6 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
     required TResult Function(_Search value) search,
     required TResult Function(_ToggleIncludeUnassigned value)
         toggleIncludeUnassigned,
-    required TResult Function(_ScanQr value) scanQr,
-    required TResult Function(_ClearScanMessage value) clearScanMessage,
-    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
   }) {
     return toggleIncludeUnassigned(this);
   }
@@ -989,9 +887,6 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
     TResult? Function(_ApplyFilter value)? applyFilter,
     TResult? Function(_Search value)? search,
     TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult? Function(_ScanQr value)? scanQr,
-    TResult? Function(_ClearScanMessage value)? clearScanMessage,
-    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
   }) {
     return toggleIncludeUnassigned?.call(this);
   }
@@ -1004,9 +899,6 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
     TResult Function(_ApplyFilter value)? applyFilter,
     TResult Function(_Search value)? search,
     TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult Function(_ScanQr value)? scanQr,
-    TResult Function(_ClearScanMessage value)? clearScanMessage,
-    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
     required TResult orElse(),
   }) {
     if (toggleIncludeUnassigned != null) {
@@ -1018,470 +910,4 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
 
 abstract class _ToggleIncludeUnassigned implements ProductLookupSaleEvent {
   const factory _ToggleIncludeUnassigned() = _$ToggleIncludeUnassignedImpl;
-}
-
-/// @nodoc
-abstract class _$$ScanQrImplCopyWith<$Res> {
-  factory _$$ScanQrImplCopyWith(
-          _$ScanQrImpl value, $Res Function(_$ScanQrImpl) then) =
-      __$$ScanQrImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String code});
-}
-
-/// @nodoc
-class __$$ScanQrImplCopyWithImpl<$Res>
-    extends _$ProductLookupSaleEventCopyWithImpl<$Res, _$ScanQrImpl>
-    implements _$$ScanQrImplCopyWith<$Res> {
-  __$$ScanQrImplCopyWithImpl(
-      _$ScanQrImpl _value, $Res Function(_$ScanQrImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? code = null,
-  }) {
-    return _then(_$ScanQrImpl(
-      null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
-
-/// @nodoc
-
-class _$ScanQrImpl implements _ScanQr {
-  const _$ScanQrImpl(this.code);
-
-  @override
-  final String code;
-
-  @override
-  String toString() {
-    return 'ProductLookupSaleEvent.scanQr(code: $code)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ScanQrImpl &&
-            (identical(other.code, code) || other.code == code));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, code);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ScanQrImplCopyWith<_$ScanQrImpl> get copyWith =>
-      __$$ScanQrImplCopyWithImpl<_$ScanQrImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(bool resetFilter) fetch,
-    required TResult Function(int? locationId) selectLocation,
-    required TResult Function(int? locationId, int productGroupId,
-            String keyword, bool includeUnassigned)
-        applyFilter,
-    required TResult Function(String keyword) search,
-    required TResult Function() toggleIncludeUnassigned,
-    required TResult Function(String code) scanQr,
-    required TResult Function() clearScanMessage,
-    required TResult Function() clearDrawerSearch,
-  }) {
-    return scanQr(code);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(bool resetFilter)? fetch,
-    TResult? Function(int? locationId)? selectLocation,
-    TResult? Function(int? locationId, int productGroupId, String keyword,
-            bool includeUnassigned)?
-        applyFilter,
-    TResult? Function(String keyword)? search,
-    TResult? Function()? toggleIncludeUnassigned,
-    TResult? Function(String code)? scanQr,
-    TResult? Function()? clearScanMessage,
-    TResult? Function()? clearDrawerSearch,
-  }) {
-    return scanQr?.call(code);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(bool resetFilter)? fetch,
-    TResult Function(int? locationId)? selectLocation,
-    TResult Function(int? locationId, int productGroupId, String keyword,
-            bool includeUnassigned)?
-        applyFilter,
-    TResult Function(String keyword)? search,
-    TResult Function()? toggleIncludeUnassigned,
-    TResult Function(String code)? scanQr,
-    TResult Function()? clearScanMessage,
-    TResult Function()? clearDrawerSearch,
-    required TResult orElse(),
-  }) {
-    if (scanQr != null) {
-      return scanQr(code);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Fetch value) fetch,
-    required TResult Function(_SelectLocation value) selectLocation,
-    required TResult Function(_ApplyFilter value) applyFilter,
-    required TResult Function(_Search value) search,
-    required TResult Function(_ToggleIncludeUnassigned value)
-        toggleIncludeUnassigned,
-    required TResult Function(_ScanQr value) scanQr,
-    required TResult Function(_ClearScanMessage value) clearScanMessage,
-    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
-  }) {
-    return scanQr(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Fetch value)? fetch,
-    TResult? Function(_SelectLocation value)? selectLocation,
-    TResult? Function(_ApplyFilter value)? applyFilter,
-    TResult? Function(_Search value)? search,
-    TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult? Function(_ScanQr value)? scanQr,
-    TResult? Function(_ClearScanMessage value)? clearScanMessage,
-    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
-  }) {
-    return scanQr?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Fetch value)? fetch,
-    TResult Function(_SelectLocation value)? selectLocation,
-    TResult Function(_ApplyFilter value)? applyFilter,
-    TResult Function(_Search value)? search,
-    TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult Function(_ScanQr value)? scanQr,
-    TResult Function(_ClearScanMessage value)? clearScanMessage,
-    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
-    required TResult orElse(),
-  }) {
-    if (scanQr != null) {
-      return scanQr(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _ScanQr implements ProductLookupSaleEvent {
-  const factory _ScanQr(final String code) = _$ScanQrImpl;
-
-  String get code;
-  @JsonKey(ignore: true)
-  _$$ScanQrImplCopyWith<_$ScanQrImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class _$$ClearScanMessageImplCopyWith<$Res> {
-  factory _$$ClearScanMessageImplCopyWith(_$ClearScanMessageImpl value,
-          $Res Function(_$ClearScanMessageImpl) then) =
-      __$$ClearScanMessageImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$ClearScanMessageImplCopyWithImpl<$Res>
-    extends _$ProductLookupSaleEventCopyWithImpl<$Res, _$ClearScanMessageImpl>
-    implements _$$ClearScanMessageImplCopyWith<$Res> {
-  __$$ClearScanMessageImplCopyWithImpl(_$ClearScanMessageImpl _value,
-      $Res Function(_$ClearScanMessageImpl) _then)
-      : super(_value, _then);
-}
-
-/// @nodoc
-
-class _$ClearScanMessageImpl implements _ClearScanMessage {
-  const _$ClearScanMessageImpl();
-
-  @override
-  String toString() {
-    return 'ProductLookupSaleEvent.clearScanMessage()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$ClearScanMessageImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(bool resetFilter) fetch,
-    required TResult Function(int? locationId) selectLocation,
-    required TResult Function(int? locationId, int productGroupId,
-            String keyword, bool includeUnassigned)
-        applyFilter,
-    required TResult Function(String keyword) search,
-    required TResult Function() toggleIncludeUnassigned,
-    required TResult Function(String code) scanQr,
-    required TResult Function() clearScanMessage,
-    required TResult Function() clearDrawerSearch,
-  }) {
-    return clearScanMessage();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(bool resetFilter)? fetch,
-    TResult? Function(int? locationId)? selectLocation,
-    TResult? Function(int? locationId, int productGroupId, String keyword,
-            bool includeUnassigned)?
-        applyFilter,
-    TResult? Function(String keyword)? search,
-    TResult? Function()? toggleIncludeUnassigned,
-    TResult? Function(String code)? scanQr,
-    TResult? Function()? clearScanMessage,
-    TResult? Function()? clearDrawerSearch,
-  }) {
-    return clearScanMessage?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(bool resetFilter)? fetch,
-    TResult Function(int? locationId)? selectLocation,
-    TResult Function(int? locationId, int productGroupId, String keyword,
-            bool includeUnassigned)?
-        applyFilter,
-    TResult Function(String keyword)? search,
-    TResult Function()? toggleIncludeUnassigned,
-    TResult Function(String code)? scanQr,
-    TResult Function()? clearScanMessage,
-    TResult Function()? clearDrawerSearch,
-    required TResult orElse(),
-  }) {
-    if (clearScanMessage != null) {
-      return clearScanMessage();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Fetch value) fetch,
-    required TResult Function(_SelectLocation value) selectLocation,
-    required TResult Function(_ApplyFilter value) applyFilter,
-    required TResult Function(_Search value) search,
-    required TResult Function(_ToggleIncludeUnassigned value)
-        toggleIncludeUnassigned,
-    required TResult Function(_ScanQr value) scanQr,
-    required TResult Function(_ClearScanMessage value) clearScanMessage,
-    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
-  }) {
-    return clearScanMessage(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Fetch value)? fetch,
-    TResult? Function(_SelectLocation value)? selectLocation,
-    TResult? Function(_ApplyFilter value)? applyFilter,
-    TResult? Function(_Search value)? search,
-    TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult? Function(_ScanQr value)? scanQr,
-    TResult? Function(_ClearScanMessage value)? clearScanMessage,
-    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
-  }) {
-    return clearScanMessage?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Fetch value)? fetch,
-    TResult Function(_SelectLocation value)? selectLocation,
-    TResult Function(_ApplyFilter value)? applyFilter,
-    TResult Function(_Search value)? search,
-    TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult Function(_ScanQr value)? scanQr,
-    TResult Function(_ClearScanMessage value)? clearScanMessage,
-    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
-    required TResult orElse(),
-  }) {
-    if (clearScanMessage != null) {
-      return clearScanMessage(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _ClearScanMessage implements ProductLookupSaleEvent {
-  const factory _ClearScanMessage() = _$ClearScanMessageImpl;
-}
-
-/// @nodoc
-abstract class _$$ClearDrawerSearchImplCopyWith<$Res> {
-  factory _$$ClearDrawerSearchImplCopyWith(_$ClearDrawerSearchImpl value,
-          $Res Function(_$ClearDrawerSearchImpl) then) =
-      __$$ClearDrawerSearchImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$ClearDrawerSearchImplCopyWithImpl<$Res>
-    extends _$ProductLookupSaleEventCopyWithImpl<$Res, _$ClearDrawerSearchImpl>
-    implements _$$ClearDrawerSearchImplCopyWith<$Res> {
-  __$$ClearDrawerSearchImplCopyWithImpl(_$ClearDrawerSearchImpl _value,
-      $Res Function(_$ClearDrawerSearchImpl) _then)
-      : super(_value, _then);
-}
-
-/// @nodoc
-
-class _$ClearDrawerSearchImpl implements _ClearDrawerSearch {
-  const _$ClearDrawerSearchImpl();
-
-  @override
-  String toString() {
-    return 'ProductLookupSaleEvent.clearDrawerSearch()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$ClearDrawerSearchImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(bool resetFilter) fetch,
-    required TResult Function(int? locationId) selectLocation,
-    required TResult Function(int? locationId, int productGroupId,
-            String keyword, bool includeUnassigned)
-        applyFilter,
-    required TResult Function(String keyword) search,
-    required TResult Function() toggleIncludeUnassigned,
-    required TResult Function(String code) scanQr,
-    required TResult Function() clearScanMessage,
-    required TResult Function() clearDrawerSearch,
-  }) {
-    return clearDrawerSearch();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(bool resetFilter)? fetch,
-    TResult? Function(int? locationId)? selectLocation,
-    TResult? Function(int? locationId, int productGroupId, String keyword,
-            bool includeUnassigned)?
-        applyFilter,
-    TResult? Function(String keyword)? search,
-    TResult? Function()? toggleIncludeUnassigned,
-    TResult? Function(String code)? scanQr,
-    TResult? Function()? clearScanMessage,
-    TResult? Function()? clearDrawerSearch,
-  }) {
-    return clearDrawerSearch?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(bool resetFilter)? fetch,
-    TResult Function(int? locationId)? selectLocation,
-    TResult Function(int? locationId, int productGroupId, String keyword,
-            bool includeUnassigned)?
-        applyFilter,
-    TResult Function(String keyword)? search,
-    TResult Function()? toggleIncludeUnassigned,
-    TResult Function(String code)? scanQr,
-    TResult Function()? clearScanMessage,
-    TResult Function()? clearDrawerSearch,
-    required TResult orElse(),
-  }) {
-    if (clearDrawerSearch != null) {
-      return clearDrawerSearch();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Fetch value) fetch,
-    required TResult Function(_SelectLocation value) selectLocation,
-    required TResult Function(_ApplyFilter value) applyFilter,
-    required TResult Function(_Search value) search,
-    required TResult Function(_ToggleIncludeUnassigned value)
-        toggleIncludeUnassigned,
-    required TResult Function(_ScanQr value) scanQr,
-    required TResult Function(_ClearScanMessage value) clearScanMessage,
-    required TResult Function(_ClearDrawerSearch value) clearDrawerSearch,
-  }) {
-    return clearDrawerSearch(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Fetch value)? fetch,
-    TResult? Function(_SelectLocation value)? selectLocation,
-    TResult? Function(_ApplyFilter value)? applyFilter,
-    TResult? Function(_Search value)? search,
-    TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult? Function(_ScanQr value)? scanQr,
-    TResult? Function(_ClearScanMessage value)? clearScanMessage,
-    TResult? Function(_ClearDrawerSearch value)? clearDrawerSearch,
-  }) {
-    return clearDrawerSearch?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Fetch value)? fetch,
-    TResult Function(_SelectLocation value)? selectLocation,
-    TResult Function(_ApplyFilter value)? applyFilter,
-    TResult Function(_Search value)? search,
-    TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
-    TResult Function(_ScanQr value)? scanQr,
-    TResult Function(_ClearScanMessage value)? clearScanMessage,
-    TResult Function(_ClearDrawerSearch value)? clearDrawerSearch,
-    required TResult orElse(),
-  }) {
-    if (clearDrawerSearch != null) {
-      return clearDrawerSearch(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _ClearDrawerSearch implements ProductLookupSaleEvent {
-  const factory _ClearDrawerSearch() = _$ClearDrawerSearchImpl;
 }

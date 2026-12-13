@@ -43,9 +43,6 @@ class ProductLookupSaleBloc
                 ),
         search: (keyword) async => _onSearch(emit, keyword: keyword),
         toggleIncludeUnassigned: () async => _onToggleIncludeUnassigned(emit),
-        scanQr: (code) async => _onScanQr(emit, code: code),
-        clearScanMessage: () async => _onClearScanMessage(emit),
-        clearDrawerSearch: () async => _onClearDrawerSearch(emit),
       );
     });
   }
@@ -66,9 +63,6 @@ class ProductLookupSaleBloc
           productGroupId: 0,
           keyword: '',
           includeUnassigned: false,
-          scannedLocationId: null,
-          isScanning: false,
-          scanMessage: null,
         ),
       );
     }
@@ -119,11 +113,9 @@ class ProductLookupSaleBloc
         status: BaseStateStatus.success,
         locations: locations,
         products: products,
-        rootNodes: index.rootNodes,
-        childrenByParent: index.childrenByParent,
+        rootItems: index.rootItems,
         nodeById: index.nodeById,
-        productCountByLocation: index.productCountByLocation,
-        totalProductCount: products.length,
+        totalProductCount: index.assignedProductCount,
         visibleItems: products,
       ),
     );
@@ -189,8 +181,8 @@ class ProductLookupSaleBloc
 
   /// Gọi lại API sản phẩm theo bộ lọc mới rồi cập nhật state.
   ///
-  /// Các tham số tên cấp (zone / rack / aisle / floor / row) được suy ra từ
-  /// node vị trí đang chọn bằng cách đi ngược lên gốc cây.
+  /// Các tham số tên cấp (zone / rack / aisle / floor / row) lấy từ cấp đang
+  /// chọn trên cây — mỗi cấp đã mang sẵn tên các cấp cha của nó.
   Future<void> _reloadProducts(
     Emitter<ProductLookupSaleState> emit, {
     required int? locationId,
@@ -198,8 +190,9 @@ class ProductLookupSaleBloc
     required int productGroupId,
     required bool includeUnassigned,
   }) async {
-    final node = locationId == null ? null : state.nodeById[locationId];
-    final names = _locationNamesOf(node);
+    final item = locationId == null
+        ? null
+        : state.treeItemByLocationId[locationId];
 
     emit(
       state.copyWith(
@@ -207,19 +200,23 @@ class ProductLookupSaleBloc
         keyword: keyword,
         productGroupId: productGroupId,
         includeUnassigned: includeUnassigned,
-        status: BaseStateStatus.loading,
+
+        /// Chỉ bật cờ tải danh sách sản phẩm — KHÔNG đổi [status], để cây vị
+        /// trí trong drawer giữ nguyên trạng thái mở / đóng thay vì bị thay
+        /// bằng skeleton mỗi lần chọn node.
+        isProductsLoading: true,
       ),
     );
 
     final res = await _repo.searchProducts(
       warehouseId: ProductLookupSaleState.warehouseId,
       productGroupId: productGroupId,
-      zoneName: names.zoneName,
-      rackName: names.rackName,
-      aisleName: names.aisleName,
-      floorName: names.floorName,
-      rowName: names.rowName,
-      locationId: node?.isAssignable == true ? (node?.id ?? 0) : 0,
+      zoneName: item?.zoneName ?? '',
+      rackName: item?.rackName ?? '',
+      aisleName: item?.aisleName ?? '',
+      floorName: item?.floorName ?? '',
+      rowName: item?.rowName ?? '',
+      locationId: item?.locationId ?? 0,
       keyword: keyword,
       includeUnassigned: includeUnassigned,
     );
@@ -230,6 +227,7 @@ class ProductLookupSaleBloc
       emit(
         state.copyWith(
           status: BaseStateStatus.failed,
+          isProductsLoading: false,
           message: error.getErrorMessage,
         ),
       );
@@ -241,167 +239,44 @@ class ProductLookupSaleBloc
     emit(
       state.copyWith(
         status: BaseStateStatus.success,
+        isProductsLoading: false,
         products: products,
         visibleItems: products,
       ),
     );
   }
-
-  /// Gom tên các cấp từ node vị trí ngược lên gốc cây.
-  ///
-  /// Mỗi cấp lấy giá trị đầu tiên không rỗng gặp được trên đường đi lên, nên
-  /// chọn node ở cấp sâu vẫn lọc đúng cả các cấp cha.
-  _LocationNames _locationNamesOf(SaleLocationNode? node) {
-    if (node == null) return const _LocationNames();
-
-    String zoneName = '';
-    String rackName = '';
-    String aisleName = '';
-    String floorName = '';
-    String rowName = '';
-
-    var current = node;
-    final visited = <int>{};
-    while (true) {
-      zoneName = zoneName.isEmpty
-          ? (current.zoneName ?? '').trim()
-          : zoneName;
-      rackName = rackName.isEmpty
-          ? (current.rackName ?? '').trim()
-          : rackName;
-      aisleName = aisleName.isEmpty
-          ? (current.aisleName ?? '').trim()
-          : aisleName;
-      floorName = floorName.isEmpty
-          ? (current.floorName ?? '').trim()
-          : floorName;
-      rowName = rowName.isEmpty ? (current.rowName ?? '').trim() : rowName;
-
-      final parentId = current.parentId ?? 0;
-      if (parentId <= 0 || !visited.add(parentId)) break;
-
-      final parent = state.nodeById[parentId];
-      if (parent == null) break;
-      current = parent;
-    }
-
-    return _LocationNames(
-      zoneName: zoneName,
-      rackName: rackName,
-      aisleName: aisleName,
-      floorName: floorName,
-      rowName: rowName,
-    );
-  }
-
-  /// Quét mã QR / mã vị trí → chọn node vị trí khớp đầu tiên.
-  ///
-  /// Tìm theo mã vị trí, tên, đường dẫn đầy đủ rồi tới mã gốc của node.
-  Future<void> _onScanQr(
-    Emitter<ProductLookupSaleState> emit, {
-    required String code,
-  }) async {
-    final scanned = code.trim();
-    if (scanned.isEmpty) return;
-
-    if (state.status != BaseStateStatus.success) {
-      emit(
-        state.copyWith(scanMessage: 'Dữ liệu kho đang tải, vui lòng thử lại sau'),
-      );
-      return;
-    }
-
-    emit(state.copyWith(isScanning: true, scanMessage: null));
-
-    final key = scanned.toLowerCase();
-    SaleLocationNode? matched;
-    for (final node in state.locations) {
-      final code = (node.locationCode ?? '').trim().toLowerCase();
-      if (code.isNotEmpty && code == key) {
-        matched = node;
-        break;
-      }
-    }
-
-    /// Không khớp mã chính xác → thử khớp "chuỗi chứa" trên mọi trường tìm.
-    if (matched == null) {
-      for (final node in state.locations) {
-        if (!node.searchText.contains(key)) continue;
-        matched = node;
-        break;
-      }
-    }
-
-    if (matched == null) {
-      emit(
-        state.copyWith(
-          isScanning: false,
-          scanMessage: 'Không tìm thấy vị trí với mã "$scanned"',
-        ),
-      );
-      return;
-    }
-
-    final locationId = matched.id;
-    emit(state.copyWith(isScanning: false, scannedLocationId: locationId));
-
-    if (locationId == null) return;
-    await _onSelectLocation(emit, locationId: locationId);
-  }
-
-  /// Xoá thông báo kết quả quét sau khi UI đã hiển thị.
-  void _onClearScanMessage(Emitter<ProductLookupSaleState> emit) {
-    emit(state.copyWith(scanMessage: null));
-  }
-
-  /// Xoá mã đã điền vào ô tìm kiếm của drawer sau khi drawer áp dụng xong.
-  void _onClearDrawerSearch(Emitter<ProductLookupSaleState> emit) {
-    emit(state.copyWith(drawerSearchKeyword: null));
-  }
-}
-
-/// Tên các cấp vị trí suy ra từ node đang chọn.
-class _LocationNames {
-  const _LocationNames({
-    this.zoneName = '',
-    this.rackName = '',
-    this.aisleName = '',
-    this.floorName = '',
-    this.rowName = '',
-  });
-
-  final String zoneName;
-  final String rackName;
-  final String aisleName;
-  final String floorName;
-  final String rowName;
 }
 
 /// Cấu trúc dẫn xuất tính sẵn từ dữ liệu gốc.
 ///
-/// Gom cây vị trí, map tra cứu và bộ đếm sản phẩm theo vị trí vào 1 lần duy
-/// nhất để widget không phải tính lại ở mỗi lần rebuild.
+/// Gom cây vị trí và map tra cứu vào 1 lần duy nhất để widget không phải
+/// tính lại ở mỗi lần rebuild.
 class _LocationIndex {
-  const _LocationIndex({
-    required this.rootNodes,
-    required this.childrenByParent,
-    required this.nodeById,
-    required this.productCountByLocation,
-  });
+  const _LocationIndex({required this.rootItems, required this.nodeById});
 
-  /// Các node gốc của cây (không có cha hoặc cha không nằm trong dữ liệu).
-  final List<SaleLocationNode> rootNodes;
+  /// Các cấp gốc của cây sơ đồ vị trí.
+  final List<SaleLocationTreeItem> rootItems;
 
-  /// Map `parentId` → danh sách node con (đã sắp theo [stt]).
-  final Map<int, List<SaleLocationNode>> childrenByParent;
-
-  /// Map `nodeId` → node (tra cứu O(1)).
+  /// Map `nodeId` → node gốc từ API.
   final Map<int, SaleLocationNode> nodeById;
 
-  /// Map `locationId` → số sản phẩm đang nằm tại vị trí đó.
-  final Map<int, int> productCountByLocation;
+  /// Tổng số sản phẩm đã gán vị trí = tổng `ProductCount` của mọi vị trí.
+  int get assignedProductCount => _sumCount(rootItems);
+
+  /// Cộng dồn số sản phẩm của một nhánh (gồm cả các cấp con).
+  static int _sumCount(List<SaleLocationTreeItem> items) {
+    var total = 0;
+    for (final item in items) {
+      total += (item.productCount ?? 0) + _sumCount(item.children);
+    }
+    return total;
+  }
 
   /// Dựng cấu trúc tra cứu từ dữ liệu gốc.
+  ///
+  /// Cây được dựng theo các cấp trong [SaleLocationNode.pathParts]
+  /// (`DỰ ÁN > Dãy 1 > Tầng 1 > Kệ A1 > A1.1`) chứ không theo `ParentID`:
+  /// API trả danh sách phẳng, mỗi node đã mang đủ tên các cấp của nó.
   factory _LocationIndex.build(
     List<SaleLocationNode> locations,
     List<SaleProduct> products,
@@ -415,40 +290,196 @@ class _LocationIndex {
       if (id != null) nodeById[id] = node;
     }
 
-    /// ===== Dựng quan hệ cha - con =====
-    final childrenByParent = <int, List<SaleLocationNode>>{};
-    final rootNodes = <SaleLocationNode>[];
+    /// ===== Dựng cây theo đường dẫn =====
+    ///
+    /// Mỗi node được thêm bằng cách đi lần lượt qua các cấp đường dẫn của nó:
+    /// cấp nào chưa có thì tạo mới, đã có thì đi tiếp xuống nhánh con.
+    final rootMap = <String, _TreeBuilder>{};
+
     for (final node in nodes) {
-      final parentId = node.parentId ?? 0;
-      if (parentId <= 0 || !nodeById.containsKey(parentId)) {
-        rootNodes.add(node);
+      final parts = node.pathParts;
+      if (parts.isEmpty) continue;
+
+      var siblings = rootMap;
+      for (var depth = 0; depth < parts.length; depth++) {
+        final builder = siblings.putIfAbsent(
+          parts[depth],
+          () => _TreeBuilder(
+            label: depth == 0 ? 'Kho ${parts[depth]}' : parts[depth],
+            depth: depth,
+            pathParts: parts.sublist(0, depth + 1),
+            zoneName: parts[0],
+
+            /// Cấp sâu nhất mà node này đại diện cũng phải được đưa vào
+            /// tham số lọc, nên dùng `>=` theo vị trí của từng cấp trong
+            /// đường dẫn: 0 khu vực, 1 dãy, 2 tầng, 3 hàng / kệ.
+            aisleName: depth >= 1 ? parts[1] : '',
+            floorName: depth >= 2 ? parts[2] : '',
+            rowName: depth >= 3 ? parts[3] : '',
+          ),
+        );
+
+        /// Node lá mang id vị trí để lọc sản phẩm theo đúng vị trí đó, và
+        /// cộng dồn `ProductCount` vì API có thể trả nhiều bản ghi cho cùng
+        /// một đường dẫn (khác ID nhưng trùng `FullPathText`).
+        if (depth == parts.length - 1) {
+          /// Cộng dồn đúng giá trị API trả về; bản ghi không trả
+          /// `ProductCount` thì không cộng gì thay vì coi là 0.
+          final count = node.productCount;
+          if (count != null) {
+            builder.productCount = (builder.productCount ?? 0) + count;
+          }
+
+          /// Nhiều bản ghi trùng đường dẫn nhưng chỉ một bản ghi thật sự
+          /// chứa sản phẩm → giữ id của bản ghi có `ProductCount` lớn nhất,
+          /// nếu không bấm vào cấp đó sẽ ra danh sách rỗng.
+          final id = node.id;
+          final best = count ?? 0;
+          if (id != null &&
+              (builder.locationId == null ||
+                  best > (builder.maxProductCount ?? -1))) {
+            builder.locationId = id;
+            builder.maxProductCount = best;
+          }
+        }
+
+        siblings = builder.children;
+      }
+    }
+
+    return _LocationIndex(rootItems: _buildItems(rootMap), nodeById: nodeById);
+  }
+
+  /// Chuyển cây builder sang danh sách item bất biến, sắp theo thứ tự tự
+  /// nhiên của nhãn (`D2` trước `D10`).
+  static List<SaleLocationTreeItem> _buildItems(
+    Map<String, _TreeBuilder> builders,
+  ) {
+    final items = [
+      for (final builder in builders.values)
+        SaleLocationTreeItem(
+          key: builder.pathParts.join(' > '),
+          label: builder.label,
+          depth: builder.depth,
+          pathParts: List.unmodifiable(builder.pathParts),
+          zoneName: builder.zoneName,
+          aisleName: builder.aisleName,
+          floorName: builder.floorName,
+          rowName: builder.rowName,
+          locationId: builder.locationId,
+          productCount: builder.productCount,
+          children: _buildItems(builder.children),
+        ),
+    ];
+    items.sort((a, b) => compareNatural(a.label, b.label));
+    return List.unmodifiable(items);
+  }
+
+  /// So sánh chuỗi theo thứ tự tự nhiên: cụm chữ số so như số, còn lại so
+  /// như chữ.
+  ///
+  /// Nhờ vậy `D2` đứng trước `D10` thay vì bị xếp theo ký tự
+  /// (`D1, D10, D11, D2`).
+  static int compareNatural(String a, String b) {
+    var i = 0;
+    var j = 0;
+    while (i < a.length && j < b.length) {
+      final ca = a.codeUnitAt(i);
+      final cb = b.codeUnitAt(j);
+      final isDigitA = ca >= 0x30 && ca <= 0x39;
+      final isDigitB = cb >= 0x30 && cb <= 0x39;
+
+      if (isDigitA && isDigitB) {
+        var endA = i;
+        while (endA < a.length &&
+            a.codeUnitAt(endA) >= 0x30 &&
+            a.codeUnitAt(endA) <= 0x39) {
+          endA++;
+        }
+        var endB = j;
+        while (endB < b.length &&
+            b.codeUnitAt(endB) >= 0x30 &&
+            b.codeUnitAt(endB) <= 0x39) {
+          endB++;
+        }
+
+        /// Bỏ số 0 vô nghĩa ở đầu để `01` và `1` bằng nhau.
+        var startA = i;
+        while (startA < endA - 1 && a.codeUnitAt(startA) == 0x30) {
+          startA++;
+        }
+        var startB = j;
+        while (startB < endB - 1 && b.codeUnitAt(startB) == 0x30) {
+          startB++;
+        }
+
+        final lenA = endA - startA;
+        final lenB = endB - startB;
+        if (lenA != lenB) return lenA - lenB;
+
+        final cmp = a
+            .substring(startA, endA)
+            .compareTo(b.substring(startB, endB));
+        if (cmp != 0) return cmp;
+
+        i = endA;
+        j = endB;
         continue;
       }
-      childrenByParent.putIfAbsent(parentId, () => []).add(node);
-    }
 
-    /// Sắp theo `STT` để cây hiển thị đúng thứ tự trong kho.
-    int byStt(SaleLocationNode a, SaleLocationNode b) =>
-        (a.stt ?? 0).compareTo(b.stt ?? 0);
-    rootNodes.sort(byStt);
-    for (final children in childrenByParent.values) {
-      children.sort(byStt);
+      if (ca != cb) return ca - cb;
+      i++;
+      j++;
     }
-
-    /// ===== Đếm sản phẩm theo vị trí =====
-    final productCountByLocation = <int, int>{};
-    for (final product in products) {
-      final locationId = product.assignedLocationId;
-      if (locationId == null) continue;
-      productCountByLocation[locationId] =
-          (productCountByLocation[locationId] ?? 0) + 1;
-    }
-
-    return _LocationIndex(
-      rootNodes: rootNodes,
-      childrenByParent: childrenByParent,
-      nodeById: nodeById,
-      productCountByLocation: productCountByLocation,
-    );
+    return (a.length - i) - (b.length - j);
   }
+}
+
+/// Cấu trúc tạm để dựng cây: mỗi cấp giữ nhánh con trong map theo tên.
+class _TreeBuilder {
+  _TreeBuilder({
+    required this.label,
+    required this.depth,
+    required this.pathParts,
+    this.zoneName = '',
+    this.aisleName = '',
+    this.floorName = '',
+    this.rowName = '',
+  });
+
+  /// Tên hiển thị của cấp.
+  final String label;
+
+  /// Cấp thụt lề (0 = gốc).
+  final int depth;
+
+  /// Các cấp đường dẫn từ gốc tới cấp này.
+  final List<String> pathParts;
+
+  /// Tên khu vực.
+  final String zoneName;
+
+  /// Tên dãy.
+  final String aisleName;
+
+  /// Tên tầng.
+  final String floorName;
+
+  /// Tên hàng / pallet.
+  final String rowName;
+
+  /// Id vị trí nếu là node lá.
+  int? locationId;
+
+  /// Tổng số sản phẩm tại vị trí này theo `ProductCount` của API (null khi
+  /// chưa bản ghi nào trả giá trị).
+  int? productCount;
+
+  /// `ProductCount` lớn nhất trong các bản ghi trùng đường dẫn đã gặp.
+  ///
+  /// Dùng để chọn [locationId] trỏ tới bản ghi thật sự chứa sản phẩm.
+  int? maxProductCount;
+
+  /// Nhánh con, key là tên cấp con.
+  final Map<String, _TreeBuilder> children = {};
 }

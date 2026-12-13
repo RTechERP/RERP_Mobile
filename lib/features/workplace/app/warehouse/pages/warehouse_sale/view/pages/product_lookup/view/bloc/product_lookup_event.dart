@@ -29,13 +29,4 @@ class ProductLookupSaleEvent with _$ProductLookupSaleEvent {
   /// Bật / tắt việc lấy cả sản phẩm chưa gán vị trí.
   const factory ProductLookupSaleEvent.toggleIncludeUnassigned() =
       _ToggleIncludeUnassigned;
-
-  /// Quét mã QR / mã vị trí để chọn nhanh node vị trí tương ứng.
-  const factory ProductLookupSaleEvent.scanQr(String code) = _ScanQr;
-
-  /// Xoá thông báo kết quả quét (sau khi đã hiển thị).
-  const factory ProductLookupSaleEvent.clearScanMessage() = _ClearScanMessage;
-
-  /// Xoá mã điền sẵn vào ô tìm kiếm của drawer sơ đồ vị trí.
-  const factory ProductLookupSaleEvent.clearDrawerSearch() = _ClearDrawerSearch;
 }

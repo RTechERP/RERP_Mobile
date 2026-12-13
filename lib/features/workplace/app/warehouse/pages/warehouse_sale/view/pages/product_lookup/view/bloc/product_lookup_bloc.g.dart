@@ -15,15 +15,9 @@ abstract class _$ProductLookupSaleStateCWProxy {
 
   ProductLookupSaleState products(List<SaleProduct> products);
 
-  ProductLookupSaleState rootNodes(List<SaleLocationNode> rootNodes);
-
-  ProductLookupSaleState childrenByParent(
-      Map<int, List<SaleLocationNode>> childrenByParent);
+  ProductLookupSaleState rootItems(List<SaleLocationTreeItem> rootItems);
 
   ProductLookupSaleState nodeById(Map<int, SaleLocationNode> nodeById);
-
-  ProductLookupSaleState productCountByLocation(
-      Map<int, int> productCountByLocation);
 
   ProductLookupSaleState totalProductCount(int totalProductCount);
 
@@ -37,15 +31,7 @@ abstract class _$ProductLookupSaleStateCWProxy {
 
   ProductLookupSaleState includeUnassigned(bool includeUnassigned);
 
-  ProductLookupSaleState isScanning(bool isScanning);
-
-  ProductLookupSaleState scanMessage(String? scanMessage);
-
-  ProductLookupSaleState drawerSearchKeyword(String? drawerSearchKeyword);
-
-  ProductLookupSaleState drawerSearchRequestId(int drawerSearchRequestId);
-
-  ProductLookupSaleState scannedLocationId(int? scannedLocationId);
+  ProductLookupSaleState isProductsLoading(bool isProductsLoading);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ProductLookupSaleState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -58,21 +44,15 @@ abstract class _$ProductLookupSaleStateCWProxy {
     String? message,
     List<SaleLocationNode>? locations,
     List<SaleProduct>? products,
-    List<SaleLocationNode>? rootNodes,
-    Map<int, List<SaleLocationNode>>? childrenByParent,
+    List<SaleLocationTreeItem>? rootItems,
     Map<int, SaleLocationNode>? nodeById,
-    Map<int, int>? productCountByLocation,
     int? totalProductCount,
     List<SaleProduct>? visibleItems,
     String? keyword,
     int? productGroupId,
     int? selectedLocationId,
     bool? includeUnassigned,
-    bool? isScanning,
-    String? scanMessage,
-    String? drawerSearchKeyword,
-    int? drawerSearchRequestId,
-    int? scannedLocationId,
+    bool? isProductsLoading,
   });
 }
 
@@ -98,22 +78,12 @@ class _$ProductLookupSaleStateCWProxyImpl
       this(products: products);
 
   @override
-  ProductLookupSaleState rootNodes(List<SaleLocationNode> rootNodes) =>
-      this(rootNodes: rootNodes);
-
-  @override
-  ProductLookupSaleState childrenByParent(
-          Map<int, List<SaleLocationNode>> childrenByParent) =>
-      this(childrenByParent: childrenByParent);
+  ProductLookupSaleState rootItems(List<SaleLocationTreeItem> rootItems) =>
+      this(rootItems: rootItems);
 
   @override
   ProductLookupSaleState nodeById(Map<int, SaleLocationNode> nodeById) =>
       this(nodeById: nodeById);
-
-  @override
-  ProductLookupSaleState productCountByLocation(
-          Map<int, int> productCountByLocation) =>
-      this(productCountByLocation: productCountByLocation);
 
   @override
   ProductLookupSaleState totalProductCount(int totalProductCount) =>
@@ -139,24 +109,8 @@ class _$ProductLookupSaleStateCWProxyImpl
       this(includeUnassigned: includeUnassigned);
 
   @override
-  ProductLookupSaleState isScanning(bool isScanning) =>
-      this(isScanning: isScanning);
-
-  @override
-  ProductLookupSaleState scanMessage(String? scanMessage) =>
-      this(scanMessage: scanMessage);
-
-  @override
-  ProductLookupSaleState drawerSearchKeyword(String? drawerSearchKeyword) =>
-      this(drawerSearchKeyword: drawerSearchKeyword);
-
-  @override
-  ProductLookupSaleState drawerSearchRequestId(int drawerSearchRequestId) =>
-      this(drawerSearchRequestId: drawerSearchRequestId);
-
-  @override
-  ProductLookupSaleState scannedLocationId(int? scannedLocationId) =>
-      this(scannedLocationId: scannedLocationId);
+  ProductLookupSaleState isProductsLoading(bool isProductsLoading) =>
+      this(isProductsLoading: isProductsLoading);
 
   @override
 
@@ -171,21 +125,15 @@ class _$ProductLookupSaleStateCWProxyImpl
     Object? message = const $CopyWithPlaceholder(),
     Object? locations = const $CopyWithPlaceholder(),
     Object? products = const $CopyWithPlaceholder(),
-    Object? rootNodes = const $CopyWithPlaceholder(),
-    Object? childrenByParent = const $CopyWithPlaceholder(),
+    Object? rootItems = const $CopyWithPlaceholder(),
     Object? nodeById = const $CopyWithPlaceholder(),
-    Object? productCountByLocation = const $CopyWithPlaceholder(),
     Object? totalProductCount = const $CopyWithPlaceholder(),
     Object? visibleItems = const $CopyWithPlaceholder(),
     Object? keyword = const $CopyWithPlaceholder(),
     Object? productGroupId = const $CopyWithPlaceholder(),
     Object? selectedLocationId = const $CopyWithPlaceholder(),
     Object? includeUnassigned = const $CopyWithPlaceholder(),
-    Object? isScanning = const $CopyWithPlaceholder(),
-    Object? scanMessage = const $CopyWithPlaceholder(),
-    Object? drawerSearchKeyword = const $CopyWithPlaceholder(),
-    Object? drawerSearchRequestId = const $CopyWithPlaceholder(),
-    Object? scannedLocationId = const $CopyWithPlaceholder(),
+    Object? isProductsLoading = const $CopyWithPlaceholder(),
   }) {
     return ProductLookupSaleState(
       status: status == const $CopyWithPlaceholder() || status == null
@@ -204,25 +152,14 @@ class _$ProductLookupSaleStateCWProxyImpl
           ? _value.products
           // ignore: cast_nullable_to_non_nullable
           : products as List<SaleProduct>,
-      rootNodes: rootNodes == const $CopyWithPlaceholder() || rootNodes == null
-          ? _value.rootNodes
+      rootItems: rootItems == const $CopyWithPlaceholder() || rootItems == null
+          ? _value.rootItems
           // ignore: cast_nullable_to_non_nullable
-          : rootNodes as List<SaleLocationNode>,
-      childrenByParent: childrenByParent == const $CopyWithPlaceholder() ||
-              childrenByParent == null
-          ? _value.childrenByParent
-          // ignore: cast_nullable_to_non_nullable
-          : childrenByParent as Map<int, List<SaleLocationNode>>,
+          : rootItems as List<SaleLocationTreeItem>,
       nodeById: nodeById == const $CopyWithPlaceholder() || nodeById == null
           ? _value.nodeById
           // ignore: cast_nullable_to_non_nullable
           : nodeById as Map<int, SaleLocationNode>,
-      productCountByLocation:
-          productCountByLocation == const $CopyWithPlaceholder() ||
-                  productCountByLocation == null
-              ? _value.productCountByLocation
-              // ignore: cast_nullable_to_non_nullable
-              : productCountByLocation as Map<int, int>,
       totalProductCount: totalProductCount == const $CopyWithPlaceholder() ||
               totalProductCount == null
           ? _value.totalProductCount
@@ -251,29 +188,11 @@ class _$ProductLookupSaleStateCWProxyImpl
           ? _value.includeUnassigned
           // ignore: cast_nullable_to_non_nullable
           : includeUnassigned as bool,
-      isScanning:
-          isScanning == const $CopyWithPlaceholder() || isScanning == null
-              ? _value.isScanning
-              // ignore: cast_nullable_to_non_nullable
-              : isScanning as bool,
-      scanMessage: scanMessage == const $CopyWithPlaceholder()
-          ? _value.scanMessage
+      isProductsLoading: isProductsLoading == const $CopyWithPlaceholder() ||
+              isProductsLoading == null
+          ? _value.isProductsLoading
           // ignore: cast_nullable_to_non_nullable
-          : scanMessage as String?,
-      drawerSearchKeyword: drawerSearchKeyword == const $CopyWithPlaceholder()
-          ? _value.drawerSearchKeyword
-          // ignore: cast_nullable_to_non_nullable
-          : drawerSearchKeyword as String?,
-      drawerSearchRequestId:
-          drawerSearchRequestId == const $CopyWithPlaceholder() ||
-                  drawerSearchRequestId == null
-              ? _value.drawerSearchRequestId
-              // ignore: cast_nullable_to_non_nullable
-              : drawerSearchRequestId as int,
-      scannedLocationId: scannedLocationId == const $CopyWithPlaceholder()
-          ? _value.scannedLocationId
-          // ignore: cast_nullable_to_non_nullable
-          : scannedLocationId as int?,
+          : isProductsLoading as bool,
     );
   }
 }

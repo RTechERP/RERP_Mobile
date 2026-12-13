@@ -10,52 +10,36 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 
 /// Drawer sơ đồ vị trí kho sale.
 ///
-/// Cây phân cấp tổng quát (Khu vực → Kệ / Dãy → Tầng → Hàng / Pallet →
-/// Vị trí). Mỗi node hiển thị badge số lượng sản phẩm đang nằm trong nhánh.
+/// Cây phân cấp dựng từ đường dẫn vị trí (Kho → Dãy → Tầng → Kệ → Vị trí).
+/// Mỗi node hiển thị badge số lượng sản phẩm đang nằm trong nhánh đó.
 class ProductLookupSaleLocationDrawer extends StatefulWidget {
   const ProductLookupSaleLocationDrawer({
     super.key,
-    required this.rootNodes,
-    required this.childrenOf,
+    required this.rootItems,
     required this.productCountOf,
     required this.selectedLocationId,
     required this.onSelect,
     this.totalProductCount = 0,
     this.isLoading = false,
-    this.initialSearchKeyword,
-    this.searchRequestId = 0,
-    this.onSearchApplied,
   });
 
-  /// Các node gốc của cây.
-  final List<SaleLocationNode> rootNodes;
+  /// Các cấp gốc của cây.
+  final List<SaleLocationTreeItem> rootItems;
 
-  /// Lấy danh sách node con của 1 node.
-  final List<SaleLocationNode> Function(int? parentId) childrenOf;
+  /// Đếm số sản phẩm (gồm cả nhánh con) tại 1 cấp.
+  final int Function(SaleLocationTreeItem item) productCountOf;
 
-  /// Đếm số sản phẩm (gồm cả nhánh con) tại 1 node.
-  final int Function(int? locationId) productCountOf;
-
-  /// Id node đang chọn (null = tất cả).
+  /// Id vị trí đang chọn (null = tất cả).
   final int? selectedLocationId;
 
-  /// Chọn node để lọc sản phẩm.
-  final void Function(int? locationId) onSelect;
+  /// Chọn cấp để lọc sản phẩm.
+  final void Function(SaleLocationTreeItem item) onSelect;
 
   /// Tổng số sản phẩm trong kho.
   final int totalProductCount;
 
   /// Đang tải dữ liệu vị trí hay không (hiển thị skeleton).
   final bool isLoading;
-
-  /// Mã đã quét cần điền sẵn vào ô tìm kiếm của drawer.
-  final String? initialSearchKeyword;
-
-  /// Bộ đếm yêu cầu điền từ khoá tìm kiếm.
-  final int searchRequestId;
-
-  /// Callback báo đã áp dụng xong từ khoá tìm kiếm.
-  final VoidCallback? onSearchApplied;
 
   @override
   State<ProductLookupSaleLocationDrawer> createState() =>
@@ -64,8 +48,8 @@ class ProductLookupSaleLocationDrawer extends StatefulWidget {
 
 class _ProductLookupSaleLocationDrawerState
     extends State<ProductLookupSaleLocationDrawer> {
-  /// Tập id các node đang mở nhánh.
-  final Set<int> _expandedIds = {};
+  /// Tập key các cấp đang mở nhánh.
+  final Set<String> _expandedKeys = {};
 
   /// Từ khoá đang lọc cây vị trí.
   final TextEditingController _searchController = TextEditingController();
@@ -88,7 +72,6 @@ class _ProductLookupSaleLocationDrawerState
 
     /// Mở sẵn các nhánh dẫn tới node đang chọn để thấy ngay vị trí đang lọc.
     _expandPathToSelected();
-    _applyInitialKeyword();
     _scheduleScrollToSelectedLocation();
   }
 
@@ -100,11 +83,6 @@ class _ProductLookupSaleLocationDrawerState
       _expandPathToSelected();
       _scheduleScrollToSelectedLocation();
     }
-
-    /// Yêu cầu mới điền từ khoá tìm kiếm (vd. quét mã trùng vị trí).
-    if (oldWidget.searchRequestId != widget.searchRequestId) {
-      _applyInitialKeyword();
-    }
   }
 
   @override
@@ -115,27 +93,25 @@ class _ProductLookupSaleLocationDrawerState
     super.dispose();
   }
 
-  /// Mở toàn bộ nhánh cha của node đang chọn.
+  /// Mở toàn bộ nhánh cha của cấp đang chọn.
   void _expandPathToSelected() {
     final selectedId = widget.selectedLocationId;
     if (selectedId == null) return;
 
-    /// Duyệt cây theo chiều sâu để tìm đường đi tới node đang chọn.
-    bool visit(SaleLocationNode node) {
-      final id = node.id;
-      if (id == null) return false;
-      if (id == selectedId) return true;
+    /// Duyệt cây theo chiều sâu để tìm đường đi tới cấp đang chọn.
+    bool visit(SaleLocationTreeItem item) {
+      if (item.locationId == selectedId) return true;
 
-      for (final child in widget.childrenOf(id)) {
+      for (final child in item.children) {
         if (visit(child)) {
-          _expandedIds.add(id);
+          _expandedKeys.add(item.key);
           return true;
         }
       }
       return false;
     }
 
-    for (final root in widget.rootNodes) {
+    for (final root in widget.rootItems) {
       if (visit(root)) break;
     }
   }
@@ -148,7 +124,7 @@ class _ProductLookupSaleLocationDrawerState
     });
   }
 
-  /// Cuộn cây vị trí tới dòng của vị trí đang được chọn.
+  /// Cuộn cây vị trí tới dòng của cấp đang được chọn.
   void _scrollToSelectedLocation() {
     final context = _selectedLocationKey.currentContext;
     if (context == null) return;
@@ -169,24 +145,6 @@ class _ProductLookupSaleLocationDrawerState
     _scrollController.jumpTo(target);
   }
 
-  /// Điền mã đã quét vào ô tìm kiếm của drawer.
-  ///
-  /// Chỉ điền từ khoá — KHÔNG tự chọn vị trí nào, người dùng tự chọn trong
-  /// danh sách kết quả. Vẽ xong mới báo cho bloc biết để xoá mã điền sẵn.
-  void _applyInitialKeyword() {
-    final keyword = widget.initialSearchKeyword?.trim() ?? '';
-    if (keyword.isEmpty) return;
-
-    _searchController.text = keyword;
-    _keyword = keyword.toLowerCase();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      setState(() {});
-      widget.onSearchApplied?.call();
-    });
-  }
-
   /// Gõ tìm kiếm — debounce 250ms trước khi lọc cây vị trí.
   void _onSearchChanged(String value) {
     _searchDebounce?.cancel();
@@ -199,11 +157,10 @@ class _ProductLookupSaleLocationDrawerState
   /// Có đang tìm kiếm hay không.
   bool get _isSearching => _keyword.isNotEmpty;
 
-  /// Mở / đóng nhánh 1 node.
-  void _toggleExpand(int? locationId) {
-    if (locationId == null) return;
+  /// Mở / đóng nhánh 1 cấp.
+  void _toggleExpand(String key) {
     setState(() {
-      if (!_expandedIds.remove(locationId)) _expandedIds.add(locationId);
+      if (!_expandedKeys.remove(key)) _expandedKeys.add(key);
     });
   }
 
@@ -242,7 +199,7 @@ class _ProductLookupSaleLocationDrawerState
         onChanged: _onSearchChanged,
         style: const TextStyle(fontSize: 13),
         decoration: InputDecoration(
-          hintText: 'Tìm khu vực, kệ, dãy, tầng, vị trí...',
+          hintText: 'Tìm trong cây vị trí...',
           hintStyle: const TextStyle(color: AppColors.hintText, fontSize: 13),
           prefixIcon: const Icon(Icons.search, color: AppColors.gray, size: 18),
           prefixIconConstraints: const BoxConstraints(
@@ -339,7 +296,7 @@ class _ProductLookupSaleLocationDrawerState
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Sơ đồ vị trí kho',
+                  'Cây vị trí',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -349,7 +306,7 @@ class _ProductLookupSaleLocationDrawerState
                 ),
                 SizedBox(height: 2),
                 Text(
-                  'Chọn khu vực / kệ / tầng / vị trí',
+                  'Chọn kho / dãy / tầng / kệ / vị trí',
                   style: TextStyle(
                     fontSize: 10.5,
                     color: AppColors.gray,
@@ -365,7 +322,7 @@ class _ProductLookupSaleLocationDrawerState
                 _searchDebounce?.cancel();
                 _searchController.clear();
                 setState(() => _keyword = '');
-                widget.onSelect(null);
+                widget.onSelect(_allSeed);
               },
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.primaryERP,
@@ -387,6 +344,14 @@ class _ProductLookupSaleLocationDrawerState
     );
   }
 
+  /// Cấp giả đại diện cho "tất cả" khi cần báo bỏ lọc.
+  SaleLocationTreeItem get _allSeed => const SaleLocationTreeItem(
+    key: '',
+    label: 'Tất cả sản phẩm đã gán vị trí',
+    depth: 0,
+    pathParts: [],
+  );
+
   /// Cây vị trí: hiển thị kết quả phẳng khi tìm kiếm, cây phân cấp khi không.
   Widget _buildTree() {
     if (widget.isLoading) return const ProductLookupSaleDrawerSkeleton();
@@ -396,16 +361,16 @@ class _ProductLookupSaleLocationDrawerState
       controller: _scrollController,
       padding: const EdgeInsets.only(top: 12, bottom: 16),
       children: [
-        /// ===== GỐC CÂY: TẤT CẢ TRONG KHO =====
+        /// ===== GỐC CÂY: TẤT CẢ SẢN PHẨM ĐÃ GÁN VỊ TRÍ =====
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: ProductLocationTreeRow(
-            label: 'Tất cả trong kho',
+            label: _allSeed.label,
             count: widget.totalProductCount,
             depth: 0,
             isBold: true,
             isSelected: widget.selectedLocationId == null,
-            onTap: () => widget.onSelect(null),
+            onTap: () => widget.onSelect(_allSeed),
           ),
         ),
         const Padding(
@@ -415,13 +380,12 @@ class _ProductLookupSaleLocationDrawerState
         const SizedBox(height: 6),
 
         /// ===== CÂY VỊ TRÍ =====
-        for (final root in widget.rootNodes)
+        for (final root in widget.rootItems)
           SaleLocationTreeNode(
-            node: root,
-            childrenOf: widget.childrenOf,
+            item: root,
             productCountOf: widget.productCountOf,
             selectedLocationId: widget.selectedLocationId,
-            expandedIds: _expandedIds,
+            expandedKeys: _expandedKeys,
             onToggleExpand: _toggleExpand,
             onSelect: widget.onSelect,
             selectedLocationKey: _selectedLocationKey,
@@ -430,11 +394,11 @@ class _ProductLookupSaleLocationDrawerState
     );
   }
 
-  /// Kết quả tìm kiếm: danh sách phẳng các node khớp từ khoá.
+  /// Kết quả tìm kiếm: danh sách phẳng các cấp khớp từ khoá.
   Widget _buildSearchResults() {
-    final matched = <SaleLocationNode>[];
-    for (final node in widget.rootNodes) {
-      _collectMatched(node, matched);
+    final matched = <SaleLocationTreeItem>[];
+    for (final root in widget.rootItems) {
+      _collectMatched(root, matched);
     }
 
     if (matched.isEmpty) {
@@ -454,18 +418,18 @@ class _ProductLookupSaleLocationDrawerState
       padding: const EdgeInsets.only(top: 8, bottom: 16),
       itemCount: matched.length,
       itemBuilder: (context, index) {
-        final node = matched[index];
-        final id = node.id;
-        final hasChildren = widget.childrenOf(id).isNotEmpty;
+        final item = matched[index];
 
         return ProductLocationTreeRow(
-          label: node.nodeName,
-          count: widget.productCountOf(id),
+          label: item.pathParts.join(' › '),
+          count: widget.productCountOf(item),
           depth: 0,
-          icon: SaleLocationTreeNode.iconOf(node, hasChildren),
-          isSelected: widget.selectedLocationId == id,
+          icon: SaleLocationTreeNode.iconOf(item),
+          isSelected:
+              item.locationId != null &&
+              widget.selectedLocationId == item.locationId,
           onTap: () {
-            widget.onSelect(id);
+            widget.onSelect(item);
             Navigator.of(context).pop();
           },
         );
@@ -473,13 +437,15 @@ class _ProductLookupSaleLocationDrawerState
     );
   }
 
-  /// Duyệt cây theo chiều sâu, gom các node khớp từ khoá vào [result].
-  void _collectMatched(SaleLocationNode node, List<SaleLocationNode> result) {
-    final id = node.id;
+  /// Duyệt cây theo chiều sâu, gom các cấp khớp từ khoá vào [result].
+  void _collectMatched(
+    SaleLocationTreeItem item,
+    List<SaleLocationTreeItem> result,
+  ) {
+    final haystack = item.pathParts.join(' ').toLowerCase();
+    if (haystack.contains(_keyword)) result.add(item);
 
-    if (node.searchText.contains(_keyword)) result.add(node);
-
-    for (final child in widget.childrenOf(id)) {
+    for (final child in item.children) {
       _collectMatched(child, result);
     }
   }

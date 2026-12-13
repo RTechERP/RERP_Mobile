@@ -28,7 +28,7 @@ mixin _$SaleLocationNode {
   @JsonKey(name: 'ParentID')
   int? get parentId => throw _privateConstructorUsedError;
 
-  /// Loại cấp của node (vd. `ROW`).
+  /// Loại cấp của node (`"ROW"`, `"BIN"`...).
   @JsonKey(name: 'LevelType')
   String? get levelType => throw _privateConstructorUsedError;
 
@@ -519,7 +519,7 @@ class _$SaleLocationNodeImpl implements _SaleLocationNode {
   @JsonKey(name: 'ParentID')
   final int? parentId;
 
-  /// Loại cấp của node (vd. `ROW`).
+  /// Loại cấp của node (`"ROW"`, `"BIN"`...).
   @override
   @JsonKey(name: 'LevelType')
   final String? levelType;
@@ -780,7 +780,7 @@ abstract class _SaleLocationNode implements SaleLocationNode {
   int? get parentId;
   @override
 
-  /// Loại cấp của node (vd. `ROW`).
+  /// Loại cấp của node (`"ROW"`, `"BIN"`...).
   @JsonKey(name: 'LevelType')
   String? get levelType;
   @override

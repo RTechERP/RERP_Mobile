@@ -4,60 +4,55 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 
 /// Cây vị trí kho sale dạng node lồng nhau.
 ///
-/// Mỗi node là 1 cấp trong cây (Khu vực → Kệ / Dãy → Tầng → Hàng / Pallet →
-/// Vị trí). Bấm vào node có con để mở / đóng nhánh, bấm vào node bất kỳ để lọc
-/// sản phẩm theo phạm vi node đó.
+/// Mỗi node là 1 cấp trong cây dựng từ đường dẫn vị trí
+/// (`DỰ ÁN > Dãy 1 > Tầng 1 > Kệ A1 > A1.1`). Bấm vào node có con để mở /
+/// đóng nhánh, bấm vào node lá để lọc sản phẩm theo vị trí đó.
 ///
 /// Hiệu năng: node con chỉ được dựng khi nhánh đang mở, nên cây lớn nhiều
 /// nghìn vị trí vẫn không dựng hết widget cùng lúc.
 class SaleLocationTreeNode extends StatelessWidget {
   const SaleLocationTreeNode({
     super.key,
-    required this.node,
-    required this.childrenOf,
+    required this.item,
     required this.productCountOf,
     required this.selectedLocationId,
-    required this.expandedIds,
+    required this.expandedKeys,
     required this.onToggleExpand,
     required this.onSelect,
-    this.depth = 0,
     this.selectedLocationKey,
   });
 
-  /// Node cần vẽ (kèm toàn bộ nhánh con khi mở).
-  final SaleLocationNode node;
+  /// Cấp cần vẽ (kèm toàn bộ nhánh con khi mở).
+  final SaleLocationTreeItem item;
 
-  /// Lấy danh sách node con của 1 node.
-  final List<SaleLocationNode> Function(int? parentId) childrenOf;
+  /// Đếm số sản phẩm (gồm cả nhánh con) tại 1 cấp.
+  final int Function(SaleLocationTreeItem item) productCountOf;
 
-  /// Đếm số sản phẩm (gồm cả nhánh con) tại 1 node.
-  final int Function(int? locationId) productCountOf;
-
-  /// Id node đang được chọn.
+  /// Id vị trí đang được chọn.
   final int? selectedLocationId;
 
-  /// Tập id các node đang mở nhánh.
-  final Set<int> expandedIds;
+  /// Tập key các cấp đang mở nhánh.
+  final Set<String> expandedKeys;
 
-  /// Mở / đóng nhánh 1 node.
-  final void Function(int? locationId) onToggleExpand;
+  /// Mở / đóng nhánh 1 cấp.
+  final void Function(String key) onToggleExpand;
 
-  /// Chọn node để lọc sản phẩm.
-  final void Function(int? locationId) onSelect;
+  /// Chọn cấp để lọc sản phẩm.
+  final void Function(SaleLocationTreeItem item) onSelect;
 
-  /// Cấp thụt lề hiện tại (0 = gốc).
-  final int depth;
-
-  /// Key gắn cho dòng của node đang chọn — dùng để cuộn tới khi mở drawer.
+  /// Key gắn cho dòng của cấp đang chọn — dùng để cuộn tới khi mở drawer.
   final GlobalKey? selectedLocationKey;
+
+  /// Cấp này có đang được chọn hay không.
+  bool get _isSelected {
+    final id = item.locationId;
+    return id != null && selectedLocationId == id;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final nodeId = node.id;
-    final children = childrenOf(nodeId);
-    final hasChildren = children.isNotEmpty;
-    final isExpanded = nodeId != null && expandedIds.contains(nodeId);
-    final isSelected = nodeId != null && selectedLocationId == nodeId;
+    final isExpanded = expandedKeys.contains(item.key);
+    final isSelected = _isSelected;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -65,37 +60,39 @@ class SaleLocationTreeNode extends StatelessWidget {
       children: [
         ProductLocationTreeRow(
           key: isSelected ? selectedLocationKey : null,
-          label: node.nodeName,
-          count: productCountOf(nodeId),
-          depth: depth,
-          icon: iconOf(node, hasChildren),
-          hasChildren: hasChildren,
+          label: item.label,
+          count: productCountOf(item),
+          depth: item.depth,
+          icon: iconOf(item),
+          hasChildren: item.hasChildren,
           isExpanded: isExpanded,
           isSelected: isSelected,
-          isBold: depth == 0,
+          isBold: item.depth == 0,
           onTap: () {
-            /// Node có con → vừa chọn vừa mở nhánh để thấy cấp con.
-            if (hasChildren) onToggleExpand(nodeId);
-            onSelect(nodeId);
+            /// Node cha → chỉ mở / đóng nhánh. Node lá (có id vị trí) → chọn
+            /// để lọc sản phẩm.
+            if (item.hasChildren) {
+              onToggleExpand(item.key);
+              return;
+            }
+            onSelect(item);
           },
         ),
-        if (isExpanded && hasChildren)
+        if (isExpanded && item.hasChildren)
           ProductLocationTreeGroup(
             isExpanded: true,
-            childDepth: depth + 1,
+            childDepth: item.depth + 1,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final child in children)
+                for (final child in item.children)
                   SaleLocationTreeNode(
-                    node: child,
-                    childrenOf: childrenOf,
+                    item: child,
                     productCountOf: productCountOf,
                     selectedLocationId: selectedLocationId,
-                    expandedIds: expandedIds,
+                    expandedKeys: expandedKeys,
                     onToggleExpand: onToggleExpand,
                     onSelect: onSelect,
-                    depth: depth + 1,
                     selectedLocationKey: selectedLocationKey,
                   ),
               ],
@@ -106,15 +103,12 @@ class SaleLocationTreeNode extends StatelessWidget {
   }
 
   /// Icon theo cấp của node.
-  static IconData iconOf(SaleLocationNode node, bool hasChildren) {
-    if ((node.binName ?? '').trim().isNotEmpty) {
-      return Icons.square_foot_outlined;
-    }
-    if ((node.rowName ?? '').trim().isNotEmpty) return Icons.view_agenda_outlined;
-    if ((node.floorName ?? '').trim().isNotEmpty) return Icons.layers_outlined;
-    if ((node.aisleName ?? '').trim().isNotEmpty) return Icons.shelves;
-    if ((node.rackName ?? '').trim().isNotEmpty) return Icons.warehouse_outlined;
-    if ((node.zoneName ?? '').trim().isNotEmpty) return Icons.grid_view_rounded;
-    return hasChildren ? Icons.folder_outlined : Icons.place_outlined;
+  static IconData iconOf(SaleLocationTreeItem item) {
+    if (item.locationId != null) return Icons.square_foot_outlined;
+    if (item.depth == 0) return Icons.warehouse_outlined;
+    if (item.depth == 1) return Icons.shelves;
+    if (item.depth == 2) return Icons.layers_outlined;
+    if (item.depth == 3) return Icons.view_agenda_outlined;
+    return item.hasChildren ? Icons.folder_outlined : Icons.place_outlined;
   }
 }

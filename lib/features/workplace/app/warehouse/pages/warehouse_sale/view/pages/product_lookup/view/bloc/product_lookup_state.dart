@@ -13,19 +13,13 @@ class ProductLookupSaleState extends BaseBlocState {
   /// Danh sách sản phẩm từ API `search-products`.
   final List<SaleProduct> products;
 
-  /// Các node gốc của cây vị trí.
-  final List<SaleLocationNode> rootNodes;
+  /// Các cấp gốc của cây sơ đồ vị trí.
+  final List<SaleLocationTreeItem> rootItems;
 
-  /// Map `parentId` → danh sách node con.
-  final Map<int, List<SaleLocationNode>> childrenByParent;
-
-  /// Map `nodeId` → node (tra cứu O(1)).
+  /// Map `nodeId` → node gốc từ API (tra cứu O(1)).
   final Map<int, SaleLocationNode> nodeById;
 
-  /// Map `locationId` → số sản phẩm đang nằm tại vị trí đó.
-  final Map<int, int> productCountByLocation;
-
-  /// Tổng số sản phẩm trong kho.
+  /// Tổng số sản phẩm đã gán vị trí (cộng dồn `ProductCount` của cây).
   final int totalProductCount;
 
   /// Danh sách sản phẩm đang hiển thị.
@@ -43,20 +37,11 @@ class ProductLookupSaleState extends BaseBlocState {
   /// Có lấy cả sản phẩm chưa gán vị trí hay không.
   final bool includeUnassigned;
 
-  /// One-shot: đang tải danh sách sản phẩm sau khi quét mã QR.
-  final bool isScanning;
-
-  /// One-shot: thông báo kết quả quét.
-  final String? scanMessage;
-
-  /// One-shot: mã đã quét cần mở drawer sơ đồ vị trí và điền vào ô tìm kiếm.
-  final String? drawerSearchKeyword;
-
-  /// Bộ đếm yêu cầu mở drawer sơ đồ vị trí.
-  final int drawerSearchRequestId;
-
-  /// Id vị trí đã quét thành công (null = chưa quét được vị trí nào).
-  final int? scannedLocationId;
+  /// Đang tải lại danh sách sản phẩm sau khi đổi bộ lọc hay không.
+  ///
+  /// Tách khỏi [status] để cây vị trí trong drawer không bị thay bằng skeleton
+  /// mỗi lần chọn node.
+  final bool isProductsLoading;
 
   /// Id kho đang tra cứu.
   static const int warehouseId = 1;
@@ -66,21 +51,15 @@ class ProductLookupSaleState extends BaseBlocState {
     super.message,
     this.locations = const [],
     this.products = const [],
-    this.rootNodes = const [],
-    this.childrenByParent = const {},
+    this.rootItems = const [],
     this.nodeById = const {},
-    this.productCountByLocation = const {},
     this.totalProductCount = 0,
     this.visibleItems = const [],
     this.keyword = '',
     this.productGroupId = 0,
     this.selectedLocationId,
     this.includeUnassigned = false,
-    this.isScanning = false,
-    this.scanMessage,
-    this.drawerSearchKeyword,
-    this.drawerSearchRequestId = 0,
-    this.scannedLocationId,
+    this.isProductsLoading = false,
   });
 
   /// Trạng thái ban đầu.
@@ -92,6 +71,27 @@ class ProductLookupSaleState extends BaseBlocState {
   SaleLocationNode? get selectedNode =>
       selectedLocationId == null ? null : nodeById[selectedLocationId];
 
+  /// Map `locationId` → cấp lá trên cây tương ứng.
+  ///
+  /// Cấp lá là nơi duy nhất mang id vị trí, dùng để lấy lại tên các cấp khi
+  /// gọi API lọc sản phẩm.
+  Map<int, SaleLocationTreeItem> get treeItemByLocationId {
+    final result = <int, SaleLocationTreeItem>{};
+
+    void walk(SaleLocationTreeItem item) {
+      final id = item.locationId;
+      if (id != null) result[id] = item;
+      for (final child in item.children) {
+        walk(child);
+      }
+    }
+
+    for (final root in rootItems) {
+      walk(root);
+    }
+    return result;
+  }
+
   /// Đang áp dụng bộ lọc vị trí nào hay không.
   bool get hasLocationFilter => selectedLocationId != null;
 
@@ -102,30 +102,36 @@ class ProductLookupSaleState extends BaseBlocState {
       keyword.trim().isNotEmpty ||
       includeUnassigned;
 
-  /// Đường dẫn vị trí đang chọn dạng `BQMS › Pallet 1`.
+  /// Đường dẫn vị trí đang chọn dạng `DỰ ÁN › Dãy 1 › A1.1`.
   ///
   /// Bao gồm cả các cấp cha để người dùng biết mình đang lọc ở đâu trong cây.
   List<String> get selectedLocationPathParts {
+    final id = selectedLocationId;
+    if (id == null) return const [];
+
+    final item = treeItemByLocationId[id];
+    if (item != null) return item.pathParts;
+
     final node = selectedNode;
-    if (node == null) return const [];
-    return node.pathParts;
+    return node?.pathParts ?? const [];
   }
 
-  /// Danh sách node con của 1 node (rỗng nếu là node lá).
-  List<SaleLocationNode> childrenOf(int? parentId) {
-    if (parentId == null) return rootNodes;
-    return childrenByParent[parentId] ?? const [];
-  }
-
-  /// Số sản phẩm đang nằm tại 1 vị trí, gồm cả các cấp con của nó.
+  /// Số sản phẩm đang nằm tại 1 cấp trên cây, gồm cả các cấp con của nó.
   ///
-  /// Badge trên cây hiển thị số này để node cha gom đủ sản phẩm của cả nhánh.
-  int productCountOf(int? locationId) {
-    if (locationId == null) return totalProductCount;
+  /// Badge trên cây hiển thị số này để cấp cha gom đủ sản phẩm của cả nhánh.
+  /// Đếm theo `ProductCount` do API trả về, không đếm số dòng sản phẩm: cùng
+  /// một vị trí có thể ứng với nhiều bản ghi trùng đường dẫn, và một dòng sản
+  /// phẩm có thể ứng với nhiều vị trí.
+  int productCountOf(SaleLocationTreeItem? item) {
+    if (item == null) return totalProductCount;
+    return _countOf(item);
+  }
 
-    var count = productCountByLocation[locationId] ?? 0;
-    for (final child in childrenOf(locationId)) {
-      count += productCountOf(child.id);
+  /// Đệ quy cộng dồn số sản phẩm của một cấp và toàn bộ nhánh con.
+  static int _countOf(SaleLocationTreeItem item) {
+    var count = item.productCount ?? 0;
+    for (final child in item.children) {
+      count += _countOf(child);
     }
     return count;
   }
@@ -136,20 +142,14 @@ class ProductLookupSaleState extends BaseBlocState {
     message,
     locations,
     products,
-    rootNodes,
-    childrenByParent,
+    rootItems,
     nodeById,
-    productCountByLocation,
     totalProductCount,
     visibleItems,
     keyword,
     productGroupId,
     selectedLocationId,
     includeUnassigned,
-    isScanning,
-    scanMessage,
-    drawerSearchKeyword,
-    drawerSearchRequestId,
-    scannedLocationId,
+    isProductsLoading,
   ];
 }

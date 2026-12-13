@@ -26,6 +26,31 @@ class ProductLookupSaleSkeletonList extends StatelessWidget {
   }
 }
 
+/// Lớp phủ hiển thị khi đang tải lại danh sách sản phẩm theo bộ lọc mới.
+///
+/// Giữ nguyên danh sách cũ phía dưới (làm mờ) để người dùng thấy màn đang tải
+/// thay vì dữ liệu tự dưng nhảy sang kết quả mới. Chặn luôn thao tác chạm vào
+/// danh sách cũ trong lúc chờ.
+class ProductLookupSaleLoadingOverlay extends StatelessWidget {
+  const ProductLookupSaleLoadingOverlay({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AbsorbPointer(
+      child: ColoredBox(
+        color: AppColors.white.withValues(alpha: 0.72),
+        child: const Center(
+          child: SizedBox(
+            width: 28,
+            height: 28,
+            child: CircularProgressIndicator(strokeWidth: 2.5),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Khung xương của một card sản phẩm.
 class _ProductLookupSaleSkeletonCard extends StatelessWidget {
   const _ProductLookupSaleSkeletonCard();
