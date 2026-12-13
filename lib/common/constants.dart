@@ -642,6 +642,19 @@ class ApiEndPoint {
   static const String assignQrcodeLocations =
       '/ProductLocationtechnical/assign-qrcode-locations';
 
+  /// Kho sale — sơ đồ vị trí (cây Zone → Rack/Aisle → Floor → Row → Bin).
+  /// API: GET /SaleWarehouseLocation/get-all
+  /// ?warehouseID=&productGroupID=&zoneName=&keyword=
+  static const String saleWarehouseLocationGetAll =
+      '/SaleWarehouseLocation/get-all';
+
+  /// Kho sale — danh sách sản phẩm theo vị trí / nhóm / từ khoá.
+  /// API: GET /SaleWarehouseLocation/search-products
+  /// ?warehouseID=&productGroupID=&zoneName=&rackName=&aisleName=&floorName=
+  /// &rowName=&locationID=&keyword=&includeUnassigned=
+  static const String saleWarehouseLocationSearchProducts =
+      '/SaleWarehouseLocation/search-products';
+
   // Material Category
   static const String getMaterialCategories = '/MaterialCategory/get-material-categories';
 

@@ -224,6 +224,8 @@ import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/prod
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/pages/location_transfer_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/pages/product_lookup_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/history_import_export/view/pages/history_import_export_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/pages/product_lookup_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/datasource/models/sale_gdn_model.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/pages/sale_gdn_detail_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/bloc/sale_gdn_bloc.dart';
@@ -1924,6 +1926,22 @@ class AppRouter {
           final extra = state.extra as Map<String, dynamic>?;
           return HistoryImportExportScreen(areaId: extra?['areaId'] as String?);
         },
+      ),
+
+      // Warehouse Sale - Tra cứu theo sơ đồ vị trí (bloc singleton)
+      ShellRoute(
+        builder: (context, state, child) {
+          return BlocProvider.value(
+            value: getIt<ProductLookupSaleBloc>(),
+            child: child,
+          );
+        },
+        routes: [
+          GoRoute(
+            path: RouteNames.warehouseSaleProductLookup,
+            builder: (context, state) => const ProductLookupSaleScreen(),
+          ),
+        ],
       ),
 
       // Warehouse Demo

@@ -170,7 +170,8 @@
   "warehouse_sale": {
     "grn": "Phiếu nhập",
     "gdn": "Phiếu xuất",
-    "history_import_export": "Ls nhập xuất"
+    "history_import_export": "Ls nhập xuất",
+    "product_lookup": "Vị trí"
   },
   "project": {
     "menu": "Menu dự án",

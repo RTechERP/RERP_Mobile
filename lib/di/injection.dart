@@ -214,6 +214,10 @@ import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/prod
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/repository/product_lookup_repo.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/repository/product_lookup_repo_impl.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/datasource/service/product_lookup_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/repository/product_lookup_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/repository/product_lookup_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/datasource/service/sale_gdn_service.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/repository/sale_gdn_repo.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/repository/sale_gdn_repo_impl.dart';
@@ -422,6 +426,10 @@ void configureDependencies() {
     () => ProductLookupService(getIt<Dio>()),
   );
 
+  getIt.registerLazySingleton<ProductLookupSaleService>(
+    () => ProductLookupSaleService(getIt<Dio>()),
+  );
+
   getIt.registerLazySingleton<BorrowHistoryService>(
     () => BorrowHistoryService(getIt<Dio>()),
   );
@@ -620,6 +628,10 @@ void configureDependencies() {
 
   getIt.registerLazySingleton<ProductLookupRepo>(
     () => ProductLookupRepoImpl(getIt<ProductLookupService>()),
+  );
+
+  getIt.registerLazySingleton<ProductLookupSaleRepo>(
+    () => ProductLookupSaleRepoImpl(getIt<ProductLookupSaleService>()),
   );
 
   getIt.registerLazySingleton<BorrowHistoryRepo>(
@@ -994,6 +1006,13 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
   getIt.registerLazySingleton<ProductLookupBloc>(
     () => ProductLookupBloc(
       getIt<ProductLookupRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<ProductLookupSaleBloc>(
+    () => ProductLookupSaleBloc(
+      getIt<ProductLookupSaleRepo>(),
       getIt<LogUtils>(),
     ),
   );

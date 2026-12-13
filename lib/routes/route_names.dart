@@ -336,6 +336,9 @@ class RouteNames {
   static const warehouseDemoProductLocationTransfer =
       '/warehouse_demo_product_location_transfer';
 
+  /// Tra cứu tồn kho kho sale theo sơ đồ vị trí (danh sách sản phẩm + số lượng).
+  static const warehouseSaleProductLookup = '/warehouse_sale_product_lookup';
+
   // Summary Work
   static const summaryWorkLeaving = '/summary-work/leaving';
   static const summaryWorkInOut = '/summary-work/in-out';
