@@ -540,6 +540,15 @@ class AppItemRegistry {
       imageUrl: AppImages.warehouse_location,
       route: RouteNames.warehouseSaleProductLookup,
     ),
+    AppItemModel(
+      id: 'warehouse_sale:inventory_check',
+      name: 'warehouse_sale.inventory_check'.tr(),
+      iconCodePoint: Icons.fact_check_outlined.codePoint,
+      iconFontFamily: 'MaterialIcons',
+      tab: 'warehouse',
+      imageUrl: AppImages.warehouse_inventory_check,
+      route: RouteNames.warehouseSaleInventoryCheck,
+    ),
   ];
   static final List<AppItemModel> warehouse_demo = [
     /// ================= WAREHOUSE DEMO =================

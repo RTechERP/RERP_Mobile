@@ -1,0 +1,549 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/common/widgets/form/index.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_difference_chip.dart';
+
+/// Kết quả nhập từ bottom sheet cập nhật kết quả kiểm kê.
+class InventoryCountSaleItemEditResult {
+  const InventoryCountSaleItemEditResult({
+    required this.quantityActual,
+    required this.note,
+  });
+
+  /// Số lượng thực tế đã kiểm kê.
+  final double quantityActual;
+
+  /// Ghi chú kèm theo.
+  final String note;
+}
+
+/// Bottom sheet nhập số lượng thực tế và ghi chú cho một dòng sản phẩm trong
+/// phiếu kiểm kê.
+///
+/// Quét mã không mở sheet này: mỗi lượt quét được màn ngoài cộng thẳng vào
+/// nháp. Sheet chỉ mở khi người dùng bấm vào card để chỉnh sửa tay.
+///
+/// Bấm "Lưu" sẽ trả về [InventoryCountSaleItemEditResult] để màn nhập vào nháp
+/// (chưa gửi lên server — server chỉ nhận khi bấm "Xác nhận đã kiểm vị trí").
+class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
+  const InventoryCheckSaleSheetItemEditSheet({
+    super.key,
+    required this.item,
+    this.stagedQuantity,
+    this.stagedNote,
+  });
+
+  /// Dòng sản phẩm cần cập nhật kết quả kiểm kê.
+  final InventoryCountSaleSheetItem item;
+
+  /// Số lượng đã nhập trong nháp (chưa lưu lên server) — hiển thị sẵn.
+  final double? stagedQuantity;
+
+  /// Ghi chú đã nhập trong nháp (chưa lưu lên server) — hiển thị sẵn.
+  final String? stagedNote;
+
+  /// Mở bottom sheet. Trả về kết quả nhập hoặc null nếu người dùng huỷ.
+  static Future<InventoryCountSaleItemEditResult?> show(
+    BuildContext context,
+    InventoryCountSaleSheetItem item, {
+    double? stagedQuantity,
+    String? stagedNote,
+  }) {
+    return showModalBottomSheet<InventoryCountSaleItemEditResult>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => InventoryCheckSaleSheetItemEditSheet(
+        item: item,
+        stagedQuantity: stagedQuantity,
+        stagedNote: stagedNote,
+      ),
+    );
+  }
+
+  @override
+  State<InventoryCheckSaleSheetItemEditSheet> createState() =>
+      _InventoryCheckSaleSheetItemEditSheetState();
+}
+
+class _InventoryCheckSaleSheetItemEditSheetState
+    extends State<InventoryCheckSaleSheetItemEditSheet> {
+  /// Controller ô số lượng thực tế.
+  late final TextEditingController _quantityController;
+
+  /// Controller ô ghi chú.
+  late final TextEditingController _noteController;
+
+  /// Lỗi hiển thị dưới ô số lượng thực tế.
+  String? _quantityError;
+
+  /// Số lượng thực tế đang nhập.
+  ///
+  /// `null` = người dùng chưa nhập/quét gì (dòng chưa kiểm kê, ô nhập mới mở
+  /// ở giá trị 0). Nếu dòng đã kiểm kê rồi thì khởi tạo theo số lượng thực tế
+  /// đã lưu trên card; nếu đã có nháp trong phiếu thì lấy giá trị đã nhập để
+  /// không mất dữ liệu.
+  double? _quantity;
+
+  /// Chênh lệch giữa số lượng thực tế đang nhập và số lượng kỳ vọng.
+  ///
+  /// `null` = chưa nhập số lượng → chưa hiển thị chênh lệch.
+  double? get _difference {
+    final quantity = _quantity;
+    if (quantity == null) return null;
+    return quantity - widget.item.expectedQuantity;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final item = widget.item;
+    // Số lượng thực tế khởi tạo lấy theo card đang hiển thị:
+    // - đã có nháp trong phiếu → lấy số lượng đã nhập,
+    // - đã kiểm kê rồi (server đã trả kết quả) → lấy số lượng thực tế đã lưu,
+    // - chưa kiểm kê → 0.
+    final staged = widget.stagedQuantity ?? item.quantityActual;
+    _quantityController = TextEditingController(text: _formatQty(staged ?? 0));
+    _noteController = TextEditingController(
+      text: widget.stagedNote ?? item.note ?? '',
+    );
+    _quantity = staged;
+  }
+
+  @override
+  void dispose() {
+    _quantityController.dispose();
+    _noteController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final item = widget.item;
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: bottomInset),
+      child: Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.8,
+        ),
+        decoration: const BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildHeader(item),
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildInfoRow(item),
+                    const SizedBox(height: 14),
+                    _buildQuantityField(),
+                    const SizedBox(height: 12),
+                    _buildNoteField(),
+                  ],
+                ),
+              ),
+            ),
+            _buildActions(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Header: icon + tên sản phẩm + mã + chip chênh lệch + nút đóng.
+  Widget _buildHeader(InventoryCountSaleSheetItem item) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 12, 12, 14),
+      decoration: const BoxDecoration(
+        color: AppColors.backgroundLight,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(9),
+            decoration: BoxDecoration(
+              color: AppColors.secondaryERP.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const Icon(
+              Icons.edit_note_outlined,
+              color: AppColors.secondaryERP,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _orDash(item.productName),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.enableText,
+                    height: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  _orDash(item.productCode),
+                  style: const TextStyle(fontSize: 12, color: AppColors.gray),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                if (_difference != null) ...[
+                  const SizedBox(height: 6),
+                  InventoryCheckSaleDifferenceChip(difference: _difference),
+                ],
+              ],
+            ),
+          ),
+          IconButton(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.close, size: 20, color: AppColors.gray),
+            tooltip: 'Đóng',
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Dải thông tin số lượng của sản phẩm.
+  ///
+  /// Gồm tồn trong kho / đang mượn / khách mượn (3 thành phần cộng lại thành
+  /// số lượng kỳ vọng) và chênh lệch so với số lượng thực tế đang nhập.
+  Widget _buildInfoRow(InventoryCountSaleSheetItem item) {
+    final difference = _difference;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.backgroundLight,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: _InfoCell(
+              label: 'Tồn',
+              value: _formatQty(item.numberInStore),
+            ),
+          ),
+          Expanded(
+            child: _InfoCell(
+              label: 'Mượn',
+              value: _formatQty(item.numberBorrowing),
+            ),
+          ),
+          Expanded(
+            child: _InfoCell(
+              label: 'KH mượn',
+              value: _formatQty(item.quantityExportMuon),
+            ),
+          ),
+          Expanded(
+            child: _InfoCell(
+              label: 'Lệch',
+              value: difference == null ? '--' : _formatQty(difference),
+              valueColor: _differenceColor(difference),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Ô nhập số lượng thực tế dạng: nút `-` | giá trị | nút `+`.
+  ///
+  /// Nút `+` / `-` hoạt động ở cả 2 chế độ (quét mã / nhập tay) — mỗi lần
+  /// bấm tăng hoặc giảm số lượng thực tế đúng 1 đơn vị.
+  Widget _buildQuantityField() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Số lượng thực tế *',
+          style: TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w600,
+            color: AppColors.gray,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            _StepButton(
+              icon: Icons.remove,
+              onPressed: () => _changeQuantity(-1),
+            ),
+            Expanded(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 8),
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: _quantityError != null
+                        ? Colors.redAccent
+                        : AppColors.hintText,
+                    width: 1.4,
+                  ),
+                ),
+                child: TextField(
+                  controller: _quantityController,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.enableText,
+                  ),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+                  ],
+                  onChanged: (value) {
+                    final quantity = _parseQty(value);
+                    if (_quantityError == null && quantity == _quantity) return;
+                    setState(() {
+                      _quantity = quantity;
+                      _quantityError = null;
+                    });
+                  },
+                  decoration: InputDecoration(
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 14,
+                    ),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    errorText: _quantityError,
+                  ),
+                ),
+              ),
+            ),
+            _StepButton(icon: Icons.add, onPressed: () => _changeQuantity(1)),
+          ],
+        ),
+      ],
+    );
+  }
+
+  /// Tăng / giảm số lượng thực tế theo [delta] đơn vị.
+  ///
+  /// Số lượng luôn tính từ 0 khi chưa có giá trị nào — lần đầu bấm `+` sẽ ra 1.
+  void _changeQuantity(int delta) {
+    final current = _quantity ?? _parseQty(_quantityController.text) ?? 0;
+    final next = current + delta;
+    if (next < 0) return;
+
+    setState(() {
+      _quantity = next;
+      _quantityError = null;
+      _quantityController.text = _formatQty(next);
+    });
+  }
+
+  /// Màu chênh lệch: xanh khi khớp, đỏ khi lệch, xám khi chưa nhập.
+  static Color? _differenceColor(double? difference) {
+    if (difference == null) return null;
+    if (difference == 0) return AppColors.stateSuccessColor;
+    return AppColors.stateErrorColor;
+  }
+
+  /// Ô nhập ghi chú — tự giãn theo nội dung khi nhập.
+  Widget _buildNoteField() {
+    return TextField(
+      controller: _noteController,
+      minLines: 1,
+      keyboardType: TextInputType.multiline,
+      textInputAction: TextInputAction.newline,
+      decoration: formInputDecoration(
+        context,
+        label: 'Ghi chú',
+        icon: Icons.notes_outlined,
+      ),
+    );
+  }
+
+  /// Hành động: huỷ / lưu kết quả kiểm kê.
+  Widget _buildActions() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: AppColors.borderColor)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () => Navigator.pop(context),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.gray,
+                  side: const BorderSide(color: AppColors.borderColor),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  minimumSize: const Size.fromHeight(48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: const Text('Huỷ'),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: ElevatedButton(
+                onPressed: _handleSave,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primaryERP,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  minimumSize: const Size.fromHeight(48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: const Text(
+                  'Lưu',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Validate số lượng thực tế rồi trả kết quả về màn (chỉ lưu giá trị, chưa
+  /// gửi lên server).
+  ///
+  /// Dùng [_quantity] (null khi người dùng chưa nhập/quét gì) để bắt buộc
+  /// nhập liệu trước khi lưu — tránh lưu nhầm 0 cho dòng chưa kiểm. Muốn lưu
+  /// kết quả 0 thì gõ "0" vào ô nhập.
+  void _handleSave() {
+    final quantity = _quantity;
+
+    if (quantity == null || quantity < 0) {
+      setState(() => _quantityError = 'Vui lòng nhập số lượng thực tế hợp lệ');
+      return;
+    }
+
+    Navigator.pop(
+      context,
+      InventoryCountSaleItemEditResult(
+        quantityActual: quantity,
+        note: _noteController.text.trim(),
+      ),
+    );
+  }
+
+  /// Parse số lượng từ chuỗi nhập (chấp nhận cả dấu phẩy thập phân).
+  static double? _parseQty(String raw) {
+    return double.tryParse(raw.trim().replaceAll(',', '.'));
+  }
+
+  /// Text hiển thị, `--` nếu rỗng.
+  static String _orDash(String? value) {
+    final trimmed = (value ?? '').trim();
+    return trimmed.isEmpty ? '--' : trimmed;
+  }
+
+  /// Format số lượng — bỏ phần thập phân `,00` nếu là số nguyên.
+  static String _formatQty(num? value) {
+    if (value == null) return '--';
+    if (value == value.roundToDouble()) return value.toStringAsFixed(0);
+    return value.toStringAsFixed(2);
+  }
+}
+
+/// Nút tăng / giảm số lượng thực tế.
+class _StepButton extends StatelessWidget {
+  const _StepButton({required this.icon, required this.onPressed});
+
+  /// Icon hiển thị trên nút.
+  final IconData icon;
+
+  /// Callback khi bấm nút.
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.primaryERP.withValues(alpha: 0.1),
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          width: 46,
+          height: 46,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: AppColors.primaryERP.withValues(alpha: 0.4),
+            ),
+          ),
+          child: Icon(icon, size: 22, color: AppColors.primaryERP),
+        ),
+      ),
+    );
+  }
+}
+
+/// Một ô thông tin nhỏ trong dải tồn kho.
+class _InfoCell extends StatelessWidget {
+  const _InfoCell({required this.label, required this.value, this.valueColor});
+
+  final String label;
+  final String value;
+
+  /// Màu hiển thị giá trị (dùng cho ô chênh lệch).
+  final Color? valueColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text(
+          label,
+          style: const TextStyle(fontSize: 10.5, color: AppColors.gray),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(height: 3),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w800,
+            color: valueColor ?? AppColors.enableText,
+          ),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
+    );
+  }
+}

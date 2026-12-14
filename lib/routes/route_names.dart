@@ -169,12 +169,10 @@ class RouteNames {
   static const bookingGuestHouse = '/reg_general/booking_guest_house';
 
   /// Đặt phòng nhà nghỉ — thêm mới phiếu đặt.
-  static const bookingGuestHouseAdd =
-      '/reg_general/booking_guest_house/add';
+  static const bookingGuestHouseAdd = '/reg_general/booking_guest_house/add';
 
   /// Đặt phòng nhà nghỉ — chỉnh sửa phiếu đặt.
-  static const bookingGuestHouseEdit =
-      '/reg_general/booking_guest_house/edit';
+  static const bookingGuestHouseEdit = '/reg_general/booking_guest_house/edit';
 
   /// Đặt phòng nhà nghỉ — cập nhật TTQT (UI cũ, có file bill/hoá đơn).
   static const bookingGuestHouseSettlement =
@@ -319,6 +317,15 @@ class RouteNames {
   static const warehouseSaleGdnDetail = '/warehouse_sale_gdn/detail';
   static const warehouseSaleHistoryImportExport =
       '/warehouse_sale_history_import_export';
+
+  // Kiểm kê kho Sale (copy từ kho Demo)
+  static const warehouseSaleInventoryCheck = '/warehouse_sale_inventory_check';
+  static const warehouseSaleInventoryCheckAdd =
+      '/warehouse_sale_inventory_check/add';
+  static const warehouseSaleInventoryCheckEdit =
+      '/warehouse_sale_inventory_check/edit';
+  static const warehouseSaleInventoryCheckSheet =
+      '/warehouse_sale_inventory_check/sheet';
   static const warehouseDemoInventoryCheck = '/warehouse_demo_inventory_check';
   static const warehouseDemoInventoryCheckAdd =
       '/warehouse_demo_inventory_check/add';

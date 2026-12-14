@@ -219,6 +219,10 @@ import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inve
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_edit_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_sheet_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_add_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_edit_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_sheet_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/view/pages/product_return_approval_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/pages/location_transfer_screen.dart';
@@ -2000,6 +2004,43 @@ class AppRouter {
             );
           }
           return InventoryCheckSheetScreen(countId: extra);
+        },
+      ),
+
+      // Warehouse Sale - Kiểm kê (copy từ kho Demo)
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheck,
+        builder: (context, state) => const InventoryCheckSaleScreen(),
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheckAdd,
+        builder: (context, state) => const InventoryCheckSaleAddScreen(),
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheckEdit,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! int) {
+            return const Scaffold(
+              body: Center(child: Text('Thiếu id đợt kiểm kê')),
+            );
+          }
+          return InventoryCheckSaleEditScreen(id: extra);
+        },
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheckSheet,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! int) {
+            return const Scaffold(
+              body: Center(child: Text('Thiếu id đợt kiểm kê')),
+            );
+          }
+          return InventoryCheckSaleSheetScreen(countId: extra);
         },
       ),
 

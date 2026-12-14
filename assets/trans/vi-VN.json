@@ -171,7 +171,8 @@
     "grn": "Phiếu nhập",
     "gdn": "Phiếu xuất",
     "history_import_export": "Ls nhập xuất",
-    "product_lookup": "Vị trí"
+    "product_lookup": "Vị trí",
+    "inventory_check": "Kiểm kê"
   },
   "project": {
     "menu": "Menu dự án",
