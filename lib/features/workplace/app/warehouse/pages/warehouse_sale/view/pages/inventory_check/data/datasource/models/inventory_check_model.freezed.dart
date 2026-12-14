@@ -3444,12 +3444,12 @@ mixin _$InventoryCountSaleSheetItem {
   int? get id => throw _privateConstructorUsedError;
 
   /// Id đợt kiểm kê cha.
-  @JsonKey(name: 'WarehouseInventoryCountID')
+  @JsonKey(name: 'WarehouseInventoryCountSaleID')
   int? get warehouseInventoryCountSaleId => throw _privateConstructorUsedError;
 
-  /// Id sản phẩm (theo hệ thống RTC).
-  @JsonKey(name: 'ProductRTCID')
-  int? get productRtcId => throw _privateConstructorUsedError;
+  /// Id sản phẩm bán (khớp `ProductSaleID` của API lưu kết quả kiểm kê).
+  @JsonKey(name: 'ProductSaleID')
+  int? get productSaleId => throw _privateConstructorUsedError;
 
   /// Mã sản phẩm.
   @JsonKey(name: 'ProductCode')
@@ -3459,16 +3459,20 @@ mixin _$InventoryCountSaleSheetItem {
   @JsonKey(name: 'ProductName')
   String? get productName => throw _privateConstructorUsedError;
 
-  /// Mã nội bộ sản phẩm.
-  @JsonKey(name: 'ProductCodeRTC')
+  /// Mã nội bộ sản phẩm (mã mới).
+  @JsonKey(name: 'ProductNewCode')
   String? get productCodeRtc => throw _privateConstructorUsedError;
+
+  /// Mã QR của sản phẩm.
+  @JsonKey(name: 'QCode')
+  String? get qCode => throw _privateConstructorUsedError;
 
   /// Nhà sản xuất.
   @JsonKey(name: 'Maker')
   String? get maker => throw _privateConstructorUsedError;
 
   /// Đơn vị tính.
-  @JsonKey(name: 'UnitName')
+  @JsonKey(name: 'Unit')
   String? get unitName => throw _privateConstructorUsedError;
 
   /// Địa chỉ kho (ô lưu trữ).
@@ -3479,49 +3483,20 @@ mixin _$InventoryCountSaleSheetItem {
   @JsonKey(name: 'LocationName')
   String? get locationName => throw _privateConstructorUsedError;
 
-  /// Số serial.
-  @JsonKey(name: 'SerialNumber')
-  String? get serialNumber => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Serial')
-  String? get serial => throw _privateConstructorUsedError;
-  @JsonKey(name: 'PartNumber')
-  String? get partNumber => throw _privateConstructorUsedError;
-
   /// Id nhóm sản phẩm.
-  @JsonKey(name: 'ProductGroupRTCID')
+  @JsonKey(name: 'ProductGroupID')
   int? get productGroupRtcId => throw _privateConstructorUsedError;
 
   /// Tên nhóm sản phẩm.
   @JsonKey(name: 'ProductGroupName')
   String? get productGroupName => throw _privateConstructorUsedError;
 
-  /// Vị trí kho Modula.
-  @JsonKey(name: 'ModulaLocationName')
-  String? get modulaLocationName => throw _privateConstructorUsedError;
-
-  /// Số lượng tồn trong kho.
-  @JsonKey(name: 'NumberInStore')
+  /// Số lượng tồn trong kho tại thời điểm lấy phiếu.
+  ///
+  /// API Sale trả `InventoryQuantity` (tồn thực tế); `TotalQuantityLastActual`
+  /// là tồn đã chốt của lần kiểm trước nên không dùng làm số kỳ vọng.
+  @JsonKey(name: 'InventoryQuantity')
   int get numberInStore => throw _privateConstructorUsedError;
-
-  /// Tồn kho thực tế (hệ thống).
-  @JsonKey(name: 'InventoryReal')
-  int get inventoryReal => throw _privateConstructorUsedError;
-
-  /// Số lượng nhập.
-  @JsonKey(name: 'NumberImport')
-  double get numberImport => throw _privateConstructorUsedError;
-
-  /// Số lượng xuất.
-  @JsonKey(name: 'NumberExport')
-  double get numberExport => throw _privateConstructorUsedError;
-
-  /// Số lượng đang mượn.
-  @JsonKey(name: 'NumberBorrowing')
-  int get numberBorrowing => throw _privateConstructorUsedError;
-
-  /// Số lượng xuất mượn.
-  @JsonKey(name: 'QuantityExportMuon')
-  int get quantityExportMuon => throw _privateConstructorUsedError;
 
   /// Số lượng thực tế kiểm kê (null = chưa kiểm kê).
   @JsonKey(name: 'QuantityActual')
@@ -3539,28 +3514,6 @@ mixin _$InventoryCountSaleSheetItem {
   @JsonKey(name: 'HasCounted')
   bool get hasCounted => throw _privateConstructorUsedError;
 
-  /// Số lượng đang mượn (chi tiết).
-  @JsonKey(name: 'BorrowedQuantity')
-  double? get borrowedQuantity => throw _privateConstructorUsedError;
-
-  /// Số lượng khách hàng đang mượn.
-  @JsonKey(name: 'CustomerBorrowedQuantity')
-  double? get customerBorrowedQuantity => throw _privateConstructorUsedError;
-
-  /// Tồn kho tổng.
-  @JsonKey(name: 'InventoryQuantity')
-  double? get inventoryQuantity => throw _privateConstructorUsedError;
-
-  /// Id vị trí kho của sản phẩm (0 = chưa có vị trí).
-  ///
-  /// Dùng để gọi API `get-inventory-sheet-mobile` lọc theo vị trí.
-  @JsonKey(name: 'ProductLocationID')
-  int? get productLocationId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'UpdatedDate')
-  String? get updatedDate => throw _privateConstructorUsedError;
-  @JsonKey(name: 'UpdatedBy')
-  String? get updatedBy => throw _privateConstructorUsedError;
-
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
   $InventoryCountSaleSheetItemCopyWith<InventoryCountSaleSheetItem>
@@ -3577,39 +3530,24 @@ abstract class $InventoryCountSaleSheetItemCopyWith<$Res> {
   @useResult
   $Res call(
       {@JsonKey(name: 'ID') int? id,
-      @JsonKey(name: 'WarehouseInventoryCountID')
+      @JsonKey(name: 'WarehouseInventoryCountSaleID')
       int? warehouseInventoryCountSaleId,
-      @JsonKey(name: 'ProductRTCID') int? productRtcId,
+      @JsonKey(name: 'ProductSaleID') int? productSaleId,
       @JsonKey(name: 'ProductCode') String? productCode,
       @JsonKey(name: 'ProductName') String? productName,
-      @JsonKey(name: 'ProductCodeRTC') String? productCodeRtc,
+      @JsonKey(name: 'ProductNewCode') String? productCodeRtc,
+      @JsonKey(name: 'QCode') String? qCode,
       @JsonKey(name: 'Maker') String? maker,
-      @JsonKey(name: 'UnitName') String? unitName,
+      @JsonKey(name: 'Unit') String? unitName,
       @JsonKey(name: 'AddressBox') String? addressBox,
       @JsonKey(name: 'LocationName') String? locationName,
-      @JsonKey(name: 'SerialNumber') String? serialNumber,
-      @JsonKey(name: 'Serial') String? serial,
-      @JsonKey(name: 'PartNumber') String? partNumber,
-      @JsonKey(name: 'ProductGroupRTCID') int? productGroupRtcId,
+      @JsonKey(name: 'ProductGroupID') int? productGroupRtcId,
       @JsonKey(name: 'ProductGroupName') String? productGroupName,
-      @JsonKey(name: 'ModulaLocationName') String? modulaLocationName,
-      @JsonKey(name: 'NumberInStore') int numberInStore,
-      @JsonKey(name: 'InventoryReal') int inventoryReal,
-      @JsonKey(name: 'NumberImport') double numberImport,
-      @JsonKey(name: 'NumberExport') double numberExport,
-      @JsonKey(name: 'NumberBorrowing') int numberBorrowing,
-      @JsonKey(name: 'QuantityExportMuon') int quantityExportMuon,
+      @JsonKey(name: 'InventoryQuantity') int numberInStore,
       @JsonKey(name: 'QuantityActual') double? quantityActual,
       @JsonKey(name: 'Difference') double? difference,
       @JsonKey(name: 'Note') String? note,
-      @JsonKey(name: 'HasCounted') bool hasCounted,
-      @JsonKey(name: 'BorrowedQuantity') double? borrowedQuantity,
-      @JsonKey(name: 'CustomerBorrowedQuantity')
-      double? customerBorrowedQuantity,
-      @JsonKey(name: 'InventoryQuantity') double? inventoryQuantity,
-      @JsonKey(name: 'ProductLocationID') int? productLocationId,
-      @JsonKey(name: 'UpdatedDate') String? updatedDate,
-      @JsonKey(name: 'UpdatedBy') String? updatedBy});
+      @JsonKey(name: 'HasCounted') bool hasCounted});
 }
 
 /// @nodoc
@@ -3628,36 +3566,22 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
   $Res call({
     Object? id = freezed,
     Object? warehouseInventoryCountSaleId = freezed,
-    Object? productRtcId = freezed,
+    Object? productSaleId = freezed,
     Object? productCode = freezed,
     Object? productName = freezed,
     Object? productCodeRtc = freezed,
+    Object? qCode = freezed,
     Object? maker = freezed,
     Object? unitName = freezed,
     Object? addressBox = freezed,
     Object? locationName = freezed,
-    Object? serialNumber = freezed,
-    Object? serial = freezed,
-    Object? partNumber = freezed,
     Object? productGroupRtcId = freezed,
     Object? productGroupName = freezed,
-    Object? modulaLocationName = freezed,
     Object? numberInStore = null,
-    Object? inventoryReal = null,
-    Object? numberImport = null,
-    Object? numberExport = null,
-    Object? numberBorrowing = null,
-    Object? quantityExportMuon = null,
     Object? quantityActual = freezed,
     Object? difference = freezed,
     Object? note = freezed,
     Object? hasCounted = null,
-    Object? borrowedQuantity = freezed,
-    Object? customerBorrowedQuantity = freezed,
-    Object? inventoryQuantity = freezed,
-    Object? productLocationId = freezed,
-    Object? updatedDate = freezed,
-    Object? updatedBy = freezed,
   }) {
     return _then(_value.copyWith(
       id: freezed == id
@@ -3668,9 +3592,9 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
           ? _value.warehouseInventoryCountSaleId
           : warehouseInventoryCountSaleId // ignore: cast_nullable_to_non_nullable
               as int?,
-      productRtcId: freezed == productRtcId
-          ? _value.productRtcId
-          : productRtcId // ignore: cast_nullable_to_non_nullable
+      productSaleId: freezed == productSaleId
+          ? _value.productSaleId
+          : productSaleId // ignore: cast_nullable_to_non_nullable
               as int?,
       productCode: freezed == productCode
           ? _value.productCode
@@ -3683,6 +3607,10 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
       productCodeRtc: freezed == productCodeRtc
           ? _value.productCodeRtc
           : productCodeRtc // ignore: cast_nullable_to_non_nullable
+              as String?,
+      qCode: freezed == qCode
+          ? _value.qCode
+          : qCode // ignore: cast_nullable_to_non_nullable
               as String?,
       maker: freezed == maker
           ? _value.maker
@@ -3700,18 +3628,6 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
           ? _value.locationName
           : locationName // ignore: cast_nullable_to_non_nullable
               as String?,
-      serialNumber: freezed == serialNumber
-          ? _value.serialNumber
-          : serialNumber // ignore: cast_nullable_to_non_nullable
-              as String?,
-      serial: freezed == serial
-          ? _value.serial
-          : serial // ignore: cast_nullable_to_non_nullable
-              as String?,
-      partNumber: freezed == partNumber
-          ? _value.partNumber
-          : partNumber // ignore: cast_nullable_to_non_nullable
-              as String?,
       productGroupRtcId: freezed == productGroupRtcId
           ? _value.productGroupRtcId
           : productGroupRtcId // ignore: cast_nullable_to_non_nullable
@@ -3720,33 +3636,9 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
           ? _value.productGroupName
           : productGroupName // ignore: cast_nullable_to_non_nullable
               as String?,
-      modulaLocationName: freezed == modulaLocationName
-          ? _value.modulaLocationName
-          : modulaLocationName // ignore: cast_nullable_to_non_nullable
-              as String?,
       numberInStore: null == numberInStore
           ? _value.numberInStore
           : numberInStore // ignore: cast_nullable_to_non_nullable
-              as int,
-      inventoryReal: null == inventoryReal
-          ? _value.inventoryReal
-          : inventoryReal // ignore: cast_nullable_to_non_nullable
-              as int,
-      numberImport: null == numberImport
-          ? _value.numberImport
-          : numberImport // ignore: cast_nullable_to_non_nullable
-              as double,
-      numberExport: null == numberExport
-          ? _value.numberExport
-          : numberExport // ignore: cast_nullable_to_non_nullable
-              as double,
-      numberBorrowing: null == numberBorrowing
-          ? _value.numberBorrowing
-          : numberBorrowing // ignore: cast_nullable_to_non_nullable
-              as int,
-      quantityExportMuon: null == quantityExportMuon
-          ? _value.quantityExportMuon
-          : quantityExportMuon // ignore: cast_nullable_to_non_nullable
               as int,
       quantityActual: freezed == quantityActual
           ? _value.quantityActual
@@ -3764,30 +3656,6 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
           ? _value.hasCounted
           : hasCounted // ignore: cast_nullable_to_non_nullable
               as bool,
-      borrowedQuantity: freezed == borrowedQuantity
-          ? _value.borrowedQuantity
-          : borrowedQuantity // ignore: cast_nullable_to_non_nullable
-              as double?,
-      customerBorrowedQuantity: freezed == customerBorrowedQuantity
-          ? _value.customerBorrowedQuantity
-          : customerBorrowedQuantity // ignore: cast_nullable_to_non_nullable
-              as double?,
-      inventoryQuantity: freezed == inventoryQuantity
-          ? _value.inventoryQuantity
-          : inventoryQuantity // ignore: cast_nullable_to_non_nullable
-              as double?,
-      productLocationId: freezed == productLocationId
-          ? _value.productLocationId
-          : productLocationId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      updatedDate: freezed == updatedDate
-          ? _value.updatedDate
-          : updatedDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      updatedBy: freezed == updatedBy
-          ? _value.updatedBy
-          : updatedBy // ignore: cast_nullable_to_non_nullable
-              as String?,
     ) as $Val);
   }
 }
@@ -3803,39 +3671,24 @@ abstract class _$$InventoryCountSaleSheetItemImplCopyWith<$Res>
   @useResult
   $Res call(
       {@JsonKey(name: 'ID') int? id,
-      @JsonKey(name: 'WarehouseInventoryCountID')
+      @JsonKey(name: 'WarehouseInventoryCountSaleID')
       int? warehouseInventoryCountSaleId,
-      @JsonKey(name: 'ProductRTCID') int? productRtcId,
+      @JsonKey(name: 'ProductSaleID') int? productSaleId,
       @JsonKey(name: 'ProductCode') String? productCode,
       @JsonKey(name: 'ProductName') String? productName,
-      @JsonKey(name: 'ProductCodeRTC') String? productCodeRtc,
+      @JsonKey(name: 'ProductNewCode') String? productCodeRtc,
+      @JsonKey(name: 'QCode') String? qCode,
       @JsonKey(name: 'Maker') String? maker,
-      @JsonKey(name: 'UnitName') String? unitName,
+      @JsonKey(name: 'Unit') String? unitName,
       @JsonKey(name: 'AddressBox') String? addressBox,
       @JsonKey(name: 'LocationName') String? locationName,
-      @JsonKey(name: 'SerialNumber') String? serialNumber,
-      @JsonKey(name: 'Serial') String? serial,
-      @JsonKey(name: 'PartNumber') String? partNumber,
-      @JsonKey(name: 'ProductGroupRTCID') int? productGroupRtcId,
+      @JsonKey(name: 'ProductGroupID') int? productGroupRtcId,
       @JsonKey(name: 'ProductGroupName') String? productGroupName,
-      @JsonKey(name: 'ModulaLocationName') String? modulaLocationName,
-      @JsonKey(name: 'NumberInStore') int numberInStore,
-      @JsonKey(name: 'InventoryReal') int inventoryReal,
-      @JsonKey(name: 'NumberImport') double numberImport,
-      @JsonKey(name: 'NumberExport') double numberExport,
-      @JsonKey(name: 'NumberBorrowing') int numberBorrowing,
-      @JsonKey(name: 'QuantityExportMuon') int quantityExportMuon,
+      @JsonKey(name: 'InventoryQuantity') int numberInStore,
       @JsonKey(name: 'QuantityActual') double? quantityActual,
       @JsonKey(name: 'Difference') double? difference,
       @JsonKey(name: 'Note') String? note,
-      @JsonKey(name: 'HasCounted') bool hasCounted,
-      @JsonKey(name: 'BorrowedQuantity') double? borrowedQuantity,
-      @JsonKey(name: 'CustomerBorrowedQuantity')
-      double? customerBorrowedQuantity,
-      @JsonKey(name: 'InventoryQuantity') double? inventoryQuantity,
-      @JsonKey(name: 'ProductLocationID') int? productLocationId,
-      @JsonKey(name: 'UpdatedDate') String? updatedDate,
-      @JsonKey(name: 'UpdatedBy') String? updatedBy});
+      @JsonKey(name: 'HasCounted') bool hasCounted});
 }
 
 /// @nodoc
@@ -3853,36 +3706,22 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
   $Res call({
     Object? id = freezed,
     Object? warehouseInventoryCountSaleId = freezed,
-    Object? productRtcId = freezed,
+    Object? productSaleId = freezed,
     Object? productCode = freezed,
     Object? productName = freezed,
     Object? productCodeRtc = freezed,
+    Object? qCode = freezed,
     Object? maker = freezed,
     Object? unitName = freezed,
     Object? addressBox = freezed,
     Object? locationName = freezed,
-    Object? serialNumber = freezed,
-    Object? serial = freezed,
-    Object? partNumber = freezed,
     Object? productGroupRtcId = freezed,
     Object? productGroupName = freezed,
-    Object? modulaLocationName = freezed,
     Object? numberInStore = null,
-    Object? inventoryReal = null,
-    Object? numberImport = null,
-    Object? numberExport = null,
-    Object? numberBorrowing = null,
-    Object? quantityExportMuon = null,
     Object? quantityActual = freezed,
     Object? difference = freezed,
     Object? note = freezed,
     Object? hasCounted = null,
-    Object? borrowedQuantity = freezed,
-    Object? customerBorrowedQuantity = freezed,
-    Object? inventoryQuantity = freezed,
-    Object? productLocationId = freezed,
-    Object? updatedDate = freezed,
-    Object? updatedBy = freezed,
   }) {
     return _then(_$InventoryCountSaleSheetItemImpl(
       id: freezed == id
@@ -3893,9 +3732,9 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
           ? _value.warehouseInventoryCountSaleId
           : warehouseInventoryCountSaleId // ignore: cast_nullable_to_non_nullable
               as int?,
-      productRtcId: freezed == productRtcId
-          ? _value.productRtcId
-          : productRtcId // ignore: cast_nullable_to_non_nullable
+      productSaleId: freezed == productSaleId
+          ? _value.productSaleId
+          : productSaleId // ignore: cast_nullable_to_non_nullable
               as int?,
       productCode: freezed == productCode
           ? _value.productCode
@@ -3908,6 +3747,10 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
       productCodeRtc: freezed == productCodeRtc
           ? _value.productCodeRtc
           : productCodeRtc // ignore: cast_nullable_to_non_nullable
+              as String?,
+      qCode: freezed == qCode
+          ? _value.qCode
+          : qCode // ignore: cast_nullable_to_non_nullable
               as String?,
       maker: freezed == maker
           ? _value.maker
@@ -3925,18 +3768,6 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
           ? _value.locationName
           : locationName // ignore: cast_nullable_to_non_nullable
               as String?,
-      serialNumber: freezed == serialNumber
-          ? _value.serialNumber
-          : serialNumber // ignore: cast_nullable_to_non_nullable
-              as String?,
-      serial: freezed == serial
-          ? _value.serial
-          : serial // ignore: cast_nullable_to_non_nullable
-              as String?,
-      partNumber: freezed == partNumber
-          ? _value.partNumber
-          : partNumber // ignore: cast_nullable_to_non_nullable
-              as String?,
       productGroupRtcId: freezed == productGroupRtcId
           ? _value.productGroupRtcId
           : productGroupRtcId // ignore: cast_nullable_to_non_nullable
@@ -3945,33 +3776,9 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
           ? _value.productGroupName
           : productGroupName // ignore: cast_nullable_to_non_nullable
               as String?,
-      modulaLocationName: freezed == modulaLocationName
-          ? _value.modulaLocationName
-          : modulaLocationName // ignore: cast_nullable_to_non_nullable
-              as String?,
       numberInStore: null == numberInStore
           ? _value.numberInStore
           : numberInStore // ignore: cast_nullable_to_non_nullable
-              as int,
-      inventoryReal: null == inventoryReal
-          ? _value.inventoryReal
-          : inventoryReal // ignore: cast_nullable_to_non_nullable
-              as int,
-      numberImport: null == numberImport
-          ? _value.numberImport
-          : numberImport // ignore: cast_nullable_to_non_nullable
-              as double,
-      numberExport: null == numberExport
-          ? _value.numberExport
-          : numberExport // ignore: cast_nullable_to_non_nullable
-              as double,
-      numberBorrowing: null == numberBorrowing
-          ? _value.numberBorrowing
-          : numberBorrowing // ignore: cast_nullable_to_non_nullable
-              as int,
-      quantityExportMuon: null == quantityExportMuon
-          ? _value.quantityExportMuon
-          : quantityExportMuon // ignore: cast_nullable_to_non_nullable
               as int,
       quantityActual: freezed == quantityActual
           ? _value.quantityActual
@@ -3989,30 +3796,6 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
           ? _value.hasCounted
           : hasCounted // ignore: cast_nullable_to_non_nullable
               as bool,
-      borrowedQuantity: freezed == borrowedQuantity
-          ? _value.borrowedQuantity
-          : borrowedQuantity // ignore: cast_nullable_to_non_nullable
-              as double?,
-      customerBorrowedQuantity: freezed == customerBorrowedQuantity
-          ? _value.customerBorrowedQuantity
-          : customerBorrowedQuantity // ignore: cast_nullable_to_non_nullable
-              as double?,
-      inventoryQuantity: freezed == inventoryQuantity
-          ? _value.inventoryQuantity
-          : inventoryQuantity // ignore: cast_nullable_to_non_nullable
-              as double?,
-      productLocationId: freezed == productLocationId
-          ? _value.productLocationId
-          : productLocationId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      updatedDate: freezed == updatedDate
-          ? _value.updatedDate
-          : updatedDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      updatedBy: freezed == updatedBy
-          ? _value.updatedBy
-          : updatedBy // ignore: cast_nullable_to_non_nullable
-              as String?,
     ));
   }
 }
@@ -4023,38 +3806,24 @@ class _$InventoryCountSaleSheetItemImpl
     implements _InventoryCountSaleSheetItem {
   const _$InventoryCountSaleSheetItemImpl(
       {@JsonKey(name: 'ID') this.id,
-      @JsonKey(name: 'WarehouseInventoryCountID')
+      @JsonKey(name: 'WarehouseInventoryCountSaleID')
       this.warehouseInventoryCountSaleId,
-      @JsonKey(name: 'ProductRTCID') this.productRtcId,
+      @JsonKey(name: 'ProductSaleID') this.productSaleId,
       @JsonKey(name: 'ProductCode') this.productCode,
       @JsonKey(name: 'ProductName') this.productName,
-      @JsonKey(name: 'ProductCodeRTC') this.productCodeRtc,
+      @JsonKey(name: 'ProductNewCode') this.productCodeRtc,
+      @JsonKey(name: 'QCode') this.qCode,
       @JsonKey(name: 'Maker') this.maker,
-      @JsonKey(name: 'UnitName') this.unitName,
+      @JsonKey(name: 'Unit') this.unitName,
       @JsonKey(name: 'AddressBox') this.addressBox,
       @JsonKey(name: 'LocationName') this.locationName,
-      @JsonKey(name: 'SerialNumber') this.serialNumber,
-      @JsonKey(name: 'Serial') this.serial,
-      @JsonKey(name: 'PartNumber') this.partNumber,
-      @JsonKey(name: 'ProductGroupRTCID') this.productGroupRtcId,
+      @JsonKey(name: 'ProductGroupID') this.productGroupRtcId,
       @JsonKey(name: 'ProductGroupName') this.productGroupName,
-      @JsonKey(name: 'ModulaLocationName') this.modulaLocationName,
-      @JsonKey(name: 'NumberInStore') this.numberInStore = 0,
-      @JsonKey(name: 'InventoryReal') this.inventoryReal = 0,
-      @JsonKey(name: 'NumberImport') this.numberImport = 0,
-      @JsonKey(name: 'NumberExport') this.numberExport = 0,
-      @JsonKey(name: 'NumberBorrowing') this.numberBorrowing = 0,
-      @JsonKey(name: 'QuantityExportMuon') this.quantityExportMuon = 0,
+      @JsonKey(name: 'InventoryQuantity') this.numberInStore = 0,
       @JsonKey(name: 'QuantityActual') this.quantityActual,
       @JsonKey(name: 'Difference') this.difference,
       @JsonKey(name: 'Note') this.note,
-      @JsonKey(name: 'HasCounted') this.hasCounted = false,
-      @JsonKey(name: 'BorrowedQuantity') this.borrowedQuantity,
-      @JsonKey(name: 'CustomerBorrowedQuantity') this.customerBorrowedQuantity,
-      @JsonKey(name: 'InventoryQuantity') this.inventoryQuantity,
-      @JsonKey(name: 'ProductLocationID') this.productLocationId,
-      @JsonKey(name: 'UpdatedDate') this.updatedDate,
-      @JsonKey(name: 'UpdatedBy') this.updatedBy});
+      @JsonKey(name: 'HasCounted') this.hasCounted = false});
 
   factory _$InventoryCountSaleSheetItemImpl.fromJson(
           Map<String, dynamic> json) =>
@@ -4066,13 +3835,13 @@ class _$InventoryCountSaleSheetItemImpl
 
   /// Id đợt kiểm kê cha.
   @override
-  @JsonKey(name: 'WarehouseInventoryCountID')
+  @JsonKey(name: 'WarehouseInventoryCountSaleID')
   final int? warehouseInventoryCountSaleId;
 
-  /// Id sản phẩm (theo hệ thống RTC).
+  /// Id sản phẩm bán (khớp `ProductSaleID` của API lưu kết quả kiểm kê).
   @override
-  @JsonKey(name: 'ProductRTCID')
-  final int? productRtcId;
+  @JsonKey(name: 'ProductSaleID')
+  final int? productSaleId;
 
   /// Mã sản phẩm.
   @override
@@ -4084,10 +3853,15 @@ class _$InventoryCountSaleSheetItemImpl
   @JsonKey(name: 'ProductName')
   final String? productName;
 
-  /// Mã nội bộ sản phẩm.
+  /// Mã nội bộ sản phẩm (mã mới).
   @override
-  @JsonKey(name: 'ProductCodeRTC')
+  @JsonKey(name: 'ProductNewCode')
   final String? productCodeRtc;
+
+  /// Mã QR của sản phẩm.
+  @override
+  @JsonKey(name: 'QCode')
+  final String? qCode;
 
   /// Nhà sản xuất.
   @override
@@ -4096,7 +3870,7 @@ class _$InventoryCountSaleSheetItemImpl
 
   /// Đơn vị tính.
   @override
-  @JsonKey(name: 'UnitName')
+  @JsonKey(name: 'Unit')
   final String? unitName;
 
   /// Địa chỉ kho (ô lưu trữ).
@@ -4109,20 +3883,9 @@ class _$InventoryCountSaleSheetItemImpl
   @JsonKey(name: 'LocationName')
   final String? locationName;
 
-  /// Số serial.
-  @override
-  @JsonKey(name: 'SerialNumber')
-  final String? serialNumber;
-  @override
-  @JsonKey(name: 'Serial')
-  final String? serial;
-  @override
-  @JsonKey(name: 'PartNumber')
-  final String? partNumber;
-
   /// Id nhóm sản phẩm.
   @override
-  @JsonKey(name: 'ProductGroupRTCID')
+  @JsonKey(name: 'ProductGroupID')
   final int? productGroupRtcId;
 
   /// Tên nhóm sản phẩm.
@@ -4130,40 +3893,13 @@ class _$InventoryCountSaleSheetItemImpl
   @JsonKey(name: 'ProductGroupName')
   final String? productGroupName;
 
-  /// Vị trí kho Modula.
+  /// Số lượng tồn trong kho tại thời điểm lấy phiếu.
+  ///
+  /// API Sale trả `InventoryQuantity` (tồn thực tế); `TotalQuantityLastActual`
+  /// là tồn đã chốt của lần kiểm trước nên không dùng làm số kỳ vọng.
   @override
-  @JsonKey(name: 'ModulaLocationName')
-  final String? modulaLocationName;
-
-  /// Số lượng tồn trong kho.
-  @override
-  @JsonKey(name: 'NumberInStore')
+  @JsonKey(name: 'InventoryQuantity')
   final int numberInStore;
-
-  /// Tồn kho thực tế (hệ thống).
-  @override
-  @JsonKey(name: 'InventoryReal')
-  final int inventoryReal;
-
-  /// Số lượng nhập.
-  @override
-  @JsonKey(name: 'NumberImport')
-  final double numberImport;
-
-  /// Số lượng xuất.
-  @override
-  @JsonKey(name: 'NumberExport')
-  final double numberExport;
-
-  /// Số lượng đang mượn.
-  @override
-  @JsonKey(name: 'NumberBorrowing')
-  final int numberBorrowing;
-
-  /// Số lượng xuất mượn.
-  @override
-  @JsonKey(name: 'QuantityExportMuon')
-  final int quantityExportMuon;
 
   /// Số lượng thực tế kiểm kê (null = chưa kiểm kê).
   @override
@@ -4185,37 +3921,9 @@ class _$InventoryCountSaleSheetItemImpl
   @JsonKey(name: 'HasCounted')
   final bool hasCounted;
 
-  /// Số lượng đang mượn (chi tiết).
-  @override
-  @JsonKey(name: 'BorrowedQuantity')
-  final double? borrowedQuantity;
-
-  /// Số lượng khách hàng đang mượn.
-  @override
-  @JsonKey(name: 'CustomerBorrowedQuantity')
-  final double? customerBorrowedQuantity;
-
-  /// Tồn kho tổng.
-  @override
-  @JsonKey(name: 'InventoryQuantity')
-  final double? inventoryQuantity;
-
-  /// Id vị trí kho của sản phẩm (0 = chưa có vị trí).
-  ///
-  /// Dùng để gọi API `get-inventory-sheet-mobile` lọc theo vị trí.
-  @override
-  @JsonKey(name: 'ProductLocationID')
-  final int? productLocationId;
-  @override
-  @JsonKey(name: 'UpdatedDate')
-  final String? updatedDate;
-  @override
-  @JsonKey(name: 'UpdatedBy')
-  final String? updatedBy;
-
   @override
   String toString() {
-    return 'InventoryCountSaleSheetItem(id: $id, warehouseInventoryCountSaleId: $warehouseInventoryCountSaleId, productRtcId: $productRtcId, productCode: $productCode, productName: $productName, productCodeRtc: $productCodeRtc, maker: $maker, unitName: $unitName, addressBox: $addressBox, locationName: $locationName, serialNumber: $serialNumber, serial: $serial, partNumber: $partNumber, productGroupRtcId: $productGroupRtcId, productGroupName: $productGroupName, modulaLocationName: $modulaLocationName, numberInStore: $numberInStore, inventoryReal: $inventoryReal, numberImport: $numberImport, numberExport: $numberExport, numberBorrowing: $numberBorrowing, quantityExportMuon: $quantityExportMuon, quantityActual: $quantityActual, difference: $difference, note: $note, hasCounted: $hasCounted, borrowedQuantity: $borrowedQuantity, customerBorrowedQuantity: $customerBorrowedQuantity, inventoryQuantity: $inventoryQuantity, productLocationId: $productLocationId, updatedDate: $updatedDate, updatedBy: $updatedBy)';
+    return 'InventoryCountSaleSheetItem(id: $id, warehouseInventoryCountSaleId: $warehouseInventoryCountSaleId, productSaleId: $productSaleId, productCode: $productCode, productName: $productName, productCodeRtc: $productCodeRtc, qCode: $qCode, maker: $maker, unitName: $unitName, addressBox: $addressBox, locationName: $locationName, productGroupRtcId: $productGroupRtcId, productGroupName: $productGroupName, numberInStore: $numberInStore, quantityActual: $quantityActual, difference: $difference, note: $note, hasCounted: $hasCounted)';
   }
 
   @override
@@ -4228,14 +3936,15 @@ class _$InventoryCountSaleSheetItemImpl
                     warehouseInventoryCountSaleId) ||
                 other.warehouseInventoryCountSaleId ==
                     warehouseInventoryCountSaleId) &&
-            (identical(other.productRtcId, productRtcId) ||
-                other.productRtcId == productRtcId) &&
+            (identical(other.productSaleId, productSaleId) ||
+                other.productSaleId == productSaleId) &&
             (identical(other.productCode, productCode) ||
                 other.productCode == productCode) &&
             (identical(other.productName, productName) ||
                 other.productName == productName) &&
             (identical(other.productCodeRtc, productCodeRtc) ||
                 other.productCodeRtc == productCodeRtc) &&
+            (identical(other.qCode, qCode) || other.qCode == qCode) &&
             (identical(other.maker, maker) || other.maker == maker) &&
             (identical(other.unitName, unitName) ||
                 other.unitName == unitName) &&
@@ -4243,88 +3952,43 @@ class _$InventoryCountSaleSheetItemImpl
                 other.addressBox == addressBox) &&
             (identical(other.locationName, locationName) ||
                 other.locationName == locationName) &&
-            (identical(other.serialNumber, serialNumber) ||
-                other.serialNumber == serialNumber) &&
-            (identical(other.serial, serial) || other.serial == serial) &&
-            (identical(other.partNumber, partNumber) ||
-                other.partNumber == partNumber) &&
             (identical(other.productGroupRtcId, productGroupRtcId) ||
                 other.productGroupRtcId == productGroupRtcId) &&
             (identical(other.productGroupName, productGroupName) ||
                 other.productGroupName == productGroupName) &&
-            (identical(other.modulaLocationName, modulaLocationName) ||
-                other.modulaLocationName == modulaLocationName) &&
             (identical(other.numberInStore, numberInStore) ||
                 other.numberInStore == numberInStore) &&
-            (identical(other.inventoryReal, inventoryReal) ||
-                other.inventoryReal == inventoryReal) &&
-            (identical(other.numberImport, numberImport) ||
-                other.numberImport == numberImport) &&
-            (identical(other.numberExport, numberExport) ||
-                other.numberExport == numberExport) &&
-            (identical(other.numberBorrowing, numberBorrowing) ||
-                other.numberBorrowing == numberBorrowing) &&
-            (identical(other.quantityExportMuon, quantityExportMuon) ||
-                other.quantityExportMuon == quantityExportMuon) &&
             (identical(other.quantityActual, quantityActual) ||
                 other.quantityActual == quantityActual) &&
             (identical(other.difference, difference) ||
                 other.difference == difference) &&
             (identical(other.note, note) || other.note == note) &&
             (identical(other.hasCounted, hasCounted) ||
-                other.hasCounted == hasCounted) &&
-            (identical(other.borrowedQuantity, borrowedQuantity) ||
-                other.borrowedQuantity == borrowedQuantity) &&
-            (identical(
-                    other.customerBorrowedQuantity, customerBorrowedQuantity) ||
-                other.customerBorrowedQuantity == customerBorrowedQuantity) &&
-            (identical(other.inventoryQuantity, inventoryQuantity) ||
-                other.inventoryQuantity == inventoryQuantity) &&
-            (identical(other.productLocationId, productLocationId) ||
-                other.productLocationId == productLocationId) &&
-            (identical(other.updatedDate, updatedDate) ||
-                other.updatedDate == updatedDate) &&
-            (identical(other.updatedBy, updatedBy) ||
-                other.updatedBy == updatedBy));
+                other.hasCounted == hasCounted));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hashAll([
-        runtimeType,
-        id,
-        warehouseInventoryCountSaleId,
-        productRtcId,
-        productCode,
-        productName,
-        productCodeRtc,
-        maker,
-        unitName,
-        addressBox,
-        locationName,
-        serialNumber,
-        serial,
-        partNumber,
-        productGroupRtcId,
-        productGroupName,
-        modulaLocationName,
-        numberInStore,
-        inventoryReal,
-        numberImport,
-        numberExport,
-        numberBorrowing,
-        quantityExportMuon,
-        quantityActual,
-        difference,
-        note,
-        hasCounted,
-        borrowedQuantity,
-        customerBorrowedQuantity,
-        inventoryQuantity,
-        productLocationId,
-        updatedDate,
-        updatedBy
-      ]);
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      warehouseInventoryCountSaleId,
+      productSaleId,
+      productCode,
+      productName,
+      productCodeRtc,
+      qCode,
+      maker,
+      unitName,
+      addressBox,
+      locationName,
+      productGroupRtcId,
+      productGroupName,
+      numberInStore,
+      quantityActual,
+      difference,
+      note,
+      hasCounted);
 
   @JsonKey(ignore: true)
   @override
@@ -4345,39 +4009,24 @@ abstract class _InventoryCountSaleSheetItem
     implements InventoryCountSaleSheetItem {
   const factory _InventoryCountSaleSheetItem(
           {@JsonKey(name: 'ID') final int? id,
-          @JsonKey(name: 'WarehouseInventoryCountID')
+          @JsonKey(name: 'WarehouseInventoryCountSaleID')
           final int? warehouseInventoryCountSaleId,
-          @JsonKey(name: 'ProductRTCID') final int? productRtcId,
+          @JsonKey(name: 'ProductSaleID') final int? productSaleId,
           @JsonKey(name: 'ProductCode') final String? productCode,
           @JsonKey(name: 'ProductName') final String? productName,
-          @JsonKey(name: 'ProductCodeRTC') final String? productCodeRtc,
+          @JsonKey(name: 'ProductNewCode') final String? productCodeRtc,
+          @JsonKey(name: 'QCode') final String? qCode,
           @JsonKey(name: 'Maker') final String? maker,
-          @JsonKey(name: 'UnitName') final String? unitName,
+          @JsonKey(name: 'Unit') final String? unitName,
           @JsonKey(name: 'AddressBox') final String? addressBox,
           @JsonKey(name: 'LocationName') final String? locationName,
-          @JsonKey(name: 'SerialNumber') final String? serialNumber,
-          @JsonKey(name: 'Serial') final String? serial,
-          @JsonKey(name: 'PartNumber') final String? partNumber,
-          @JsonKey(name: 'ProductGroupRTCID') final int? productGroupRtcId,
+          @JsonKey(name: 'ProductGroupID') final int? productGroupRtcId,
           @JsonKey(name: 'ProductGroupName') final String? productGroupName,
-          @JsonKey(name: 'ModulaLocationName') final String? modulaLocationName,
-          @JsonKey(name: 'NumberInStore') final int numberInStore,
-          @JsonKey(name: 'InventoryReal') final int inventoryReal,
-          @JsonKey(name: 'NumberImport') final double numberImport,
-          @JsonKey(name: 'NumberExport') final double numberExport,
-          @JsonKey(name: 'NumberBorrowing') final int numberBorrowing,
-          @JsonKey(name: 'QuantityExportMuon') final int quantityExportMuon,
+          @JsonKey(name: 'InventoryQuantity') final int numberInStore,
           @JsonKey(name: 'QuantityActual') final double? quantityActual,
           @JsonKey(name: 'Difference') final double? difference,
           @JsonKey(name: 'Note') final String? note,
-          @JsonKey(name: 'HasCounted') final bool hasCounted,
-          @JsonKey(name: 'BorrowedQuantity') final double? borrowedQuantity,
-          @JsonKey(name: 'CustomerBorrowedQuantity')
-          final double? customerBorrowedQuantity,
-          @JsonKey(name: 'InventoryQuantity') final double? inventoryQuantity,
-          @JsonKey(name: 'ProductLocationID') final int? productLocationId,
-          @JsonKey(name: 'UpdatedDate') final String? updatedDate,
-          @JsonKey(name: 'UpdatedBy') final String? updatedBy}) =
+          @JsonKey(name: 'HasCounted') final bool hasCounted}) =
       _$InventoryCountSaleSheetItemImpl;
 
   factory _InventoryCountSaleSheetItem.fromJson(Map<String, dynamic> json) =
@@ -4389,13 +4038,13 @@ abstract class _InventoryCountSaleSheetItem
   @override
 
   /// Id đợt kiểm kê cha.
-  @JsonKey(name: 'WarehouseInventoryCountID')
+  @JsonKey(name: 'WarehouseInventoryCountSaleID')
   int? get warehouseInventoryCountSaleId;
   @override
 
-  /// Id sản phẩm (theo hệ thống RTC).
-  @JsonKey(name: 'ProductRTCID')
-  int? get productRtcId;
+  /// Id sản phẩm bán (khớp `ProductSaleID` của API lưu kết quả kiểm kê).
+  @JsonKey(name: 'ProductSaleID')
+  int? get productSaleId;
   @override
 
   /// Mã sản phẩm.
@@ -4408,9 +4057,14 @@ abstract class _InventoryCountSaleSheetItem
   String? get productName;
   @override
 
-  /// Mã nội bộ sản phẩm.
-  @JsonKey(name: 'ProductCodeRTC')
+  /// Mã nội bộ sản phẩm (mã mới).
+  @JsonKey(name: 'ProductNewCode')
   String? get productCodeRtc;
+  @override
+
+  /// Mã QR của sản phẩm.
+  @JsonKey(name: 'QCode')
+  String? get qCode;
   @override
 
   /// Nhà sản xuất.
@@ -4419,7 +4073,7 @@ abstract class _InventoryCountSaleSheetItem
   @override
 
   /// Đơn vị tính.
-  @JsonKey(name: 'UnitName')
+  @JsonKey(name: 'Unit')
   String? get unitName;
   @override
 
@@ -4433,19 +4087,8 @@ abstract class _InventoryCountSaleSheetItem
   String? get locationName;
   @override
 
-  /// Số serial.
-  @JsonKey(name: 'SerialNumber')
-  String? get serialNumber;
-  @override
-  @JsonKey(name: 'Serial')
-  String? get serial;
-  @override
-  @JsonKey(name: 'PartNumber')
-  String? get partNumber;
-  @override
-
   /// Id nhóm sản phẩm.
-  @JsonKey(name: 'ProductGroupRTCID')
+  @JsonKey(name: 'ProductGroupID')
   int? get productGroupRtcId;
   @override
 
@@ -4454,39 +4097,12 @@ abstract class _InventoryCountSaleSheetItem
   String? get productGroupName;
   @override
 
-  /// Vị trí kho Modula.
-  @JsonKey(name: 'ModulaLocationName')
-  String? get modulaLocationName;
-  @override
-
-  /// Số lượng tồn trong kho.
-  @JsonKey(name: 'NumberInStore')
+  /// Số lượng tồn trong kho tại thời điểm lấy phiếu.
+  ///
+  /// API Sale trả `InventoryQuantity` (tồn thực tế); `TotalQuantityLastActual`
+  /// là tồn đã chốt của lần kiểm trước nên không dùng làm số kỳ vọng.
+  @JsonKey(name: 'InventoryQuantity')
   int get numberInStore;
-  @override
-
-  /// Tồn kho thực tế (hệ thống).
-  @JsonKey(name: 'InventoryReal')
-  int get inventoryReal;
-  @override
-
-  /// Số lượng nhập.
-  @JsonKey(name: 'NumberImport')
-  double get numberImport;
-  @override
-
-  /// Số lượng xuất.
-  @JsonKey(name: 'NumberExport')
-  double get numberExport;
-  @override
-
-  /// Số lượng đang mượn.
-  @JsonKey(name: 'NumberBorrowing')
-  int get numberBorrowing;
-  @override
-
-  /// Số lượng xuất mượn.
-  @JsonKey(name: 'QuantityExportMuon')
-  int get quantityExportMuon;
   @override
 
   /// Số lượng thực tế kiểm kê (null = chưa kiểm kê).
@@ -4508,1681 +4124,7 @@ abstract class _InventoryCountSaleSheetItem
   @JsonKey(name: 'HasCounted')
   bool get hasCounted;
   @override
-
-  /// Số lượng đang mượn (chi tiết).
-  @JsonKey(name: 'BorrowedQuantity')
-  double? get borrowedQuantity;
-  @override
-
-  /// Số lượng khách hàng đang mượn.
-  @JsonKey(name: 'CustomerBorrowedQuantity')
-  double? get customerBorrowedQuantity;
-  @override
-
-  /// Tồn kho tổng.
-  @JsonKey(name: 'InventoryQuantity')
-  double? get inventoryQuantity;
-  @override
-
-  /// Id vị trí kho của sản phẩm (0 = chưa có vị trí).
-  ///
-  /// Dùng để gọi API `get-inventory-sheet-mobile` lọc theo vị trí.
-  @JsonKey(name: 'ProductLocationID')
-  int? get productLocationId;
-  @override
-  @JsonKey(name: 'UpdatedDate')
-  String? get updatedDate;
-  @override
-  @JsonKey(name: 'UpdatedBy')
-  String? get updatedBy;
-  @override
   @JsonKey(ignore: true)
   _$$InventoryCountSaleSheetItemImplCopyWith<_$InventoryCountSaleSheetItemImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-InventoryProductLocationSale _$InventoryProductLocationSaleFromJson(
-    Map<String, dynamic> json) {
-  return _InventoryProductLocationSale.fromJson(json);
-}
-
-/// @nodoc
-mixin _$InventoryProductLocationSale {
-  /// Id vị trí kho (0 = chưa có vị trí).
-  @JsonKey(name: 'ID')
-  int? get id => throw _privateConstructorUsedError;
-
-  /// Mã vị trí (vd. `K1-T3.1`).
-  @JsonKey(name: 'LocationCode')
-  String? get locationCode => throw _privateConstructorUsedError;
-
-  /// Tên vị trí.
-  @JsonKey(name: 'LocationName')
-  String? get locationName => throw _privateConstructorUsedError;
-
-  /// Tên vị trí cũ (dùng khi vị trí đã được đổi tên).
-  @JsonKey(name: 'OldLocationName')
-  String? get oldLocationName => throw _privateConstructorUsedError;
-
-  /// Id kho chứa vị trí.
-  @JsonKey(name: 'WarehouseID')
-  int? get warehouseId => throw _privateConstructorUsedError;
-
-  /// Loại vị trí (0 = thường, 1 = kệ...).
-  @JsonKey(name: 'LocationType')
-  int? get locationType => throw _privateConstructorUsedError;
-
-  /// Thứ tự hiển thị.
-  @JsonKey(name: 'STT')
-  int? get stt => throw _privateConstructorUsedError;
-
-  /// Tổng số mã sản phẩm thuộc vị trí này trong đợt kiểm kê.
-  @JsonKey(name: 'TotalCount')
-  int get totalCount => throw _privateConstructorUsedError;
-
-  /// Số mã đã kiểm (`QuantityActual` khác null).
-  @JsonKey(name: 'CountedCount')
-  int get countedCount => throw _privateConstructorUsedError;
-
-  /// Số mã chưa kiểm.
-  @JsonKey(name: 'UncountedCount')
-  int get uncountedCount => throw _privateConstructorUsedError;
-
-  /// Vị trí đã kiểm xong hay chưa.
-  @JsonKey(name: 'IsCompleted')
-  bool get isCompleted => throw _privateConstructorUsedError;
-
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $InventoryProductLocationSaleCopyWith<InventoryProductLocationSale>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $InventoryProductLocationSaleCopyWith<$Res> {
-  factory $InventoryProductLocationSaleCopyWith(
-          InventoryProductLocationSale value,
-          $Res Function(InventoryProductLocationSale) then) =
-      _$InventoryProductLocationSaleCopyWithImpl<$Res,
-          InventoryProductLocationSale>;
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'ID') int? id,
-      @JsonKey(name: 'LocationCode') String? locationCode,
-      @JsonKey(name: 'LocationName') String? locationName,
-      @JsonKey(name: 'OldLocationName') String? oldLocationName,
-      @JsonKey(name: 'WarehouseID') int? warehouseId,
-      @JsonKey(name: 'LocationType') int? locationType,
-      @JsonKey(name: 'STT') int? stt,
-      @JsonKey(name: 'TotalCount') int totalCount,
-      @JsonKey(name: 'CountedCount') int countedCount,
-      @JsonKey(name: 'UncountedCount') int uncountedCount,
-      @JsonKey(name: 'IsCompleted') bool isCompleted});
-}
-
-/// @nodoc
-class _$InventoryProductLocationSaleCopyWithImpl<$Res,
-        $Val extends InventoryProductLocationSale>
-    implements $InventoryProductLocationSaleCopyWith<$Res> {
-  _$InventoryProductLocationSaleCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? locationCode = freezed,
-    Object? locationName = freezed,
-    Object? oldLocationName = freezed,
-    Object? warehouseId = freezed,
-    Object? locationType = freezed,
-    Object? stt = freezed,
-    Object? totalCount = null,
-    Object? countedCount = null,
-    Object? uncountedCount = null,
-    Object? isCompleted = null,
-  }) {
-    return _then(_value.copyWith(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      locationCode: freezed == locationCode
-          ? _value.locationCode
-          : locationCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      locationName: freezed == locationName
-          ? _value.locationName
-          : locationName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      oldLocationName: freezed == oldLocationName
-          ? _value.oldLocationName
-          : oldLocationName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      warehouseId: freezed == warehouseId
-          ? _value.warehouseId
-          : warehouseId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      locationType: freezed == locationType
-          ? _value.locationType
-          : locationType // ignore: cast_nullable_to_non_nullable
-              as int?,
-      stt: freezed == stt
-          ? _value.stt
-          : stt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      totalCount: null == totalCount
-          ? _value.totalCount
-          : totalCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      countedCount: null == countedCount
-          ? _value.countedCount
-          : countedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      uncountedCount: null == uncountedCount
-          ? _value.uncountedCount
-          : uncountedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      isCompleted: null == isCompleted
-          ? _value.isCompleted
-          : isCompleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$InventoryProductLocationSaleImplCopyWith<$Res>
-    implements $InventoryProductLocationSaleCopyWith<$Res> {
-  factory _$$InventoryProductLocationSaleImplCopyWith(
-          _$InventoryProductLocationSaleImpl value,
-          $Res Function(_$InventoryProductLocationSaleImpl) then) =
-      __$$InventoryProductLocationSaleImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'ID') int? id,
-      @JsonKey(name: 'LocationCode') String? locationCode,
-      @JsonKey(name: 'LocationName') String? locationName,
-      @JsonKey(name: 'OldLocationName') String? oldLocationName,
-      @JsonKey(name: 'WarehouseID') int? warehouseId,
-      @JsonKey(name: 'LocationType') int? locationType,
-      @JsonKey(name: 'STT') int? stt,
-      @JsonKey(name: 'TotalCount') int totalCount,
-      @JsonKey(name: 'CountedCount') int countedCount,
-      @JsonKey(name: 'UncountedCount') int uncountedCount,
-      @JsonKey(name: 'IsCompleted') bool isCompleted});
-}
-
-/// @nodoc
-class __$$InventoryProductLocationSaleImplCopyWithImpl<$Res>
-    extends _$InventoryProductLocationSaleCopyWithImpl<$Res,
-        _$InventoryProductLocationSaleImpl>
-    implements _$$InventoryProductLocationSaleImplCopyWith<$Res> {
-  __$$InventoryProductLocationSaleImplCopyWithImpl(
-      _$InventoryProductLocationSaleImpl _value,
-      $Res Function(_$InventoryProductLocationSaleImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? locationCode = freezed,
-    Object? locationName = freezed,
-    Object? oldLocationName = freezed,
-    Object? warehouseId = freezed,
-    Object? locationType = freezed,
-    Object? stt = freezed,
-    Object? totalCount = null,
-    Object? countedCount = null,
-    Object? uncountedCount = null,
-    Object? isCompleted = null,
-  }) {
-    return _then(_$InventoryProductLocationSaleImpl(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      locationCode: freezed == locationCode
-          ? _value.locationCode
-          : locationCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      locationName: freezed == locationName
-          ? _value.locationName
-          : locationName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      oldLocationName: freezed == oldLocationName
-          ? _value.oldLocationName
-          : oldLocationName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      warehouseId: freezed == warehouseId
-          ? _value.warehouseId
-          : warehouseId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      locationType: freezed == locationType
-          ? _value.locationType
-          : locationType // ignore: cast_nullable_to_non_nullable
-              as int?,
-      stt: freezed == stt
-          ? _value.stt
-          : stt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      totalCount: null == totalCount
-          ? _value.totalCount
-          : totalCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      countedCount: null == countedCount
-          ? _value.countedCount
-          : countedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      uncountedCount: null == uncountedCount
-          ? _value.uncountedCount
-          : uncountedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      isCompleted: null == isCompleted
-          ? _value.isCompleted
-          : isCompleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$InventoryProductLocationSaleImpl
-    implements _InventoryProductLocationSale {
-  const _$InventoryProductLocationSaleImpl(
-      {@JsonKey(name: 'ID') this.id,
-      @JsonKey(name: 'LocationCode') this.locationCode,
-      @JsonKey(name: 'LocationName') this.locationName,
-      @JsonKey(name: 'OldLocationName') this.oldLocationName,
-      @JsonKey(name: 'WarehouseID') this.warehouseId,
-      @JsonKey(name: 'LocationType') this.locationType,
-      @JsonKey(name: 'STT') this.stt,
-      @JsonKey(name: 'TotalCount') this.totalCount = 0,
-      @JsonKey(name: 'CountedCount') this.countedCount = 0,
-      @JsonKey(name: 'UncountedCount') this.uncountedCount = 0,
-      @JsonKey(name: 'IsCompleted') this.isCompleted = false});
-
-  factory _$InventoryProductLocationSaleImpl.fromJson(
-          Map<String, dynamic> json) =>
-      _$$InventoryProductLocationSaleImplFromJson(json);
-
-  /// Id vị trí kho (0 = chưa có vị trí).
-  @override
-  @JsonKey(name: 'ID')
-  final int? id;
-
-  /// Mã vị trí (vd. `K1-T3.1`).
-  @override
-  @JsonKey(name: 'LocationCode')
-  final String? locationCode;
-
-  /// Tên vị trí.
-  @override
-  @JsonKey(name: 'LocationName')
-  final String? locationName;
-
-  /// Tên vị trí cũ (dùng khi vị trí đã được đổi tên).
-  @override
-  @JsonKey(name: 'OldLocationName')
-  final String? oldLocationName;
-
-  /// Id kho chứa vị trí.
-  @override
-  @JsonKey(name: 'WarehouseID')
-  final int? warehouseId;
-
-  /// Loại vị trí (0 = thường, 1 = kệ...).
-  @override
-  @JsonKey(name: 'LocationType')
-  final int? locationType;
-
-  /// Thứ tự hiển thị.
-  @override
-  @JsonKey(name: 'STT')
-  final int? stt;
-
-  /// Tổng số mã sản phẩm thuộc vị trí này trong đợt kiểm kê.
-  @override
-  @JsonKey(name: 'TotalCount')
-  final int totalCount;
-
-  /// Số mã đã kiểm (`QuantityActual` khác null).
-  @override
-  @JsonKey(name: 'CountedCount')
-  final int countedCount;
-
-  /// Số mã chưa kiểm.
-  @override
-  @JsonKey(name: 'UncountedCount')
-  final int uncountedCount;
-
-  /// Vị trí đã kiểm xong hay chưa.
-  @override
-  @JsonKey(name: 'IsCompleted')
-  final bool isCompleted;
-
-  @override
-  String toString() {
-    return 'InventoryProductLocationSale(id: $id, locationCode: $locationCode, locationName: $locationName, oldLocationName: $oldLocationName, warehouseId: $warehouseId, locationType: $locationType, stt: $stt, totalCount: $totalCount, countedCount: $countedCount, uncountedCount: $uncountedCount, isCompleted: $isCompleted)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$InventoryProductLocationSaleImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.locationCode, locationCode) ||
-                other.locationCode == locationCode) &&
-            (identical(other.locationName, locationName) ||
-                other.locationName == locationName) &&
-            (identical(other.oldLocationName, oldLocationName) ||
-                other.oldLocationName == oldLocationName) &&
-            (identical(other.warehouseId, warehouseId) ||
-                other.warehouseId == warehouseId) &&
-            (identical(other.locationType, locationType) ||
-                other.locationType == locationType) &&
-            (identical(other.stt, stt) || other.stt == stt) &&
-            (identical(other.totalCount, totalCount) ||
-                other.totalCount == totalCount) &&
-            (identical(other.countedCount, countedCount) ||
-                other.countedCount == countedCount) &&
-            (identical(other.uncountedCount, uncountedCount) ||
-                other.uncountedCount == uncountedCount) &&
-            (identical(other.isCompleted, isCompleted) ||
-                other.isCompleted == isCompleted));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      locationCode,
-      locationName,
-      oldLocationName,
-      warehouseId,
-      locationType,
-      stt,
-      totalCount,
-      countedCount,
-      uncountedCount,
-      isCompleted);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$InventoryProductLocationSaleImplCopyWith<
-          _$InventoryProductLocationSaleImpl>
-      get copyWith => __$$InventoryProductLocationSaleImplCopyWithImpl<
-          _$InventoryProductLocationSaleImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$InventoryProductLocationSaleImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _InventoryProductLocationSale
-    implements InventoryProductLocationSale {
-  const factory _InventoryProductLocationSale(
-          {@JsonKey(name: 'ID') final int? id,
-          @JsonKey(name: 'LocationCode') final String? locationCode,
-          @JsonKey(name: 'LocationName') final String? locationName,
-          @JsonKey(name: 'OldLocationName') final String? oldLocationName,
-          @JsonKey(name: 'WarehouseID') final int? warehouseId,
-          @JsonKey(name: 'LocationType') final int? locationType,
-          @JsonKey(name: 'STT') final int? stt,
-          @JsonKey(name: 'TotalCount') final int totalCount,
-          @JsonKey(name: 'CountedCount') final int countedCount,
-          @JsonKey(name: 'UncountedCount') final int uncountedCount,
-          @JsonKey(name: 'IsCompleted') final bool isCompleted}) =
-      _$InventoryProductLocationSaleImpl;
-
-  factory _InventoryProductLocationSale.fromJson(Map<String, dynamic> json) =
-      _$InventoryProductLocationSaleImpl.fromJson;
-
-  @override
-
-  /// Id vị trí kho (0 = chưa có vị trí).
-  @JsonKey(name: 'ID')
-  int? get id;
-  @override
-
-  /// Mã vị trí (vd. `K1-T3.1`).
-  @JsonKey(name: 'LocationCode')
-  String? get locationCode;
-  @override
-
-  /// Tên vị trí.
-  @JsonKey(name: 'LocationName')
-  String? get locationName;
-  @override
-
-  /// Tên vị trí cũ (dùng khi vị trí đã được đổi tên).
-  @JsonKey(name: 'OldLocationName')
-  String? get oldLocationName;
-  @override
-
-  /// Id kho chứa vị trí.
-  @JsonKey(name: 'WarehouseID')
-  int? get warehouseId;
-  @override
-
-  /// Loại vị trí (0 = thường, 1 = kệ...).
-  @JsonKey(name: 'LocationType')
-  int? get locationType;
-  @override
-
-  /// Thứ tự hiển thị.
-  @JsonKey(name: 'STT')
-  int? get stt;
-  @override
-
-  /// Tổng số mã sản phẩm thuộc vị trí này trong đợt kiểm kê.
-  @JsonKey(name: 'TotalCount')
-  int get totalCount;
-  @override
-
-  /// Số mã đã kiểm (`QuantityActual` khác null).
-  @JsonKey(name: 'CountedCount')
-  int get countedCount;
-  @override
-
-  /// Số mã chưa kiểm.
-  @JsonKey(name: 'UncountedCount')
-  int get uncountedCount;
-  @override
-
-  /// Vị trí đã kiểm xong hay chưa.
-  @JsonKey(name: 'IsCompleted')
-  bool get isCompleted;
-  @override
-  @JsonKey(ignore: true)
-  _$$InventoryProductLocationSaleImplCopyWith<
-          _$InventoryProductLocationSaleImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-InventoryModulaLocationSaleGroup _$InventoryModulaLocationSaleGroupFromJson(
-    Map<String, dynamic> json) {
-  return _InventoryModulaLocationSaleGroup.fromJson(json);
-}
-
-/// @nodoc
-mixin _$InventoryModulaLocationSaleGroup {
-  /// Id tủ Modula (0 = chưa có vị trí).
-  @JsonKey(name: 'ModulaLocationID')
-  int? get id => throw _privateConstructorUsedError;
-
-  /// Thứ tự hiển thị.
-  @JsonKey(name: 'STT')
-  int? get stt => throw _privateConstructorUsedError;
-
-  /// Mã tủ (vd. `TRAY1`).
-  @JsonKey(name: 'Code')
-  String? get code => throw _privateConstructorUsedError;
-
-  /// Tên tủ (vd. `Tray 1`).
-  @JsonKey(name: 'Name')
-  String? get name => throw _privateConstructorUsedError;
-
-  /// Tổng số mã sản phẩm thuộc tủ này.
-  @JsonKey(name: 'TotalCount')
-  int get totalCount => throw _privateConstructorUsedError;
-
-  /// Số mã đã kiểm.
-  @JsonKey(name: 'CountedCount')
-  int get countedCount => throw _privateConstructorUsedError;
-
-  /// Số mã chưa kiểm.
-  @JsonKey(name: 'UncountedCount')
-  int get uncountedCount => throw _privateConstructorUsedError;
-
-  /// Tủ đã kiểm xong hay chưa.
-  @JsonKey(name: 'IsCompleted')
-  bool get isCompleted => throw _privateConstructorUsedError;
-
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $InventoryModulaLocationSaleGroupCopyWith<InventoryModulaLocationSaleGroup>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $InventoryModulaLocationSaleGroupCopyWith<$Res> {
-  factory $InventoryModulaLocationSaleGroupCopyWith(
-          InventoryModulaLocationSaleGroup value,
-          $Res Function(InventoryModulaLocationSaleGroup) then) =
-      _$InventoryModulaLocationSaleGroupCopyWithImpl<$Res,
-          InventoryModulaLocationSaleGroup>;
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'ModulaLocationID') int? id,
-      @JsonKey(name: 'STT') int? stt,
-      @JsonKey(name: 'Code') String? code,
-      @JsonKey(name: 'Name') String? name,
-      @JsonKey(name: 'TotalCount') int totalCount,
-      @JsonKey(name: 'CountedCount') int countedCount,
-      @JsonKey(name: 'UncountedCount') int uncountedCount,
-      @JsonKey(name: 'IsCompleted') bool isCompleted});
-}
-
-/// @nodoc
-class _$InventoryModulaLocationSaleGroupCopyWithImpl<$Res,
-        $Val extends InventoryModulaLocationSaleGroup>
-    implements $InventoryModulaLocationSaleGroupCopyWith<$Res> {
-  _$InventoryModulaLocationSaleGroupCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? stt = freezed,
-    Object? code = freezed,
-    Object? name = freezed,
-    Object? totalCount = null,
-    Object? countedCount = null,
-    Object? uncountedCount = null,
-    Object? isCompleted = null,
-  }) {
-    return _then(_value.copyWith(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      stt: freezed == stt
-          ? _value.stt
-          : stt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      code: freezed == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as String?,
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      totalCount: null == totalCount
-          ? _value.totalCount
-          : totalCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      countedCount: null == countedCount
-          ? _value.countedCount
-          : countedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      uncountedCount: null == uncountedCount
-          ? _value.uncountedCount
-          : uncountedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      isCompleted: null == isCompleted
-          ? _value.isCompleted
-          : isCompleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$InventoryModulaLocationSaleGroupImplCopyWith<$Res>
-    implements $InventoryModulaLocationSaleGroupCopyWith<$Res> {
-  factory _$$InventoryModulaLocationSaleGroupImplCopyWith(
-          _$InventoryModulaLocationSaleGroupImpl value,
-          $Res Function(_$InventoryModulaLocationSaleGroupImpl) then) =
-      __$$InventoryModulaLocationSaleGroupImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'ModulaLocationID') int? id,
-      @JsonKey(name: 'STT') int? stt,
-      @JsonKey(name: 'Code') String? code,
-      @JsonKey(name: 'Name') String? name,
-      @JsonKey(name: 'TotalCount') int totalCount,
-      @JsonKey(name: 'CountedCount') int countedCount,
-      @JsonKey(name: 'UncountedCount') int uncountedCount,
-      @JsonKey(name: 'IsCompleted') bool isCompleted});
-}
-
-/// @nodoc
-class __$$InventoryModulaLocationSaleGroupImplCopyWithImpl<$Res>
-    extends _$InventoryModulaLocationSaleGroupCopyWithImpl<$Res,
-        _$InventoryModulaLocationSaleGroupImpl>
-    implements _$$InventoryModulaLocationSaleGroupImplCopyWith<$Res> {
-  __$$InventoryModulaLocationSaleGroupImplCopyWithImpl(
-      _$InventoryModulaLocationSaleGroupImpl _value,
-      $Res Function(_$InventoryModulaLocationSaleGroupImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? stt = freezed,
-    Object? code = freezed,
-    Object? name = freezed,
-    Object? totalCount = null,
-    Object? countedCount = null,
-    Object? uncountedCount = null,
-    Object? isCompleted = null,
-  }) {
-    return _then(_$InventoryModulaLocationSaleGroupImpl(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      stt: freezed == stt
-          ? _value.stt
-          : stt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      code: freezed == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as String?,
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      totalCount: null == totalCount
-          ? _value.totalCount
-          : totalCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      countedCount: null == countedCount
-          ? _value.countedCount
-          : countedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      uncountedCount: null == uncountedCount
-          ? _value.uncountedCount
-          : uncountedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      isCompleted: null == isCompleted
-          ? _value.isCompleted
-          : isCompleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$InventoryModulaLocationSaleGroupImpl
-    implements _InventoryModulaLocationSaleGroup {
-  const _$InventoryModulaLocationSaleGroupImpl(
-      {@JsonKey(name: 'ModulaLocationID') this.id,
-      @JsonKey(name: 'STT') this.stt,
-      @JsonKey(name: 'Code') this.code,
-      @JsonKey(name: 'Name') this.name,
-      @JsonKey(name: 'TotalCount') this.totalCount = 0,
-      @JsonKey(name: 'CountedCount') this.countedCount = 0,
-      @JsonKey(name: 'UncountedCount') this.uncountedCount = 0,
-      @JsonKey(name: 'IsCompleted') this.isCompleted = false});
-
-  factory _$InventoryModulaLocationSaleGroupImpl.fromJson(
-          Map<String, dynamic> json) =>
-      _$$InventoryModulaLocationSaleGroupImplFromJson(json);
-
-  /// Id tủ Modula (0 = chưa có vị trí).
-  @override
-  @JsonKey(name: 'ModulaLocationID')
-  final int? id;
-
-  /// Thứ tự hiển thị.
-  @override
-  @JsonKey(name: 'STT')
-  final int? stt;
-
-  /// Mã tủ (vd. `TRAY1`).
-  @override
-  @JsonKey(name: 'Code')
-  final String? code;
-
-  /// Tên tủ (vd. `Tray 1`).
-  @override
-  @JsonKey(name: 'Name')
-  final String? name;
-
-  /// Tổng số mã sản phẩm thuộc tủ này.
-  @override
-  @JsonKey(name: 'TotalCount')
-  final int totalCount;
-
-  /// Số mã đã kiểm.
-  @override
-  @JsonKey(name: 'CountedCount')
-  final int countedCount;
-
-  /// Số mã chưa kiểm.
-  @override
-  @JsonKey(name: 'UncountedCount')
-  final int uncountedCount;
-
-  /// Tủ đã kiểm xong hay chưa.
-  @override
-  @JsonKey(name: 'IsCompleted')
-  final bool isCompleted;
-
-  @override
-  String toString() {
-    return 'InventoryModulaLocationSaleGroup(id: $id, stt: $stt, code: $code, name: $name, totalCount: $totalCount, countedCount: $countedCount, uncountedCount: $uncountedCount, isCompleted: $isCompleted)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$InventoryModulaLocationSaleGroupImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.stt, stt) || other.stt == stt) &&
-            (identical(other.code, code) || other.code == code) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.totalCount, totalCount) ||
-                other.totalCount == totalCount) &&
-            (identical(other.countedCount, countedCount) ||
-                other.countedCount == countedCount) &&
-            (identical(other.uncountedCount, uncountedCount) ||
-                other.uncountedCount == uncountedCount) &&
-            (identical(other.isCompleted, isCompleted) ||
-                other.isCompleted == isCompleted));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, stt, code, name, totalCount,
-      countedCount, uncountedCount, isCompleted);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$InventoryModulaLocationSaleGroupImplCopyWith<
-          _$InventoryModulaLocationSaleGroupImpl>
-      get copyWith => __$$InventoryModulaLocationSaleGroupImplCopyWithImpl<
-          _$InventoryModulaLocationSaleGroupImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$InventoryModulaLocationSaleGroupImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _InventoryModulaLocationSaleGroup
-    implements InventoryModulaLocationSaleGroup {
-  const factory _InventoryModulaLocationSaleGroup(
-          {@JsonKey(name: 'ModulaLocationID') final int? id,
-          @JsonKey(name: 'STT') final int? stt,
-          @JsonKey(name: 'Code') final String? code,
-          @JsonKey(name: 'Name') final String? name,
-          @JsonKey(name: 'TotalCount') final int totalCount,
-          @JsonKey(name: 'CountedCount') final int countedCount,
-          @JsonKey(name: 'UncountedCount') final int uncountedCount,
-          @JsonKey(name: 'IsCompleted') final bool isCompleted}) =
-      _$InventoryModulaLocationSaleGroupImpl;
-
-  factory _InventoryModulaLocationSaleGroup.fromJson(
-          Map<String, dynamic> json) =
-      _$InventoryModulaLocationSaleGroupImpl.fromJson;
-
-  @override
-
-  /// Id tủ Modula (0 = chưa có vị trí).
-  @JsonKey(name: 'ModulaLocationID')
-  int? get id;
-  @override
-
-  /// Thứ tự hiển thị.
-  @JsonKey(name: 'STT')
-  int? get stt;
-  @override
-
-  /// Mã tủ (vd. `TRAY1`).
-  @JsonKey(name: 'Code')
-  String? get code;
-  @override
-
-  /// Tên tủ (vd. `Tray 1`).
-  @JsonKey(name: 'Name')
-  String? get name;
-  @override
-
-  /// Tổng số mã sản phẩm thuộc tủ này.
-  @JsonKey(name: 'TotalCount')
-  int get totalCount;
-  @override
-
-  /// Số mã đã kiểm.
-  @JsonKey(name: 'CountedCount')
-  int get countedCount;
-  @override
-
-  /// Số mã chưa kiểm.
-  @JsonKey(name: 'UncountedCount')
-  int get uncountedCount;
-  @override
-
-  /// Tủ đã kiểm xong hay chưa.
-  @JsonKey(name: 'IsCompleted')
-  bool get isCompleted;
-  @override
-  @JsonKey(ignore: true)
-  _$$InventoryModulaLocationSaleGroupImplCopyWith<
-          _$InventoryModulaLocationSaleGroupImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-InventoryModulaLocationSaleDetail _$InventoryModulaLocationSaleDetailFromJson(
-    Map<String, dynamic> json) {
-  return _InventoryModulaLocationSaleDetail.fromJson(json);
-}
-
-/// @nodoc
-mixin _$InventoryModulaLocationSaleDetail {
-  /// Id tủ Modula cha.
-  @JsonKey(name: 'ModulaLocationID')
-  int? get modulaLocationId => throw _privateConstructorUsedError;
-
-  /// Thứ tự hiển thị của tủ.
-  @JsonKey(name: 'ModulaSTT')
-  int? get modulaStt => throw _privateConstructorUsedError;
-
-  /// Mã tủ Modula.
-  @JsonKey(name: 'ModulaLocationCode')
-  String? get modulaLocationCode => throw _privateConstructorUsedError;
-
-  /// Tên tủ Modula.
-  @JsonKey(name: 'Name')
-  String? get name => throw _privateConstructorUsedError;
-
-  /// Id ô Modula chi tiết (0 = chưa có vị trí).
-  @JsonKey(name: 'ModulaLocationDetailID')
-  int? get detailId => throw _privateConstructorUsedError;
-
-  /// Thứ tự hiển thị của ô.
-  @JsonKey(name: 'DetailSTT')
-  int? get detailStt => throw _privateConstructorUsedError;
-
-  /// Mã ô Modula (vd. `VT1`).
-  @JsonKey(name: 'ModulaLocationDetailCode')
-  String? get detailCode => throw _privateConstructorUsedError;
-
-  /// Tên ô Modula (vd. `Vị trí 1`).
-  @JsonKey(name: 'ModulaLocationDetailName')
-  String? get detailName => throw _privateConstructorUsedError;
-
-  /// Tên đầy đủ để hiển thị (vd. `Tray 1 - Vị trí 1`).
-  @JsonKey(name: 'LocationName')
-  String? get locationName => throw _privateConstructorUsedError;
-
-  /// Tổng số mã sản phẩm thuộc ô này.
-  @JsonKey(name: 'TotalCount')
-  int get totalCount => throw _privateConstructorUsedError;
-
-  /// Số mã đã kiểm.
-  @JsonKey(name: 'CountedCount')
-  int get countedCount => throw _privateConstructorUsedError;
-
-  /// Số mã chưa kiểm.
-  @JsonKey(name: 'UncountedCount')
-  int get uncountedCount => throw _privateConstructorUsedError;
-
-  /// Ô đã kiểm xong hay chưa.
-  @JsonKey(name: 'IsCompleted')
-  bool get isCompleted => throw _privateConstructorUsedError;
-
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $InventoryModulaLocationSaleDetailCopyWith<InventoryModulaLocationSaleDetail>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $InventoryModulaLocationSaleDetailCopyWith<$Res> {
-  factory $InventoryModulaLocationSaleDetailCopyWith(
-          InventoryModulaLocationSaleDetail value,
-          $Res Function(InventoryModulaLocationSaleDetail) then) =
-      _$InventoryModulaLocationSaleDetailCopyWithImpl<$Res,
-          InventoryModulaLocationSaleDetail>;
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'ModulaLocationID') int? modulaLocationId,
-      @JsonKey(name: 'ModulaSTT') int? modulaStt,
-      @JsonKey(name: 'ModulaLocationCode') String? modulaLocationCode,
-      @JsonKey(name: 'Name') String? name,
-      @JsonKey(name: 'ModulaLocationDetailID') int? detailId,
-      @JsonKey(name: 'DetailSTT') int? detailStt,
-      @JsonKey(name: 'ModulaLocationDetailCode') String? detailCode,
-      @JsonKey(name: 'ModulaLocationDetailName') String? detailName,
-      @JsonKey(name: 'LocationName') String? locationName,
-      @JsonKey(name: 'TotalCount') int totalCount,
-      @JsonKey(name: 'CountedCount') int countedCount,
-      @JsonKey(name: 'UncountedCount') int uncountedCount,
-      @JsonKey(name: 'IsCompleted') bool isCompleted});
-}
-
-/// @nodoc
-class _$InventoryModulaLocationSaleDetailCopyWithImpl<$Res,
-        $Val extends InventoryModulaLocationSaleDetail>
-    implements $InventoryModulaLocationSaleDetailCopyWith<$Res> {
-  _$InventoryModulaLocationSaleDetailCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? modulaLocationId = freezed,
-    Object? modulaStt = freezed,
-    Object? modulaLocationCode = freezed,
-    Object? name = freezed,
-    Object? detailId = freezed,
-    Object? detailStt = freezed,
-    Object? detailCode = freezed,
-    Object? detailName = freezed,
-    Object? locationName = freezed,
-    Object? totalCount = null,
-    Object? countedCount = null,
-    Object? uncountedCount = null,
-    Object? isCompleted = null,
-  }) {
-    return _then(_value.copyWith(
-      modulaLocationId: freezed == modulaLocationId
-          ? _value.modulaLocationId
-          : modulaLocationId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      modulaStt: freezed == modulaStt
-          ? _value.modulaStt
-          : modulaStt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      modulaLocationCode: freezed == modulaLocationCode
-          ? _value.modulaLocationCode
-          : modulaLocationCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      detailId: freezed == detailId
-          ? _value.detailId
-          : detailId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      detailStt: freezed == detailStt
-          ? _value.detailStt
-          : detailStt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      detailCode: freezed == detailCode
-          ? _value.detailCode
-          : detailCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      detailName: freezed == detailName
-          ? _value.detailName
-          : detailName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      locationName: freezed == locationName
-          ? _value.locationName
-          : locationName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      totalCount: null == totalCount
-          ? _value.totalCount
-          : totalCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      countedCount: null == countedCount
-          ? _value.countedCount
-          : countedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      uncountedCount: null == uncountedCount
-          ? _value.uncountedCount
-          : uncountedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      isCompleted: null == isCompleted
-          ? _value.isCompleted
-          : isCompleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$InventoryModulaLocationSaleDetailImplCopyWith<$Res>
-    implements $InventoryModulaLocationSaleDetailCopyWith<$Res> {
-  factory _$$InventoryModulaLocationSaleDetailImplCopyWith(
-          _$InventoryModulaLocationSaleDetailImpl value,
-          $Res Function(_$InventoryModulaLocationSaleDetailImpl) then) =
-      __$$InventoryModulaLocationSaleDetailImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'ModulaLocationID') int? modulaLocationId,
-      @JsonKey(name: 'ModulaSTT') int? modulaStt,
-      @JsonKey(name: 'ModulaLocationCode') String? modulaLocationCode,
-      @JsonKey(name: 'Name') String? name,
-      @JsonKey(name: 'ModulaLocationDetailID') int? detailId,
-      @JsonKey(name: 'DetailSTT') int? detailStt,
-      @JsonKey(name: 'ModulaLocationDetailCode') String? detailCode,
-      @JsonKey(name: 'ModulaLocationDetailName') String? detailName,
-      @JsonKey(name: 'LocationName') String? locationName,
-      @JsonKey(name: 'TotalCount') int totalCount,
-      @JsonKey(name: 'CountedCount') int countedCount,
-      @JsonKey(name: 'UncountedCount') int uncountedCount,
-      @JsonKey(name: 'IsCompleted') bool isCompleted});
-}
-
-/// @nodoc
-class __$$InventoryModulaLocationSaleDetailImplCopyWithImpl<$Res>
-    extends _$InventoryModulaLocationSaleDetailCopyWithImpl<$Res,
-        _$InventoryModulaLocationSaleDetailImpl>
-    implements _$$InventoryModulaLocationSaleDetailImplCopyWith<$Res> {
-  __$$InventoryModulaLocationSaleDetailImplCopyWithImpl(
-      _$InventoryModulaLocationSaleDetailImpl _value,
-      $Res Function(_$InventoryModulaLocationSaleDetailImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? modulaLocationId = freezed,
-    Object? modulaStt = freezed,
-    Object? modulaLocationCode = freezed,
-    Object? name = freezed,
-    Object? detailId = freezed,
-    Object? detailStt = freezed,
-    Object? detailCode = freezed,
-    Object? detailName = freezed,
-    Object? locationName = freezed,
-    Object? totalCount = null,
-    Object? countedCount = null,
-    Object? uncountedCount = null,
-    Object? isCompleted = null,
-  }) {
-    return _then(_$InventoryModulaLocationSaleDetailImpl(
-      modulaLocationId: freezed == modulaLocationId
-          ? _value.modulaLocationId
-          : modulaLocationId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      modulaStt: freezed == modulaStt
-          ? _value.modulaStt
-          : modulaStt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      modulaLocationCode: freezed == modulaLocationCode
-          ? _value.modulaLocationCode
-          : modulaLocationCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      detailId: freezed == detailId
-          ? _value.detailId
-          : detailId // ignore: cast_nullable_to_non_nullable
-              as int?,
-      detailStt: freezed == detailStt
-          ? _value.detailStt
-          : detailStt // ignore: cast_nullable_to_non_nullable
-              as int?,
-      detailCode: freezed == detailCode
-          ? _value.detailCode
-          : detailCode // ignore: cast_nullable_to_non_nullable
-              as String?,
-      detailName: freezed == detailName
-          ? _value.detailName
-          : detailName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      locationName: freezed == locationName
-          ? _value.locationName
-          : locationName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      totalCount: null == totalCount
-          ? _value.totalCount
-          : totalCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      countedCount: null == countedCount
-          ? _value.countedCount
-          : countedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      uncountedCount: null == uncountedCount
-          ? _value.uncountedCount
-          : uncountedCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      isCompleted: null == isCompleted
-          ? _value.isCompleted
-          : isCompleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$InventoryModulaLocationSaleDetailImpl
-    implements _InventoryModulaLocationSaleDetail {
-  const _$InventoryModulaLocationSaleDetailImpl(
-      {@JsonKey(name: 'ModulaLocationID') this.modulaLocationId,
-      @JsonKey(name: 'ModulaSTT') this.modulaStt,
-      @JsonKey(name: 'ModulaLocationCode') this.modulaLocationCode,
-      @JsonKey(name: 'Name') this.name,
-      @JsonKey(name: 'ModulaLocationDetailID') this.detailId,
-      @JsonKey(name: 'DetailSTT') this.detailStt,
-      @JsonKey(name: 'ModulaLocationDetailCode') this.detailCode,
-      @JsonKey(name: 'ModulaLocationDetailName') this.detailName,
-      @JsonKey(name: 'LocationName') this.locationName,
-      @JsonKey(name: 'TotalCount') this.totalCount = 0,
-      @JsonKey(name: 'CountedCount') this.countedCount = 0,
-      @JsonKey(name: 'UncountedCount') this.uncountedCount = 0,
-      @JsonKey(name: 'IsCompleted') this.isCompleted = false});
-
-  factory _$InventoryModulaLocationSaleDetailImpl.fromJson(
-          Map<String, dynamic> json) =>
-      _$$InventoryModulaLocationSaleDetailImplFromJson(json);
-
-  /// Id tủ Modula cha.
-  @override
-  @JsonKey(name: 'ModulaLocationID')
-  final int? modulaLocationId;
-
-  /// Thứ tự hiển thị của tủ.
-  @override
-  @JsonKey(name: 'ModulaSTT')
-  final int? modulaStt;
-
-  /// Mã tủ Modula.
-  @override
-  @JsonKey(name: 'ModulaLocationCode')
-  final String? modulaLocationCode;
-
-  /// Tên tủ Modula.
-  @override
-  @JsonKey(name: 'Name')
-  final String? name;
-
-  /// Id ô Modula chi tiết (0 = chưa có vị trí).
-  @override
-  @JsonKey(name: 'ModulaLocationDetailID')
-  final int? detailId;
-
-  /// Thứ tự hiển thị của ô.
-  @override
-  @JsonKey(name: 'DetailSTT')
-  final int? detailStt;
-
-  /// Mã ô Modula (vd. `VT1`).
-  @override
-  @JsonKey(name: 'ModulaLocationDetailCode')
-  final String? detailCode;
-
-  /// Tên ô Modula (vd. `Vị trí 1`).
-  @override
-  @JsonKey(name: 'ModulaLocationDetailName')
-  final String? detailName;
-
-  /// Tên đầy đủ để hiển thị (vd. `Tray 1 - Vị trí 1`).
-  @override
-  @JsonKey(name: 'LocationName')
-  final String? locationName;
-
-  /// Tổng số mã sản phẩm thuộc ô này.
-  @override
-  @JsonKey(name: 'TotalCount')
-  final int totalCount;
-
-  /// Số mã đã kiểm.
-  @override
-  @JsonKey(name: 'CountedCount')
-  final int countedCount;
-
-  /// Số mã chưa kiểm.
-  @override
-  @JsonKey(name: 'UncountedCount')
-  final int uncountedCount;
-
-  /// Ô đã kiểm xong hay chưa.
-  @override
-  @JsonKey(name: 'IsCompleted')
-  final bool isCompleted;
-
-  @override
-  String toString() {
-    return 'InventoryModulaLocationSaleDetail(modulaLocationId: $modulaLocationId, modulaStt: $modulaStt, modulaLocationCode: $modulaLocationCode, name: $name, detailId: $detailId, detailStt: $detailStt, detailCode: $detailCode, detailName: $detailName, locationName: $locationName, totalCount: $totalCount, countedCount: $countedCount, uncountedCount: $uncountedCount, isCompleted: $isCompleted)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$InventoryModulaLocationSaleDetailImpl &&
-            (identical(other.modulaLocationId, modulaLocationId) ||
-                other.modulaLocationId == modulaLocationId) &&
-            (identical(other.modulaStt, modulaStt) ||
-                other.modulaStt == modulaStt) &&
-            (identical(other.modulaLocationCode, modulaLocationCode) ||
-                other.modulaLocationCode == modulaLocationCode) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.detailId, detailId) ||
-                other.detailId == detailId) &&
-            (identical(other.detailStt, detailStt) ||
-                other.detailStt == detailStt) &&
-            (identical(other.detailCode, detailCode) ||
-                other.detailCode == detailCode) &&
-            (identical(other.detailName, detailName) ||
-                other.detailName == detailName) &&
-            (identical(other.locationName, locationName) ||
-                other.locationName == locationName) &&
-            (identical(other.totalCount, totalCount) ||
-                other.totalCount == totalCount) &&
-            (identical(other.countedCount, countedCount) ||
-                other.countedCount == countedCount) &&
-            (identical(other.uncountedCount, uncountedCount) ||
-                other.uncountedCount == uncountedCount) &&
-            (identical(other.isCompleted, isCompleted) ||
-                other.isCompleted == isCompleted));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      modulaLocationId,
-      modulaStt,
-      modulaLocationCode,
-      name,
-      detailId,
-      detailStt,
-      detailCode,
-      detailName,
-      locationName,
-      totalCount,
-      countedCount,
-      uncountedCount,
-      isCompleted);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$InventoryModulaLocationSaleDetailImplCopyWith<
-          _$InventoryModulaLocationSaleDetailImpl>
-      get copyWith => __$$InventoryModulaLocationSaleDetailImplCopyWithImpl<
-          _$InventoryModulaLocationSaleDetailImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$InventoryModulaLocationSaleDetailImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _InventoryModulaLocationSaleDetail
-    implements InventoryModulaLocationSaleDetail {
-  const factory _InventoryModulaLocationSaleDetail(
-          {@JsonKey(name: 'ModulaLocationID') final int? modulaLocationId,
-          @JsonKey(name: 'ModulaSTT') final int? modulaStt,
-          @JsonKey(name: 'ModulaLocationCode') final String? modulaLocationCode,
-          @JsonKey(name: 'Name') final String? name,
-          @JsonKey(name: 'ModulaLocationDetailID') final int? detailId,
-          @JsonKey(name: 'DetailSTT') final int? detailStt,
-          @JsonKey(name: 'ModulaLocationDetailCode') final String? detailCode,
-          @JsonKey(name: 'ModulaLocationDetailName') final String? detailName,
-          @JsonKey(name: 'LocationName') final String? locationName,
-          @JsonKey(name: 'TotalCount') final int totalCount,
-          @JsonKey(name: 'CountedCount') final int countedCount,
-          @JsonKey(name: 'UncountedCount') final int uncountedCount,
-          @JsonKey(name: 'IsCompleted') final bool isCompleted}) =
-      _$InventoryModulaLocationSaleDetailImpl;
-
-  factory _InventoryModulaLocationSaleDetail.fromJson(
-          Map<String, dynamic> json) =
-      _$InventoryModulaLocationSaleDetailImpl.fromJson;
-
-  @override
-
-  /// Id tủ Modula cha.
-  @JsonKey(name: 'ModulaLocationID')
-  int? get modulaLocationId;
-  @override
-
-  /// Thứ tự hiển thị của tủ.
-  @JsonKey(name: 'ModulaSTT')
-  int? get modulaStt;
-  @override
-
-  /// Mã tủ Modula.
-  @JsonKey(name: 'ModulaLocationCode')
-  String? get modulaLocationCode;
-  @override
-
-  /// Tên tủ Modula.
-  @JsonKey(name: 'Name')
-  String? get name;
-  @override
-
-  /// Id ô Modula chi tiết (0 = chưa có vị trí).
-  @JsonKey(name: 'ModulaLocationDetailID')
-  int? get detailId;
-  @override
-
-  /// Thứ tự hiển thị của ô.
-  @JsonKey(name: 'DetailSTT')
-  int? get detailStt;
-  @override
-
-  /// Mã ô Modula (vd. `VT1`).
-  @JsonKey(name: 'ModulaLocationDetailCode')
-  String? get detailCode;
-  @override
-
-  /// Tên ô Modula (vd. `Vị trí 1`).
-  @JsonKey(name: 'ModulaLocationDetailName')
-  String? get detailName;
-  @override
-
-  /// Tên đầy đủ để hiển thị (vd. `Tray 1 - Vị trí 1`).
-  @JsonKey(name: 'LocationName')
-  String? get locationName;
-  @override
-
-  /// Tổng số mã sản phẩm thuộc ô này.
-  @JsonKey(name: 'TotalCount')
-  int get totalCount;
-  @override
-
-  /// Số mã đã kiểm.
-  @JsonKey(name: 'CountedCount')
-  int get countedCount;
-  @override
-
-  /// Số mã chưa kiểm.
-  @JsonKey(name: 'UncountedCount')
-  int get uncountedCount;
-  @override
-
-  /// Ô đã kiểm xong hay chưa.
-  @JsonKey(name: 'IsCompleted')
-  bool get isCompleted;
-  @override
-  @JsonKey(ignore: true)
-  _$$InventoryModulaLocationSaleDetailImplCopyWith<
-          _$InventoryModulaLocationSaleDetailImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-InventoryLocationSaleProgress _$InventoryLocationSaleProgressFromJson(
-    Map<String, dynamic> json) {
-  return _InventoryLocationSaleProgress.fromJson(json);
-}
-
-/// @nodoc
-mixin _$InventoryLocationSaleProgress {
-  /// Danh sách vị trí kho / kệ (dòng đầu là ID = 0 "Chưa có vị trí").
-  @JsonKey(name: 'ProductLocations')
-  List<InventoryProductLocationSale> get productLocations =>
-      throw _privateConstructorUsedError;
-
-  /// Danh sách tủ / tray Modula cha (dòng đầu là ID = 0 "Chưa có vị trí").
-  @JsonKey(name: 'ModulaLocationGroups')
-  List<InventoryModulaLocationSaleGroup> get modulaLocationGroups =>
-      throw _privateConstructorUsedError;
-
-  /// Danh sách ô Modula chi tiết (dòng đầu là ID = 0 "Chưa có vị trí").
-  @JsonKey(name: 'ModulaLocations')
-  List<InventoryModulaLocationSaleDetail> get modulaLocations =>
-      throw _privateConstructorUsedError;
-
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $InventoryLocationSaleProgressCopyWith<InventoryLocationSaleProgress>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $InventoryLocationSaleProgressCopyWith<$Res> {
-  factory $InventoryLocationSaleProgressCopyWith(
-          InventoryLocationSaleProgress value,
-          $Res Function(InventoryLocationSaleProgress) then) =
-      _$InventoryLocationSaleProgressCopyWithImpl<$Res,
-          InventoryLocationSaleProgress>;
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'ProductLocations')
-      List<InventoryProductLocationSale> productLocations,
-      @JsonKey(name: 'ModulaLocationGroups')
-      List<InventoryModulaLocationSaleGroup> modulaLocationGroups,
-      @JsonKey(name: 'ModulaLocations')
-      List<InventoryModulaLocationSaleDetail> modulaLocations});
-}
-
-/// @nodoc
-class _$InventoryLocationSaleProgressCopyWithImpl<$Res,
-        $Val extends InventoryLocationSaleProgress>
-    implements $InventoryLocationSaleProgressCopyWith<$Res> {
-  _$InventoryLocationSaleProgressCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? productLocations = null,
-    Object? modulaLocationGroups = null,
-    Object? modulaLocations = null,
-  }) {
-    return _then(_value.copyWith(
-      productLocations: null == productLocations
-          ? _value.productLocations
-          : productLocations // ignore: cast_nullable_to_non_nullable
-              as List<InventoryProductLocationSale>,
-      modulaLocationGroups: null == modulaLocationGroups
-          ? _value.modulaLocationGroups
-          : modulaLocationGroups // ignore: cast_nullable_to_non_nullable
-              as List<InventoryModulaLocationSaleGroup>,
-      modulaLocations: null == modulaLocations
-          ? _value.modulaLocations
-          : modulaLocations // ignore: cast_nullable_to_non_nullable
-              as List<InventoryModulaLocationSaleDetail>,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$InventoryLocationSaleProgressImplCopyWith<$Res>
-    implements $InventoryLocationSaleProgressCopyWith<$Res> {
-  factory _$$InventoryLocationSaleProgressImplCopyWith(
-          _$InventoryLocationSaleProgressImpl value,
-          $Res Function(_$InventoryLocationSaleProgressImpl) then) =
-      __$$InventoryLocationSaleProgressImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'ProductLocations')
-      List<InventoryProductLocationSale> productLocations,
-      @JsonKey(name: 'ModulaLocationGroups')
-      List<InventoryModulaLocationSaleGroup> modulaLocationGroups,
-      @JsonKey(name: 'ModulaLocations')
-      List<InventoryModulaLocationSaleDetail> modulaLocations});
-}
-
-/// @nodoc
-class __$$InventoryLocationSaleProgressImplCopyWithImpl<$Res>
-    extends _$InventoryLocationSaleProgressCopyWithImpl<$Res,
-        _$InventoryLocationSaleProgressImpl>
-    implements _$$InventoryLocationSaleProgressImplCopyWith<$Res> {
-  __$$InventoryLocationSaleProgressImplCopyWithImpl(
-      _$InventoryLocationSaleProgressImpl _value,
-      $Res Function(_$InventoryLocationSaleProgressImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? productLocations = null,
-    Object? modulaLocationGroups = null,
-    Object? modulaLocations = null,
-  }) {
-    return _then(_$InventoryLocationSaleProgressImpl(
-      productLocations: null == productLocations
-          ? _value._productLocations
-          : productLocations // ignore: cast_nullable_to_non_nullable
-              as List<InventoryProductLocationSale>,
-      modulaLocationGroups: null == modulaLocationGroups
-          ? _value._modulaLocationGroups
-          : modulaLocationGroups // ignore: cast_nullable_to_non_nullable
-              as List<InventoryModulaLocationSaleGroup>,
-      modulaLocations: null == modulaLocations
-          ? _value._modulaLocations
-          : modulaLocations // ignore: cast_nullable_to_non_nullable
-              as List<InventoryModulaLocationSaleDetail>,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$InventoryLocationSaleProgressImpl
-    implements _InventoryLocationSaleProgress {
-  const _$InventoryLocationSaleProgressImpl(
-      {@JsonKey(name: 'ProductLocations')
-      final List<InventoryProductLocationSale> productLocations = const [],
-      @JsonKey(name: 'ModulaLocationGroups')
-      final List<InventoryModulaLocationSaleGroup> modulaLocationGroups =
-          const [],
-      @JsonKey(name: 'ModulaLocations')
-      final List<InventoryModulaLocationSaleDetail> modulaLocations = const []})
-      : _productLocations = productLocations,
-        _modulaLocationGroups = modulaLocationGroups,
-        _modulaLocations = modulaLocations;
-
-  factory _$InventoryLocationSaleProgressImpl.fromJson(
-          Map<String, dynamic> json) =>
-      _$$InventoryLocationSaleProgressImplFromJson(json);
-
-  /// Danh sách vị trí kho / kệ (dòng đầu là ID = 0 "Chưa có vị trí").
-  final List<InventoryProductLocationSale> _productLocations;
-
-  /// Danh sách vị trí kho / kệ (dòng đầu là ID = 0 "Chưa có vị trí").
-  @override
-  @JsonKey(name: 'ProductLocations')
-  List<InventoryProductLocationSale> get productLocations {
-    if (_productLocations is EqualUnmodifiableListView)
-      return _productLocations;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_productLocations);
-  }
-
-  /// Danh sách tủ / tray Modula cha (dòng đầu là ID = 0 "Chưa có vị trí").
-  final List<InventoryModulaLocationSaleGroup> _modulaLocationGroups;
-
-  /// Danh sách tủ / tray Modula cha (dòng đầu là ID = 0 "Chưa có vị trí").
-  @override
-  @JsonKey(name: 'ModulaLocationGroups')
-  List<InventoryModulaLocationSaleGroup> get modulaLocationGroups {
-    if (_modulaLocationGroups is EqualUnmodifiableListView)
-      return _modulaLocationGroups;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_modulaLocationGroups);
-  }
-
-  /// Danh sách ô Modula chi tiết (dòng đầu là ID = 0 "Chưa có vị trí").
-  final List<InventoryModulaLocationSaleDetail> _modulaLocations;
-
-  /// Danh sách ô Modula chi tiết (dòng đầu là ID = 0 "Chưa có vị trí").
-  @override
-  @JsonKey(name: 'ModulaLocations')
-  List<InventoryModulaLocationSaleDetail> get modulaLocations {
-    if (_modulaLocations is EqualUnmodifiableListView) return _modulaLocations;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_modulaLocations);
-  }
-
-  @override
-  String toString() {
-    return 'InventoryLocationSaleProgress(productLocations: $productLocations, modulaLocationGroups: $modulaLocationGroups, modulaLocations: $modulaLocations)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$InventoryLocationSaleProgressImpl &&
-            const DeepCollectionEquality()
-                .equals(other._productLocations, _productLocations) &&
-            const DeepCollectionEquality()
-                .equals(other._modulaLocationGroups, _modulaLocationGroups) &&
-            const DeepCollectionEquality()
-                .equals(other._modulaLocations, _modulaLocations));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_productLocations),
-      const DeepCollectionEquality().hash(_modulaLocationGroups),
-      const DeepCollectionEquality().hash(_modulaLocations));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$InventoryLocationSaleProgressImplCopyWith<
-          _$InventoryLocationSaleProgressImpl>
-      get copyWith => __$$InventoryLocationSaleProgressImplCopyWithImpl<
-          _$InventoryLocationSaleProgressImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$InventoryLocationSaleProgressImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _InventoryLocationSaleProgress
-    implements InventoryLocationSaleProgress {
-  const factory _InventoryLocationSaleProgress(
-          {@JsonKey(name: 'ProductLocations')
-          final List<InventoryProductLocationSale> productLocations,
-          @JsonKey(name: 'ModulaLocationGroups')
-          final List<InventoryModulaLocationSaleGroup> modulaLocationGroups,
-          @JsonKey(name: 'ModulaLocations')
-          final List<InventoryModulaLocationSaleDetail> modulaLocations}) =
-      _$InventoryLocationSaleProgressImpl;
-
-  factory _InventoryLocationSaleProgress.fromJson(Map<String, dynamic> json) =
-      _$InventoryLocationSaleProgressImpl.fromJson;
-
-  @override
-
-  /// Danh sách vị trí kho / kệ (dòng đầu là ID = 0 "Chưa có vị trí").
-  @JsonKey(name: 'ProductLocations')
-  List<InventoryProductLocationSale> get productLocations;
-  @override
-
-  /// Danh sách tủ / tray Modula cha (dòng đầu là ID = 0 "Chưa có vị trí").
-  @JsonKey(name: 'ModulaLocationGroups')
-  List<InventoryModulaLocationSaleGroup> get modulaLocationGroups;
-  @override
-
-  /// Danh sách ô Modula chi tiết (dòng đầu là ID = 0 "Chưa có vị trí").
-  @JsonKey(name: 'ModulaLocations')
-  List<InventoryModulaLocationSaleDetail> get modulaLocations;
-  @override
-  @JsonKey(ignore: true)
-  _$$InventoryLocationSaleProgressImplCopyWith<
-          _$InventoryLocationSaleProgressImpl>
       get copyWith => throw _privateConstructorUsedError;
 }

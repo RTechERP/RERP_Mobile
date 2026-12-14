@@ -54,24 +54,9 @@ abstract class _$InventoryCheckSaleStateCWProxy {
   InventoryCheckSaleState allSheetItems(
       List<InventoryCountSaleSheetItem> allSheetItems);
 
-  InventoryCheckSaleState noLocationSheetItems(
-      List<InventoryCountSaleSheetItem> noLocationSheetItems);
-
-  InventoryCheckSaleState isLoadingLocationCounts(bool isLoadingLocationCounts);
-
   InventoryCheckSaleState sheetCountId(int? sheetCountId);
 
-  InventoryCheckSaleState locationProgress(
-      InventoryLocationSaleProgress? locationProgress);
-
-  InventoryCheckSaleState isLoadingLocationProgress(
-      bool isLoadingLocationProgress);
-
-  InventoryCheckSaleState productLocationId(int? productLocationId);
-
-  InventoryCheckSaleState modulaLocationId(int? modulaLocationId);
-
-  InventoryCheckSaleState modulaLocationDetailId(int? modulaLocationDetailId);
+  InventoryCheckSaleState locationFilter(String? locationFilter);
 
   InventoryCheckSaleState locationScope(
       InventoryLocationSaleGroup? locationScope);
@@ -142,14 +127,8 @@ abstract class _$InventoryCheckSaleStateCWProxy {
     String? deleteError,
     InventoryCountSaleSheet? sheet,
     List<InventoryCountSaleSheetItem>? allSheetItems,
-    List<InventoryCountSaleSheetItem>? noLocationSheetItems,
-    bool? isLoadingLocationCounts,
     int? sheetCountId,
-    InventoryLocationSaleProgress? locationProgress,
-    bool? isLoadingLocationProgress,
-    int? productLocationId,
-    int? modulaLocationId,
-    int? modulaLocationDetailId,
+    String? locationFilter,
     InventoryLocationSaleGroup? locationScope,
     bool? isLoadingSheet,
     String? sheetKeyword,
@@ -266,40 +245,12 @@ class _$InventoryCheckSaleStateCWProxyImpl
       this(allSheetItems: allSheetItems);
 
   @override
-  InventoryCheckSaleState noLocationSheetItems(
-          List<InventoryCountSaleSheetItem> noLocationSheetItems) =>
-      this(noLocationSheetItems: noLocationSheetItems);
-
-  @override
-  InventoryCheckSaleState isLoadingLocationCounts(
-          bool isLoadingLocationCounts) =>
-      this(isLoadingLocationCounts: isLoadingLocationCounts);
-
-  @override
   InventoryCheckSaleState sheetCountId(int? sheetCountId) =>
       this(sheetCountId: sheetCountId);
 
   @override
-  InventoryCheckSaleState locationProgress(
-          InventoryLocationSaleProgress? locationProgress) =>
-      this(locationProgress: locationProgress);
-
-  @override
-  InventoryCheckSaleState isLoadingLocationProgress(
-          bool isLoadingLocationProgress) =>
-      this(isLoadingLocationProgress: isLoadingLocationProgress);
-
-  @override
-  InventoryCheckSaleState productLocationId(int? productLocationId) =>
-      this(productLocationId: productLocationId);
-
-  @override
-  InventoryCheckSaleState modulaLocationId(int? modulaLocationId) =>
-      this(modulaLocationId: modulaLocationId);
-
-  @override
-  InventoryCheckSaleState modulaLocationDetailId(int? modulaLocationDetailId) =>
-      this(modulaLocationDetailId: modulaLocationDetailId);
+  InventoryCheckSaleState locationFilter(String? locationFilter) =>
+      this(locationFilter: locationFilter);
 
   @override
   InventoryCheckSaleState locationScope(
@@ -405,14 +356,8 @@ class _$InventoryCheckSaleStateCWProxyImpl
     Object? deleteError = const $CopyWithPlaceholder(),
     Object? sheet = const $CopyWithPlaceholder(),
     Object? allSheetItems = const $CopyWithPlaceholder(),
-    Object? noLocationSheetItems = const $CopyWithPlaceholder(),
-    Object? isLoadingLocationCounts = const $CopyWithPlaceholder(),
     Object? sheetCountId = const $CopyWithPlaceholder(),
-    Object? locationProgress = const $CopyWithPlaceholder(),
-    Object? isLoadingLocationProgress = const $CopyWithPlaceholder(),
-    Object? productLocationId = const $CopyWithPlaceholder(),
-    Object? modulaLocationId = const $CopyWithPlaceholder(),
-    Object? modulaLocationDetailId = const $CopyWithPlaceholder(),
+    Object? locationFilter = const $CopyWithPlaceholder(),
     Object? locationScope = const $CopyWithPlaceholder(),
     Object? isLoadingSheet = const $CopyWithPlaceholder(),
     Object? sheetKeyword = const $CopyWithPlaceholder(),
@@ -527,45 +472,14 @@ class _$InventoryCheckSaleStateCWProxyImpl
               ? _value.allSheetItems
               // ignore: cast_nullable_to_non_nullable
               : allSheetItems as List<InventoryCountSaleSheetItem>,
-      noLocationSheetItems:
-          noLocationSheetItems == const $CopyWithPlaceholder() ||
-                  noLocationSheetItems == null
-              ? _value.noLocationSheetItems
-              // ignore: cast_nullable_to_non_nullable
-              : noLocationSheetItems as List<InventoryCountSaleSheetItem>,
-      isLoadingLocationCounts:
-          isLoadingLocationCounts == const $CopyWithPlaceholder() ||
-                  isLoadingLocationCounts == null
-              ? _value.isLoadingLocationCounts
-              // ignore: cast_nullable_to_non_nullable
-              : isLoadingLocationCounts as bool,
       sheetCountId: sheetCountId == const $CopyWithPlaceholder()
           ? _value.sheetCountId
           // ignore: cast_nullable_to_non_nullable
           : sheetCountId as int?,
-      locationProgress: locationProgress == const $CopyWithPlaceholder()
-          ? _value.locationProgress
+      locationFilter: locationFilter == const $CopyWithPlaceholder()
+          ? _value.locationFilter
           // ignore: cast_nullable_to_non_nullable
-          : locationProgress as InventoryLocationSaleProgress?,
-      isLoadingLocationProgress:
-          isLoadingLocationProgress == const $CopyWithPlaceholder() ||
-                  isLoadingLocationProgress == null
-              ? _value.isLoadingLocationProgress
-              // ignore: cast_nullable_to_non_nullable
-              : isLoadingLocationProgress as bool,
-      productLocationId: productLocationId == const $CopyWithPlaceholder()
-          ? _value.productLocationId
-          // ignore: cast_nullable_to_non_nullable
-          : productLocationId as int?,
-      modulaLocationId: modulaLocationId == const $CopyWithPlaceholder()
-          ? _value.modulaLocationId
-          // ignore: cast_nullable_to_non_nullable
-          : modulaLocationId as int?,
-      modulaLocationDetailId:
-          modulaLocationDetailId == const $CopyWithPlaceholder()
-              ? _value.modulaLocationDetailId
-              // ignore: cast_nullable_to_non_nullable
-              : modulaLocationDetailId as int?,
+          : locationFilter as String?,
       locationScope: locationScope == const $CopyWithPlaceholder()
           ? _value.locationScope
           // ignore: cast_nullable_to_non_nullable

@@ -68,22 +68,14 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                 const SizedBox(height: 12),
                 _buildSection(
                   icon: Icons.place_outlined,
-                  title: 'Vị trí & serial',
+                  title: 'Vị trí & thông tin khác',
                   children: [
                     _gridRow(
                       _gridCell('Vị trí kho', _orDash(item.locationName)),
                       _gridCell('Địa chỉ ô', _orDash(item.addressBox)),
                     ),
                     _gridRow(
-                      _gridCell(
-                        'Vị trí Modula',
-                        _orDash(item.modulaLocationName),
-                      ),
-                      _gridCell('Serial', _orDash(item.serialNumber)),
-                    ),
-                    _gridRow(
-                      _gridCell('Serial number', _orDash(item.serial)),
-                      _gridCell('Part number', _orDash(item.partNumber)),
+                      _gridCell('Mã QR', _orDash(item.qCode)),
                     ),
                   ],
                 ),
@@ -94,31 +86,10 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                   children: [
                     _gridRow(
                       _gridCell(
-                        'Tồn trong kho',
+                        'Tồn thực tế',
                         _formatQty(item.numberInStore),
                       ),
-                      _gridCell('Tồn thực tế', _formatQty(item.inventoryReal)),
-                    ),
-                    _gridRow(
-                      _gridCell(
-                        'Tồn kho tổng',
-                        _formatQty(item.inventoryQuantity),
-                      ),
-                      _gridCell('Nhập', _formatQty(item.numberImport)),
-                    ),
-                    _gridRow(
-                      _gridCell('Xuất', _formatQty(item.numberExport)),
-                      _gridCell('Đang mượn', _formatQty(item.borrowedQuantity)),
-                    ),
-                    _gridRow(
-                      _gridCell(
-                        'KH đang mượn',
-                        _formatQty(item.customerBorrowedQuantity),
-                      ),
-                      _gridCell(
-                        'Số lượng thực tế',
-                        _formatQty(item.quantityActual),
-                      ),
+                      _gridCell('SL kiểm', _formatQty(item.quantityActual)),
                     ),
                     _gridRow(
                       _gridCell(

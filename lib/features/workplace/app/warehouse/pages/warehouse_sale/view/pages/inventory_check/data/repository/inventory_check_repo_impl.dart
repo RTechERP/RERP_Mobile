@@ -127,55 +127,6 @@ class InventoryCheckSaleRepoImpl implements InventoryCheckSaleRepo {
   }
 
   @override
-  Future<Either<BaseError, InventoryLocationSaleProgress>>
-  getLocationProgressMobile({
-    required int countId,
-    int warehouseId = 0,
-    int modulaLocationId = -1,
-    String? keyword,
-  }) async {
-    try {
-      final res = await _service.getLocationProgressMobile(
-        countId: countId,
-        warehouseId: warehouseId,
-        modulaLocationId: modulaLocationId,
-        keyword: keyword,
-      );
-      return right(res.data ?? const InventoryLocationSaleProgress());
-    } on DioException catch (e) {
-      return left(e.baseError);
-    } catch (e) {
-      return left(BaseError.httpInternalServerError(e.toString()));
-    }
-  }
-
-  @override
-  Future<Either<BaseError, InventoryCountSaleSheet>> getInventorySheetMobile({
-    required int countId,
-    String? keyword,
-    int? productGroupId,
-    int productLocationId = -1,
-    int modulaLocationId = -1,
-    int modulaLocationDetailId = -1,
-  }) async {
-    try {
-      final res = await _service.getInventorySheetMobile(
-        countId: countId,
-        keyword: keyword,
-        productGroupId: productGroupId,
-        productLocationId: productLocationId,
-        modulaLocationId: modulaLocationId,
-        modulaLocationDetailId: modulaLocationDetailId,
-      );
-      return right(res.data ?? const InventoryCountSaleSheet());
-    } on DioException catch (e) {
-      return left(e.baseError);
-    } catch (e) {
-      return left(BaseError.httpInternalServerError(e.toString()));
-    }
-  }
-
-  @override
   Future<Either<BaseError, List<InventoryProductGroupRtcSale>>>
   getProductGroupRtcNew({
     required int warehouseId,

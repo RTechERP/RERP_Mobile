@@ -1,47 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
-import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
 
-/// Card "Tiến độ theo vị trí" — chia thành 3 ô: Chưa có / Kho / Modula.
+/// Card "Vị trí sản phẩm" — chia thành 2 ô: Chưa có vị trí / Có vị trí.
 ///
 /// Mỗi ô tổng hợp số liệu của 1 nhóm vị trí và là nút chọn nhóm đang xem.
-/// Bấm vào 1 ô sẽ lọc danh sách sản phẩm theo nhóm đó; bấm 1 vị trí cụ thể
-/// trong danh sách chi tiết bên dưới sẽ lọc theo vị trí đó.
-///
-/// Dữ liệu lấy từ API `GET /WarehouseInventoryCountSale/get-location-progress-mobile`.
+/// Kho Sale không có cây vị trí kho / Modula như kho Demo nên chỉ phân biệt
+/// sản phẩm đã có vị trí và chưa có vị trí.
 class InventoryCheckSaleLocationProgressCard extends StatelessWidget {
   const InventoryCheckSaleLocationProgressCard({
     super.key,
-    required this.progress,
     required this.counts,
-    required this.isLoadingCounts,
     required this.activeGroup,
     required this.onSelectGroup,
   });
 
-  /// Tiến độ kiểm kê theo vị trí.
-  final InventoryLocationSaleProgress? progress;
-
   /// Số sản phẩm thuộc từng nhóm vị trí (tính từ danh sách sản phẩm).
   final InventoryLocationSaleCounts counts;
 
-  /// Đang tải số liệu 3 nhóm vị trí (hiển thị `--` thay cho `0/0`).
-  final bool isLoadingCounts;
-
   /// Nhóm vị trí đang được chọn.
-  final InventoryLocationSaleGroup activeGroup;
+  final InventoryLocationSaleGroup? activeGroup;
 
-  /// Callback khi bấm 1 trong 3 ô.
+  /// Callback khi bấm 1 trong 2 ô.
   final void Function(InventoryLocationSaleGroup group) onSelectGroup;
 
   @override
   Widget build(BuildContext context) {
-    if (progress == null) return const SizedBox.shrink();
-
-    final noLocation = counts.noLocation;
-    final warehouse = counts.warehouse;
-    final modula = counts.modula;
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
@@ -70,9 +54,9 @@ class InventoryCheckSaleLocationProgressCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
 
-          /// ===== 3 Ô CHỌN NHÓM VỊ TRÍ =====
+          /// ===== 2 Ô CHỌN NHÓM VỊ TRÍ =====
           ///
-          /// Bọc trong [IntrinsicHeight] để 3 ô cao bằng nhau: `stretch` yêu cầu
+          /// Bọc trong [IntrinsicHeight] để 2 ô cao bằng nhau: `stretch` yêu cầu
           /// chiều cao hữu hạn, mà `Column` cha lại không giới hạn chiều cao.
           IntrinsicHeight(
             child: Row(
@@ -81,10 +65,9 @@ class InventoryCheckSaleLocationProgressCard extends StatelessWidget {
                 Expanded(
                   child: _ScopeTile(
                     icon: Icons.help_outline,
-                    label: 'Chưa có',
-                    total: noLocation,
+                    label: 'Chưa có vị trí',
+                    total: counts.noLocation,
                     counted: counts.noLocationCounted,
-                    isLoading: isLoadingCounts,
                     isActive:
                         activeGroup == InventoryLocationSaleGroup.noLocation,
                     onTap: () =>
@@ -95,29 +78,15 @@ class InventoryCheckSaleLocationProgressCard extends StatelessWidget {
                 Expanded(
                   child: _ScopeTile(
                     icon: Icons.warehouse_outlined,
-                    label: 'Kho',
-                    total: warehouse,
+                    label: 'Có vị trí',
+                    total: counts.warehouse,
                     counted: counts.warehouseCounted,
-                    isLoading: isLoadingCounts,
                     isActive:
                         activeGroup ==
                         InventoryLocationSaleGroup.productLocation,
                     onTap: () => onSelectGroup(
                       InventoryLocationSaleGroup.productLocation,
                     ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _ScopeTile(
-                    icon: Icons.grid_view_outlined,
-                    label: 'Modula',
-                    total: modula,
-                    counted: counts.modulaCounted,
-                    isLoading: isLoadingCounts,
-                    isActive: activeGroup == InventoryLocationSaleGroup.modula,
-                    onTap: () =>
-                        onSelectGroup(InventoryLocationSaleGroup.modula),
                   ),
                 ),
               ],
@@ -129,7 +98,7 @@ class InventoryCheckSaleLocationProgressCard extends StatelessWidget {
   }
 }
 
-/// Một ô chọn nhóm vị trí trong card "Tiến độ theo vị trí".
+/// Một ô chọn nhóm vị trí trong card "Vị trí sản phẩm".
 class _ScopeTile extends StatelessWidget {
   const _ScopeTile({
     required this.icon,
@@ -138,7 +107,6 @@ class _ScopeTile extends StatelessWidget {
     required this.counted,
     required this.isActive,
     required this.onTap,
-    this.isLoading = false,
   });
 
   /// Icon nhóm vị trí.
@@ -147,17 +115,14 @@ class _ScopeTile extends StatelessWidget {
   /// Tên nhóm vị trí.
   final String label;
 
-  /// Tổng số mã sản phẩm thuộc nhóm.
+  /// Tổng số sản phẩm thuộc nhóm.
   final int total;
 
-  /// Số mã đã kiểm.
+  /// Số sản phẩm đã kiểm.
   final int counted;
 
   /// Nhóm đang được chọn hay chưa.
   final bool isActive;
-
-  /// Đang tải số liệu — hiển thị `--` thay cho `0/0`.
-  final bool isLoading;
 
   /// Callback khi bấm vào ô.
   final VoidCallback onTap;
@@ -207,7 +172,7 @@ class _ScopeTile extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                isLoading ? '--' : '$counted/$total',
+                '$counted/$total',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,

@@ -104,9 +104,6 @@ class _InventoryCheckSaleSheetScreenState
   void initState() {
     super.initState();
     bloc.add(InventoryCheckSaleEvent.fetchSheet(widget.countId));
-    bloc.add(
-      InventoryCheckSaleEvent.fetchLocationProgress(countId: widget.countId),
-    );
   }
 
   @override
@@ -228,16 +225,10 @@ class _InventoryCheckSaleSheetScreenState
         buildWhen: (prev, curr) =>
             prev.sheet != curr.sheet ||
             prev.isLoadingSheet != curr.isLoadingSheet ||
-            prev.locationProgress != curr.locationProgress ||
-            prev.isLoadingLocationProgress != curr.isLoadingLocationProgress ||
-            prev.isLoadingLocationCounts != curr.isLoadingLocationCounts ||
-            prev.locationCounts != curr.locationCounts ||
+            prev.locationFilter != curr.locationFilter ||
             prev.sheetKeyword != curr.sheetKeyword ||
             prev.sheetFilter != curr.sheetFilter ||
             prev.sheetProductGroupId != curr.sheetProductGroupId ||
-            prev.productLocationId != curr.productLocationId ||
-            prev.modulaLocationId != curr.modulaLocationId ||
-            prev.modulaLocationDetailId != curr.modulaLocationDetailId ||
             prev.stagedCountEdits != curr.stagedCountEdits ||
             prev.scannedItemKeys != curr.scannedItemKeys ||
             prev.scopedItemCount != curr.scopedItemCount ||
@@ -448,25 +439,19 @@ class _InventoryCheckSaleSheetScreenState
     );
   }
 
-  /// Nội dung tab vị trí: card tiến độ + danh sách vị trí theo nhóm.
+  /// Nội dung tab vị trí: card nhóm vị trí + danh sách vị trí.
   Widget _buildLocationsTab(
     BuildContext context,
     InventoryCheckSaleState state,
   ) {
-    if (state.isLoadingLocationProgress && state.locationProgress == null) {
-      return const Center(child: CircularProgressIndicator());
-    }
-
-    final progress = state.locationProgress;
+    final groups = state.sheetLocationGroups;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        /// ===== CARD TIẾN ĐỘ THEO VỊ TRÍ =====
+        /// ===== CARD NHÓM VỊ TRÍ =====
         InventoryCheckSaleLocationProgressCard(
-          progress: progress,
           counts: state.locationCounts,
-          isLoadingCounts: state.isLoadingLocationCounts,
           activeGroup: _locationGroup,
           onSelectGroup: _handleLocationGroupSelected,
         ),
@@ -474,34 +459,27 @@ class _InventoryCheckSaleSheetScreenState
         /// ===== DANH SÁCH VỊ TRÍ =====
         Expanded(
           child: InventoryCheckSaleLocationList(
-            group: _locationGroup,
+            groups: groups,
+            selectedLocation: state.locationFilter,
             keyword: _locationKeyword,
-            productLocations: state.visibleProductLocations,
-            modulaLocationGroups: state.visibleModulaLocationGroups,
-            modulaLocations: state.visibleModulaLocations,
-            selectedProductLocationId: state.productLocationId,
-            selectedModulaLocationDetailId: state.modulaLocationDetailId,
-            onSelectProductLocation: _handleProductLocationSelected,
-            onSelectModulaDetail: _handleModulaDetailSelected,
+            onSelectLocation: _handleLocationSelected,
           ),
         ),
       ],
     );
   }
 
-  /// Xử lý bấm 1 trong 3 ô của card "Tiến độ theo vị trí".
+  /// Xử lý bấm 1 trong 2 ô của card "Vị trí sản phẩm".
   ///
-  /// - Ô "Chưa có" → nhảy sang tab sản phẩm, lọc sản phẩm chưa có vị trí
-  ///   kho lẫn Modula.
-  /// - Ô "Kho" / "Modula" → chỉ đổi danh sách vị trí bên dưới, không nhảy tab.
+  /// - Ô "Chưa có vị trí" → nhảy sang tab sản phẩm, lọc sản phẩm chưa có vị trí.
+  /// - Ô "Có vị trí" → chỉ đổi danh sách vị trí bên dưới, không nhảy tab.
   ///   Người dùng bấm 1 vị trí cụ thể mới lọc sản phẩm.
   void _handleLocationGroupSelected(InventoryLocationSaleGroup group) {
-    setState(() => _locationGroup = group);
-
     bloc.add(InventoryCheckSaleEvent.selectLocationScope(group));
 
     if (group == InventoryLocationSaleGroup.noLocation) {
       setState(() {
+        _locationGroup = group;
         _hasPickedLocation = true;
         _locationFilterLabel = 'Chưa có vị trí';
       });
@@ -509,62 +487,27 @@ class _InventoryCheckSaleSheetScreenState
       return;
     }
 
-    // Ô "Kho" / "Modula" chỉ đổi danh sách vị trí bên dưới — bỏ lọc vị trí
-    // đang áp dụng và đưa về trạng thái chưa chọn vị trí.
     setState(() {
+      _locationGroup = group;
       _hasPickedLocation = false;
       _locationFilterLabel = null;
     });
   }
 
-  /// Chọn 1 vị trí kho → lọc sản phẩm theo vị trí đó rồi chuyển tab.
+  /// Chọn 1 vị trí → lọc sản phẩm theo vị trí đó rồi chuyển tab.
   ///
-  /// [locationId] = `null` → bỏ lọc vị trí kho, xem toàn bộ sản phẩm.
-  void _handleProductLocationSelected(int? locationId) {
-    bloc.add(InventoryCheckSaleEvent.selectProductLocation(locationId));
+  /// [name] = `null` → bỏ lọc vị trí, xem toàn bộ sản phẩm.
+  void _handleLocationSelected(String? name) {
+    bloc.add(InventoryCheckSaleEvent.selectLocation(name));
     setState(() {
       _hasPickedLocation = true;
-      _locationFilterLabel = locationId == null
-          ? 'Tất cả vị trí kho'
-          : _productLocationName(locationId);
+      _locationFilterLabel = name == null
+          ? 'Tất cả vị trí'
+          : name == kNoLocationFilter
+          ? 'Chưa có vị trí'
+          : name;
     });
     _switchTab(_SheetTab.products);
-  }
-
-  /// Chọn ô Modula chi tiết → lọc sản phẩm theo ô đó rồi chuyển tab.
-  void _handleModulaDetailSelected(int? detailId) {
-    bloc.add(
-      InventoryCheckSaleEvent.selectModulaLocationDetail(detailId: detailId),
-    );
-    setState(() {
-      _hasPickedLocation = true;
-      _locationFilterLabel = detailId == null
-          ? null
-          : _modulaDetailName(detailId);
-    });
-    _switchTab(_SheetTab.products);
-  }
-
-  /// Tên vị trí kho theo id (fallback về mã id nếu không tìm thấy).
-  String _productLocationName(int locationId) {
-    for (final location
-        in bloc.state.locationProgress?.productLocations ?? const []) {
-      if (location.id == locationId) {
-        return location.locationName ?? 'Chưa có vị trí';
-      }
-    }
-    return 'Chưa có vị trí';
-  }
-
-  /// Tên ô Modula chi tiết theo id (fallback về mã id nếu không tìm thấy).
-  String _modulaDetailName(int detailId) {
-    for (final location
-        in bloc.state.locationProgress?.modulaLocations ?? const []) {
-      if (location.detailId == detailId) {
-        return location.locationName ?? 'Chưa có vị trí';
-      }
-    }
-    return 'Chưa có vị trí';
   }
 
   /// Chuyển tab hiển thị.
@@ -811,15 +754,15 @@ class _InventoryCheckSaleSheetScreenState
     InventoryCountSaleSheetItem item,
     InventoryCountSaleItemEditResult result,
   ) {
-    final productRtcId = item.productRtcId;
-    if (productRtcId == null) return;
+    final productSaleId = item.productSaleId;
+    if (productSaleId == null) return;
 
     bloc.add(
       InventoryCheckSaleEvent.stageCountDetail(
         InventoryCountSaleStagedEdit(
           rowKey: item.stagedKey,
           itemId: item.id ?? 0,
-          productRtcId: productRtcId,
+          productSaleId: productSaleId,
           quantityActual: result.quantityActual,
           note: result.note,
         ),
@@ -919,17 +862,15 @@ class _InventoryCheckSaleSheetScreenState
 
   /// Mã vừa quét có khớp sản phẩm hay không.
   ///
-  /// So khớp chính xác với các mã nhận diện của sản phẩm: mã sản phẩm, mã
-  /// nội bộ, serial, serial number và part number.
+  /// So khớp chính xác với các mã nhận diện của sản phẩm: mã sản phẩm,
+  /// mã nội bộ và mã QR.
   bool _matchesItemCode(InventoryCountSaleSheetItem item, String code) {
     final target = code.trim().toLowerCase();
     if (target.isEmpty) return false;
 
     return _equalsCode(item.productCode, target) ||
         _equalsCode(item.productCodeRtc, target) ||
-        _equalsCode(item.serialNumber, target) ||
-        _equalsCode(item.serial, target) ||
-        _equalsCode(item.partNumber, target);
+        _equalsCode(item.qCode, target);
   }
 
   /// So khớp chính xác một mã trong sản phẩm với mã vừa quét.
@@ -944,7 +885,7 @@ class _InventoryCheckSaleSheetScreenState
       (state.sheetFilter != null &&
           state.sheetFilter != InventoryCheckSaleSheetFilter.all);
 
-  /// Bỏ lọc theo vị trí → tải lại toàn bộ sản phẩm của đợt.
+  /// Bỏ lọc theo vị trí → xem lại toàn bộ sản phẩm của đợt.
   void _clearLocationFilter() {
     bloc.add(InventoryCheckSaleEvent.clearLocationFilter());
     setState(() {

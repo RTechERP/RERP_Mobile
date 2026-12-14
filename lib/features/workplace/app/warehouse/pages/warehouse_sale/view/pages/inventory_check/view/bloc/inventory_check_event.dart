@@ -47,52 +47,21 @@ class InventoryCheckSaleEvent with _$InventoryCheckSaleEvent {
   /// Lấy phiếu kiểm kê kèm danh sách sản phẩm đã kiểm kê.
   const factory InventoryCheckSaleEvent.fetchSheet(int countId) = _FetchSheet;
 
-  /// Lấy tiến độ kiểm kê theo vị trí kho & vị trí Modula.
+  /// Chọn nhóm vị trí (1 trong 2 ô của card "Vị trí sản phẩm") để lọc danh
+  /// sách sản phẩm.
   ///
-  /// Trả về 3 danh sách: vị trí kho, tủ Modula cha, ô Modula chi tiết —
-  /// mỗi danh sách kèm số tổng / đã kiểm / chưa kiểm.
-  const factory InventoryCheckSaleEvent.fetchLocationProgress({
-    required int countId,
-    @Default(0) int warehouseId,
-    @Default(-1) int modulaLocationId,
-    String? keyword,
-  }) = _FetchLocationProgress;
-
-  /// Chọn nhóm vị trí (1 trong 3 ô của card "Tiến độ theo vị trí") để lọc
-  /// danh sách sản phẩm.
-  ///
-  /// - [InventoryLocationSaleGroup.noLocation] → sản phẩm chưa có vị trí kho lẫn
-  ///   vị trí Modula.
+  /// - [InventoryLocationSaleGroup.noLocation] → sản phẩm chưa có vị trí.
   /// - [InventoryLocationSaleGroup.productLocation] → toàn bộ sản phẩm của đợt.
-  /// - [InventoryLocationSaleGroup.modula] → sản phẩm đang có vị trí Modula.
   const factory InventoryCheckSaleEvent.selectLocationScope(
     InventoryLocationSaleGroup group,
   ) = _SelectLocationScope;
 
-  /// Chọn vị trí kho để lọc danh sách sản phẩm.
+  /// Chọn một vị trí cụ thể để lọc danh sách sản phẩm.
   ///
-  /// [productLocationId] = `null` → bỏ lọc; `0` → sản phẩm chưa có vị trí;
-  /// `> 0` → vị trí cụ thể.
-  const factory InventoryCheckSaleEvent.selectProductLocation(
-    int? productLocationId,
-  ) = _SelectProductLocation;
-
-  /// Chọn tủ Modula (tray) để lọc danh sách sản phẩm.
-  ///
-  /// [modulaLocationId] = `null` → bỏ lọc; `0` → chưa có vị trí Modula;
-  /// `> 0` → tủ cụ thể.
-  const factory InventoryCheckSaleEvent.selectModulaLocation(
-    int? modulaLocationId,
-  ) = _SelectModulaLocation;
-
-  /// Chọn ô Modula chi tiết để lọc danh sách sản phẩm.
-  ///
-  /// Theo quy ước API, khi chọn ô chi tiết thì chỉ truyền
-  /// `modulaLocationDetailId`, còn `modulaLocationId` giữ ở -1 (bỏ lọc).
-  /// `null` → bỏ lọc.
-  const factory InventoryCheckSaleEvent.selectModulaLocationDetail({
-    int? detailId,
-  }) = _SelectModulaLocationDetail;
+  /// [name] = `null` → bỏ lọc; [kNoLocationFilter] → sản phẩm chưa có vị trí;
+  /// giá trị khác → đúng tên vị trí đó.
+  const factory InventoryCheckSaleEvent.selectLocation(String? name) =
+      _SelectLocation;
 
   /// Bỏ lọc theo vị trí (xem toàn bộ sản phẩm của đợt kiểm kê).
   const factory InventoryCheckSaleEvent.clearLocationFilter() =

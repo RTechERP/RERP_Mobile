@@ -223,8 +223,8 @@ class _InventoryCheckSaleSheetItemEditSheetState
 
   /// Dải thông tin số lượng của sản phẩm.
   ///
-  /// Gồm tồn trong kho / đang mượn / khách mượn (3 thành phần cộng lại thành
-  /// số lượng kỳ vọng) và chênh lệch so với số lượng thực tế đang nhập.
+  /// Gồm tồn thực tế (số kỳ vọng) và chênh lệch so với số lượng thực tế
+  /// đang nhập.
   Widget _buildInfoRow(InventoryCountSaleSheetItem item) {
     final difference = _difference;
 
@@ -238,25 +238,13 @@ class _InventoryCheckSaleSheetItemEditSheetState
         children: [
           Expanded(
             child: _InfoCell(
-              label: 'Tồn',
+              label: 'Tồn thực tế',
               value: _formatQty(item.numberInStore),
             ),
           ),
           Expanded(
             child: _InfoCell(
-              label: 'Mượn',
-              value: _formatQty(item.numberBorrowing),
-            ),
-          ),
-          Expanded(
-            child: _InfoCell(
-              label: 'KH mượn',
-              value: _formatQty(item.quantityExportMuon),
-            ),
-          ),
-          Expanded(
-            child: _InfoCell(
-              label: 'Lệch',
+              label: 'Chênh lệch',
               value: difference == null ? '--' : _formatQty(difference),
               valueColor: _differenceColor(difference),
             ),

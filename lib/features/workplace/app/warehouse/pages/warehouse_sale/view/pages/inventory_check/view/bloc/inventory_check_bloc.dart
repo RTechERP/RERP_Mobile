@@ -46,9 +46,6 @@ class InventoryCheckSaleBloc
   /// danh sách sẽ bị ghi đè bằng dữ liệu của vị trí cũ.
   int _sheetRequestId = 0;
 
-  /// Mã lần đếm số liệu 3 nhóm vị trí gần nhất (xem [_sheetRequestId]).
-  int _locationCountsRequestId = 0;
-
   InventoryCheckSaleBloc(this._repo, this._log)
     : super(InventoryCheckSaleState.init()) {
     on<InventoryCheckSaleEvent>((event, emit) async {
@@ -68,24 +65,8 @@ class InventoryCheckSaleBloc
         getById: (id) => _onGetById(emit, id: id),
         delete: (id) => _onDelete(emit, id: id),
         fetchSheet: (countId) => _onFetchSheet(emit, countId: countId),
-        fetchLocationProgress:
-            (countId, warehouseId, modulaLocationId, keyword) =>
-                _onFetchLocationProgress(
-                  emit,
-                  countId: countId,
-                  warehouseId: warehouseId,
-                  modulaLocationId: modulaLocationId,
-                  keyword: keyword,
-                ),
         selectLocationScope: (group) => _onSelectLocationScope(emit, group),
-        selectProductLocation: (productLocationId) => _onSelectProductLocation(
-          emit,
-          productLocationId: productLocationId,
-        ),
-        selectModulaLocation: (modulaLocationId) =>
-            _onSelectModulaLocation(emit, modulaLocationId: modulaLocationId),
-        selectModulaLocationDetail: (detailId) =>
-            _onSelectModulaLocationDetail(emit, detailId: detailId),
+        selectLocation: (name) => _onSelectLocation(emit, name: name),
         clearLocationFilter: () => _onClearLocationFilter(emit),
         searchSheet: (keyword) async => _onSearchSheet(emit, keyword: keyword),
         filterSheet: (filter) async => _onFilterSheet(emit, filter: filter),
@@ -409,8 +390,9 @@ class InventoryCheckSaleBloc
 
   /// Lấy phiếu kiểm kê kèm danh sách sản phẩm đã kiểm kê.
   ///
-  /// Dùng API `get-inventory-sheet-mobile` để hỗ trợ lọc theo vị trí kho &
-  /// vị trí Modula (mặc định -1 = lấy tất cả).
+  /// Dùng API `get-inventory-sheet?countId=X` — API duy nhất của kho Sale
+  /// trả về Master + toàn bộ Items của đợt. Bộ lọc vị trí / nhóm sản phẩm /
+  /// trạng thái đều lọc cục bộ trên danh sách này.
   Future<void> _onFetchSheet(
     Emitter<InventoryCheckSaleState> emit, {
     required int countId,
@@ -423,61 +405,15 @@ class InventoryCheckSaleBloc
         sheetKeyword: '',
         sheetFilter: InventoryCheckSaleSheetFilter.defaultFilter,
         scannedItemKeys: const {},
+        locationFilter: null,
+        locationScope: InventoryLocationSaleGroup.productLocation,
       ),
     );
 
-    // Tải bảng sản phẩm + đếm số theo 3 nhóm vị trí song song để 3 ô
-    // "Tiến độ theo vị trí" có số liệu ngay khi vào màn.
-    await Future.wait([
-      _fetchSheetMobile(emit, countId: countId),
-      _fetchLocationCounts(emit, countId: countId),
-    ]);
+    await _fetchSheet(emit, countId: countId);
   }
 
-  /// Lấy tiến độ kiểm kê theo vị trí kho & vị trí Modula.
-  ///
-  /// Trả về 3 danh sách: vị trí kho, tủ Modula cha, ô Modula chi tiết —
-  /// mỗi danh sách kèm số tổng / đã kiểm / chưa kiểm.
-  Future<void> _onFetchLocationProgress(
-    Emitter<InventoryCheckSaleState> emit, {
-    required int countId,
-    int warehouseId = 0,
-    int modulaLocationId = -1,
-    String? keyword,
-  }) async {
-    emit(state.copyWith(isLoadingLocationProgress: true));
-
-    final res = await _repo.getLocationProgressMobile(
-      countId: countId,
-      warehouseId: warehouseId,
-      modulaLocationId: modulaLocationId,
-      keyword: keyword,
-    );
-
-    res.fold(
-      (err) {
-        _log.logE('❌ getLocationProgressMobile failed: $err');
-        emit(state.copyWith(isLoadingLocationProgress: false));
-      },
-      (progress) {
-        _log.logI(
-          '✅ getLocationProgressMobile success - '
-          'locations: ${progress.productLocations.length}, '
-          'modulaGroups: ${progress.modulaLocationGroups.length}, '
-          'modulaDetails: ${progress.modulaLocations.length}',
-        );
-        emit(
-          state.copyWith(
-            isLoadingLocationProgress: false,
-            locationProgress: progress,
-          ),
-        );
-      },
-    );
-  }
-
-  /// Đồng bộ lại dữ liệu đã kiểm kê sau khi lưu: bảng sản phẩm + tiến độ theo
-  /// vị trí + số sản phẩm 3 nhóm vị trí.
+  /// Đồng bộ lại dữ liệu đã kiểm kê sau khi lưu kết quả kiểm kê.
   ///
   /// Chỉ gọi khi dữ liệu thực sự thay đổi (lưu kết quả kiểm kê) — không gọi
   /// mỗi lần chuyển tab để tránh dội request vô ích.
@@ -485,134 +421,59 @@ class InventoryCheckSaleBloc
     Emitter<InventoryCheckSaleState> emit, {
     required int countId,
   }) async {
-    await _fetchSheetMobile(emit);
-    await _onFetchLocationProgress(emit, countId: countId);
-    await _fetchLocationCounts(emit, countId: countId);
+    await _fetchSheet(emit);
   }
 
-  /// Chọn nhóm vị trí (1 trong 3 ô của card "Tiến độ theo vị trí") để lọc
+  /// Chọn nhóm vị trí (1 trong 2 ô của card "Vị trí sản phẩm") để lọc
   /// danh sách sản phẩm.
   ///
-  /// - [InventoryLocationSaleGroup.noLocation] → sản phẩm chưa có vị trí kho lẫn
-  ///   vị trí Modula (API: `productLocationId = 0` + `modulaLocationId = 0`).
-  /// - [InventoryLocationSaleGroup.productLocation] → toàn bộ sản phẩm của đợt.
-  /// - [InventoryLocationSaleGroup.modula] → sản phẩm đang có vị trí Modula.
-  ///
-  /// Nhóm [InventoryLocationSaleGroup.modula] không có tham số API tương ứng
-  /// ("có vị trí Modula"), nên bloc tải toàn bộ sản phẩm rồi lọc ở client
-  /// theo `ModulaLocationName`.
+  /// - [InventoryLocationSaleGroup.noLocation] → sản phẩm chưa có vị trí.
+  /// - [InventoryLocationSaleGroup.productLocation] → toàn bộ sản phẩm.
   Future<void> _onSelectLocationScope(
     Emitter<InventoryCheckSaleState> emit,
     InventoryLocationSaleGroup group,
   ) async {
-    switch (group) {
-      case InventoryLocationSaleGroup.noLocation:
-        emit(
-          state.copyWith(
-            locationScope: group,
-            productLocationId: 0,
-            modulaLocationId: 0,
-            modulaLocationDetailId: null,
-          ),
-        );
-      case InventoryLocationSaleGroup.productLocation:
-        emit(
-          state.copyWith(
-            locationScope: group,
-            productLocationId: null,
-            modulaLocationId: null,
-            modulaLocationDetailId: null,
-          ),
-        );
-      case InventoryLocationSaleGroup.modula:
-        emit(
-          state.copyWith(
-            locationScope: group,
-            productLocationId: null,
-            modulaLocationId: null,
-            modulaLocationDetailId: null,
-          ),
-        );
-    }
-    await _fetchSheetMobile(emit);
+    emit(
+      state.copyWith(
+        locationScope: group,
+        locationFilter: group == InventoryLocationSaleGroup.noLocation
+            ? kNoLocationFilter
+            : null,
+      ),
+    );
   }
 
-  /// Chọn vị trí kho → tải lại bảng sản phẩm đã lọc theo vị trí đó.
+  /// Chọn một vị trí cụ thể (hoặc "Chưa có vị trí") để lọc sản phẩm.
   ///
-  /// [productLocationId] = `null` → bỏ lọc vị trí kho.
-  Future<void> _onSelectProductLocation(
+  /// [name] = `null` → bỏ lọc.
+  Future<void> _onSelectLocation(
     Emitter<InventoryCheckSaleState> emit, {
-    required int? productLocationId,
+    required String? name,
   }) async {
     emit(
       state.copyWith(
-        productLocationId: productLocationId,
-        // Chọn vị trí kho thì bỏ lọc Modula (tránh lọc AND quá chặt).
-        modulaLocationId: null,
-        modulaLocationDetailId: null,
+        locationFilter: name,
+        locationScope: name == kNoLocationFilter
+            ? InventoryLocationSaleGroup.noLocation
+            : InventoryLocationSaleGroup.productLocation,
       ),
     );
-    await _fetchSheetMobile(emit);
   }
 
-  /// Chọn tủ Modula → tải lại bảng sản phẩm đã lọc theo tủ đó.
-  Future<void> _onSelectModulaLocation(
-    Emitter<InventoryCheckSaleState> emit, {
-    required int? modulaLocationId,
-  }) async {
-    emit(
-      state.copyWith(
-        modulaLocationId: modulaLocationId,
-        // Chọn tủ cha thì bỏ lọc ô chi tiết.
-        modulaLocationDetailId: null,
-        productLocationId: null,
-      ),
-    );
-    await _fetchSheetMobile(emit);
-  }
-
-  /// Chọn ô Modula chi tiết → tải lại bảng sản phẩm đã lọc theo ô đó.
-  ///
-  /// Theo quy ước của API `get-inventory-sheet-mobile`, khi chọn ô chi tiết thì
-  /// chỉ truyền `modulaLocationDetailId`, còn `modulaLocationId` giữ ở -1
-  /// (bỏ lọc). Truyền cả 2 tham số sẽ khiến API ghép điều kiện AND và lọc
-  /// quá chặt.
-  ///
-  /// [detailId] là id ô chi tiết. `null` → bỏ lọc.
-  Future<void> _onSelectModulaLocationDetail(
-    Emitter<InventoryCheckSaleState> emit, {
-    required int? detailId,
-  }) async {
-    emit(
-      state.copyWith(
-        modulaLocationDetailId: detailId,
-        // Chọn ô chi tiết thì bỏ lọc tủ cha và vị trí kho.
-        modulaLocationId: null,
-        productLocationId: null,
-      ),
-    );
-    await _fetchSheetMobile(emit);
-  }
-
-  /// Bỏ lọc theo vị trí → tải lại toàn bộ sản phẩm của đợt.
+  /// Bỏ lọc theo vị trí → xem toàn bộ sản phẩm của đợt.
   Future<void> _onClearLocationFilter(
     Emitter<InventoryCheckSaleState> emit,
   ) async {
     emit(
       state.copyWith(
-        productLocationId: null,
-        modulaLocationId: null,
-        modulaLocationDetailId: null,
+        locationFilter: null,
+        locationScope: InventoryLocationSaleGroup.productLocation,
       ),
     );
-    await _fetchSheetMobile(emit);
   }
 
-  /// Tải bảng sản phẩm kiểm kê theo bộ lọc vị trí hiện tại.
-  ///
-  /// Dùng API `get-inventory-sheet-mobile` với quy ước:
-  /// - `null` → -1 (bỏ lọc), `0` → chưa có vị trí, `> 0` → vị trí cụ thể.
-  Future<void> _fetchSheetMobile(
+  /// Tải bảng sản phẩm kiểm kê của đợt đang xem.
+  Future<void> _fetchSheet(
     Emitter<InventoryCheckSaleState> emit, {
     int? countId,
   }) async {
@@ -625,80 +486,29 @@ class InventoryCheckSaleBloc
 
     emit(state.copyWith(isLoadingSheet: true));
 
-    final res = await _repo.getInventorySheetMobile(
-      countId: targetCountId,
-      keyword: state.sheetKeyword.isEmpty ? null : state.sheetKeyword,
-      productGroupId: state.sheetProductGroupId,
-      productLocationId: state.productLocationId ?? -1,
-      modulaLocationId: state.modulaLocationId ?? -1,
-      modulaLocationDetailId: state.modulaLocationDetailId ?? -1,
-    );
+    final res = await _repo.getInventoryCountSaleSheet(countId: targetCountId);
 
-    // Request mới hơn đã được gửi → kết quả này không còn đúng với bộ lọc
-    // hiện tại, bỏ qua để không ghi đè danh sách đúng bằng dữ liệu cũ.
+    // Request mới hơn đã được gửi → kết quả này không còn đúng, bỏ qua để
+    // không ghi đè danh sách đúng bằng dữ liệu cũ.
     if (requestId != _sheetRequestId) return;
 
     res.fold(
       (err) {
-        _log.logE('❌ getInventorySheetMobile failed: $err');
+        _log.logE('❌ getInventoryCountSaleSheet failed: $err');
         emit(state.copyWith(isLoadingSheet: false));
       },
       (sheet) {
         _log.logI(
-          '✅ getInventorySheetMobile success - items: ${sheet.items.length}',
+          '✅ getInventoryCountSaleSheet success - items: ${sheet.items.length}',
         );
-        emit(state.copyWith(isLoadingSheet: false, sheet: sheet));
+        emit(
+          state.copyWith(
+            isLoadingSheet: false,
+            sheet: sheet,
+            allSheetItems: sheet.items,
+          ),
+        );
       },
-    );
-  }
-
-  /// Tải danh sách sản phẩm dùng làm nguồn đếm cho 3 ô "Tiến độ theo vị trí".
-  ///
-  /// Gọi API `get-inventory-sheet-mobile` với từng bộ lọc để số hiển thị khớp
-  /// chính xác với danh sách sản phẩm mà người dùng sẽ thấy khi bấm vào ô.
-  ///
-  /// - Chưa có → `productLocationId=0` + `modulaLocationId=0`.
-  /// - Kho → không lọc (toàn bộ đợt).
-  /// - Modula → lọc ở client theo `ModulaLocationName` (API không có tham số
-  ///   "có vị trí Modula").
-  ///
-  /// Chỉ gọi khi dữ liệu thực sự thay đổi (mở màn / lưu kết quả kiểm kê) —
-  /// không gọi mỗi lần chuyển tab để tránh dội request vô ích.
-  Future<void> _fetchLocationCounts(
-    Emitter<InventoryCheckSaleState> emit, {
-    required int countId,
-  }) async {
-    // Đánh dấu lần đếm này → bỏ qua kết quả nếu đã có lần đếm mới hơn.
-    final requestId = ++_locationCountsRequestId;
-
-    emit(state.copyWith(isLoadingLocationCounts: true));
-
-    // 2 request chạy song song: sản phẩm "chưa có vị trí" + toàn bộ đợt.
-    final results = await Future.wait([
-      _repo.getInventorySheetMobile(
-        countId: countId,
-        productLocationId: 0,
-        modulaLocationId: 0,
-      ),
-      _repo.getInventorySheetMobile(countId: countId),
-    ]);
-
-    // Đã có lần đếm mới hơn → bỏ qua kết quả cũ.
-    if (requestId != _locationCountsRequestId) return;
-
-    final noLocationItems = results[0]
-        .getOrElse(() => const InventoryCountSaleSheet())
-        .items;
-    final allItems = results[1]
-        .getOrElse(() => const InventoryCountSaleSheet())
-        .items;
-
-    emit(
-      state.copyWith(
-        isLoadingLocationCounts: false,
-        allSheetItems: allItems,
-        noLocationSheetItems: noLocationItems,
-      ),
     );
   }
 
@@ -871,7 +681,7 @@ class InventoryCheckSaleBloc
     Emitter<InventoryCheckSaleState> emit, {
     required InventoryCountSaleSheetItem item,
   }) {
-    final productRtcId = item.productRtcId;
+    final productSaleId = item.productSaleId;
     final rowKey = item.stagedKey;
 
     // Đưa khoá vừa quét xuống cuối Set (Set giữ thứ tự chèn) để UI hiển thị
@@ -881,7 +691,7 @@ class InventoryCheckSaleBloc
       rowKey,
     };
 
-    if (productRtcId == null) {
+    if (productSaleId == null) {
       emit(state.copyWith(scannedItemKeys: scanned));
       return;
     }
@@ -896,7 +706,7 @@ class InventoryCheckSaleBloc
     edits[rowKey] = InventoryCountSaleStagedEdit(
       rowKey: rowKey,
       itemId: item.id ?? current?.itemId ?? 0,
-      productRtcId: productRtcId,
+      productSaleId: productSaleId,
       quantityActual: nextQuantity,
       note: current?.note ?? '',
     );

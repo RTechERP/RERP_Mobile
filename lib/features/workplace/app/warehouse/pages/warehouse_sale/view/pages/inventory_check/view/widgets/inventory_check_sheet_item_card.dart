@@ -5,9 +5,11 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 
 /// Card hiển thị một dòng sản phẩm trong phiếu kiểm kê.
 ///
-/// Bố cục: tên sản phẩm + mã → chip chênh lệch + chip đã kiểm kê → vị trí kho
-/// → dải số liệu (tồn trong kho / đang mượn / khách mượn / chênh lệch) dạng
-/// hàng ngang, không chia ô box để tránh rối mắt khi danh sách dài.
+/// Bố cục: chip chênh lệch + chip đã kiểm kê → STT + tên/mã sản phẩm →
+/// dải số liệu (tồn thực tế / SL kiểm / chênh lệch) dạng hàng ngang.
+///
+/// Kho Sale chỉ có số liệu tồn thực tế của sản phẩm nên dải số liệu không
+/// chia thêm tồn - mượn - khách mượn như kho Demo.
 ///
 /// Khi dòng đã có số lượng thực tế nhập trong nháp ([stagedQuantity]) thì chip
 /// "Đã kiểm" và chip chênh lệch được tính theo số lượng vừa nhập — chưa cần
@@ -144,28 +146,14 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _MetricCell(
-                        label: 'Tồn',
+                        label: 'Tồn thực tế',
                         value: _formatQty(item.numberInStore),
                       ),
                     ),
                     const _MetricDivider(),
                     Expanded(
                       child: _MetricCell(
-                        label: 'Mượn',
-                        value: _formatQty(item.numberBorrowing),
-                      ),
-                    ),
-                    const _MetricDivider(),
-                    Expanded(
-                      child: _MetricCell(
-                        label: 'KH mượn',
-                        value: _formatQty(item.quantityExportMuon),
-                      ),
-                    ),
-                    const _MetricDivider(),
-                    Expanded(
-                      child: _MetricCell(
-                        label: 'Thực tế',
+                        label: 'SL kiểm',
                         value: hasStaged
                             ? _formatQty(staged)
                             : _formatQty(item.quantityActual),
@@ -179,7 +167,7 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                     const _MetricDivider(),
                     Expanded(
                       child: _MetricCell(
-                        label: 'Lệch',
+                        label: 'Chênh lệch',
                         value: _formatQty(difference),
                         color: _differenceColor(difference),
                       ),

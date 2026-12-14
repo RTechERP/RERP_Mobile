@@ -268,17 +268,22 @@ class InventoryProductGroupRtcSale with _$InventoryProductGroupRtcSale {
 }
 
 /// Một dòng sản phẩm trong phiếu kiểm kê.
+///
+/// Trả về từ API
+/// `GET /WarehouseInventoryCountSale/get-inventory-sheet?countId=X`:
+/// `{ "ID": 0, "ProductSaleID": 35866, "InventoryQuantity": 0,
+/// "QuantityActual": null, "LocationName": "", ... }`.
 @freezed
 class InventoryCountSaleSheetItem with _$InventoryCountSaleSheetItem {
   const factory InventoryCountSaleSheetItem({
     @JsonKey(name: 'ID') int? id,
 
     /// Id đợt kiểm kê cha.
-    @JsonKey(name: 'WarehouseInventoryCountID')
+    @JsonKey(name: 'WarehouseInventoryCountSaleID')
     int? warehouseInventoryCountSaleId,
 
-    /// Id sản phẩm (theo hệ thống RTC).
-    @JsonKey(name: 'ProductRTCID') int? productRtcId,
+    /// Id sản phẩm bán (khớp `ProductSaleID` của API lưu kết quả kiểm kê).
+    @JsonKey(name: 'ProductSaleID') int? productSaleId,
 
     /// Mã sản phẩm.
     @JsonKey(name: 'ProductCode') String? productCode,
@@ -286,14 +291,17 @@ class InventoryCountSaleSheetItem with _$InventoryCountSaleSheetItem {
     /// Tên sản phẩm.
     @JsonKey(name: 'ProductName') String? productName,
 
-    /// Mã nội bộ sản phẩm.
-    @JsonKey(name: 'ProductCodeRTC') String? productCodeRtc,
+    /// Mã nội bộ sản phẩm (mã mới).
+    @JsonKey(name: 'ProductNewCode') String? productCodeRtc,
+
+    /// Mã QR của sản phẩm.
+    @JsonKey(name: 'QCode') String? qCode,
 
     /// Nhà sản xuất.
     @JsonKey(name: 'Maker') String? maker,
 
     /// Đơn vị tính.
-    @JsonKey(name: 'UnitName') String? unitName,
+    @JsonKey(name: 'Unit') String? unitName,
 
     /// Địa chỉ kho (ô lưu trữ).
     @JsonKey(name: 'AddressBox') String? addressBox,
@@ -301,37 +309,17 @@ class InventoryCountSaleSheetItem with _$InventoryCountSaleSheetItem {
     /// Vị trí lưu kho.
     @JsonKey(name: 'LocationName') String? locationName,
 
-    /// Số serial.
-    @JsonKey(name: 'SerialNumber') String? serialNumber,
-    @JsonKey(name: 'Serial') String? serial,
-    @JsonKey(name: 'PartNumber') String? partNumber,
-
     /// Id nhóm sản phẩm.
-    @JsonKey(name: 'ProductGroupRTCID') int? productGroupRtcId,
+    @JsonKey(name: 'ProductGroupID') int? productGroupRtcId,
 
     /// Tên nhóm sản phẩm.
     @JsonKey(name: 'ProductGroupName') String? productGroupName,
 
-    /// Vị trí kho Modula.
-    @JsonKey(name: 'ModulaLocationName') String? modulaLocationName,
-
-    /// Số lượng tồn trong kho.
-    @JsonKey(name: 'NumberInStore') @Default(0) int numberInStore,
-
-    /// Tồn kho thực tế (hệ thống).
-    @JsonKey(name: 'InventoryReal') @Default(0) int inventoryReal,
-
-    /// Số lượng nhập.
-    @JsonKey(name: 'NumberImport') @Default(0) double numberImport,
-
-    /// Số lượng xuất.
-    @JsonKey(name: 'NumberExport') @Default(0) double numberExport,
-
-    /// Số lượng đang mượn.
-    @JsonKey(name: 'NumberBorrowing') @Default(0) int numberBorrowing,
-
-    /// Số lượng xuất mượn.
-    @JsonKey(name: 'QuantityExportMuon') @Default(0) int quantityExportMuon,
+    /// Số lượng tồn trong kho tại thời điểm lấy phiếu.
+    ///
+    /// API Sale trả `InventoryQuantity` (tồn thực tế); `TotalQuantityLastActual`
+    /// là tồn đã chốt của lần kiểm trước nên không dùng làm số kỳ vọng.
+    @JsonKey(name: 'InventoryQuantity') @Default(0) int numberInStore,
 
     /// Số lượng thực tế kiểm kê (null = chưa kiểm kê).
     @JsonKey(name: 'QuantityActual') double? quantityActual,
@@ -344,23 +332,6 @@ class InventoryCountSaleSheetItem with _$InventoryCountSaleSheetItem {
 
     /// Đã kiểm kê dòng này hay chưa.
     @JsonKey(name: 'HasCounted') @Default(false) bool hasCounted,
-
-    /// Số lượng đang mượn (chi tiết).
-    @JsonKey(name: 'BorrowedQuantity') double? borrowedQuantity,
-
-    /// Số lượng khách hàng đang mượn.
-    @JsonKey(name: 'CustomerBorrowedQuantity') double? customerBorrowedQuantity,
-
-    /// Tồn kho tổng.
-    @JsonKey(name: 'InventoryQuantity') double? inventoryQuantity,
-
-    /// Id vị trí kho của sản phẩm (0 = chưa có vị trí).
-    ///
-    /// Dùng để gọi API `get-inventory-sheet-mobile` lọc theo vị trí.
-    @JsonKey(name: 'ProductLocationID') int? productLocationId,
-
-    @JsonKey(name: 'UpdatedDate') String? updatedDate,
-    @JsonKey(name: 'UpdatedBy') String? updatedBy,
   }) = _InventoryCountSaleSheetItem;
 
   factory InventoryCountSaleSheetItem.fromJson(Map<String, dynamic> json) =>
@@ -372,180 +343,16 @@ class InventoryCountSaleSheetItem with _$InventoryCountSaleSheetItem {
 /// Không dùng `ID` làm khoá vì API trả `ID = 0` cho mọi sản phẩm chưa từng
 /// được lưu kiểm kê → nhiều dòng sẽ đè lên nhau và hiển thị chung 1 số.
 ///
-/// Kết hợp id sản phẩm + id vị trí kho + chuỗi vị trí Modula để mỗi dòng
-/// trong danh sách có khoá riêng.
+/// Kết hợp id sản phẩm + vị trí kho + địa chỉ ô để mỗi dòng có khoá riêng.
 extension InventoryCountSaleSheetItemKey on InventoryCountSaleSheetItem {
   String get stagedKey =>
-      '$productRtcId|${productLocationId ?? 0}|${modulaLocationName ?? ''}';
+      '${productSaleId ?? 0}|${locationName ?? ''}|${addressBox ?? ''}';
 }
 
 /// Số lượng kỳ vọng của hệ thống dùng để tính chênh lệch kiểm kê.
 ///
-/// Công thức chênh lệch theo API:
-/// `Difference = QuantityActual - (NumberInStore + NumberBorrowing + QuantityExportMuon)`.
+/// Kho Sale chỉ có 1 nguồn tồn (`InventoryQuantity`) nên số kỳ vọng chính là
+/// tồn trong kho; chênh lệch = số lượng thực tế kiểm − tồn.
 extension InventoryCountSaleSheetItemQuantity on InventoryCountSaleSheetItem {
-  double get expectedQuantity =>
-      (numberInStore + numberBorrowing + quantityExportMuon).toDouble();
-}
-
-/// Vị trí kho / kệ trong đợt kiểm kê — trả về từ API
-/// `GET /WarehouseInventoryCountSale/get-location-progress-mobile`.
-///
-/// Dòng đầu tiên luôn là `ID = 0` — "Chưa có vị trí".
-@freezed
-class InventoryProductLocationSale with _$InventoryProductLocationSale {
-  const factory InventoryProductLocationSale({
-    /// Id vị trí kho (0 = chưa có vị trí).
-    @JsonKey(name: 'ID') int? id,
-
-    /// Mã vị trí (vd. `K1-T3.1`).
-    @JsonKey(name: 'LocationCode') String? locationCode,
-
-    /// Tên vị trí.
-    @JsonKey(name: 'LocationName') String? locationName,
-
-    /// Tên vị trí cũ (dùng khi vị trí đã được đổi tên).
-    @JsonKey(name: 'OldLocationName') String? oldLocationName,
-
-    /// Id kho chứa vị trí.
-    @JsonKey(name: 'WarehouseID') int? warehouseId,
-
-    /// Loại vị trí (0 = thường, 1 = kệ...).
-    @JsonKey(name: 'LocationType') int? locationType,
-
-    /// Thứ tự hiển thị.
-    @JsonKey(name: 'STT') int? stt,
-
-    /// Tổng số mã sản phẩm thuộc vị trí này trong đợt kiểm kê.
-    @JsonKey(name: 'TotalCount') @Default(0) int totalCount,
-
-    /// Số mã đã kiểm (`QuantityActual` khác null).
-    @JsonKey(name: 'CountedCount') @Default(0) int countedCount,
-
-    /// Số mã chưa kiểm.
-    @JsonKey(name: 'UncountedCount') @Default(0) int uncountedCount,
-
-    /// Vị trí đã kiểm xong hay chưa.
-    @JsonKey(name: 'IsCompleted') @Default(false) bool isCompleted,
-  }) = _InventoryProductLocationSale;
-
-  factory InventoryProductLocationSale.fromJson(Map<String, dynamic> json) =>
-      _$InventoryProductLocationSaleFromJson(json);
-}
-
-/// Tủ / tray Modula cha — trả về từ API
-/// `GET /WarehouseInventoryCountSale/get-location-progress-mobile`.
-///
-/// Dòng đầu tiên luôn là `ModulaLocationID = 0` — "Chưa có vị trí".
-@freezed
-class InventoryModulaLocationSaleGroup with _$InventoryModulaLocationSaleGroup {
-  const factory InventoryModulaLocationSaleGroup({
-    /// Id tủ Modula (0 = chưa có vị trí).
-    @JsonKey(name: 'ModulaLocationID') int? id,
-
-    /// Thứ tự hiển thị.
-    @JsonKey(name: 'STT') int? stt,
-
-    /// Mã tủ (vd. `TRAY1`).
-    @JsonKey(name: 'Code') String? code,
-
-    /// Tên tủ (vd. `Tray 1`).
-    @JsonKey(name: 'Name') String? name,
-
-    /// Tổng số mã sản phẩm thuộc tủ này.
-    @JsonKey(name: 'TotalCount') @Default(0) int totalCount,
-
-    /// Số mã đã kiểm.
-    @JsonKey(name: 'CountedCount') @Default(0) int countedCount,
-
-    /// Số mã chưa kiểm.
-    @JsonKey(name: 'UncountedCount') @Default(0) int uncountedCount,
-
-    /// Tủ đã kiểm xong hay chưa.
-    @JsonKey(name: 'IsCompleted') @Default(false) bool isCompleted,
-  }) = _InventoryModulaLocationSaleGroup;
-
-  factory InventoryModulaLocationSaleGroup.fromJson(
-    Map<String, dynamic> json,
-  ) => _$InventoryModulaLocationSaleGroupFromJson(json);
-}
-
-/// Ô Modula chi tiết — trả về từ API
-/// `GET /WarehouseInventoryCountSale/get-location-progress-mobile`.
-///
-/// Dòng đầu tiên luôn là `ModulaLocationDetailID = 0` — "Chưa có vị trí".
-@freezed
-class InventoryModulaLocationSaleDetail
-    with _$InventoryModulaLocationSaleDetail {
-  const factory InventoryModulaLocationSaleDetail({
-    /// Id tủ Modula cha.
-    @JsonKey(name: 'ModulaLocationID') int? modulaLocationId,
-
-    /// Thứ tự hiển thị của tủ.
-    @JsonKey(name: 'ModulaSTT') int? modulaStt,
-
-    /// Mã tủ Modula.
-    @JsonKey(name: 'ModulaLocationCode') String? modulaLocationCode,
-
-    /// Tên tủ Modula.
-    @JsonKey(name: 'Name') String? name,
-
-    /// Id ô Modula chi tiết (0 = chưa có vị trí).
-    @JsonKey(name: 'ModulaLocationDetailID') int? detailId,
-
-    /// Thứ tự hiển thị của ô.
-    @JsonKey(name: 'DetailSTT') int? detailStt,
-
-    /// Mã ô Modula (vd. `VT1`).
-    @JsonKey(name: 'ModulaLocationDetailCode') String? detailCode,
-
-    /// Tên ô Modula (vd. `Vị trí 1`).
-    @JsonKey(name: 'ModulaLocationDetailName') String? detailName,
-
-    /// Tên đầy đủ để hiển thị (vd. `Tray 1 - Vị trí 1`).
-    @JsonKey(name: 'LocationName') String? locationName,
-
-    /// Tổng số mã sản phẩm thuộc ô này.
-    @JsonKey(name: 'TotalCount') @Default(0) int totalCount,
-
-    /// Số mã đã kiểm.
-    @JsonKey(name: 'CountedCount') @Default(0) int countedCount,
-
-    /// Số mã chưa kiểm.
-    @JsonKey(name: 'UncountedCount') @Default(0) int uncountedCount,
-
-    /// Ô đã kiểm xong hay chưa.
-    @JsonKey(name: 'IsCompleted') @Default(false) bool isCompleted,
-  }) = _InventoryModulaLocationSaleDetail;
-
-  factory InventoryModulaLocationSaleDetail.fromJson(
-    Map<String, dynamic> json,
-  ) => _$InventoryModulaLocationSaleDetailFromJson(json);
-}
-
-/// Tiến độ kiểm kê theo vị trí — trả về từ API
-/// `GET /WarehouseInventoryCountSale/get-location-progress-mobile`.
-///
-/// Gồm 3 mảng: vị trí kho, tủ Modula cha và ô Modula chi tiết.
-@freezed
-class InventoryLocationSaleProgress with _$InventoryLocationSaleProgress {
-  const factory InventoryLocationSaleProgress({
-    /// Danh sách vị trí kho / kệ (dòng đầu là ID = 0 "Chưa có vị trí").
-    @JsonKey(name: 'ProductLocations')
-    @Default([])
-    List<InventoryProductLocationSale> productLocations,
-
-    /// Danh sách tủ / tray Modula cha (dòng đầu là ID = 0 "Chưa có vị trí").
-    @JsonKey(name: 'ModulaLocationGroups')
-    @Default([])
-    List<InventoryModulaLocationSaleGroup> modulaLocationGroups,
-
-    /// Danh sách ô Modula chi tiết (dòng đầu là ID = 0 "Chưa có vị trí").
-    @JsonKey(name: 'ModulaLocations')
-    @Default([])
-    List<InventoryModulaLocationSaleDetail> modulaLocations,
-  }) = _InventoryLocationSaleProgress;
-
-  factory InventoryLocationSaleProgress.fromJson(Map<String, dynamic> json) =>
-      _$InventoryLocationSaleProgressFromJson(json);
+  double get expectedQuantity => numberInStore.toDouble();
 }
