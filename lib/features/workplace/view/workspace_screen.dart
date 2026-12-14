@@ -258,9 +258,11 @@ class _WorkPlaceScreenState
                       ),
                       AppItemModel(
                         id: 'borrow_history',
-                        iconCodePoint: Icons.history_toggle_off_outlined.codePoint,
+                        iconCodePoint:
+                            Icons.history_toggle_off_outlined.codePoint,
                         name: 'Lịch sử mượn',
                         route: RouteNames.borrowHistory,
+                        imageUrl: AppImages.warehouse_history,
                       ),
                     ],
                   ),
@@ -269,7 +271,6 @@ class _WorkPlaceScreenState
 
                   WpActionCard(
                     onItemTap: (item) {
-
                       // Personal Approve: route đã được WorkspaceBloc resolve sẵn
                       // lúc load workspace (theo permission Senior N85).
                       // Bấm là vào thẳng, không gọi API, không show processing.
@@ -320,7 +321,7 @@ class _WorkPlaceScreenState
                           iconCodePoint: Icons.approval_outlined.codePoint,
                           name: 'applications.personal_approve'.tr(),
                           // route trống - sẽ resolve ngay khi tap
-                          // imageUrl: AppImages.app_menu_week_plan,
+                          imageUrl: AppImages.warehouse_approval,
                         ),
                       // AppItemModel(
                       //   id: 'stock',
@@ -349,7 +350,6 @@ class _WorkPlaceScreenState
                       //   route: RouteNames.projectMenu,
                       //   imageUrl: AppImages.project,
                       // ),
-
                       AppItemModel(
                         id: 'signature',
                         iconCodePoint: Icons.assignment.codePoint,

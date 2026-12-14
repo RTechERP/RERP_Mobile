@@ -433,6 +433,7 @@ class AppItemRegistry {
       iconCodePoint: Icons.warehouse_outlined.codePoint,
       iconFontFamily: 'MaterialIcons',
       tab: 'warehouse',
+      imageUrl: AppImages.warehouse_demo,
       route: RouteNames.warehouseDemoArea,
     ),
     // AppItemModel(
@@ -527,6 +528,7 @@ class AppItemRegistry {
       iconCodePoint: Icons.history_outlined.codePoint,
       iconFontFamily: 'MaterialIcons',
       tab: 'warehouse',
+      imageUrl: AppImages.warehouse_history,
       route: RouteNames.warehouseSaleHistoryImportExport,
     ),
     AppItemModel(
@@ -535,6 +537,7 @@ class AppItemRegistry {
       iconCodePoint: Icons.place_outlined.codePoint,
       iconFontFamily: 'MaterialIcons',
       tab: 'warehouse',
+      imageUrl: AppImages.warehouse_location,
       route: RouteNames.warehouseSaleProductLookup,
     ),
   ];
@@ -546,6 +549,7 @@ class AppItemRegistry {
       iconCodePoint: Icons.fact_check_outlined.codePoint,
       iconFontFamily: 'MaterialIcons',
       tab: 'warehouse',
+      imageUrl: AppImages.warehouse_inventory_check,
       route: RouteNames.warehouseDemoInventoryCheck,
     ),
     AppItemModel(
@@ -554,6 +558,7 @@ class AppItemRegistry {
       iconCodePoint: Icons.assignment_turned_in_outlined.codePoint,
       iconFontFamily: 'MaterialIcons',
       tab: 'warehouse',
+      imageUrl: AppImages.warehouse_approval,
       route: RouteNames.warehouseDemoProductReturnApproval,
     ),
     AppItemModel(
@@ -562,6 +567,7 @@ class AppItemRegistry {
       iconCodePoint: Icons.place_outlined.codePoint,
       iconFontFamily: 'MaterialIcons',
       tab: 'warehouse',
+      imageUrl: AppImages.warehouse_location,
       route: RouteNames.warehouseDemoProductLookup,
     ),
   ];
