@@ -655,6 +655,16 @@ class ApiEndPoint {
   static const String saleWarehouseLocationSearchProducts =
       '/SaleWarehouseLocation/search-products';
 
+  /// Kho sale — danh sách sản phẩm tồn dùng cho bước chuyển đổi vị trí.
+  /// API: GET /SaleWarehouseLocation/get-inventories-for-assign?warehouseID=
+  static const String saleWarehouseLocationGetInventoriesForAssign =
+      '/SaleWarehouseLocation/get-inventories-for-assign';
+
+  /// Kho sale — xác nhận gán sản phẩm tồn sang vị trí mới.
+  /// API: POST /SaleWarehouseLocation/assign-product-locations
+  static const String saleWarehouseLocationAssignProductLocations =
+      '/SaleWarehouseLocation/assign-product-locations';
+
   // Material Category
   static const String getMaterialCategories = '/MaterialCategory/get-material-categories';
 

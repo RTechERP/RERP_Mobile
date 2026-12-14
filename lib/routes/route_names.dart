@@ -339,6 +339,9 @@ class RouteNames {
   /// Tra cứu tồn kho kho sale theo sơ đồ vị trí (danh sách sản phẩm + số lượng).
   static const warehouseSaleProductLookup = '/warehouse_sale_product_lookup';
 
+  /// Chuyển đổi vị trí sản phẩm tồn (kho sale) — dùng chung bloc với màn tra cứu.
+  static const warehouseSaleProductAssign = '/warehouse_sale_product_assign';
+
   // Summary Work
   static const summaryWorkLeaving = '/summary-work/leaving';
   static const summaryWorkInOut = '/summary-work/in-out';

@@ -98,11 +98,73 @@ class ProductLookupSaleService extends DioBaseApiService {
         'includeUnassigned': includeUnassigned,
       },
       parser: (json) => BaseData<List<SaleProduct>>()
+        ..data = _extractList(
+          json,
+        ).whereType<Map<String, dynamic>>().map(SaleProduct.fromJson).toList()
+        ..status = _extractStatus(json),
+    );
+  }
+
+  /// Lấy danh sách sản phẩm tồn của kho để chọn khi chuyển đổi vị trí.
+  ///
+  /// API: `GET /SaleWarehouseLocation/get-inventories-for-assign`.
+  ///
+  /// - [warehouseId] id kho (lấy theo khu vực đã chọn từ menu).
+  Future<BaseData<List<SaleAssignInventory>>> getInventoriesForAssign({
+    required int warehouseId,
+  }) async {
+    return get<BaseData<List<SaleAssignInventory>>>(
+      ApiEndPoint.saleWarehouseLocationGetInventoriesForAssign,
+      query: {'warehouseID': warehouseId},
+      parser: (json) => BaseData<List<SaleAssignInventory>>()
         ..data = _extractList(json)
             .whereType<Map<String, dynamic>>()
-            .map(SaleProduct.fromJson)
+            .map(SaleAssignInventory.fromJson)
             .toList()
         ..status = _extractStatus(json),
+    );
+  }
+
+  /// Gán sản phẩm tồn sang vị trí mới.
+  ///
+  /// API: `POST /SaleWarehouseLocation/assign-product-locations`.
+  ///
+  /// - [warehouseId] id kho.
+  /// - [inventoryIds] id các bản ghi tồn cần chuyển.
+  /// - [locationIds] id các vị trí đích.
+  /// - [productSaleIds] id sản phẩm sale tương ứng các dòng tồn đang chọn.
+  /// - [replaceExisting] thay thế vị trí hiện tại hay chỉ thêm vào (mặc định
+  ///   thay thế).
+  Future<BaseData<SaleAssignResult>> assignProductLocations({
+    required int warehouseId,
+    required List<int> inventoryIds,
+    required List<int> locationIds,
+    List<int> productSaleIds = const [],
+    bool replaceExisting = true,
+  }) async {
+    final body = SaleAssignProductLocationsRequest(
+      warehouseId: warehouseId,
+      inventoryIds: inventoryIds,
+      productSaleIds: productSaleIds,
+      locationIds: locationIds,
+      replaceExisting: replaceExisting,
+    );
+
+    return post<BaseData<SaleAssignResult>>(
+      ApiEndPoint.saleWarehouseLocationAssignProductLocations,
+      body: body.toJson(),
+      parser: (json) {
+        final data = json is Map<String, dynamic> ? json['data'] : null;
+        final result = BaseData<SaleAssignResult>()
+          ..status = _extractStatus(json);
+        if (json is Map<String, dynamic>) {
+          result.message = (json['message'] ?? json['msg']) as String?;
+        }
+        if (data is Map<String, dynamic>) {
+          result.data = SaleAssignResult.fromJson(data);
+        }
+        return result;
+      },
     );
   }
 }

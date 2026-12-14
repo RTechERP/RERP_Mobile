@@ -29,6 +29,8 @@ class ProductLookupSaleBloc
     : super(ProductLookupSaleState.init()) {
     on<ProductLookupSaleEvent>((event, emit) async {
       await event.when(
+        setWarehouse: (warehouseId) async =>
+            _onSetWarehouse(emit, warehouseId: warehouseId),
         fetch: (resetFilter) async => _onFetch(emit, resetFilter: resetFilter),
         selectLocation: (locationId) async =>
             _onSelectLocation(emit, locationId: locationId),
@@ -43,8 +45,35 @@ class ProductLookupSaleBloc
                 ),
         search: (keyword) async => _onSearch(emit, keyword: keyword),
         toggleIncludeUnassigned: () async => _onToggleIncludeUnassigned(emit),
+        loadAssignInventories: () async => _onLoadAssignInventories(emit),
+        searchAssignInventories: (keyword) async =>
+            _onSearchAssignInventories(emit, keyword: keyword),
+        toggleAssignInventory: (inventoryId) async =>
+            _onToggleAssignInventory(emit, inventoryId: inventoryId),
+        selectAllAssignInventories: () async =>
+            _onSelectAllAssignInventories(emit),
+        clearAllAssignInventories: () async =>
+            _onClearAllAssignInventories(emit),
+        toggleAssignLocation: (locationId) async =>
+            _onToggleAssignLocation(emit, locationId: locationId),
+        confirmAssign: () async => _onConfirmAssign(emit),
+        clearAssignMessage: () async => _onClearAssignMessage(emit),
       );
     });
+  }
+
+  /// Đặt kho đang thao tác theo khu vực đã chọn từ menu.
+  ///
+  /// Dữ liệu của kho trước bị xoá ngay để không hiển thị nhầm vị trí / sản
+  /// phẩm của kho khác trong lúc chờ tải kho mới; không gọi API ở đây.
+  void _onSetWarehouse(
+    Emitter<ProductLookupSaleState> emit, {
+    required int warehouseId,
+  }) {
+    if (state.warehouseId == warehouseId) return;
+    _log.logI('🏬 Đổi kho tra cứu sale → warehouseID: $warehouseId');
+
+    emit(ProductLookupSaleState.init().copyWith(warehouseId: warehouseId));
   }
 
   /// Tải sơ đồ vị trí + danh sách sản phẩm trong kho.
@@ -69,7 +98,7 @@ class ProductLookupSaleBloc
 
     emit(state.copyWith(status: BaseStateStatus.loading));
 
-    const warehouseId = ProductLookupSaleState.warehouseId;
+    final warehouseId = state.warehouseId;
 
     final (locationRes, productRes) = await (
       _repo.getLocations(warehouseId: warehouseId),
@@ -209,7 +238,7 @@ class ProductLookupSaleBloc
     );
 
     final res = await _repo.searchProducts(
-      warehouseId: ProductLookupSaleState.warehouseId,
+      warehouseId: state.warehouseId,
       productGroupId: productGroupId,
       zoneName: item?.zoneName ?? '',
       rackName: item?.rackName ?? '',
@@ -244,6 +273,272 @@ class ProductLookupSaleBloc
         visibleItems: products,
       ),
     );
+  }
+
+  /// Tải danh sách sản phẩm tồn để chọn khi chuyển đổi vị trí.
+  ///
+  /// Lấy theo kho của khu vực đang chọn từ menu; chưa lọc vị trí thì dùng kho
+  /// mặc định của màn tra cứu.
+  Future<void> _onLoadAssignInventories(
+    Emitter<ProductLookupSaleState> emit,
+  ) async {
+    emit(state.copyWith(isAssignInventoriesLoading: true));
+
+    final res = await _repo.getInventoriesForAssign(
+      warehouseId: state.warehouseId,
+    );
+
+    final error = res.fold((err) => err, (_) => null);
+    if (error != null) {
+      _log.logE('❌ get-inventories-for-assign failed: $error');
+      emit(
+        state.copyWith(
+          isAssignInventoriesLoading: false,
+          message: error.getErrorMessage,
+        ),
+      );
+      return;
+    }
+
+    final items = res.fold((_) => const <SaleAssignInventory>[], (v) => v);
+
+    _log.logI('✅ get-inventories-for-assign success - items: ${items.length}');
+
+    emit(
+      state.copyWith(
+        assignInventories: items,
+        assignInventoryById: {
+          for (final item in items)
+            if (item.inventoryId != null) item.inventoryId!: item,
+        },
+        assignSearchIndex: [for (final item in items) item.searchText],
+        assignVisibleInventories: items,
+        assignKeyword: '',
+
+        /// Bloc là singleton dùng chung với màn tra cứu, nên lựa chọn của lần
+        /// chuyển đổi trước vẫn còn trong state. Mỗi lần mở lại màn chuyển đổi
+        /// phải xoá sạch để không hiện sẵn sản phẩm / vị trí đã chọn từ trước.
+        selectedAssignInventoryIds: const {},
+        selectedAssignLocationIds: const {},
+        assignVisibleSelectedCount: 0,
+        assignMessage: null,
+        isAssignSuccess: false,
+        isAssignInventoriesLoading: false,
+      ),
+    );
+  }
+
+  /// Đếm số dòng đã chọn trong danh sách đang hiển thị.
+  ///
+  /// Tính 1 lần mỗi khi lựa chọn hoặc bộ lọc thay đổi, thay vì để widget đếm
+  /// lại trên toàn bộ danh sách ở mỗi lần rebuild.
+  static int _visibleSelectedCount(
+    List<SaleAssignInventory> visible,
+    Set<int> selected,
+  ) {
+    var count = 0;
+    for (final item in visible) {
+      final id = item.inventoryId;
+      if (id != null && selected.contains(id)) count++;
+    }
+    return count;
+  }
+
+  /// Lọc danh sách sản phẩm tồn theo từ khoá (mã / tên SP, mã mới, ô lưu...).
+  ///
+  /// Kho có thể vài chục nghìn dòng nên chuỗi tìm kiếm đã được chuẩn hoá sẵn
+  /// 1 lần lúc tải ([ProductLookupSaleState.assignSearchIndex]); ở đây chỉ so
+  /// khớp chuỗi con và dựng lại danh sách hiển thị.
+  void _onSearchAssignInventories(
+    Emitter<ProductLookupSaleState> emit, {
+    required String keyword,
+  }) {
+    final trimmed = keyword.trim().toLowerCase();
+    if (trimmed.isEmpty) {
+      emit(
+        state.copyWith(
+          assignKeyword: '',
+          assignVisibleInventories: state.assignInventories,
+          assignVisibleSelectedCount: _visibleSelectedCount(
+            state.assignInventories,
+            state.selectedAssignInventoryIds,
+          ),
+        ),
+      );
+      return;
+    }
+
+    final items = state.assignInventories;
+    final index = state.assignSearchIndex;
+    final matched = <SaleAssignInventory>[];
+    for (var i = 0; i < items.length && i < index.length; i++) {
+      if (index[i].contains(trimmed)) matched.add(items[i]);
+    }
+
+    emit(
+      state.copyWith(
+        assignKeyword: trimmed,
+        assignVisibleInventories: matched,
+        assignVisibleSelectedCount: _visibleSelectedCount(
+          matched,
+          state.selectedAssignInventoryIds,
+        ),
+      ),
+    );
+  }
+
+  /// Chọn / bỏ chọn 1 sản phẩm tồn theo `InventoryID`.
+  void _onToggleAssignInventory(
+    Emitter<ProductLookupSaleState> emit, {
+    required int inventoryId,
+  }) {
+    final selected = Set<int>.from(state.selectedAssignInventoryIds);
+    if (!selected.remove(inventoryId)) selected.add(inventoryId);
+
+    emit(
+      state.copyWith(
+        selectedAssignInventoryIds: selected,
+        assignVisibleSelectedCount: _visibleSelectedCount(
+          state.assignVisibleInventories,
+          selected,
+        ),
+        assignMessage: null,
+      ),
+    );
+  }
+
+  /// Chọn tất cả sản phẩm tồn trong danh sách đang hiển thị.
+  ///
+  /// Chỉ áp dụng cho danh sách đã lọc để "chọn tất cả" không kéo theo vài chục
+  /// nghìn dòng ngoài tầm nhìn.
+  void _onSelectAllAssignInventories(Emitter<ProductLookupSaleState> emit) {
+    final selected = Set<int>.from(state.selectedAssignInventoryIds);
+    for (final item in state.assignVisibleInventories) {
+      final id = item.inventoryId;
+      if (id != null) selected.add(id);
+    }
+
+    emit(
+      state.copyWith(
+        selectedAssignInventoryIds: selected,
+        assignVisibleSelectedCount: _visibleSelectedCount(
+          state.assignVisibleInventories,
+          selected,
+        ),
+        assignMessage: null,
+      ),
+    );
+  }
+
+  /// Bỏ chọn toàn bộ sản phẩm tồn đã chọn.
+  ///
+  /// Xoá cả các dòng đã chọn nhưng đang bị bộ lọc che khuất: nếu chỉ xoá các
+  /// dòng đang hiển thị thì lựa chọn từ bộ lọc trước vẫn nằm lại và bị gửi lên
+  /// trong payload dù người dùng không còn thấy.
+  void _onClearAllAssignInventories(Emitter<ProductLookupSaleState> emit) {
+    emit(
+      state.copyWith(
+        selectedAssignInventoryIds: const {},
+        assignVisibleSelectedCount: 0,
+        assignMessage: null,
+      ),
+    );
+  }
+
+  /// Chọn / bỏ chọn 1 vị trí đích.
+  void _onToggleAssignLocation(
+    Emitter<ProductLookupSaleState> emit, {
+    required int locationId,
+  }) {
+    final selected = Set<int>.from(state.selectedAssignLocationIds);
+    if (!selected.remove(locationId)) selected.add(locationId);
+
+    emit(
+      state.copyWith(selectedAssignLocationIds: selected, assignMessage: null),
+    );
+  }
+
+  /// Xác nhận chuyển các sản phẩm tồn đã chọn sang vị trí đích đã chọn.
+  ///
+  /// Gọi API `assign-product-locations` với:
+  /// - `inventoryIDs`: id các bản ghi tồn đang chọn.
+  /// - `locationIDs`: id các vị trí đích đã chọn.
+  Future<void> _onConfirmAssign(Emitter<ProductLookupSaleState> emit) async {
+    if (!state.hasSelectedAssignInventory) {
+      emit(
+        state.copyWith(
+          assignMessage: 'Vui lòng chọn sản phẩm cần chuyển',
+          isAssignSuccess: false,
+        ),
+      );
+      return;
+    }
+
+    if (!state.hasSelectedAssignLocation) {
+      emit(
+        state.copyWith(
+          assignMessage: 'Vui lòng chọn ít nhất một vị trí đích',
+          isAssignSuccess: false,
+        ),
+      );
+      return;
+    }
+
+    emit(state.copyWith(isAssignSubmitting: true, assignMessage: null));
+
+    final res = await _repo.assignProductLocations(
+      warehouseId: state.warehouseId,
+      inventoryIds: state.assignableInventoryIds,
+
+      /// Id sản phẩm sale của đúng các dòng tồn đang chọn (bỏ null / trùng).
+      productSaleIds: state.selectedAssignProductSaleIds,
+
+      locationIds: state.selectedAssignLocationIds.toList(growable: false),
+
+      /// Luôn thay thế vị trí cũ bằng vị trí mới.
+      replaceExisting: true,
+    );
+
+    final error = res.fold((err) => err, (_) => null);
+    if (error != null) {
+      _log.logE('❌ assign-product-locations failed: $error');
+      emit(
+        state.copyWith(
+          isAssignSubmitting: false,
+          assignMessage: error.getErrorMessage,
+          isAssignSuccess: false,
+        ),
+      );
+      return;
+    }
+
+    final result = res.fold((_) => const SaleAssignResult(), (v) => v);
+    _log.logI(
+      '✅ assign-product-locations success - products: '
+      '${result.updatedProductCount}, locations: ${result.locationCount}',
+    );
+
+    /// Thành công → xoá lựa chọn và tải lại dữ liệu kho để màn tra cứu
+    /// hiển thị vị trí mới ngay khi quay lại.
+    emit(
+      state.copyWith(
+        isAssignSubmitting: false,
+        selectedAssignInventoryIds: const {},
+        selectedAssignLocationIds: const {},
+        assignVisibleSelectedCount: 0,
+        assignMessage:
+            'Đã chuyển ${result.updatedProductCount ?? 0} sản phẩm tới '
+            '${result.locationCount ?? 0} vị trí',
+        isAssignSuccess: true,
+      ),
+    );
+
+    await _onFetch(emit);
+  }
+
+  /// Xoá thông báo của bước chuyển đổi.
+  void _onClearAssignMessage(Emitter<ProductLookupSaleState> emit) {
+    emit(state.copyWith(assignMessage: null));
   }
 }
 

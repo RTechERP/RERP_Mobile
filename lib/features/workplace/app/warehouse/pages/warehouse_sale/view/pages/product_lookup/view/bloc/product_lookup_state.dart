@@ -43,8 +43,54 @@ class ProductLookupSaleState extends BaseBlocState {
   /// mỗi lần chọn node.
   final bool isProductsLoading;
 
-  /// Id kho đang tra cứu.
-  static const int warehouseId = 1;
+  /// Danh sách sản phẩm tồn tải về cho bước chuyển đổi vị trí.
+  final List<SaleAssignInventory> assignInventories;
+
+  /// Map `InventoryID` → sản phẩm tồn (tra cứu O(1) thay vì duyệt cả danh sách).
+  final Map<int, SaleAssignInventory> assignInventoryById;
+
+  /// Danh sách sản phẩm tồn đang hiển thị (đã lọc theo [assignKeyword]).
+  ///
+  /// Kho có thể vài chục nghìn dòng nên UI chỉ dựng danh sách này, không dựng
+  /// toàn bộ [assignInventories].
+  final List<SaleAssignInventory> assignVisibleInventories;
+
+  /// Chuỗi tìm kiếm đã chuẩn hoá của từng dòng, song song theo chỉ số với
+  /// [assignInventories] (dựng 1 lần lúc tải để lọc không phải ghép chuỗi lại).
+  final List<String> assignSearchIndex;
+
+  /// Từ khoá lọc sản phẩm tồn ở bước chuyển đổi.
+  final String assignKeyword;
+
+  /// Số sản phẩm đã chọn nằm trong danh sách đang hiển thị.
+  ///
+  /// Tính sẵn trong bloc thay vì đếm lại mỗi lần widget rebuild: danh sách có
+  /// thể vài chục nghìn dòng nên không thể quét toàn bộ ở mỗi frame.
+  final int assignVisibleSelectedCount;
+
+  /// Đang tải danh sách sản phẩm tồn hay không.
+  final bool isAssignInventoriesLoading;
+
+  /// Các sản phẩm tồn đã chọn để chuyển đổi.
+  final Set<int> selectedAssignInventoryIds;
+
+  /// Các id vị trí đích đã chọn.
+  final Set<int> selectedAssignLocationIds;
+
+  /// Đang gửi yêu cầu chuyển đổi hay không.
+  final bool isAssignSubmitting;
+
+  /// Thông báo của bước chuyển đổi.
+  final String? assignMessage;
+
+  /// Bước chuyển đổi vừa thành công hay không.
+  final bool isAssignSuccess;
+
+  /// Id kho đang tra cứu (theo khu vực đã chọn từ menu).
+  final int warehouseId;
+
+  /// Id kho mặc định khi chưa chọn khu vực (Kho HN).
+  static const int defaultWarehouseId = 1;
 
   const ProductLookupSaleState({
     required super.status,
@@ -60,6 +106,19 @@ class ProductLookupSaleState extends BaseBlocState {
     this.selectedLocationId,
     this.includeUnassigned = false,
     this.isProductsLoading = false,
+    this.assignInventories = const [],
+    this.assignInventoryById = const {},
+    this.assignVisibleInventories = const [],
+    this.assignSearchIndex = const [],
+    this.assignKeyword = '',
+    this.assignVisibleSelectedCount = 0,
+    this.isAssignInventoriesLoading = false,
+    this.selectedAssignInventoryIds = const {},
+    this.selectedAssignLocationIds = const {},
+    this.isAssignSubmitting = false,
+    this.assignMessage,
+    this.isAssignSuccess = false,
+    this.warehouseId = defaultWarehouseId,
   });
 
   /// Trạng thái ban đầu.
@@ -136,20 +195,111 @@ class ProductLookupSaleState extends BaseBlocState {
     return count;
   }
 
+  /// ===== CHUYỂN ĐỔI VỊ TRÍ =====
+
+  /// Các sản phẩm tồn đang được chọn.
+  ///
+  /// Lấy từ map id → sản phẩm nên không phụ thuộc danh sách đang hiển thị:
+  /// đổi từ khoá lọc vẫn giữ nguyên các dòng đã chọn.
+  List<SaleAssignInventory> get selectedAssignInventories => [
+    for (final id in selectedAssignInventoryIds)
+      if (assignInventoryById[id] != null) assignInventoryById[id]!,
+  ];
+
+  /// Đã chọn sản phẩm tồn nào chưa.
+  bool get hasSelectedAssignInventory => selectedAssignInventoryIds.isNotEmpty;
+
+  /// Đã chọn vị trí đích nào chưa.
+  bool get hasSelectedAssignLocation => selectedAssignLocationIds.isNotEmpty;
+
+  /// Số mã sản phẩm khác nhau trong các sản phẩm tồn đang chọn.
+  int get selectedAssignProductCount => selectedAssignProductSaleIds.length;
+
+  /// Id sản phẩm sale của các dòng tồn đang chọn.
+  ///
+  /// Gửi kèm `inventoryIDs` trong payload `assign-product-locations`; bỏ id
+  /// null và id trùng (nhiều dòng tồn có thể cùng một sản phẩm).
+  List<int> get selectedAssignProductSaleIds {
+    final result = <int>{};
+    for (final id in assignableInventoryIds) {
+      final productSaleId = assignInventoryById[id]?.productSaleId;
+      if (productSaleId != null && productSaleId > 0) result.add(productSaleId);
+    }
+    return result.toList(growable: false);
+  }
+
+  /// Id các dòng tồn thực sự còn trong dữ liệu để gửi lên server.
+  ///
+  /// Lọc theo [assignInventoryById] để `inventoryIDs` và `productSaleIDs`
+  /// luôn khớp nhau, kể cả khi lựa chọn còn sót id của lần tải trước.
+  List<int> get assignableInventoryIds => [
+    for (final id in selectedAssignInventoryIds)
+      if (assignInventoryById.containsKey(id)) id,
+  ];
+
+  /// Tổng số lượng tồn của các sản phẩm đang chọn.
+  double get selectedAssignTotalQuantity => selectedAssignInventories.fold(
+    0,
+    (sum, e) => sum + (e.totalQuantityLast ?? 0),
+  );
+
+  /// Đang chuyển đổi có hợp lệ để bấm Lưu hay không.
+  bool get canConfirmAssign =>
+      !isAssignSubmitting &&
+      hasSelectedAssignInventory &&
+      hasSelectedAssignLocation;
+
+  /// Các trường dùng để so sánh state.
+  ///
+  /// Các cấu trúc lớn (tồn kho có thể vài chục nghìn dòng) được bọc trong
+  /// [_Identity]: Equatable so sánh chúng theo danh tính thay vì duyệt từng
+  /// phần tử. Chúng chỉ bị thay bằng instance mới khi dữ liệu thật sự đổi, còn
+  /// mỗi lần chọn sản phẩm thì giữ nguyên instance.
   @override
   List get props => [
     status,
     message,
-    locations,
-    products,
-    rootItems,
-    nodeById,
+    _Identity(locations),
+    _Identity(products),
+    _Identity(rootItems),
+    _Identity(nodeById),
     totalProductCount,
-    visibleItems,
+    _Identity(visibleItems),
     keyword,
     productGroupId,
     selectedLocationId,
     includeUnassigned,
     isProductsLoading,
+    _Identity(assignInventories),
+    _Identity(assignInventoryById),
+    _Identity(assignVisibleInventories),
+    _Identity(assignSearchIndex),
+    assignKeyword,
+    assignVisibleSelectedCount,
+    isAssignInventoriesLoading,
+    selectedAssignInventoryIds,
+    selectedAssignLocationIds,
+    isAssignSubmitting,
+    assignMessage,
+    isAssignSuccess,
+    warehouseId,
   ];
+}
+
+/// Bọc 1 giá trị để Equatable so sánh theo danh tính.
+///
+/// Dùng cho các danh sách / map lớn: so sánh sâu sẽ duyệt toàn bộ phần tử ở mỗi
+/// lần emit state, trong khi thực tế chỉ cần biết instance có đổi hay không.
+class _Identity {
+  const _Identity(this.value);
+
+  /// Giá trị gốc.
+  final Object? value;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _Identity && identical(other.value, value);
+
+  @override
+  int get hashCode => identityHashCode(value);
 }

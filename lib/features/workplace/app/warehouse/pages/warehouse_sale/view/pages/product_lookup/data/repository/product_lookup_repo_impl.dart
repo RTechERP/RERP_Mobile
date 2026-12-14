@@ -69,4 +69,44 @@ class ProductLookupSaleRepoImpl implements ProductLookupSaleRepo {
       return left(BaseError.httpInternalServerError(e.toString()));
     }
   }
+
+  @override
+  Future<Either<BaseError, List<SaleAssignInventory>>> getInventoriesForAssign({
+    required int warehouseId,
+  }) async {
+    try {
+      final res = await _service.getInventoriesForAssign(
+        warehouseId: warehouseId,
+      );
+      return right(res.data ?? const <SaleAssignInventory>[]);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<BaseError, SaleAssignResult>> assignProductLocations({
+    required int warehouseId,
+    required List<int> inventoryIds,
+    required List<int> locationIds,
+    required List<int> productSaleIds,
+    bool replaceExisting = true,
+  }) async {
+    try {
+      final res = await _service.assignProductLocations(
+        warehouseId: warehouseId,
+        inventoryIds: inventoryIds,
+        locationIds: locationIds,
+        productSaleIds: productSaleIds,
+        replaceExisting: replaceExisting,
+      );
+      return right(res.data ?? const SaleAssignResult());
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
 }

@@ -7,68 +7,68 @@ part of 'product_lookup_model.dart';
 // **************************************************************************
 
 _$SaleLocationNodeImpl _$$SaleLocationNodeImplFromJson(
-        Map<String, dynamic> json) =>
-    _$SaleLocationNodeImpl(
-      id: (json['ID'] as num?)?.toInt(),
-      parentId: (json['ParentID'] as num?)?.toInt(),
-      levelType: json['LevelType'] as String?,
-      warehouseId: (json['WarehouseID'] as num?)?.toInt(),
-      productGroupId: (json['ProductGroupID'] as num?)?.toInt(),
-      productGroupCode: json['ProductGroupCode'] as String?,
-      productGroupName: json['ProductGroupName'] as String?,
-      zoneName: json['ZoneName'] as String?,
-      rackName: json['RackName'] as String?,
-      aisleName: json['AisleName'] as String?,
-      floorName: json['FloorName'] as String?,
-      rowName: json['RowName'] as String?,
-      binName: json['BinName'] as String?,
-      locationCode: json['LocationCode'] as String?,
-      locationName: json['LocationName'] as String?,
-      fullPathText: json['FullPathText'] as String?,
-      stt: (json['STT'] as num?)?.toInt(),
-      isAssignable: json['IsAssignable'] as bool?,
-      note: json['Note'] as String?,
-      createdBy: json['CreatedBy'] as String?,
-      createdDate: json['CreatedDate'] == null
-          ? null
-          : DateTime.parse(json['CreatedDate'] as String),
-      updatedBy: json['UpdatedBy'] as String?,
-      updatedDate: json['UpdatedDate'] == null
-          ? null
-          : DateTime.parse(json['UpdatedDate'] as String),
-      isDeleted: json['IsDeleted'],
-      productCount: (json['ProductCount'] as num?)?.toInt(),
-    );
+  Map<String, dynamic> json,
+) => _$SaleLocationNodeImpl(
+  id: (json['ID'] as num?)?.toInt(),
+  parentId: (json['ParentID'] as num?)?.toInt(),
+  levelType: json['LevelType'] as String?,
+  warehouseId: (json['WarehouseID'] as num?)?.toInt(),
+  productGroupId: (json['ProductGroupID'] as num?)?.toInt(),
+  productGroupCode: json['ProductGroupCode'] as String?,
+  productGroupName: json['ProductGroupName'] as String?,
+  zoneName: json['ZoneName'] as String?,
+  rackName: json['RackName'] as String?,
+  aisleName: json['AisleName'] as String?,
+  floorName: json['FloorName'] as String?,
+  rowName: json['RowName'] as String?,
+  binName: json['BinName'] as String?,
+  locationCode: json['LocationCode'] as String?,
+  locationName: json['LocationName'] as String?,
+  fullPathText: json['FullPathText'] as String?,
+  stt: (json['STT'] as num?)?.toInt(),
+  isAssignable: json['IsAssignable'] as bool?,
+  note: json['Note'] as String?,
+  createdBy: json['CreatedBy'] as String?,
+  createdDate: json['CreatedDate'] == null
+      ? null
+      : DateTime.parse(json['CreatedDate'] as String),
+  updatedBy: json['UpdatedBy'] as String?,
+  updatedDate: json['UpdatedDate'] == null
+      ? null
+      : DateTime.parse(json['UpdatedDate'] as String),
+  isDeleted: json['IsDeleted'],
+  productCount: (json['ProductCount'] as num?)?.toInt(),
+);
 
 Map<String, dynamic> _$$SaleLocationNodeImplToJson(
-        _$SaleLocationNodeImpl instance) =>
-    <String, dynamic>{
-      'ID': instance.id,
-      'ParentID': instance.parentId,
-      'LevelType': instance.levelType,
-      'WarehouseID': instance.warehouseId,
-      'ProductGroupID': instance.productGroupId,
-      'ProductGroupCode': instance.productGroupCode,
-      'ProductGroupName': instance.productGroupName,
-      'ZoneName': instance.zoneName,
-      'RackName': instance.rackName,
-      'AisleName': instance.aisleName,
-      'FloorName': instance.floorName,
-      'RowName': instance.rowName,
-      'BinName': instance.binName,
-      'LocationCode': instance.locationCode,
-      'LocationName': instance.locationName,
-      'FullPathText': instance.fullPathText,
-      'STT': instance.stt,
-      'IsAssignable': instance.isAssignable,
-      'Note': instance.note,
-      'CreatedBy': instance.createdBy,
-      'CreatedDate': instance.createdDate?.toIso8601String(),
-      'UpdatedBy': instance.updatedBy,
-      'UpdatedDate': instance.updatedDate?.toIso8601String(),
-      'IsDeleted': instance.isDeleted,
-      'ProductCount': instance.productCount,
-    };
+  _$SaleLocationNodeImpl instance,
+) => <String, dynamic>{
+  'ID': instance.id,
+  'ParentID': instance.parentId,
+  'LevelType': instance.levelType,
+  'WarehouseID': instance.warehouseId,
+  'ProductGroupID': instance.productGroupId,
+  'ProductGroupCode': instance.productGroupCode,
+  'ProductGroupName': instance.productGroupName,
+  'ZoneName': instance.zoneName,
+  'RackName': instance.rackName,
+  'AisleName': instance.aisleName,
+  'FloorName': instance.floorName,
+  'RowName': instance.rowName,
+  'BinName': instance.binName,
+  'LocationCode': instance.locationCode,
+  'LocationName': instance.locationName,
+  'FullPathText': instance.fullPathText,
+  'STT': instance.stt,
+  'IsAssignable': instance.isAssignable,
+  'Note': instance.note,
+  'CreatedBy': instance.createdBy,
+  'CreatedDate': instance.createdDate?.toIso8601String(),
+  'UpdatedBy': instance.updatedBy,
+  'UpdatedDate': instance.updatedDate?.toIso8601String(),
+  'IsDeleted': instance.isDeleted,
+  'ProductCount': instance.productCount,
+};
 
 _$SaleProductImpl _$$SaleProductImplFromJson(Map<String, dynamic> json) =>
     _$SaleProductImpl(
@@ -139,3 +139,77 @@ Map<String, dynamic> _$$SaleProductImplToJson(_$SaleProductImpl instance) =>
       'LocationName': instance.locationName,
       'FullPathText': instance.fullPathText,
     };
+
+_$SaleAssignInventoryImpl _$$SaleAssignInventoryImplFromJson(
+  Map<String, dynamic> json,
+) => _$SaleAssignInventoryImpl(
+  inventoryId: (json['InventoryID'] as num?)?.toInt(),
+  productSaleId: (json['ProductSaleID'] as num?)?.toInt(),
+  warehouseId: (json['WarehouseID'] as num?)?.toInt(),
+  warehouseCode: json['WarehouseCode'] as String?,
+  warehouseName: json['WarehouseName'] as String?,
+  productCode: json['ProductCode'] as String?,
+  productName: json['ProductName'] as String?,
+  productNewCode: json['ProductNewCode'] as String?,
+  totalQuantityLast: (json['TotalQuantityLast'] as num?)?.toDouble(),
+  addressBox: json['AddressBox'] as String?,
+  locationIds: (json['LocationIDs'] as List<dynamic>?)
+      ?.map((e) => (e as num).toInt())
+      .toList(),
+);
+
+Map<String, dynamic> _$$SaleAssignInventoryImplToJson(
+  _$SaleAssignInventoryImpl instance,
+) => <String, dynamic>{
+  'InventoryID': instance.inventoryId,
+  'ProductSaleID': instance.productSaleId,
+  'WarehouseID': instance.warehouseId,
+  'WarehouseCode': instance.warehouseCode,
+  'WarehouseName': instance.warehouseName,
+  'ProductCode': instance.productCode,
+  'ProductName': instance.productName,
+  'ProductNewCode': instance.productNewCode,
+  'TotalQuantityLast': instance.totalQuantityLast,
+  'AddressBox': instance.addressBox,
+  'LocationIDs': instance.locationIds,
+};
+
+_$SaleAssignProductLocationsRequestImpl
+_$$SaleAssignProductLocationsRequestImplFromJson(Map<String, dynamic> json) =>
+    _$SaleAssignProductLocationsRequestImpl(
+      warehouseId: (json['warehouseID'] as num).toInt(),
+      inventoryIds: (json['inventoryIDs'] as List<dynamic>)
+          .map((e) => (e as num).toInt())
+          .toList(),
+      productSaleIds: (json['productSaleIDs'] as List<dynamic>)
+          .map((e) => (e as num).toInt())
+          .toList(),
+      locationIds: (json['locationIDs'] as List<dynamic>)
+          .map((e) => (e as num).toInt())
+          .toList(),
+      replaceExisting: json['replaceExisting'] as bool,
+    );
+
+Map<String, dynamic> _$$SaleAssignProductLocationsRequestImplToJson(
+  _$SaleAssignProductLocationsRequestImpl instance,
+) => <String, dynamic>{
+  'warehouseID': instance.warehouseId,
+  'inventoryIDs': instance.inventoryIds,
+  'productSaleIDs': instance.productSaleIds,
+  'locationIDs': instance.locationIds,
+  'replaceExisting': instance.replaceExisting,
+};
+
+_$SaleAssignResultImpl _$$SaleAssignResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$SaleAssignResultImpl(
+  updatedProductCount: (json['UpdatedProductCount'] as num?)?.toInt(),
+  locationCount: (json['LocationCount'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$$SaleAssignResultImplToJson(
+  _$SaleAssignResultImpl instance,
+) => <String, dynamic>{
+  'UpdatedProductCount': instance.updatedProductCount,
+  'LocationCount': instance.locationCount,
+};

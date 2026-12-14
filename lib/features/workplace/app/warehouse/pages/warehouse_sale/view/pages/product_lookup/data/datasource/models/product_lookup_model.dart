@@ -384,6 +384,133 @@ class SaleProduct with _$SaleProduct {
       _$SaleProductFromJson(json);
 }
 
+/// Một dòng sản phẩm tồn dùng cho bước chuyển đổi vị trí.
+///
+/// Trả về từ API `GET /SaleWarehouseLocation/get-inventories-for-assign`.
+@freezed
+class SaleAssignInventory with _$SaleAssignInventory {
+  const factory SaleAssignInventory({
+    /// Id bản ghi tồn kho.
+    @JsonKey(name: 'InventoryID') int? inventoryId,
+
+    /// Id sản phẩm kho sale.
+    @JsonKey(name: 'ProductSaleID') int? productSaleId,
+
+    /// Id kho.
+    @JsonKey(name: 'WarehouseID') int? warehouseId,
+
+    /// Mã kho (vd. `HN`).
+    @JsonKey(name: 'WarehouseCode') String? warehouseCode,
+
+    /// Tên kho (vd. `KHO HN`).
+    @JsonKey(name: 'WarehouseName') String? warehouseName,
+
+    /// Mã sản phẩm.
+    @JsonKey(name: 'ProductCode') String? productCode,
+
+    /// Tên sản phẩm.
+    @JsonKey(name: 'ProductName') String? productName,
+
+    /// Mã sản phẩm mới.
+    @JsonKey(name: 'ProductNewCode') String? productNewCode,
+
+    /// Số lượng tồn cuối.
+    @JsonKey(name: 'TotalQuantityLast') double? totalQuantityLast,
+
+    /// Địa chỉ lưu kho (ô lưu trữ).
+    @JsonKey(name: 'AddressBox') String? addressBox,
+
+    /// Danh sách id vị trí đang chứa sản phẩm.
+    @JsonKey(name: 'LocationIDs') List<int>? locationIds,
+  }) = _SaleAssignInventory;
+
+  factory SaleAssignInventory.fromJson(Map<String, dynamic> json) =>
+      _$SaleAssignInventoryFromJson(json);
+}
+
+/// Bổ sung thông tin hiển thị cho dòng sản phẩm tồn cần chuyển đổi.
+extension SaleAssignInventoryX on SaleAssignInventory {
+  /// Số lượng tồn cuối dạng text gọn (`1` thay vì `1.00`).
+  String get quantityLabel {
+    final value = totalQuantityLast ?? 0;
+    return value == value.roundToDouble()
+        ? value.toStringAsFixed(0)
+        : value.toString();
+  }
+
+  /// Nhãn kho: `HN - KHO HN` (bỏ phần rỗng).
+  String get warehouseLabel => [
+    (warehouseCode ?? '').trim(),
+    (warehouseName ?? '').trim(),
+  ].where((e) => e.isNotEmpty).join(' - ');
+
+  /// Các id vị trí đang chứa sản phẩm (bỏ id không hợp lệ).
+  List<int> get validLocationIds =>
+      (locationIds ?? const <int>[]).where((id) => id > 0).toList();
+
+  /// Đã biết sản phẩm nằm ở vị trí nào chưa.
+  bool get hasLocation => validLocationIds.isNotEmpty;
+
+  /// Chuỗi tìm kiếm gộp các trường định danh của sản phẩm tồn.
+  String get searchText =>
+      [
+            productCode,
+            productNewCode,
+            productName,
+            addressBox,
+            warehouseCode,
+            warehouseName,
+          ]
+          .map((e) => (e ?? '').trim().toLowerCase())
+          .where((e) => e.isNotEmpty)
+          .join(' ');
+}
+
+/// Payload gửi lên API gán vị trí cho sản phẩm tồn.
+///
+/// Dùng cho `POST /SaleWarehouseLocation/assign-product-locations`.
+@freezed
+class SaleAssignProductLocationsRequest
+    with _$SaleAssignProductLocationsRequest {
+  const factory SaleAssignProductLocationsRequest({
+    /// Id kho.
+    @JsonKey(name: 'warehouseID') required int warehouseId,
+
+    /// Danh sách id bản ghi tồn cần chuyển.
+    @JsonKey(name: 'inventoryIDs') required List<int> inventoryIds,
+
+    /// Danh sách id sản phẩm kho sale cần chuyển (nếu chuyển theo sản phẩm).
+    @JsonKey(name: 'productSaleIDs') required List<int> productSaleIds,
+
+    /// Danh sách id vị trí đích.
+    @JsonKey(name: 'locationIDs') required List<int> locationIds,
+
+    /// Thay thế các vị trí hiện tại của sản phẩm hay không.
+    @JsonKey(name: 'replaceExisting') required bool replaceExisting,
+  }) = _SaleAssignProductLocationsRequest;
+
+  factory SaleAssignProductLocationsRequest.fromJson(
+    Map<String, dynamic> json,
+  ) => _$SaleAssignProductLocationsRequestFromJson(json);
+}
+
+/// Kết quả trả về sau khi gán vị trí cho sản phẩm tồn.
+///
+/// Nằm trong `data` của response `assign-product-locations`.
+@freezed
+class SaleAssignResult with _$SaleAssignResult {
+  const factory SaleAssignResult({
+    /// Số sản phẩm đã được cập nhật vị trí.
+    @JsonKey(name: 'UpdatedProductCount') int? updatedProductCount,
+
+    /// Số vị trí đích đã gán.
+    @JsonKey(name: 'LocationCount') int? locationCount,
+  }) = _SaleAssignResult;
+
+  factory SaleAssignResult.fromJson(Map<String, dynamic> json) =>
+      _$SaleAssignResultFromJson(json);
+}
+
 /// Bổ sung thông tin hiển thị cho dòng sản phẩm.
 extension SaleProductX on SaleProduct {
   /// Id vị trí đang chứa sản phẩm (null = chưa được gán vị trí).

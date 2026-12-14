@@ -25,4 +25,21 @@ abstract class ProductLookupSaleRepo {
     String keyword = '',
     bool includeUnassigned = false,
   });
+
+  /// Lấy danh sách sản phẩm tồn của kho để chọn khi chuyển đổi vị trí.
+  Future<Either<BaseError, List<SaleAssignInventory>>> getInventoriesForAssign({
+    required int warehouseId,
+  });
+
+  /// Gán sản phẩm tồn sang vị trí mới.
+  ///
+  /// [productSaleIds] là id sản phẩm sale tương ứng các dòng tồn đang chọn,
+  /// [replaceExisting] mặc định `true` (thay thế vị trí cũ).
+  Future<Either<BaseError, SaleAssignResult>> assignProductLocations({
+    required int warehouseId,
+    required List<int> inventoryIds,
+    required List<int> locationIds,
+    required List<int> productSaleIds,
+    bool replaceExisting = true,
+  });
 }

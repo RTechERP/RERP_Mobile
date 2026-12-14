@@ -30,11 +30,22 @@ const double kLocationTreeRowPad = 8;
 /// Dùng để kéo đường kết nối dọc lên chạm đáy icon cha.
 const double kLocationTreeConnectorRise = 9;
 
+/// Cấp sâu nhất còn được thụt lề.
+///
+/// Cây đường dẫn kho có thể sâu 5-6 cấp; thụt lề theo mọi cấp sẽ ăn hết bề
+/// ngang khiến tên vị trí (`A1.1`, `Pallet 1`...) bị cắt. Từ cấp này trở xuống
+/// các node dùng chung một mức thụt lề.
+const int kLocationTreeMaxIndentDepth = 3;
+
+/// Cấp dùng để tính thụt lề (đã giới hạn ở [kLocationTreeMaxIndentDepth]).
+int _visualDepth(int depth) =>
+    depth > kLocationTreeMaxIndentDepth ? kLocationTreeMaxIndentDepth : depth;
+
 /// Mép trái icon node theo cấp (toạ độ ngang tuyệt đối trong cây).
 double locationTreeIconLeft(int depth) =>
     kLocationTreeRootIconLeft +
     kLocationTreeRowPad +
-    depth * kLocationTreeDepthIndent;
+    _visualDepth(depth) * kLocationTreeDepthIndent;
 
 /// Toạ độ đường kết nối dọc của các node con thuộc node cha ở cấp [depth].
 ///
@@ -242,7 +253,11 @@ class ProductLocationTreeRow extends StatelessWidget {
                           : AppColors.enableText,
                       height: 1.2,
                     ),
-                    maxLines: 1,
+
+                    /// Cho phép tối đa 2 dòng: tên vị trí dài (`A1.1`,
+                    /// `Pallet 1`...) vẫn đọc được đầy đủ thay vì bị cắt ngay
+                    /// dòng đầu.
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
