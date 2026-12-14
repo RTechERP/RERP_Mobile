@@ -422,6 +422,12 @@ class SaleAssignInventory with _$SaleAssignInventory {
 
     /// Danh sách id vị trí đang chứa sản phẩm.
     @JsonKey(name: 'LocationIDs') List<int>? locationIds,
+
+    /// Id nhóm sản phẩm (vd. `13`).
+    @JsonKey(name: 'ProductGroupID') int? productGroupId,
+
+    /// Tên nhóm sản phẩm (vd. `KHO DỰ ÁN`).
+    @JsonKey(name: 'ProductGroupName') String? productGroupName,
   }) = _SaleAssignInventory;
 
   factory SaleAssignInventory.fromJson(Map<String, dynamic> json) =>

@@ -62,6 +62,18 @@ class ProductLookupSaleState extends BaseBlocState {
   /// Từ khoá lọc sản phẩm tồn ở bước chuyển đổi.
   final String assignKeyword;
 
+  /// Nhóm sản phẩm đang lọc ở bước chuyển đổi (null = hiện mọi nhóm).
+  final int? assignProductGroupId;
+
+  /// Các nhóm sản phẩm có sản phẩm tồn: id → tên (`13` → `KHO DỰ ÁN`).
+  ///
+  /// Dựng sẵn 1 lần lúc tải, đã sắp theo tên tự nhiên, để dải chip không phải
+  /// duyệt lại vài chục nghìn dòng ở mỗi lần rebuild.
+  final Map<int, String> assignProductGroupOptions;
+
+  /// Nhãn chip cho các dòng API không trả nhóm sản phẩm.
+  static const String unknownProductGroupLabel = 'Chưa có nhóm';
+
   /// Số sản phẩm đã chọn nằm trong danh sách đang hiển thị.
   ///
   /// Tính sẵn trong bloc thay vì đếm lại mỗi lần widget rebuild: danh sách có
@@ -111,6 +123,8 @@ class ProductLookupSaleState extends BaseBlocState {
     this.assignVisibleInventories = const [],
     this.assignSearchIndex = const [],
     this.assignKeyword = '',
+    this.assignProductGroupId,
+    this.assignProductGroupOptions = const {},
     this.assignVisibleSelectedCount = 0,
     this.isAssignInventoriesLoading = false,
     this.selectedAssignInventoryIds = const {},
@@ -275,6 +289,8 @@ class ProductLookupSaleState extends BaseBlocState {
     _Identity(assignVisibleInventories),
     _Identity(assignSearchIndex),
     assignKeyword,
+    assignProductGroupId,
+    _Identity(assignProductGroupOptions),
     assignVisibleSelectedCount,
     isAssignInventoriesLoading,
     selectedAssignInventoryIds,

@@ -11,11 +11,17 @@ class ProductLookupSaleAssignInventoryCard extends StatelessWidget {
     super.key,
     required this.item,
     required this.isSelected,
+    this.index,
     this.onTap,
   });
 
   /// Dòng sản phẩm tồn.
   final SaleAssignInventory item;
+
+  /// Số thứ tự (STT) của dòng trong danh sách đang hiển thị, bắt đầu từ 1.
+  ///
+  /// Null = không hiện số thứ tự.
+  final int? index;
 
   /// Thẻ đang được chọn hay không.
   final bool isSelected;
@@ -57,18 +63,29 @@ class ProductLookupSaleAssignInventoryCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      name.isEmpty ? '--' : name,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        color: isSelected
-                            ? AppColors.primaryERP
-                            : AppColors.enableText,
-                        height: 1.25,
-                      ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (index != null) ...[
+                          _AssignSttBadge(index: index!),
+                          const SizedBox(width: 6),
+                        ],
+                        Expanded(
+                          child: Text(
+                            name.isEmpty ? '--' : name,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                              color: isSelected
+                                  ? AppColors.primaryERP
+                                  : AppColors.enableText,
+                              height: 1.25,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     if (code.isNotEmpty) ...[
                       const SizedBox(height: 2),
@@ -123,6 +140,37 @@ class ProductLookupSaleAssignInventoryCard extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Badge số thứ tự nhỏ đứng trước tên sản phẩm trong thẻ tồn.
+class _AssignSttBadge extends StatelessWidget {
+  const _AssignSttBadge({required this.index});
+
+  /// Số thứ tự (bắt đầu từ 1).
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: const BoxConstraints(minWidth: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+      decoration: BoxDecoration(
+        color: AppColors.backgroundLight,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: AppColors.borderColor),
+      ),
+      child: Text(
+        '$index',
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+          height: 1.3,
+          color: AppColors.gray,
         ),
       ),
     );

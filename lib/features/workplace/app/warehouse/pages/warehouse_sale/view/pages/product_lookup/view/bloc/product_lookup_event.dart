@@ -12,8 +12,9 @@ class ProductLookupSaleEvent with _$ProductLookupSaleEvent {
   /// Tải (hoặc tải lại) sơ đồ vị trí + danh sách sản phẩm trong kho.
   ///
   /// [resetFilter] = true → xoá bộ lọc cũ khi vào lại màn từ menu chức năng.
-  const factory ProductLookupSaleEvent.fetch({@Default(false) bool resetFilter}) =
-      _Fetch;
+  const factory ProductLookupSaleEvent.fetch({
+    @Default(false) bool resetFilter,
+  }) = _Fetch;
 
   /// Chọn 1 node vị trí trên cây (null = tất cả) → tải sản phẩm thuộc node đó.
   const factory ProductLookupSaleEvent.selectLocation(int? locationId) =
@@ -44,6 +45,11 @@ class ProductLookupSaleEvent with _$ProductLookupSaleEvent {
   /// Lọc danh sách sản phẩm tồn theo từ khoá (mã / tên SP, mã mới, ô lưu...).
   const factory ProductLookupSaleEvent.searchAssignInventories(String keyword) =
       _SearchAssignInventories;
+
+  /// Lọc danh sách sản phẩm tồn theo nhóm sản phẩm (null = hiện tất cả).
+  const factory ProductLookupSaleEvent.selectAssignProductGroup(
+    int? productGroupId,
+  ) = _SelectAssignProductGroup;
 
   /// Chọn / bỏ chọn 1 sản phẩm tồn theo `InventoryID`.
   const factory ProductLookupSaleEvent.toggleAssignInventory(int inventoryId) =

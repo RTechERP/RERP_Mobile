@@ -48,6 +48,8 @@ class ProductLookupSaleBloc
         loadAssignInventories: () async => _onLoadAssignInventories(emit),
         searchAssignInventories: (keyword) async =>
             _onSearchAssignInventories(emit, keyword: keyword),
+        selectAssignProductGroup: (productGroupId) async =>
+            _onSelectAssignProductGroup(emit, productGroupId: productGroupId),
         toggleAssignInventory: (inventoryId) async =>
             _onToggleAssignInventory(emit, inventoryId: inventoryId),
         selectAllAssignInventories: () async =>
@@ -304,6 +306,18 @@ class ProductLookupSaleBloc
 
     _log.logI('✅ get-inventories-for-assign success - items: ${items.length}');
 
+    /// Nhóm sản phẩm dựng 1 lần từ chính dữ liệu vừa tải: dùng cho dải chip
+    /// lọc, không gọi thêm API. Nhóm không có id (API thiếu trường) bị bỏ qua.
+    final groupOptions = <int, String>{};
+    for (final item in items) {
+      final id = item.productGroupId;
+      if (id == null) continue;
+      final name = (item.productGroupName ?? '').trim();
+      groupOptions[id] = name.isEmpty
+          ? ProductLookupSaleState.unknownProductGroupLabel
+          : name;
+    }
+
     emit(
       state.copyWith(
         assignInventories: items,
@@ -312,8 +326,12 @@ class ProductLookupSaleBloc
             if (item.inventoryId != null) item.inventoryId!: item,
         },
         assignSearchIndex: [for (final item in items) item.searchText],
+        assignProductGroupOptions: _sortedGroupOptions(groupOptions),
         assignVisibleInventories: items,
         assignKeyword: '',
+
+        /// Lọc nhóm về "tất cả" mỗi lần tải lại danh sách.
+        assignProductGroupId: null,
 
         /// Bloc là singleton dùng chung với màn tra cứu, nên lựa chọn của lần
         /// chuyển đổi trước vẫn còn trong state. Mỗi lần mở lại màn chuyển đổi
@@ -353,31 +371,63 @@ class ProductLookupSaleBloc
     Emitter<ProductLookupSaleState> emit, {
     required String keyword,
   }) {
-    final trimmed = keyword.trim().toLowerCase();
-    if (trimmed.isEmpty) {
-      emit(
-        state.copyWith(
-          assignKeyword: '',
-          assignVisibleInventories: state.assignInventories,
-          assignVisibleSelectedCount: _visibleSelectedCount(
-            state.assignInventories,
-            state.selectedAssignInventoryIds,
-          ),
-        ),
-      );
-      return;
-    }
+    _applyAssignFilter(
+      emit,
+      keyword: keyword.trim().toLowerCase(),
+      productGroupId: state.assignProductGroupId,
+    );
+  }
 
+  /// Chọn nhóm sản phẩm để lọc danh sách tồn (null = hiện tất cả nhóm).
+  ///
+  /// Không gọi API: mỗi dòng đã mang sẵn `ProductGroupID` từ lần tải, chỉ lọc
+  /// lại và dùng chung bộ lọc với từ khoá.
+  void _onSelectAssignProductGroup(
+    Emitter<ProductLookupSaleState> emit, {
+    required int? productGroupId,
+  }) {
+    if (state.assignProductGroupId == productGroupId) return;
+    _applyAssignFilter(
+      emit,
+      keyword: state.assignKeyword,
+      productGroupId: productGroupId,
+    );
+  }
+
+  /// Áp dụng đồng thời bộ lọc từ khoá và bộ lọc nhóm sản phẩm lên danh sách.
+  ///
+  /// Duyệt danh sách 1 lần cho cả 2 điều kiện thay vì lọc nhiều lượt; chuỗi so
+  /// khớp dùng lại [ProductLookupSaleState.assignSearchIndex] đã chuẩn hoá sẵn.
+  void _applyAssignFilter(
+    Emitter<ProductLookupSaleState> emit, {
+    required String keyword,
+    required int? productGroupId,
+  }) {
     final items = state.assignInventories;
-    final index = state.assignSearchIndex;
-    final matched = <SaleAssignInventory>[];
-    for (var i = 0; i < items.length && i < index.length; i++) {
-      if (index[i].contains(trimmed)) matched.add(items[i]);
+
+    final List<SaleAssignInventory> matched;
+    if (keyword.isEmpty && productGroupId == null) {
+      matched = items;
+    } else {
+      final searchIndex = state.assignSearchIndex;
+      matched = <SaleAssignInventory>[];
+      for (var i = 0; i < items.length; i++) {
+        if (productGroupId != null &&
+            items[i].productGroupId != productGroupId) {
+          continue;
+        }
+        if (keyword.isNotEmpty &&
+            (i >= searchIndex.length || !searchIndex[i].contains(keyword))) {
+          continue;
+        }
+        matched.add(items[i]);
+      }
     }
 
     emit(
       state.copyWith(
-        assignKeyword: trimmed,
+        assignKeyword: keyword,
+        assignProductGroupId: productGroupId,
         assignVisibleInventories: matched,
         assignVisibleSelectedCount: _visibleSelectedCount(
           matched,
@@ -385,6 +435,16 @@ class ProductLookupSaleBloc
         ),
       ),
     );
+  }
+
+  /// Các nhóm sản phẩm sắp theo tên tự nhiên (`D2` trước `D10`).
+  ///
+  /// Giữ nguyên id làm khoá để lọc theo id, chỉ sắp lại thứ tự hiển thị của
+  /// chip.
+  static Map<int, String> _sortedGroupOptions(Map<int, String> options) {
+    final entries = options.entries.toList()
+      ..sort((a, b) => _LocationIndex.compareNatural(a.value, b.value));
+    return Map.unmodifiable({for (final e in entries) e.key: e.value});
   }
 
   /// Chọn / bỏ chọn 1 sản phẩm tồn theo `InventoryID`.

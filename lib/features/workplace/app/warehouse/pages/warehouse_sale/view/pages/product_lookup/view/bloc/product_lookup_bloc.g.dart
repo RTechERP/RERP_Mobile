@@ -34,36 +34,34 @@ abstract class _$ProductLookupSaleStateCWProxy {
   ProductLookupSaleState isProductsLoading(bool isProductsLoading);
 
   ProductLookupSaleState assignInventories(
-    List<SaleAssignInventory> assignInventories,
-  );
+      List<SaleAssignInventory> assignInventories);
 
   ProductLookupSaleState assignInventoryById(
-    Map<int, SaleAssignInventory> assignInventoryById,
-  );
+      Map<int, SaleAssignInventory> assignInventoryById);
 
   ProductLookupSaleState assignVisibleInventories(
-    List<SaleAssignInventory> assignVisibleInventories,
-  );
+      List<SaleAssignInventory> assignVisibleInventories);
 
   ProductLookupSaleState assignSearchIndex(List<String> assignSearchIndex);
 
   ProductLookupSaleState assignKeyword(String assignKeyword);
 
+  ProductLookupSaleState assignProductGroupId(int? assignProductGroupId);
+
+  ProductLookupSaleState assignProductGroupOptions(
+      Map<int, String> assignProductGroupOptions);
+
   ProductLookupSaleState assignVisibleSelectedCount(
-    int assignVisibleSelectedCount,
-  );
+      int assignVisibleSelectedCount);
 
   ProductLookupSaleState isAssignInventoriesLoading(
-    bool isAssignInventoriesLoading,
-  );
+      bool isAssignInventoriesLoading);
 
   ProductLookupSaleState selectedAssignInventoryIds(
-    Set<int> selectedAssignInventoryIds,
-  );
+      Set<int> selectedAssignInventoryIds);
 
   ProductLookupSaleState selectedAssignLocationIds(
-    Set<int> selectedAssignLocationIds,
-  );
+      Set<int> selectedAssignLocationIds);
 
   ProductLookupSaleState isAssignSubmitting(bool isAssignSubmitting);
 
@@ -98,6 +96,8 @@ abstract class _$ProductLookupSaleStateCWProxy {
     List<SaleAssignInventory>? assignVisibleInventories,
     List<String>? assignSearchIndex,
     String? assignKeyword,
+    int? assignProductGroupId,
+    Map<int, String>? assignProductGroupOptions,
     int? assignVisibleSelectedCount,
     bool? isAssignInventoriesLoading,
     Set<int>? selectedAssignInventoryIds,
@@ -167,18 +167,18 @@ class _$ProductLookupSaleStateCWProxyImpl
 
   @override
   ProductLookupSaleState assignInventories(
-    List<SaleAssignInventory> assignInventories,
-  ) => this(assignInventories: assignInventories);
+          List<SaleAssignInventory> assignInventories) =>
+      this(assignInventories: assignInventories);
 
   @override
   ProductLookupSaleState assignInventoryById(
-    Map<int, SaleAssignInventory> assignInventoryById,
-  ) => this(assignInventoryById: assignInventoryById);
+          Map<int, SaleAssignInventory> assignInventoryById) =>
+      this(assignInventoryById: assignInventoryById);
 
   @override
   ProductLookupSaleState assignVisibleInventories(
-    List<SaleAssignInventory> assignVisibleInventories,
-  ) => this(assignVisibleInventories: assignVisibleInventories);
+          List<SaleAssignInventory> assignVisibleInventories) =>
+      this(assignVisibleInventories: assignVisibleInventories);
 
   @override
   ProductLookupSaleState assignSearchIndex(List<String> assignSearchIndex) =>
@@ -189,24 +189,33 @@ class _$ProductLookupSaleStateCWProxyImpl
       this(assignKeyword: assignKeyword);
 
   @override
+  ProductLookupSaleState assignProductGroupId(int? assignProductGroupId) =>
+      this(assignProductGroupId: assignProductGroupId);
+
+  @override
+  ProductLookupSaleState assignProductGroupOptions(
+          Map<int, String> assignProductGroupOptions) =>
+      this(assignProductGroupOptions: assignProductGroupOptions);
+
+  @override
   ProductLookupSaleState assignVisibleSelectedCount(
-    int assignVisibleSelectedCount,
-  ) => this(assignVisibleSelectedCount: assignVisibleSelectedCount);
+          int assignVisibleSelectedCount) =>
+      this(assignVisibleSelectedCount: assignVisibleSelectedCount);
 
   @override
   ProductLookupSaleState isAssignInventoriesLoading(
-    bool isAssignInventoriesLoading,
-  ) => this(isAssignInventoriesLoading: isAssignInventoriesLoading);
+          bool isAssignInventoriesLoading) =>
+      this(isAssignInventoriesLoading: isAssignInventoriesLoading);
 
   @override
   ProductLookupSaleState selectedAssignInventoryIds(
-    Set<int> selectedAssignInventoryIds,
-  ) => this(selectedAssignInventoryIds: selectedAssignInventoryIds);
+          Set<int> selectedAssignInventoryIds) =>
+      this(selectedAssignInventoryIds: selectedAssignInventoryIds);
 
   @override
   ProductLookupSaleState selectedAssignLocationIds(
-    Set<int> selectedAssignLocationIds,
-  ) => this(selectedAssignLocationIds: selectedAssignLocationIds);
+          Set<int> selectedAssignLocationIds) =>
+      this(selectedAssignLocationIds: selectedAssignLocationIds);
 
   @override
   ProductLookupSaleState isAssignSubmitting(bool isAssignSubmitting) =>
@@ -225,6 +234,7 @@ class _$ProductLookupSaleStateCWProxyImpl
       this(warehouseId: warehouseId);
 
   @override
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ProductLookupSaleState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -250,6 +260,8 @@ class _$ProductLookupSaleStateCWProxyImpl
     Object? assignVisibleInventories = const $CopyWithPlaceholder(),
     Object? assignSearchIndex = const $CopyWithPlaceholder(),
     Object? assignKeyword = const $CopyWithPlaceholder(),
+    Object? assignProductGroupId = const $CopyWithPlaceholder(),
+    Object? assignProductGroupOptions = const $CopyWithPlaceholder(),
     Object? assignVisibleSelectedCount = const $CopyWithPlaceholder(),
     Object? isAssignInventoriesLoading = const $CopyWithPlaceholder(),
     Object? selectedAssignInventoryIds = const $CopyWithPlaceholder(),
@@ -284,23 +296,21 @@ class _$ProductLookupSaleStateCWProxyImpl
           ? _value.nodeById
           // ignore: cast_nullable_to_non_nullable
           : nodeById as Map<int, SaleLocationNode>,
-      totalProductCount:
-          totalProductCount == const $CopyWithPlaceholder() ||
+      totalProductCount: totalProductCount == const $CopyWithPlaceholder() ||
               totalProductCount == null
           ? _value.totalProductCount
           // ignore: cast_nullable_to_non_nullable
           : totalProductCount as int,
       visibleItems:
           visibleItems == const $CopyWithPlaceholder() || visibleItems == null
-          ? _value.visibleItems
-          // ignore: cast_nullable_to_non_nullable
-          : visibleItems as List<SaleProduct>,
+              ? _value.visibleItems
+              // ignore: cast_nullable_to_non_nullable
+              : visibleItems as List<SaleProduct>,
       keyword: keyword == const $CopyWithPlaceholder() || keyword == null
           ? _value.keyword
           // ignore: cast_nullable_to_non_nullable
           : keyword as String,
-      productGroupId:
-          productGroupId == const $CopyWithPlaceholder() ||
+      productGroupId: productGroupId == const $CopyWithPlaceholder() ||
               productGroupId == null
           ? _value.productGroupId
           // ignore: cast_nullable_to_non_nullable
@@ -309,73 +319,78 @@ class _$ProductLookupSaleStateCWProxyImpl
           ? _value.selectedLocationId
           // ignore: cast_nullable_to_non_nullable
           : selectedLocationId as int?,
-      includeUnassigned:
-          includeUnassigned == const $CopyWithPlaceholder() ||
+      includeUnassigned: includeUnassigned == const $CopyWithPlaceholder() ||
               includeUnassigned == null
           ? _value.includeUnassigned
           // ignore: cast_nullable_to_non_nullable
           : includeUnassigned as bool,
-      isProductsLoading:
-          isProductsLoading == const $CopyWithPlaceholder() ||
+      isProductsLoading: isProductsLoading == const $CopyWithPlaceholder() ||
               isProductsLoading == null
           ? _value.isProductsLoading
           // ignore: cast_nullable_to_non_nullable
           : isProductsLoading as bool,
-      assignInventories:
-          assignInventories == const $CopyWithPlaceholder() ||
+      assignInventories: assignInventories == const $CopyWithPlaceholder() ||
               assignInventories == null
           ? _value.assignInventories
           // ignore: cast_nullable_to_non_nullable
           : assignInventories as List<SaleAssignInventory>,
       assignInventoryById:
           assignInventoryById == const $CopyWithPlaceholder() ||
-              assignInventoryById == null
-          ? _value.assignInventoryById
-          // ignore: cast_nullable_to_non_nullable
-          : assignInventoryById as Map<int, SaleAssignInventory>,
+                  assignInventoryById == null
+              ? _value.assignInventoryById
+              // ignore: cast_nullable_to_non_nullable
+              : assignInventoryById as Map<int, SaleAssignInventory>,
       assignVisibleInventories:
           assignVisibleInventories == const $CopyWithPlaceholder() ||
-              assignVisibleInventories == null
-          ? _value.assignVisibleInventories
-          // ignore: cast_nullable_to_non_nullable
-          : assignVisibleInventories as List<SaleAssignInventory>,
-      assignSearchIndex:
-          assignSearchIndex == const $CopyWithPlaceholder() ||
+                  assignVisibleInventories == null
+              ? _value.assignVisibleInventories
+              // ignore: cast_nullable_to_non_nullable
+              : assignVisibleInventories as List<SaleAssignInventory>,
+      assignSearchIndex: assignSearchIndex == const $CopyWithPlaceholder() ||
               assignSearchIndex == null
           ? _value.assignSearchIndex
           // ignore: cast_nullable_to_non_nullable
           : assignSearchIndex as List<String>,
       assignKeyword:
           assignKeyword == const $CopyWithPlaceholder() || assignKeyword == null
-          ? _value.assignKeyword
+              ? _value.assignKeyword
+              // ignore: cast_nullable_to_non_nullable
+              : assignKeyword as String,
+      assignProductGroupId: assignProductGroupId == const $CopyWithPlaceholder()
+          ? _value.assignProductGroupId
           // ignore: cast_nullable_to_non_nullable
-          : assignKeyword as String,
+          : assignProductGroupId as int?,
+      assignProductGroupOptions:
+          assignProductGroupOptions == const $CopyWithPlaceholder() ||
+                  assignProductGroupOptions == null
+              ? _value.assignProductGroupOptions
+              // ignore: cast_nullable_to_non_nullable
+              : assignProductGroupOptions as Map<int, String>,
       assignVisibleSelectedCount:
           assignVisibleSelectedCount == const $CopyWithPlaceholder() ||
-              assignVisibleSelectedCount == null
-          ? _value.assignVisibleSelectedCount
-          // ignore: cast_nullable_to_non_nullable
-          : assignVisibleSelectedCount as int,
+                  assignVisibleSelectedCount == null
+              ? _value.assignVisibleSelectedCount
+              // ignore: cast_nullable_to_non_nullable
+              : assignVisibleSelectedCount as int,
       isAssignInventoriesLoading:
           isAssignInventoriesLoading == const $CopyWithPlaceholder() ||
-              isAssignInventoriesLoading == null
-          ? _value.isAssignInventoriesLoading
-          // ignore: cast_nullable_to_non_nullable
-          : isAssignInventoriesLoading as bool,
+                  isAssignInventoriesLoading == null
+              ? _value.isAssignInventoriesLoading
+              // ignore: cast_nullable_to_non_nullable
+              : isAssignInventoriesLoading as bool,
       selectedAssignInventoryIds:
           selectedAssignInventoryIds == const $CopyWithPlaceholder() ||
-              selectedAssignInventoryIds == null
-          ? _value.selectedAssignInventoryIds
-          // ignore: cast_nullable_to_non_nullable
-          : selectedAssignInventoryIds as Set<int>,
+                  selectedAssignInventoryIds == null
+              ? _value.selectedAssignInventoryIds
+              // ignore: cast_nullable_to_non_nullable
+              : selectedAssignInventoryIds as Set<int>,
       selectedAssignLocationIds:
           selectedAssignLocationIds == const $CopyWithPlaceholder() ||
-              selectedAssignLocationIds == null
-          ? _value.selectedAssignLocationIds
-          // ignore: cast_nullable_to_non_nullable
-          : selectedAssignLocationIds as Set<int>,
-      isAssignSubmitting:
-          isAssignSubmitting == const $CopyWithPlaceholder() ||
+                  selectedAssignLocationIds == null
+              ? _value.selectedAssignLocationIds
+              // ignore: cast_nullable_to_non_nullable
+              : selectedAssignLocationIds as Set<int>,
+      isAssignSubmitting: isAssignSubmitting == const $CopyWithPlaceholder() ||
               isAssignSubmitting == null
           ? _value.isAssignSubmitting
           // ignore: cast_nullable_to_non_nullable
@@ -384,17 +399,16 @@ class _$ProductLookupSaleStateCWProxyImpl
           ? _value.assignMessage
           // ignore: cast_nullable_to_non_nullable
           : assignMessage as String?,
-      isAssignSuccess:
-          isAssignSuccess == const $CopyWithPlaceholder() ||
+      isAssignSuccess: isAssignSuccess == const $CopyWithPlaceholder() ||
               isAssignSuccess == null
           ? _value.isAssignSuccess
           // ignore: cast_nullable_to_non_nullable
           : isAssignSuccess as bool,
       warehouseId:
           warehouseId == const $CopyWithPlaceholder() || warehouseId == null
-          ? _value.warehouseId
-          // ignore: cast_nullable_to_non_nullable
-          : warehouseId as int,
+              ? _value.warehouseId
+              // ignore: cast_nullable_to_non_nullable
+              : warehouseId as int,
     );
   }
 }

@@ -122,8 +122,21 @@ class _ProductLookupSaleAssignScreenState
             title: const Text('Chuyển đổi vị trí'),
             onBackTap: () => onBack(context),
 
-            /// ===== ACTIONS: tìm kiếm =====
+            /// ===== ACTIONS: lọc nhóm sản phẩm + tìm kiếm =====
             actions: [
+              /// Lọc theo nhóm sản phẩm chỉ áp dụng cho tab sản phẩm.
+              if (_tabIndex == 0)
+                blocBuilder(
+                  buildWhen: (p, c) =>
+                      p.assignProductGroupId != c.assignProductGroupId ||
+                      p.assignProductGroupOptions !=
+                          c.assignProductGroupOptions,
+                  (context, state) => _AssignGroupFilterAction(
+                    options: state.assignProductGroupOptions,
+                    selectedGroupId: state.assignProductGroupId,
+                    onPressed: () => _openGroupFilterSheet(state),
+                  ),
+                ),
               IconButton(
                 tooltip: _isSearchOpen ? 'Đóng tìm kiếm' : 'Tìm kiếm',
                 icon: Icon(
@@ -200,6 +213,29 @@ class _ProductLookupSaleAssignScreenState
       ],
     );
   }
+
+  /// Mở bottom sheet chọn kho để lọc danh sách tồn.
+  ///
+  /// Danh sách kho lấy từ dữ liệu đã tải (`ProductGroupID` / `ProductGroupName`)
+  /// nên không gọi thêm API.
+  Future<void> _openGroupFilterSheet(ProductLookupSaleState state) async {
+    final selectedGroupId = await AssignProductGroupSheet.show(
+      context,
+      options: state.assignProductGroupOptions,
+      selectedGroupId: state.assignProductGroupId,
+    );
+
+    /// Sheet trả null khi người dùng đóng mà không chọn gì.
+    if (!mounted || selectedGroupId == null) return;
+    bloc.add(
+      ProductLookupSaleEvent.selectAssignProductGroup(
+        selectedGroupId == _allGroupsValue ? null : selectedGroupId,
+      ),
+    );
+  }
+
+  /// Giá trị đại diện "tất cả kho" mà sheet trả về.
+  static const int _allGroupsValue = -1;
 
   /// Nội dung màn: header phụ + vùng nội dung co giãn + thanh thao tác.
   Widget _buildContent(BuildContext context, ProductLookupSaleState state) {
@@ -287,10 +323,7 @@ class _ProductLookupSaleAssignScreenState
             children: [
               Expanded(
                 child: Text(
-                  state.assignKeyword.isEmpty
-                      ? 'Đã chọn $selectedCount • ${items.length} sản phẩm'
-                      : 'Đã chọn $selectedCount • ${items.length} khớp '
-                            '"${state.assignKeyword}"',
+                  _summaryText(state, items.length, selectedCount),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -335,6 +368,35 @@ class _ProductLookupSaleAssignScreenState
     );
   }
 
+  /// Dòng tóm tắt: số đã chọn + số dòng đang hiển thị, kèm bộ lọc đang áp dụng.
+  String _summaryText(
+    ProductLookupSaleState state,
+    int visibleCount,
+    int selectedCount,
+  ) {
+    final filters = _activeFilters(state);
+    final suffix = filters.isEmpty ? '' : ' khớp ${filters.join(' • ')}';
+    return 'Đã chọn $selectedCount • $visibleCount$suffix';
+  }
+
+  /// Các bộ lọc đang áp dụng dạng nhãn để hiển thị lại cho người dùng.
+  List<String> _activeFilters(ProductLookupSaleState state) {
+    final groupId = state.assignProductGroupId;
+    return [
+      if (groupId != null)
+        state.assignProductGroupOptions[groupId] ??
+            ProductLookupSaleState.unknownProductGroupLabel,
+      if (state.assignKeyword.isNotEmpty) '"${state.assignKeyword}"',
+    ];
+  }
+
+  /// Thông báo khi danh sách sản phẩm tồn rỗng (khác nhau theo bộ lọc).
+  String _emptyText(ProductLookupSaleState state) {
+    final filters = _activeFilters(state);
+    if (filters.isEmpty) return 'Kho chưa có sản phẩm tồn nào';
+    return 'Không tìm thấy sản phẩm khớp ${filters.join(' • ')}';
+  }
+
   /// Danh sách sản phẩm tồn dạng lazy, hoặc trạng thái rỗng / đang tải.
   Widget _buildProductList(
     ProductLookupSaleState state,
@@ -355,9 +417,7 @@ class _ProductLookupSaleAssignScreenState
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Text(
-            state.assignKeyword.isEmpty
-                ? 'Kho chưa có sản phẩm tồn nào'
-                : 'Không tìm thấy sản phẩm khớp "${state.assignKeyword}"',
+            _emptyText(state),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 12.5, color: AppColors.gray),
           ),
@@ -379,6 +439,9 @@ class _ProductLookupSaleAssignScreenState
           padding: const EdgeInsets.only(bottom: 8),
           child: ProductLookupSaleAssignInventoryCard(
             item: item,
+
+            /// STT theo vị trí trong danh sách đang hiển thị (bắt đầu từ 1).
+            index: index + 1,
             isSelected:
                 id != null && state.selectedAssignInventoryIds.contains(id),
             onTap: id == null
@@ -462,6 +525,313 @@ class _ProductLookupSaleAssignScreenState
 
     final node = state.nodeById[locationId];
     return node?.pathLabel ?? 'Vị trí $locationId';
+  }
+}
+
+/// Nút lọc nhóm sản phẩm trên AppBar.
+///
+/// Hiện badge số nhóm đang lọc (chỉ 1) để người dùng biết danh sách đã bị lọc
+/// dù chip không còn hiển thị trên màn.
+class _AssignGroupFilterAction extends StatelessWidget {
+  const _AssignGroupFilterAction({
+    required this.options,
+    required this.selectedGroupId,
+    required this.onPressed,
+  });
+
+  /// Các nhóm sản phẩm có sản phẩm tồn: id → tên.
+  final Map<int, String> options;
+
+  /// Nhóm đang lọc (null = tất cả).
+  final int? selectedGroupId;
+
+  /// Mở sheet chọn nhóm.
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final isFiltered = selectedGroupId != null;
+
+    return IconButton(
+      tooltip: 'Lọc theo kho',
+      onPressed: options.isEmpty ? null : onPressed,
+      icon: Badge(
+        isLabelVisible: isFiltered,
+        backgroundColor: AppColors.primaryERP,
+        child: Icon(
+          Icons.filter_list_rounded,
+          color: isFiltered ? AppColors.primaryERP : null,
+        ),
+      ),
+    );
+  }
+}
+
+/// Bottom sheet chọn kho để lọc danh sách sản phẩm tồn.
+///
+/// Dù nhóm được lưu dưới `ProductGroupID`, với người dùng đây là "kho" nên
+/// toàn bộ nhãn trên UI đều gọi là kho. Có ô tìm kiếm ngay trong sheet để lọc
+/// danh sách kho dài.
+///
+/// Trả về `ProductGroupID` được chọn, với quy ước:
+/// - `-1` = tất cả kho (bỏ lọc).
+/// - `null` = đóng sheet mà không chọn.
+class AssignProductGroupSheet extends StatefulWidget {
+  const AssignProductGroupSheet({
+    super.key,
+    required this.options,
+    required this.selectedGroupId,
+  });
+
+  /// Các nhóm sản phẩm có sản phẩm tồn: id → tên (đã sắp theo tên tự nhiên).
+  final Map<int, String> options;
+
+  /// Nhóm đang lọc (null = tất cả).
+  final int? selectedGroupId;
+
+  /// Mở sheet và chờ nhóm được chọn.
+  static Future<int?> show(
+    BuildContext context, {
+    required Map<int, String> options,
+    required int? selectedGroupId,
+  }) {
+    return showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => AssignProductGroupSheet(
+        options: options,
+        selectedGroupId: selectedGroupId,
+      ),
+    );
+  }
+
+  @override
+  State<AssignProductGroupSheet> createState() =>
+      _AssignProductGroupSheetState();
+}
+
+class _AssignProductGroupSheetState extends State<AssignProductGroupSheet> {
+  /// Ô tìm kiếm kho trong sheet.
+  final TextEditingController _searchController = TextEditingController();
+
+  /// Từ khoá đang lọc danh sách kho (đã lowercase).
+  String _keyword = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  /// Các kho khớp từ khoá, giữ nguyên thứ tự đã sắp từ bloc.
+  Map<int, String> get _filteredOptions {
+    if (_keyword.isEmpty) return widget.options;
+    return {
+      for (final entry in widget.options.entries)
+        if (entry.value.toLowerCase().contains(_keyword))
+          entry.key: entry.value,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final options = _filteredOptions;
+
+    /// Chiều cao bàn phím đang mở: sheet phải chừa chỗ cho nó, nếu không ô tìm
+    /// kiếm và danh sách kho bị đẩy xuống dưới bàn phím.
+    final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
+    final maxHeight = MediaQuery.of(context).size.height * 0.75 - keyboardInset;
+
+    return AnimatedPadding(
+      /// Đẩy cả sheet lên trên bàn phím thay vì để nó che mất ô tìm kiếm.
+      duration: const Duration(milliseconds: 150),
+      padding: EdgeInsets.only(bottom: keyboardInset),
+      child: Container(
+        constraints: BoxConstraints(maxHeight: maxHeight > 0 ? maxHeight : 0),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                margin: const EdgeInsets.only(top: 10),
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.line,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Lọc theo kho',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.heading,
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              /// ===== TÌM KIẾM KHO =====
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: TextField(
+                  controller: _searchController,
+                  onChanged: (value) =>
+                      setState(() => _keyword = value.trim().toLowerCase()),
+                  style: const TextStyle(fontSize: 13),
+                  textInputAction: TextInputAction.search,
+                  decoration: InputDecoration(
+                    hintText: 'Tìm kho...',
+                    hintStyle: const TextStyle(
+                      color: AppColors.hintText,
+                      fontSize: 13,
+                    ),
+                    prefixIcon: const Icon(
+                      Icons.search,
+                      size: 18,
+                      color: AppColors.gray,
+                    ),
+                    prefixIconConstraints: const BoxConstraints(
+                      minWidth: 34,
+                      minHeight: 34,
+                    ),
+                    suffixIcon: _keyword.isEmpty
+                        ? null
+                        : IconButton(
+                            icon: const Icon(
+                              Icons.close,
+                              size: 16,
+                              color: AppColors.gray,
+                            ),
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _keyword = '');
+                            },
+                          ),
+                    isDense: true,
+                    filled: true,
+                    fillColor: AppColors.backgroundLight,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 10,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide.none,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide.none,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: const BorderSide(
+                        color: AppColors.primaryERP,
+                        width: 1.2,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              /// Danh sách co giãn: kho HN có tới 24 kho nên phải cuộn được.
+              Flexible(
+                child: options.isEmpty
+                    ? const Padding(
+                        padding: EdgeInsets.fromLTRB(16, 24, 16, 24),
+                        child: Text(
+                          'Không tìm thấy kho phù hợp',
+                          style: TextStyle(fontSize: 13, color: AppColors.gray),
+                        ),
+                      )
+                    : ListView(
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                        shrinkWrap: true,
+                        children: [
+                          if (_keyword.isEmpty)
+                            _AssignGroupOptionTile(
+                              label: 'Tất cả kho',
+                              isSelected: widget.selectedGroupId == null,
+                              onTap: () => Navigator.of(context).pop(-1),
+                            ),
+                          for (final entry in options.entries)
+                            _AssignGroupOptionTile(
+                              label: entry.value,
+                              isSelected: widget.selectedGroupId == entry.key,
+                              onTap: () => Navigator.of(context).pop(entry.key),
+                            ),
+                        ],
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 1 dòng lựa chọn nhóm trong [AssignProductGroupSheet].
+class _AssignGroupOptionTile extends StatelessWidget {
+  const _AssignGroupOptionTile({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  /// Tên nhóm sản phẩm.
+  final String label;
+
+  /// Dòng này có đang được chọn hay không.
+  final bool isSelected;
+
+  /// Chọn nhóm này.
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isSelected ? AppColors.primaryERP : AppColors.enableText;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(10),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
+          child: Row(
+            children: [
+              Icon(
+                isSelected
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_unchecked,
+                size: 18,
+                color: isSelected ? AppColors.primaryERP : AppColors.gray,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                    color: color,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
