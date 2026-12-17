@@ -79,6 +79,24 @@ class _ProductLookupSaleLocationDrawerState
   void didUpdateWidget(covariant ProductLookupSaleLocationDrawer oldWidget) {
     super.didUpdateWidget(oldWidget);
 
+    /// Cây được dựng lại sau khi tải lại dữ liệu (vd. chuyển vị trí xong):
+    /// bỏ các nhánh đã mở của cây cũ để drawer không giữ trạng thái cũ.
+    if (!identical(oldWidget.rootItems, widget.rootItems)) {
+      final validKeys = <String>{};
+      void collect(SaleLocationTreeItem item) {
+        validKeys.add(item.key);
+        for (final child in item.children) {
+          collect(child);
+        }
+      }
+
+      for (final root in widget.rootItems) {
+        collect(root);
+      }
+      _expandedKeys.removeWhere((key) => !validKeys.contains(key));
+      _expandPathToSelected();
+    }
+
     if (oldWidget.selectedLocationId != widget.selectedLocationId) {
       _expandPathToSelected();
       _scheduleScrollToSelectedLocation();

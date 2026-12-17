@@ -409,9 +409,9 @@ bool _isModulaTrayLabel(String segment) =>
     RegExp(r'^tray\s*\d+$').hasMatch(segment.toLowerCase());
 
 /// Cấp tên là vị trí trong tray (vd. `Vị trí 7`).
-bool _isModulaDetailLabel(String segment) =>
-    RegExp(r'^(?:vị trí|vi tri|position|pos)\s*\d+$')
-        .hasMatch(segment.toLowerCase());
+bool _isModulaDetailLabel(String segment) => RegExp(
+  r'^(?:vị trí|vi tri|position|pos)\s*\d+$',
+).hasMatch(segment.toLowerCase());
 
 /// Tách vị trí Modula của 1 dòng sản phẩm thành các cấp.
 ///

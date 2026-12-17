@@ -150,6 +150,28 @@ class ProductLookupSaleBloc
         visibleItems: products,
       ),
     );
+
+    /// Đang lọc theo 1 vị trí: dữ liệu vừa tải lại có thể đã đổi (vd. chuyển
+    /// vị trí xong quay về màn tra cứu) nên phải tải lại sản phẩm đúng theo vị
+    /// trí đó thay vì để danh sách toàn kho lệch với node đang chọn ở drawer.
+    ///
+    /// Vị trí không còn trên cây (đã xoá / đổi đường dẫn) thì bỏ lọc luôn để
+    /// drawer không còn giữ lựa chọn cũ.
+    final selectedId = state.selectedLocationId;
+    if (selectedId == null) return;
+
+    if (!state.treeItemByLocationId.containsKey(selectedId)) {
+      emit(state.copyWith(selectedLocationId: null));
+      return;
+    }
+
+    await _reloadProducts(
+      emit,
+      locationId: selectedId,
+      keyword: state.keyword,
+      productGroupId: state.productGroupId,
+      includeUnassigned: state.includeUnassigned,
+    );
   }
 
   /// Chọn 1 node vị trí trên cây → tải lại sản phẩm thuộc phạm vi node đó.
@@ -242,11 +264,15 @@ class ProductLookupSaleBloc
     final res = await _repo.searchProducts(
       warehouseId: state.warehouseId,
       productGroupId: productGroupId,
-      zoneName: item?.zoneName ?? '',
-      rackName: item?.rackName ?? '',
-      aisleName: item?.aisleName ?? '',
-      floorName: item?.floorName ?? '',
-      rowName: item?.rowName ?? '',
+
+      /// Tên cấp lấy đúng loại tham số của node đang chọn: `Pallet 1` là
+      /// `rowName`, không phải `aisleName`. Gán theo độ sâu như trước làm
+      /// server lọc sai cấp và trả về rỗng.
+      zoneName: item?.levelValue(SaleLocationLevelKind.zone) ?? '',
+      rackName: item?.levelValue(SaleLocationLevelKind.rack) ?? '',
+      aisleName: item?.levelValue(SaleLocationLevelKind.aisle) ?? '',
+      floorName: item?.levelValue(SaleLocationLevelKind.floor) ?? '',
+      rowName: item?.levelValue(SaleLocationLevelKind.row) ?? '',
       locationId: item?.locationId ?? 0,
       keyword: keyword,
       includeUnassigned: includeUnassigned,
@@ -281,10 +307,31 @@ class ProductLookupSaleBloc
   ///
   /// Lấy theo kho của khu vực đang chọn từ menu; chưa lọc vị trí thì dùng kho
   /// mặc định của màn tra cứu.
+  ///
+  /// Bloc là singleton dùng chung với màn tra cứu, nên dữ liệu và lựa chọn của
+  /// lần chuyển đổi trước vẫn còn trong state. Chúng được xoá ngay khi bắt đầu
+  /// tải để màn không hiện thoáng qua danh sách / tag cũ cho tới khi API trả
+  /// về dữ liệu mới.
   Future<void> _onLoadAssignInventories(
     Emitter<ProductLookupSaleState> emit,
   ) async {
-    emit(state.copyWith(isAssignInventoriesLoading: true));
+    emit(
+      state.copyWith(
+        isAssignInventoriesLoading: true,
+        assignInventories: const [],
+        assignInventoryById: const {},
+        assignSearchIndex: const [],
+        assignProductGroupOptions: const {},
+        assignVisibleInventories: const [],
+        assignKeyword: '',
+        assignProductGroupId: null,
+        selectedAssignInventoryIds: const {},
+        selectedAssignLocationIds: const {},
+        assignVisibleSelectedCount: 0,
+        assignMessage: null,
+        isAssignSuccess: false,
+      ),
+    );
 
     final res = await _repo.getInventoriesForAssign(
       warehouseId: state.warehouseId,
@@ -326,21 +373,9 @@ class ProductLookupSaleBloc
             if (item.inventoryId != null) item.inventoryId!: item,
         },
         assignSearchIndex: [for (final item in items) item.searchText],
+        // Nhóm sản phẩm dựng từ chính dữ liệu vừa tải và lọc về "tất cả".
         assignProductGroupOptions: _sortedGroupOptions(groupOptions),
         assignVisibleInventories: items,
-        assignKeyword: '',
-
-        /// Lọc nhóm về "tất cả" mỗi lần tải lại danh sách.
-        assignProductGroupId: null,
-
-        /// Bloc là singleton dùng chung với màn tra cứu, nên lựa chọn của lần
-        /// chuyển đổi trước vẫn còn trong state. Mỗi lần mở lại màn chuyển đổi
-        /// phải xoá sạch để không hiện sẵn sản phẩm / vị trí đã chọn từ trước.
-        selectedAssignInventoryIds: const {},
-        selectedAssignLocationIds: const {},
-        assignVisibleSelectedCount: 0,
-        assignMessage: null,
-        isAssignSuccess: false,
         isAssignInventoriesLoading: false,
       ),
     );
@@ -657,22 +692,31 @@ class _LocationIndex {
 
       var siblings = rootMap;
       for (var depth = 0; depth < parts.length; depth++) {
+        final segment = parts[depth];
+
+        /// Gom không phân biệt hoa / thường (và khoảng trắng thừa): API trả
+        /// cùng một cấp với nhiều kiểu viết (`Kho Dự Án` / `KHO DỰ ÁN`,
+        /// `Pallet 3` / `pallet 3`) → nếu khoá theo chuỗi gốc sẽ tách thành
+        /// nhiều nhánh trùng tên nằm rải rác trên cây. Nhãn hiển thị giữ
+        /// nguyên kiểu viết gặp đầu tiên.
+        final groupKey = segment.toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
         final builder = siblings.putIfAbsent(
-          parts[depth],
+          groupKey,
           () => _TreeBuilder(
-            label: depth == 0 ? 'Kho ${parts[depth]}' : parts[depth],
+            label: depth == 0 ? 'Kho $segment' : segment,
             depth: depth,
             pathParts: parts.sublist(0, depth + 1),
-            zoneName: parts[0],
-
-            /// Cấp sâu nhất mà node này đại diện cũng phải được đưa vào
-            /// tham số lọc, nên dùng `>=` theo vị trí của từng cấp trong
-            /// đường dẫn: 0 khu vực, 1 dãy, 2 tầng, 3 hàng / kệ.
-            aisleName: depth >= 1 ? parts[1] : '',
-            floorName: depth >= 2 ? parts[2] : '',
-            rowName: depth >= 3 ? parts[3] : '',
           ),
         );
+
+        /// Xác định cấp này là loại tham số nào bằng cách đối chiếu tên đoạn
+        /// với các trường cấp mà bản ghi trả về (vd. `Pallet 1` khớp
+        /// `RowName` → gửi `rowName`, không phải `aisleName`). Chỉ cấp gốc
+        /// mới mặc định là khu vực khi không khớp được.
+        final kind = _levelKindOf(node, segment, depth);
+        if (kind != null) {
+          builder.addLevel(SaleLocationLevel(kind: kind, value: segment));
+        }
 
         /// Node lá mang id vị trí để lọc sản phẩm theo đúng vị trí đó, và
         /// cộng dồn `ProductCount` vì API có thể trả nhiều bản ghi cho cùng
@@ -705,6 +749,27 @@ class _LocationIndex {
     return _LocationIndex(rootItems: _buildItems(rootMap), nodeById: nodeById);
   }
 
+  /// Xác định 1 đoạn đường dẫn là cấp nào trong các tham số lọc của API.
+  ///
+  /// So tên đoạn với từng trường cấp của bản ghi (`ZoneName`, `RackName`,
+  /// `AisleName`, `FloorName`, `RowName`, `BinName`). Nhờ vậy `Pallet 1` ra
+  /// `rowName` dù nó đứng thứ 2 trong `FullPathText` — gán theo độ sâu như
+  /// trước sẽ gửi nhầm thành `aisleName` và server trả rỗng.
+  ///
+  /// Không khớp trường nào: cấp gốc coi là khu vực, các cấp còn lại bỏ qua
+  /// (vẫn hiển thị trên cây nhưng không gửi tham số lọc).
+  static SaleLocationLevelKind? _levelKindOf(
+    SaleLocationNode node,
+    String segment,
+    int depth,
+  ) {
+    final target = segment.trim().toLowerCase();
+    for (final level in node.levelEntries) {
+      if (level.value.toLowerCase() == target) return level.kind;
+    }
+    return depth == 0 ? SaleLocationLevelKind.zone : null;
+  }
+
   /// Chuyển cây builder sang danh sách item bất biến, sắp theo thứ tự tự
   /// nhiên của nhãn (`D2` trước `D10`).
   static List<SaleLocationTreeItem> _buildItems(
@@ -717,25 +782,40 @@ class _LocationIndex {
           label: builder.label,
           depth: builder.depth,
           pathParts: List.unmodifiable(builder.pathParts),
-          zoneName: builder.zoneName,
-          aisleName: builder.aisleName,
-          floorName: builder.floorName,
-          rowName: builder.rowName,
+          levels: List.unmodifiable(builder.levels),
           locationId: builder.locationId,
           productCount: builder.productCount,
           children: _buildItems(builder.children),
         ),
     ];
-    items.sort((a, b) => compareNatural(a.label, b.label));
+
+    /// Sắp theo thứ tự tự nhiên của nhãn; trùng nhãn thì so tiếp đường dẫn đầy
+    /// đủ để kết quả luôn ổn định giữa các lần dựng (`List.sort` không đảm bảo
+    /// giữ nguyên thứ tự cũ nên trùng nhãn sẽ ra thứ tự khác nhau mỗi lần).
+    items.sort((a, b) {
+      final byLabel = compareNatural(a.label, b.label);
+      if (byLabel != 0) return byLabel;
+      return compareNatural(a.key, b.key);
+    });
     return List.unmodifiable(items);
   }
 
   /// So sánh chuỗi theo thứ tự tự nhiên: cụm chữ số so như số, còn lại so
   /// như chữ.
   ///
+  /// So không phân biệt hoa / thường trước (`a1.2` cùng nhóm với `A1.1`),
+  /// bằng nhau mới so tiếp có phân biệt để kết quả luôn xác định.
+  ///
   /// Nhờ vậy `D2` đứng trước `D10` thay vì bị xếp theo ký tự
   /// (`D1, D10, D11, D2`).
   static int compareNatural(String a, String b) {
+    final compare = _compareNaturalExact(a.toLowerCase(), b.toLowerCase());
+    if (compare != 0) return compare;
+    return _compareNaturalExact(a, b);
+  }
+
+  /// So sánh tự nhiên có phân biệt hoa / thường.
+  static int _compareNaturalExact(String a, String b) {
     var i = 0;
     var j = 0;
     while (i < a.length && j < b.length) {
@@ -796,10 +876,6 @@ class _TreeBuilder {
     required this.label,
     required this.depth,
     required this.pathParts,
-    this.zoneName = '',
-    this.aisleName = '',
-    this.floorName = '',
-    this.rowName = '',
   });
 
   /// Tên hiển thị của cấp.
@@ -811,17 +887,16 @@ class _TreeBuilder {
   /// Các cấp đường dẫn từ gốc tới cấp này.
   final List<String> pathParts;
 
-  /// Tên khu vực.
-  final String zoneName;
+  /// Các cấp kèm loại tham số lọc đã gom được từ dữ liệu API.
+  final List<SaleLocationLevel> levels = [];
 
-  /// Tên dãy.
-  final String aisleName;
-
-  /// Tên tầng.
-  final String floorName;
-
-  /// Tên hàng / pallet.
-  final String rowName;
+  /// Bổ sung cấp có loại tham số (bỏ qua cấp trùng loại + tên).
+  void addLevel(SaleLocationLevel entry) {
+    final exists = levels.any(
+      (e) => e.kind == entry.kind && e.value == entry.value,
+    );
+    if (!exists) levels.add(entry);
+  }
 
   /// Id vị trí nếu là node lá.
   int? locationId;

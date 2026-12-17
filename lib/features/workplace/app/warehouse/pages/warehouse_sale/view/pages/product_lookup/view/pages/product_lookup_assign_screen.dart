@@ -459,13 +459,18 @@ class _ProductLookupSaleAssignScreenState
   Widget _buildTargetTab(ProductLookupSaleState state) {
     final selectedIds = state.selectedAssignLocationIds;
 
-    /// Chuyển sang list 1 lần: `Set.elementAt` là O(n) nên không thể gọi trong
-    /// itemBuilder của danh sách chip.
-    final selectedIdList = selectedIds.toList(growable: false);
-
     /// Map vị trí dựng 1 lần cho cả tab: getter [treeItemByLocationId] duyệt
     /// toàn bộ cây mỗi lần gọi, không thể gọi lại cho từng chip.
     final treeItemByLocationId = state.treeItemByLocationId;
+
+    /// Set chỉ giữ thứ tự bấm nên tag nhảy loạn giữa các lần chọn → sắp lại
+    /// theo đúng thứ tự cấp trên cây (kho → dãy → tầng → kệ → vị trí).
+    final orderIndex = _locationOrderIndex(state.rootItems);
+    final selectedIdList = selectedIds.toList(growable: false)
+      ..sort(
+        (a, b) =>
+            (orderIndex[a] ?? 1 << 30).compareTo(orderIndex[b] ?? 1 << 30),
+      );
 
     return Column(
       children: [
@@ -509,6 +514,28 @@ class _ProductLookupSaleAssignScreenState
         ),
       ],
     );
+  }
+
+  /// Map id vị trí → thứ hạng của nó khi duyệt cây theo thứ tự hiển thị.
+  ///
+  /// Cây đã được sắp tự nhiên ở mỗi cấp, nên thứ hạng duyệt trước = thứ tự
+  /// đúng để sắp các tag vị trí đã chọn thay vì theo thứ tự bấm.
+  static Map<int, int> _locationOrderIndex(List<SaleLocationTreeItem> roots) {
+    final index = <int, int>{};
+    var rank = 0;
+
+    void walk(SaleLocationTreeItem item) {
+      final id = item.locationId;
+      if (id != null) index[id] = rank++;
+      for (final child in item.children) {
+        walk(child);
+      }
+    }
+
+    for (final root in roots) {
+      walk(root);
+    }
+    return index;
   }
 
   /// Nhãn đường dẫn đầy đủ của 1 vị trí theo id.

@@ -94,6 +94,20 @@ class SaleLocationNode with _$SaleLocationNode {
       _$SaleLocationNodeFromJson(json);
 }
 
+/// Loại cấp vị trí kho sale tương ứng tham số lọc của API `search-products`.
+enum SaleLocationLevelKind { zone, rack, aisle, floor, row, bin }
+
+/// Một cấp của vị trí kho sale kèm loại tham số lọc tương ứng.
+class SaleLocationLevel {
+  const SaleLocationLevel({required this.kind, required this.value});
+
+  /// Loại cấp (khu vực / kệ / dãy / tầng / hàng / vị trí).
+  final SaleLocationLevelKind kind;
+
+  /// Tên hiển thị của cấp.
+  final String value;
+}
+
 /// Một cấp trong cây sơ đồ vị trí đã dựng sẵn.
 ///
 /// Cây được dựng từ các cấp của [SaleLocationNode.pathParts]
@@ -105,11 +119,7 @@ class SaleLocationTreeItem {
     required this.label,
     required this.depth,
     required this.pathParts,
-    this.zoneName = '',
-    this.rackName = '',
-    this.aisleName = '',
-    this.floorName = '',
-    this.rowName = '',
+    this.levels = const [],
     this.locationId,
     this.productCount,
     this.children = const [],
@@ -127,20 +137,8 @@ class SaleLocationTreeItem {
   /// Các cấp đường dẫn từ gốc tới node này (`DỰ ÁN`, `Dãy 1`, ...).
   final List<String> pathParts;
 
-  /// Tên khu vực của cấp này (rỗng nếu cấp nằm ngoài khu vực đó).
-  final String zoneName;
-
-  /// Tên kệ.
-  final String rackName;
-
-  /// Tên dãy.
-  final String aisleName;
-
-  /// Tên tầng.
-  final String floorName;
-
-  /// Tên hàng / pallet.
-  final String rowName;
+  /// Các cấp kèm loại tham số lọc (`zoneName`, `rowName`...) của node này.
+  final List<SaleLocationLevel> levels;
 
   /// Id vị trí của node lá (null với các cấp cha).
   final int? locationId;
@@ -159,6 +157,14 @@ class SaleLocationTreeItem {
   /// Node có phải vị trí lá (chứa sản phẩm) hay không.
   bool get isLeaf => locationId != null;
 
+  /// Giá trị tên của cấp loại [kind] trong đường dẫn của node ('' nếu không có).
+  String levelValue(SaleLocationLevelKind kind) {
+    for (final level in levels) {
+      if (level.kind == kind) return level.value;
+    }
+    return '';
+  }
+
   /// Tạo bản sao với giá trị mới.
   SaleLocationTreeItem copyWith({
     List<SaleLocationTreeItem>? children,
@@ -169,11 +175,7 @@ class SaleLocationTreeItem {
       label: label,
       depth: depth,
       pathParts: pathParts,
-      zoneName: zoneName,
-      rackName: rackName,
-      aisleName: aisleName,
-      floorName: floorName,
-      rowName: rowName,
+      levels: levels,
       locationId: locationId ?? this.locationId,
       productCount: productCount,
       children: children ?? this.children,
@@ -257,6 +259,28 @@ extension SaleLocationNodeX on SaleLocationNode {
 
   /// Đường dẫn vị trí gộp 1 dòng: `BQMS › Pallet 1`.
   String get pathLabel => pathParts.join(' › ');
+
+  /// Các cấp của vị trí kèm loại tham số lọc tương ứng.
+  ///
+  /// `pathParts` chỉ là chuỗi nên không biết cấp nào là kệ / dãy / tầng / hàng;
+  /// danh sách này giữ đúng trường gốc của từng cấp để gửi đúng tham số lọc
+  /// lên API (vd. `Pallet 1` là `RowName` chứ không phải `AisleName`).
+  List<SaleLocationLevel> get levelEntries {
+    final entries = <SaleLocationLevel>[];
+    void add(SaleLocationLevelKind kind, String? value) {
+      final text = (value ?? '').trim();
+      if (text.isEmpty) return;
+      entries.add(SaleLocationLevel(kind: kind, value: text));
+    }
+
+    add(SaleLocationLevelKind.zone, zoneName);
+    add(SaleLocationLevelKind.rack, rackName);
+    add(SaleLocationLevelKind.aisle, aisleName);
+    add(SaleLocationLevelKind.floor, floorName);
+    add(SaleLocationLevelKind.row, rowName);
+    add(SaleLocationLevelKind.bin, binName);
+    return entries;
+  }
 
   /// Nhãn hiển thị trên cây: tên cấp kèm số sản phẩm đã có trong badge.
   String get displayLabel => nodeName;
