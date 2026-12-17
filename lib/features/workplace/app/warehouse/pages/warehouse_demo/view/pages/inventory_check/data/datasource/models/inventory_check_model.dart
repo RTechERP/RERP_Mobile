@@ -284,8 +284,14 @@ class InventoryCountSheetItem with _$InventoryCountSheetItem {
     /// Tên nhóm sản phẩm.
     @JsonKey(name: 'ProductGroupName') String? productGroupName,
 
-    /// Vị trí kho Modula.
+    /// Vị trí kho Modula (vd. `100683: Tray 8 - Vị trí 4`).
     @JsonKey(name: 'ModulaLocationName') String? modulaLocationName,
+
+    /// Id tray Modula chứa sản phẩm (0 = chưa có vị trí Modula).
+    @JsonKey(name: 'ModulaLocationID') int? modulaLocationId,
+
+    /// Id vị trí (ô) Modula chi tiết chứa sản phẩm (0 = chưa có).
+    @JsonKey(name: 'ModulaLocationDetailID') int? modulaLocationDetailId,
 
     /// Số lượng tồn trong kho.
     @JsonKey(name: 'NumberInStore') @Default(0) int numberInStore,
@@ -316,6 +322,9 @@ class InventoryCountSheetItem with _$InventoryCountSheetItem {
 
     /// Đã kiểm kê dòng này hay chưa.
     @JsonKey(name: 'HasCounted') @Default(false) bool hasCounted,
+
+    /// Có thuộc vị trí Modula hay không
+    @JsonKey(name: 'IsModulaLocation') @Default(false) bool isModulaLocation,
 
     /// Số lượng đang mượn (chi tiết).
     @JsonKey(name: 'BorrowedQuantity') double? borrowedQuantity,
@@ -349,6 +358,90 @@ class InventoryCountSheetItem with _$InventoryCountSheetItem {
 extension InventoryCountSheetItemKey on InventoryCountSheetItem {
   String get stagedKey =>
       '$productRtcId|${productLocationId ?? 0}|${modulaLocationName ?? ''}';
+}
+
+/// Tách đường dẫn vị trí Modula thành các cấp.
+///
+/// Cắt tại `-` / `–` có khoảng trắng hai bên (`Tray 1 - Vị trí 3`) để không
+/// cắt nhầm tên vốn chứa gạch nối (`T-1`), và tại dấu phẩy (API có lúc trả
+/// `Vị trí 7, 102531: tray 24`). Kết quả đã trim và bỏ rỗng.
+List<String> splitModulaPath(String path) {
+  return path
+      .split(RegExp(r'\s*[,;]\s*|\s+[-–]\s+'))
+      .map((segment) => segment.trim())
+      .where((segment) => segment.isNotEmpty)
+      .toList();
+}
+
+/// Chuẩn hoá `ModulaLocationName` thành các cấp tên hiển thị.
+///
+/// API trả tên không đồng nhất: `100683: Tray 8 - Vị trí 4`, `102531: tray 24`,
+/// có khi đảo thứ tự cấp (`Vị trí 7, 102531: tray 24`). Hàm này bỏ id tủ và
+/// chuẩn hoá hoa/thường của từ khoá (`tray 24` → `Tray 24`, `vi tri 7` →
+/// `Vị trí 7`) để tên luôn cùng một dạng.
+List<String> normalizeModulaPath(String? raw) {
+  final name = (raw ?? '').trim();
+  if (name.isEmpty) return const [];
+  // Bỏ id tủ ở đầu chuỗi và các id còn sót giữa chuỗi (`100683: `).
+  final withoutId = name
+      .replaceFirst(RegExp(r'^\s*\d+\s*[:.]\s*'), '')
+      .replaceAll(RegExp(r'\b\d{3,}\s*[:.]\s*'), '');
+  return splitModulaPath(withoutId)
+      .map(_normalizeModulaNameLabel)
+      .where((segment) => segment.isNotEmpty)
+      .toList();
+}
+
+/// Chuẩn hoá 1 cấp tên: `tray 24` → `Tray 24`, `vi tri 7` → `Vị trí 7`.
+String _normalizeModulaNameLabel(String segment) {
+  final lower = segment.toLowerCase();
+  final tray = RegExp(r'^tray\s*(\d+)$').firstMatch(lower);
+  if (tray != null) return 'Tray ${tray.group(1)}';
+  final detail = RegExp(
+    r'^(?:vị trí|vi tri|position|pos)\s*(\d+)$',
+  ).firstMatch(lower);
+  if (detail != null) return 'Vị trí ${detail.group(1)}';
+  return segment;
+}
+
+/// Cấp tên là tray (vd. `Tray 24`).
+bool _isModulaTrayLabel(String segment) =>
+    RegExp(r'^tray\s*\d+$').hasMatch(segment.toLowerCase());
+
+/// Cấp tên là vị trí trong tray (vd. `Vị trí 7`).
+bool _isModulaDetailLabel(String segment) =>
+    RegExp(r'^(?:vị trí|vi tri|position|pos)\s*\d+$')
+        .hasMatch(segment.toLowerCase());
+
+/// Tách vị trí Modula của 1 dòng sản phẩm thành các cấp.
+///
+/// `ModulaLocationName` không đồng nhất về thứ tự và định dạng nên tray / vị
+/// trí được nhận theo nội dung từng cấp thay vì theo vị trí trong chuỗi.
+extension InventoryCountSheetItemModula on InventoryCountSheetItem {
+  /// Các cấp tên đã chuẩn hoá của vị trí Modula (rỗng khi không có tên).
+  List<String> get modulaNameSegments =>
+      normalizeModulaPath(modulaLocationName);
+
+  /// Tên tray (cấp tủ), `null` khi API không trả tên tray.
+  String? get modulaTrayLabel {
+    final segments = modulaNameSegments;
+    for (final segment in segments) {
+      if (_isModulaTrayLabel(segment)) return segment;
+    }
+    for (final segment in segments) {
+      if (!_isModulaDetailLabel(segment)) return segment;
+    }
+    return null;
+  }
+
+  /// Tên vị trí (cấp ô), `null` khi API không trả tên vị trí.
+  String? get modulaDetailLabel {
+    final segments = modulaNameSegments;
+    for (final segment in segments) {
+      if (_isModulaDetailLabel(segment)) return segment;
+    }
+    return segments.length > 1 ? segments.last : null;
+  }
 }
 
 /// Số lượng kỳ vọng của hệ thống dùng để tính chênh lệch kiểm kê.

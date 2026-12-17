@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +9,7 @@ import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
 import 'package:rtc_erp/base/widgets/qr_barcode_scanner_page.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/common/services/device/pda_helper.dart';
 import 'package:rtc_erp/common/utils/snack_bar_helper.dart';
 import 'package:rtc_erp/common/utils/navigation/navigation_utils.dart';
 import 'package:rtc_erp/features/workplace/app/reg_general/view/pages/rental_vehicle/view/widgets/list_header.dart';
@@ -46,6 +49,12 @@ class _ProductLookupScreenState
   /// báo kết quả quét).
   int _handledDrawerRequestId = 0;
 
+  /// Subscription nhận mã quét từ phần cứng PDA (nút trigger).
+  ///
+  /// Mã quét được đưa vào cùng event [ProductLookupEvent.scanQr] như khi quét
+  /// bằng camera, nên kết quả xử lý hoàn toàn giống nhau.
+  StreamSubscription<Map<String, dynamic>>? _scanSub;
+
   @override
   void initState() {
     super.initState();
@@ -53,6 +62,28 @@ class _ProductLookupScreenState
     /// Bloc là singleton dùng chung giữa các màn → vào lại màn từ menu chức
     /// năng phải xoá bộ lọc vị trí cũ để quay về mặc định "vị trí chưa gán".
     bloc.add(const ProductLookupEvent.fetch(resetFilter: true));
+
+    /// Máy PDA quét bằng nút trigger thay vì camera → nghe mã quét trực tiếp.
+    _scanSub = PdaHelper.scanStream.listen(_handleScanEvent);
+  }
+
+  @override
+  void dispose() {
+    _scanSub?.cancel();
+    super.dispose();
+  }
+
+  /// Nhận sự kiện quét từ phần cứng PDA.
+  ///
+  /// Sự kiện bấm nút trigger không mang mã (mã đến ở event kế tiếp) nên bỏ qua.
+  void _handleScanEvent(Map<String, dynamic> event) {
+    if (!mounted) return;
+    if (event.containsKey('keyEvent')) return;
+
+    final code = event['code']?.toString().trim();
+    if (code == null || code.isEmpty) return;
+
+    bloc.add(ProductLookupEvent.scanQr(code));
   }
 
   /// Mở drawer sơ đồ vị trí kho.
@@ -62,7 +93,21 @@ class _ProductLookupScreenState
   }
 
   /// Mở trang quét QR để tra cứu nhanh vị trí bằng mã vị trí / mã QR SP.
+  ///
+  /// Trên máy PDA, đầu đọc mã của máy hoạt động qua nút quét (trigger) chứ
+  /// không qua camera → nhắc người dùng dùng trigger thay vì mở trang quét.
   Future<void> _openScanner() async {
+    if (await PdaHelper.isPdaDevice()) {
+      if (!mounted) return;
+      showMessage(
+        context,
+        'Thiết bị PDA: vui lòng dùng nút quét (trigger) trên máy để quét mã',
+        type: SnackBarType.info,
+      );
+      return;
+    }
+
+    if (!mounted) return;
     final code = await QrBarcodeScannerPage.open(
       context,
       scanMode: ScanMode.all,

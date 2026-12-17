@@ -3215,9 +3215,17 @@ mixin _$InventoryCountSheetItem {
   @JsonKey(name: 'ProductGroupName')
   String? get productGroupName => throw _privateConstructorUsedError;
 
-  /// Vị trí kho Modula.
+  /// Vị trí kho Modula (vd. `100683: Tray 8 - Vị trí 4`).
   @JsonKey(name: 'ModulaLocationName')
   String? get modulaLocationName => throw _privateConstructorUsedError;
+
+  /// Id tray Modula chứa sản phẩm (0 = chưa có vị trí Modula).
+  @JsonKey(name: 'ModulaLocationID')
+  int? get modulaLocationId => throw _privateConstructorUsedError;
+
+  /// Id vị trí (ô) Modula chi tiết chứa sản phẩm (0 = chưa có).
+  @JsonKey(name: 'ModulaLocationDetailID')
+  int? get modulaLocationDetailId => throw _privateConstructorUsedError;
 
   /// Số lượng tồn trong kho.
   @JsonKey(name: 'NumberInStore')
@@ -3258,6 +3266,10 @@ mixin _$InventoryCountSheetItem {
   /// Đã kiểm kê dòng này hay chưa.
   @JsonKey(name: 'HasCounted')
   bool get hasCounted => throw _privateConstructorUsedError;
+
+  /// Có thuộc vị trí Modula hay không
+  @JsonKey(name: 'IsModulaLocation')
+  bool get isModulaLocation => throw _privateConstructorUsedError;
 
   /// Số lượng đang mượn (chi tiết).
   @JsonKey(name: 'BorrowedQuantity')
@@ -3311,6 +3323,8 @@ abstract class $InventoryCountSheetItemCopyWith<$Res> {
       @JsonKey(name: 'ProductGroupRTCID') int? productGroupRtcId,
       @JsonKey(name: 'ProductGroupName') String? productGroupName,
       @JsonKey(name: 'ModulaLocationName') String? modulaLocationName,
+      @JsonKey(name: 'ModulaLocationID') int? modulaLocationId,
+      @JsonKey(name: 'ModulaLocationDetailID') int? modulaLocationDetailId,
       @JsonKey(name: 'NumberInStore') int numberInStore,
       @JsonKey(name: 'InventoryReal') int inventoryReal,
       @JsonKey(name: 'NumberImport') double numberImport,
@@ -3321,6 +3335,7 @@ abstract class $InventoryCountSheetItemCopyWith<$Res> {
       @JsonKey(name: 'Difference') double? difference,
       @JsonKey(name: 'Note') String? note,
       @JsonKey(name: 'HasCounted') bool hasCounted,
+      @JsonKey(name: 'IsModulaLocation') bool isModulaLocation,
       @JsonKey(name: 'BorrowedQuantity') double? borrowedQuantity,
       @JsonKey(name: 'CustomerBorrowedQuantity')
       double? customerBorrowedQuantity,
@@ -3360,6 +3375,8 @@ class _$InventoryCountSheetItemCopyWithImpl<$Res,
     Object? productGroupRtcId = freezed,
     Object? productGroupName = freezed,
     Object? modulaLocationName = freezed,
+    Object? modulaLocationId = freezed,
+    Object? modulaLocationDetailId = freezed,
     Object? numberInStore = null,
     Object? inventoryReal = null,
     Object? numberImport = null,
@@ -3370,6 +3387,7 @@ class _$InventoryCountSheetItemCopyWithImpl<$Res,
     Object? difference = freezed,
     Object? note = freezed,
     Object? hasCounted = null,
+    Object? isModulaLocation = null,
     Object? borrowedQuantity = freezed,
     Object? customerBorrowedQuantity = freezed,
     Object? inventoryQuantity = freezed,
@@ -3442,6 +3460,14 @@ class _$InventoryCountSheetItemCopyWithImpl<$Res,
           ? _value.modulaLocationName
           : modulaLocationName // ignore: cast_nullable_to_non_nullable
               as String?,
+      modulaLocationId: freezed == modulaLocationId
+          ? _value.modulaLocationId
+          : modulaLocationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      modulaLocationDetailId: freezed == modulaLocationDetailId
+          ? _value.modulaLocationDetailId
+          : modulaLocationDetailId // ignore: cast_nullable_to_non_nullable
+              as int?,
       numberInStore: null == numberInStore
           ? _value.numberInStore
           : numberInStore // ignore: cast_nullable_to_non_nullable
@@ -3481,6 +3507,10 @@ class _$InventoryCountSheetItemCopyWithImpl<$Res,
       hasCounted: null == hasCounted
           ? _value.hasCounted
           : hasCounted // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isModulaLocation: null == isModulaLocation
+          ? _value.isModulaLocation
+          : isModulaLocation // ignore: cast_nullable_to_non_nullable
               as bool,
       borrowedQuantity: freezed == borrowedQuantity
           ? _value.borrowedQuantity
@@ -3537,6 +3567,8 @@ abstract class _$$InventoryCountSheetItemImplCopyWith<$Res>
       @JsonKey(name: 'ProductGroupRTCID') int? productGroupRtcId,
       @JsonKey(name: 'ProductGroupName') String? productGroupName,
       @JsonKey(name: 'ModulaLocationName') String? modulaLocationName,
+      @JsonKey(name: 'ModulaLocationID') int? modulaLocationId,
+      @JsonKey(name: 'ModulaLocationDetailID') int? modulaLocationDetailId,
       @JsonKey(name: 'NumberInStore') int numberInStore,
       @JsonKey(name: 'InventoryReal') int inventoryReal,
       @JsonKey(name: 'NumberImport') double numberImport,
@@ -3547,6 +3579,7 @@ abstract class _$$InventoryCountSheetItemImplCopyWith<$Res>
       @JsonKey(name: 'Difference') double? difference,
       @JsonKey(name: 'Note') String? note,
       @JsonKey(name: 'HasCounted') bool hasCounted,
+      @JsonKey(name: 'IsModulaLocation') bool isModulaLocation,
       @JsonKey(name: 'BorrowedQuantity') double? borrowedQuantity,
       @JsonKey(name: 'CustomerBorrowedQuantity')
       double? customerBorrowedQuantity,
@@ -3585,6 +3618,8 @@ class __$$InventoryCountSheetItemImplCopyWithImpl<$Res>
     Object? productGroupRtcId = freezed,
     Object? productGroupName = freezed,
     Object? modulaLocationName = freezed,
+    Object? modulaLocationId = freezed,
+    Object? modulaLocationDetailId = freezed,
     Object? numberInStore = null,
     Object? inventoryReal = null,
     Object? numberImport = null,
@@ -3595,6 +3630,7 @@ class __$$InventoryCountSheetItemImplCopyWithImpl<$Res>
     Object? difference = freezed,
     Object? note = freezed,
     Object? hasCounted = null,
+    Object? isModulaLocation = null,
     Object? borrowedQuantity = freezed,
     Object? customerBorrowedQuantity = freezed,
     Object? inventoryQuantity = freezed,
@@ -3667,6 +3703,14 @@ class __$$InventoryCountSheetItemImplCopyWithImpl<$Res>
           ? _value.modulaLocationName
           : modulaLocationName // ignore: cast_nullable_to_non_nullable
               as String?,
+      modulaLocationId: freezed == modulaLocationId
+          ? _value.modulaLocationId
+          : modulaLocationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      modulaLocationDetailId: freezed == modulaLocationDetailId
+          ? _value.modulaLocationDetailId
+          : modulaLocationDetailId // ignore: cast_nullable_to_non_nullable
+              as int?,
       numberInStore: null == numberInStore
           ? _value.numberInStore
           : numberInStore // ignore: cast_nullable_to_non_nullable
@@ -3706,6 +3750,10 @@ class __$$InventoryCountSheetItemImplCopyWithImpl<$Res>
       hasCounted: null == hasCounted
           ? _value.hasCounted
           : hasCounted // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isModulaLocation: null == isModulaLocation
+          ? _value.isModulaLocation
+          : isModulaLocation // ignore: cast_nullable_to_non_nullable
               as bool,
       borrowedQuantity: freezed == borrowedQuantity
           ? _value.borrowedQuantity
@@ -3756,6 +3804,8 @@ class _$InventoryCountSheetItemImpl implements _InventoryCountSheetItem {
       @JsonKey(name: 'ProductGroupRTCID') this.productGroupRtcId,
       @JsonKey(name: 'ProductGroupName') this.productGroupName,
       @JsonKey(name: 'ModulaLocationName') this.modulaLocationName,
+      @JsonKey(name: 'ModulaLocationID') this.modulaLocationId,
+      @JsonKey(name: 'ModulaLocationDetailID') this.modulaLocationDetailId,
       @JsonKey(name: 'NumberInStore') this.numberInStore = 0,
       @JsonKey(name: 'InventoryReal') this.inventoryReal = 0,
       @JsonKey(name: 'NumberImport') this.numberImport = 0,
@@ -3766,6 +3816,7 @@ class _$InventoryCountSheetItemImpl implements _InventoryCountSheetItem {
       @JsonKey(name: 'Difference') this.difference,
       @JsonKey(name: 'Note') this.note,
       @JsonKey(name: 'HasCounted') this.hasCounted = false,
+      @JsonKey(name: 'IsModulaLocation') this.isModulaLocation = false,
       @JsonKey(name: 'BorrowedQuantity') this.borrowedQuantity,
       @JsonKey(name: 'CustomerBorrowedQuantity') this.customerBorrowedQuantity,
       @JsonKey(name: 'InventoryQuantity') this.inventoryQuantity,
@@ -3846,10 +3897,20 @@ class _$InventoryCountSheetItemImpl implements _InventoryCountSheetItem {
   @JsonKey(name: 'ProductGroupName')
   final String? productGroupName;
 
-  /// Vị trí kho Modula.
+  /// Vị trí kho Modula (vd. `100683: Tray 8 - Vị trí 4`).
   @override
   @JsonKey(name: 'ModulaLocationName')
   final String? modulaLocationName;
+
+  /// Id tray Modula chứa sản phẩm (0 = chưa có vị trí Modula).
+  @override
+  @JsonKey(name: 'ModulaLocationID')
+  final int? modulaLocationId;
+
+  /// Id vị trí (ô) Modula chi tiết chứa sản phẩm (0 = chưa có).
+  @override
+  @JsonKey(name: 'ModulaLocationDetailID')
+  final int? modulaLocationDetailId;
 
   /// Số lượng tồn trong kho.
   @override
@@ -3901,6 +3962,11 @@ class _$InventoryCountSheetItemImpl implements _InventoryCountSheetItem {
   @JsonKey(name: 'HasCounted')
   final bool hasCounted;
 
+  /// Có thuộc vị trí Modula hay không
+  @override
+  @JsonKey(name: 'IsModulaLocation')
+  final bool isModulaLocation;
+
   /// Số lượng đang mượn (chi tiết).
   @override
   @JsonKey(name: 'BorrowedQuantity')
@@ -3931,7 +3997,7 @@ class _$InventoryCountSheetItemImpl implements _InventoryCountSheetItem {
 
   @override
   String toString() {
-    return 'InventoryCountSheetItem(id: $id, warehouseInventoryCountId: $warehouseInventoryCountId, productRtcId: $productRtcId, productCode: $productCode, productName: $productName, productCodeRtc: $productCodeRtc, maker: $maker, unitName: $unitName, addressBox: $addressBox, locationName: $locationName, serialNumber: $serialNumber, serial: $serial, partNumber: $partNumber, productGroupRtcId: $productGroupRtcId, productGroupName: $productGroupName, modulaLocationName: $modulaLocationName, numberInStore: $numberInStore, inventoryReal: $inventoryReal, numberImport: $numberImport, numberExport: $numberExport, numberBorrowing: $numberBorrowing, quantityExportMuon: $quantityExportMuon, quantityActual: $quantityActual, difference: $difference, note: $note, hasCounted: $hasCounted, borrowedQuantity: $borrowedQuantity, customerBorrowedQuantity: $customerBorrowedQuantity, inventoryQuantity: $inventoryQuantity, productLocationId: $productLocationId, updatedDate: $updatedDate, updatedBy: $updatedBy)';
+    return 'InventoryCountSheetItem(id: $id, warehouseInventoryCountId: $warehouseInventoryCountId, productRtcId: $productRtcId, productCode: $productCode, productName: $productName, productCodeRtc: $productCodeRtc, maker: $maker, unitName: $unitName, addressBox: $addressBox, locationName: $locationName, serialNumber: $serialNumber, serial: $serial, partNumber: $partNumber, productGroupRtcId: $productGroupRtcId, productGroupName: $productGroupName, modulaLocationName: $modulaLocationName, modulaLocationId: $modulaLocationId, modulaLocationDetailId: $modulaLocationDetailId, numberInStore: $numberInStore, inventoryReal: $inventoryReal, numberImport: $numberImport, numberExport: $numberExport, numberBorrowing: $numberBorrowing, quantityExportMuon: $quantityExportMuon, quantityActual: $quantityActual, difference: $difference, note: $note, hasCounted: $hasCounted, isModulaLocation: $isModulaLocation, borrowedQuantity: $borrowedQuantity, customerBorrowedQuantity: $customerBorrowedQuantity, inventoryQuantity: $inventoryQuantity, productLocationId: $productLocationId, updatedDate: $updatedDate, updatedBy: $updatedBy)';
   }
 
   @override
@@ -3940,8 +4006,7 @@ class _$InventoryCountSheetItemImpl implements _InventoryCountSheetItem {
         (other.runtimeType == runtimeType &&
             other is _$InventoryCountSheetItemImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.warehouseInventoryCountId,
-                    warehouseInventoryCountId) ||
+            (identical(other.warehouseInventoryCountId, warehouseInventoryCountId) ||
                 other.warehouseInventoryCountId == warehouseInventoryCountId) &&
             (identical(other.productRtcId, productRtcId) ||
                 other.productRtcId == productRtcId) &&
@@ -3969,6 +4034,10 @@ class _$InventoryCountSheetItemImpl implements _InventoryCountSheetItem {
                 other.productGroupName == productGroupName) &&
             (identical(other.modulaLocationName, modulaLocationName) ||
                 other.modulaLocationName == modulaLocationName) &&
+            (identical(other.modulaLocationId, modulaLocationId) ||
+                other.modulaLocationId == modulaLocationId) &&
+            (identical(other.modulaLocationDetailId, modulaLocationDetailId) ||
+                other.modulaLocationDetailId == modulaLocationDetailId) &&
             (identical(other.numberInStore, numberInStore) ||
                 other.numberInStore == numberInStore) &&
             (identical(other.inventoryReal, inventoryReal) ||
@@ -3988,6 +4057,8 @@ class _$InventoryCountSheetItemImpl implements _InventoryCountSheetItem {
             (identical(other.note, note) || other.note == note) &&
             (identical(other.hasCounted, hasCounted) ||
                 other.hasCounted == hasCounted) &&
+            (identical(other.isModulaLocation, isModulaLocation) ||
+                other.isModulaLocation == isModulaLocation) &&
             (identical(other.borrowedQuantity, borrowedQuantity) ||
                 other.borrowedQuantity == borrowedQuantity) &&
             (identical(
@@ -4023,6 +4094,8 @@ class _$InventoryCountSheetItemImpl implements _InventoryCountSheetItem {
         productGroupRtcId,
         productGroupName,
         modulaLocationName,
+        modulaLocationId,
+        modulaLocationDetailId,
         numberInStore,
         inventoryReal,
         numberImport,
@@ -4033,6 +4106,7 @@ class _$InventoryCountSheetItemImpl implements _InventoryCountSheetItem {
         difference,
         note,
         hasCounted,
+        isModulaLocation,
         borrowedQuantity,
         customerBorrowedQuantity,
         inventoryQuantity,
@@ -4075,6 +4149,9 @@ abstract class _InventoryCountSheetItem implements InventoryCountSheetItem {
           @JsonKey(name: 'ProductGroupRTCID') final int? productGroupRtcId,
           @JsonKey(name: 'ProductGroupName') final String? productGroupName,
           @JsonKey(name: 'ModulaLocationName') final String? modulaLocationName,
+          @JsonKey(name: 'ModulaLocationID') final int? modulaLocationId,
+          @JsonKey(name: 'ModulaLocationDetailID')
+          final int? modulaLocationDetailId,
           @JsonKey(name: 'NumberInStore') final int numberInStore,
           @JsonKey(name: 'InventoryReal') final int inventoryReal,
           @JsonKey(name: 'NumberImport') final double numberImport,
@@ -4085,6 +4162,7 @@ abstract class _InventoryCountSheetItem implements InventoryCountSheetItem {
           @JsonKey(name: 'Difference') final double? difference,
           @JsonKey(name: 'Note') final String? note,
           @JsonKey(name: 'HasCounted') final bool hasCounted,
+          @JsonKey(name: 'IsModulaLocation') final bool isModulaLocation,
           @JsonKey(name: 'BorrowedQuantity') final double? borrowedQuantity,
           @JsonKey(name: 'CustomerBorrowedQuantity')
           final double? customerBorrowedQuantity,
@@ -4168,9 +4246,19 @@ abstract class _InventoryCountSheetItem implements InventoryCountSheetItem {
   String? get productGroupName;
   @override
 
-  /// Vị trí kho Modula.
+  /// Vị trí kho Modula (vd. `100683: Tray 8 - Vị trí 4`).
   @JsonKey(name: 'ModulaLocationName')
   String? get modulaLocationName;
+  @override
+
+  /// Id tray Modula chứa sản phẩm (0 = chưa có vị trí Modula).
+  @JsonKey(name: 'ModulaLocationID')
+  int? get modulaLocationId;
+  @override
+
+  /// Id vị trí (ô) Modula chi tiết chứa sản phẩm (0 = chưa có).
+  @JsonKey(name: 'ModulaLocationDetailID')
+  int? get modulaLocationDetailId;
   @override
 
   /// Số lượng tồn trong kho.
@@ -4221,6 +4309,11 @@ abstract class _InventoryCountSheetItem implements InventoryCountSheetItem {
   /// Đã kiểm kê dòng này hay chưa.
   @JsonKey(name: 'HasCounted')
   bool get hasCounted;
+  @override
+
+  /// Có thuộc vị trí Modula hay không
+  @JsonKey(name: 'IsModulaLocation')
+  bool get isModulaLocation;
   @override
 
   /// Số lượng đang mượn (chi tiết).

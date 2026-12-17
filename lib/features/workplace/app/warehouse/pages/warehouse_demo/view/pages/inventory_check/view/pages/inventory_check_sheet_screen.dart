@@ -23,7 +23,7 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 
 /// Tab hiển thị trong màn chi tiết đợt kiểm kê.
 enum _SheetTab {
-  /// Danh sách vị trí kiểm kê (vị trí kho / tủ Modula / ô Modula).
+  /// Danh sách vị trí kiểm kê (vị trí kho / vị trí Modula).
   locations,
 
   /// Danh sách sản phẩm của vị trí đang chọn.
@@ -60,7 +60,9 @@ class _InventoryCheckSheetScreenState
   _SheetTab _tab = _SheetTab.locations;
 
   /// Nhóm vị trí đang xem trong tab vị trí.
-  InventoryLocationGroup _locationGroup = InventoryLocationGroup.productLocation;
+  InventoryLocationGroup _locationGroup =
+      InventoryLocationGroup.productLocation;
+
   /// Người dùng đã chọn vị trí (hoặc "Tất cả") để xem sản phẩm hay chưa.
   bool _hasPickedLocation = false;
 
@@ -102,7 +104,9 @@ class _InventoryCheckSheetScreenState
   void initState() {
     super.initState();
     bloc.add(InventoryCheckEvent.fetchSheet(widget.countId));
-    bloc.add(InventoryCheckEvent.fetchLocationProgress(countId: widget.countId));
+    bloc.add(
+      InventoryCheckEvent.fetchLocationProgress(countId: widget.countId),
+    );
   }
 
   @override
@@ -262,9 +266,7 @@ class _InventoryCheckSheetScreenState
           }
 
           return Column(
-            children: [
-              Expanded(child: _buildContent(context, state, sheet)),
-            ],
+            children: [Expanded(child: _buildContent(context, state, sheet))],
           );
         },
       ),
@@ -366,9 +368,7 @@ class _InventoryCheckSheetScreenState
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
       decoration: const BoxDecoration(
         color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(color: AppColors.borderColor),
-        ),
+        border: Border(bottom: BorderSide(color: AppColors.borderColor)),
       ),
       child: Row(
         children: [
@@ -471,23 +471,23 @@ class _InventoryCheckSheetScreenState
             group: _locationGroup,
             keyword: _locationKeyword,
             productLocations: state.visibleProductLocations,
-            modulaLocationGroups: state.visibleModulaLocationGroups,
-            modulaLocations: state.visibleModulaLocations,
+            modulaItems: state.modulaLocationItems,
             selectedProductLocationId: state.productLocationId,
-            selectedModulaLocationDetailId: state.modulaLocationDetailId,
+            selectedModulaLocationId: state.modulaLocationId,
+            selectedModulaDetailId: state.modulaLocationDetailId,
             onSelectProductLocation: _handleProductLocationSelected,
-            onSelectModulaDetail: _handleModulaDetailSelected,
+            onSelectModulaLocation: _handleModulaLocationSelected,
           ),
         ),
       ],
     );
   }
 
-  /// Xử lý bấm 1 trong 3 ô của card "Tiến độ theo vị trí".
+  /// Xử lý bấm 1 trong 2 ô của card "Tiến độ theo vị trí".
   ///
   /// - Ô "Chưa có" → nhảy sang tab sản phẩm, lọc sản phẩm chưa có vị trí
   ///   kho lẫn Modula.
-  /// - Ô "Kho" / "Modula" → chỉ đổi danh sách vị trí bên dưới, không nhảy tab.
+  /// - Ô "Kho Demo" → chỉ đổi danh sách vị trí bên dưới, không nhảy tab.
   ///   Người dùng bấm 1 vị trí cụ thể mới lọc sản phẩm.
   void _handleLocationGroupSelected(InventoryLocationGroup group) {
     setState(() => _locationGroup = group);
@@ -503,8 +503,8 @@ class _InventoryCheckSheetScreenState
       return;
     }
 
-    // Ô "Kho" / "Modula" chỉ đổi danh sách vị trí bên dưới — bỏ lọc vị trí
-    // đang áp dụng và đưa về trạng thái chưa chọn vị trí.
+    // Ô "Kho Demo" chỉ đổi danh sách vị trí bên dưới — bỏ lọc vị trí đang áp
+    // dụng và đưa về trạng thái chưa chọn vị trí.
     setState(() {
       _hasPickedLocation = false;
       _locationFilterLabel = null;
@@ -525,14 +525,24 @@ class _InventoryCheckSheetScreenState
     _switchTab(_SheetTab.products);
   }
 
-  /// Chọn ô Modula chi tiết → lọc sản phẩm theo ô đó rồi chuyển tab.
-  void _handleModulaDetailSelected(int? detailId) {
-    bloc.add(InventoryCheckEvent.selectModulaLocationDetail(detailId: detailId));
+  /// Chọn 1 vị trí Modula trong cây → lọc sản phẩm theo vị trí đó rồi chuyển tab.
+  ///
+  /// [modulaLocationId] là id tray, [modulaLocationDetailId] là id ô chi tiết
+  /// (truyền ô thì bỏ tray). [name] là tên hiển thị của vị trí.
+  void _handleModulaLocationSelected(
+    int? modulaLocationId,
+    int? modulaLocationDetailId,
+    String? name,
+  ) {
+    bloc.add(
+      InventoryCheckEvent.selectModulaLocation(
+        modulaLocationId: modulaLocationId,
+        modulaLocationDetailId: modulaLocationDetailId,
+      ),
+    );
     setState(() {
       _hasPickedLocation = true;
-      _locationFilterLabel = detailId == null
-          ? null
-          : _modulaDetailName(detailId);
+      _locationFilterLabel = name;
     });
     _switchTab(_SheetTab.products);
   }
@@ -542,17 +552,6 @@ class _InventoryCheckSheetScreenState
     for (final location
         in bloc.state.locationProgress?.productLocations ?? const []) {
       if (location.id == locationId) {
-        return location.locationName ?? 'Chưa có vị trí';
-      }
-    }
-    return 'Chưa có vị trí';
-  }
-
-  /// Tên ô Modula chi tiết theo id (fallback về mã id nếu không tìm thấy).
-  String _modulaDetailName(int detailId) {
-    for (final location
-        in bloc.state.locationProgress?.modulaLocations ?? const []) {
-      if (location.detailId == detailId) {
         return location.locationName ?? 'Chưa có vị trí';
       }
     }
@@ -929,7 +928,6 @@ class _InventoryCheckSheetScreenState
     return (value ?? '').trim().toLowerCase() == code;
   }
 
-
   /// Đang có bộ lọc đang áp dụng hay không.
   bool _hasFilter(InventoryCheckState state) =>
       state.sheetKeyword.isNotEmpty ||
@@ -1026,13 +1024,16 @@ class _InventoryCheckSheetScreenState
       productGroups: state.productGroupsRtc,
       initialProductGroupId: state.sheetProductGroupId,
       filterCounts: state.scopedFilterCounts,
-      onApply: ({
-        required InventoryCheckSheetFilter? filter,
-        required int? productGroupId,
-      }) {
-        bloc.add(InventoryCheckEvent.filterSheet(filter));
-        bloc.add(InventoryCheckEvent.filterSheetProductGroup(productGroupId));
-      },
+      onApply:
+          ({
+            required InventoryCheckSheetFilter? filter,
+            required int? productGroupId,
+          }) {
+            bloc.add(InventoryCheckEvent.filterSheet(filter));
+            bloc.add(
+              InventoryCheckEvent.filterSheetProductGroup(productGroupId),
+            );
+          },
     );
   }
 }
@@ -1070,11 +1071,7 @@ class _SelectedLocationBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.place,
-            size: 15,
-            color: AppColors.secondaryERP,
-          ),
+          const Icon(Icons.place, size: 15, color: AppColors.secondaryERP),
           const SizedBox(width: 7),
           Expanded(
             child: Column(
@@ -1161,23 +1158,15 @@ class _ScanField extends StatelessWidget {
             controller: controller,
             onChanged: onChanged,
             textInputAction: TextInputAction.done,
-            style: const TextStyle(
-              fontSize: 13,
-              color: AppColors.enableText,
-            ),
+            style: const TextStyle(fontSize: 13, color: AppColors.enableText),
             decoration: InputDecoration(
               isDense: true,
               hintText: 'Mã sản phẩm',
-              hintStyle: const TextStyle(
-                fontSize: 12.5,
-                color: AppColors.gray,
-              ),
+              hintStyle: const TextStyle(fontSize: 12.5, color: AppColors.gray),
               prefixIcon: Icon(
                 isMatched ? Icons.check_circle : Icons.qr_code_scanner,
                 size: 16,
-                color: isMatched
-                    ? AppColors.stateSuccessColor
-                    : AppColors.gray,
+                color: isMatched ? AppColors.stateSuccessColor : AppColors.gray,
               ),
               prefixIconConstraints: const BoxConstraints(
                 minWidth: 32,
@@ -1197,9 +1186,7 @@ class _ScanField extends StatelessWidget {
           Container(
             padding: const EdgeInsets.fromLTRB(0, 8, 10, 10),
             decoration: const BoxDecoration(
-              border: Border(
-                top: BorderSide(color: AppColors.borderColor),
-              ),
+              border: Border(top: BorderSide(color: AppColors.borderColor)),
             ),
             child: Row(
               children: [
@@ -1331,7 +1318,11 @@ class _ConfirmLocationButton extends StatelessWidget {
       width: double.infinity,
       child: ElevatedButton.icon(
         onPressed: onPressed,
-        icon: const Icon(Icons.verified_outlined, size: 18, color: Colors.white),
+        icon: const Icon(
+          Icons.verified_outlined,
+          size: 18,
+          color: Colors.white,
+        ),
         label: Text(
           stagedCount > 0
               ? 'Xác nhận đã kiểm vị trí ($stagedCount)'

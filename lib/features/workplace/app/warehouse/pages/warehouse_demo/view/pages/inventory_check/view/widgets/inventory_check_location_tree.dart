@@ -299,6 +299,165 @@ class InventoryLocationTree {
   }
 }
 
+/// Một nút trong cây vị trí Modula dựng từ danh sách sản phẩm của đợt kiểm kê.
+///
+/// Cây gồm 2 cấp theo id do API trả: tray (`ModulaLocationID`) → vị trí
+/// (`ModulaLocationDetailID`). Mỗi nút đều chọn được để lọc sản phẩm.
+class InventoryModulaNode {
+  const InventoryModulaNode({
+    required this.id,
+    required this.title,
+    this.isDetail = false,
+    this.totalCount = 0,
+    this.countedCount = 0,
+    this.uncountedCount = 0,
+    this.children = const [],
+  });
+
+  /// Id tray (cấp 1) hoặc id vị trí chi tiết (cấp 2).
+  final int id;
+
+  /// Tên hiển thị của nút ở cấp của nó (vd. `Tray 8` hoặc `Vị trí 4`).
+  final String title;
+
+  /// Nút là vị trí chi tiết (cấp 2) hay tray (cấp 1).
+  final bool isDetail;
+
+  /// Tổng số mã sản phẩm thuộc nút.
+  final int totalCount;
+
+  /// Số mã đã kiểm.
+  final int countedCount;
+
+  /// Số mã chưa kiểm.
+  final int uncountedCount;
+
+  /// Các nút con (các vị trí chi tiết thuộc tray).
+  final List<InventoryModulaNode> children;
+
+  /// Nút có nhánh con hay không.
+  bool get hasChildren => children.isNotEmpty;
+}
+
+/// Dựng cây vị trí Modula từ danh sách sản phẩm có `isModulaLocation = true`.
+///
+/// Nhóm theo id do API trả (`ModulaLocationID` → `ModulaLocationDetailID`)
+/// thay vì tách chuỗi tên, nên không phụ thuộc định dạng tên hiển thị.
+/// Tên tray / vị trí lấy từ `ModulaLocationName` đã chuẩn hoá.
+///
+/// Sắp xếp theo thứ tự tự nhiên của số tray / số vị trí (`Tray 2` trước
+/// `Tray 10`, `Vị trí 4` trước `Vị trí 7`) để thứ tự luôn ổn định giữa các lần
+/// tải; tên thiếu thì xếp theo id.
+List<InventoryModulaNode> buildModulaLocationTree(
+  List<InventoryCountSheetItem> items,
+) {
+  final trays = <int, _ModulaBucket>{};
+
+  for (final item in items) {
+    final trayId = item.modulaLocationId ?? 0;
+    if (trayId <= 0) continue;
+
+    final tray = trays.putIfAbsent(
+      trayId,
+      () => _ModulaBucket(
+        id: trayId,
+        title: item.modulaTrayLabel ?? '',
+        fallbackTitle: 'Tray #$trayId',
+      ),
+    );
+    tray.updateTitle(item.modulaTrayLabel);
+    tray.add(item);
+
+    final detailId = item.modulaLocationDetailId ?? 0;
+    if (detailId <= 0) continue;
+
+    final detail = tray.children.putIfAbsent(
+      detailId,
+      () => _ModulaBucket(
+        id: detailId,
+        isDetail: true,
+        title: item.modulaDetailLabel ?? '',
+        fallbackTitle: 'Ô #$detailId',
+      ),
+    );
+    detail.updateTitle(item.modulaDetailLabel);
+    detail.add(item);
+  }
+
+  final nodes = trays.values.map((tray) => tray.toNode()).toList()
+    ..sort(_compareModulaNodes);
+  return nodes;
+}
+
+/// So sánh 2 nút Modula: theo thứ tự tự nhiên của tên, trùng tên thì theo id.
+int _compareModulaNodes(InventoryModulaNode a, InventoryModulaNode b) {
+  final compare = naturalCompare(a.title, b.title);
+  if (compare != 0) return compare;
+  return a.id.compareTo(b.id);
+}
+
+/// Gom sản phẩm theo 1 cấp của cây Modula trước khi dựng nút.
+class _ModulaBucket {
+  _ModulaBucket({
+    required this.id,
+    required String title,
+    required this.fallbackTitle,
+    this.isDetail = false,
+  }) : _title = title;
+
+  /// Id của cấp này (tray hoặc vị trí chi tiết).
+  final int id;
+
+  /// Tên hiển thị lấy từ API (cập nhật dần khi gom sản phẩm).
+  String _title;
+
+  /// Tên hiển thị hiện tại.
+  String get title => _title;
+
+  /// Tên dự phòng khi API không trả tên.
+  final String fallbackTitle;
+
+  /// Cấp này là vị trí chi tiết hay tray.
+  final bool isDetail;
+
+  /// Các vị trí con (chỉ tray mới có).
+  final Map<int, _ModulaBucket> children = {};
+
+  /// Tổng số mã sản phẩm thuộc nhánh này.
+  int totalCount = 0;
+
+  /// Số mã đã kiểm.
+  int countedCount = 0;
+
+  /// Cập nhật tên hiển thị khi dòng sau có tên đầy đủ hơn dòng đầu.
+  void updateTitle(String? label) {
+    if (label == null || label.isEmpty) return;
+    if (_title.isEmpty) _title = label;
+  }
+
+  /// Thêm 1 sản phẩm vào nhánh.
+  void add(InventoryCountSheetItem item) {
+    totalCount++;
+    if (item.hasCounted) countedCount++;
+  }
+
+  /// Dựng nút từ nhánh đã gom.
+  InventoryModulaNode toNode() {
+    final childNodes = children.values.map((child) => child.toNode()).toList()
+      ..sort(_compareModulaNodes);
+
+    return InventoryModulaNode(
+      id: id,
+      title: title.isEmpty ? fallbackTitle : title,
+      isDetail: isDetail,
+      totalCount: totalCount,
+      countedCount: countedCount,
+      uncountedCount: totalCount - countedCount,
+      children: childNodes,
+    );
+  }
+}
+
 /// So sánh 2 chuỗi theo thứ tự tự nhiên (số so sánh bằng giá trị).
 ///
 /// Cần thiết để `Tầng 2` đứng trước `Tầng 10` thay vì ngược lại.

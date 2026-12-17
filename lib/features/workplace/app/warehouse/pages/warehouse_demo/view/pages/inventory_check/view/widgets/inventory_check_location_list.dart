@@ -6,22 +6,21 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/vi
 
 /// Danh sách vị trí kiểm kê theo nhóm đang chọn.
 ///
-/// Cấu trúc tương ứng dữ liệu API `get-location-progress-mobile`:
-/// - Nhóm vị trí kho → [productLocations] (dựng cây kệ → tầng → vị trí).
-/// - Nhóm Modula → [modulaLocationGroups] (tủ cha) làm cấp 1,
-///   [modulaLocations] (ô chi tiết) làm cấp 2.
+/// - Nhóm "Chưa có" → chỉ có gợi ý, không có vị trí con.
+/// - Nhóm "Kho Demo" → [productLocations] (cây kệ → tầng → vị trí) kèm cây
+///   vị trí Modula dựng từ [modulaItems]: gốc `Modula` → tray → vị trí.
 class InventoryCheckLocationList extends StatefulWidget {
   const InventoryCheckLocationList({
     super.key,
     required this.group,
     required this.keyword,
     required this.productLocations,
-    required this.modulaLocationGroups,
-    required this.modulaLocations,
+    required this.modulaItems,
     required this.selectedProductLocationId,
-    required this.selectedModulaLocationDetailId,
+    required this.selectedModulaLocationId,
+    required this.selectedModulaDetailId,
     required this.onSelectProductLocation,
-    required this.onSelectModulaDetail,
+    required this.onSelectModulaLocation,
   });
 
   /// Nhóm vị trí đang xem.
@@ -33,25 +32,27 @@ class InventoryCheckLocationList extends StatefulWidget {
   /// Danh sách vị trí kho / kệ.
   final List<InventoryProductLocation> productLocations;
 
-  /// Danh sách tủ Modula cha.
-  final List<InventoryModulaLocationGroup> modulaLocationGroups;
-
-  /// Danh sách ô Modula chi tiết.
-  final List<InventoryModulaLocationDetail> modulaLocations;
+  /// Các dòng sản phẩm thuộc vị trí Modula (dựng cây tủ → ô).
+  final List<InventoryCountSheetItem> modulaItems;
 
   /// Id vị trí kho đang chọn (null = không lọc theo vị trí kho).
   final int? selectedProductLocationId;
 
-  /// Id ô Modula chi tiết đang chọn.
-  final int? selectedModulaLocationDetailId;
+  /// Id tray Modula đang chọn (null = không lọc theo tray).
+  final int? selectedModulaLocationId;
+
+  /// Id vị trí (ô) Modula chi tiết đang chọn (null = không lọc theo ô).
+  final int? selectedModulaDetailId;
 
   /// Callback chọn vị trí kho. `null` = lấy toàn bộ vị trí kho.
   final ValueChanged<int?> onSelectProductLocation;
 
-  /// Callback chọn ô Modula chi tiết.
+  /// Callback chọn vị trí Modula.
   ///
-  /// [detailId] là id ô chi tiết; `null` = bỏ lọc.
-  final ValueChanged<int?> onSelectModulaDetail;
+  /// Tham số là (id tray, id ô chi tiết, tên hiển thị); truyền ô thì tray
+  /// `null` và ngược lại.
+  final void Function(int? trayId, int? detailId, String? name)
+  onSelectModulaLocation;
 
   @override
   State<InventoryCheckLocationList> createState() =>
@@ -60,27 +61,28 @@ class InventoryCheckLocationList extends StatefulWidget {
 
 class _InventoryCheckLocationListState
     extends State<InventoryCheckLocationList> {
-  /// Id tủ Modula đang mở nhánh con (null = không tủ nào được mở).
-  int? _expandedTrayId;
-
-  /// Các khoá node trong cây vị trí kho đang mở.
+  /// Các khoá node trong cây vị trí đang mở.
+  ///
+  /// Cây kho dùng khoá của [InventoryLocationNode], cây Modula dùng tiền tố
+  /// `modula:` + id nút (`modula:root`, `modula:tray:10`, `modula:detail:72`)
+  /// để 2 cây không đụng nhau.
   final Set<String> _expandedNodes = {};
 
   @override
   void initState() {
     super.initState();
-    _syncExpandedTray();
+    _expandedNodes.addAll(_modulaParentKeys());
   }
 
   @override
   void didUpdateWidget(covariant InventoryCheckLocationList oldWidget) {
     super.didUpdateWidget(oldWidget);
 
-    // Ô Modula đã chọn thay đổi → mở đúng tủ cha chứa ô đó để người dùng
-    // thấy vị trí đang lọc khi quay lại tab vị trí.
-    if (oldWidget.selectedModulaLocationDetailId !=
-        widget.selectedModulaLocationDetailId) {
-      _syncExpandedTray();
+    // Vị trí Modula đã chọn thay đổi → mở đúng nhánh cha chứa vị trí đó để
+    // người dùng thấy vị trí đang lọc khi quay lại tab vị trí.
+    if (oldWidget.selectedModulaLocationId != widget.selectedModulaLocationId ||
+        oldWidget.selectedModulaDetailId != widget.selectedModulaDetailId) {
+      _syncExpandedModula();
     }
 
     // Vị trí kho đang chọn thay đổi → mở đúng nhánh cha chứa vị trí đó để
@@ -91,19 +93,39 @@ class _InventoryCheckLocationListState
     }
   }
 
-  /// Mở tủ Modula cha chứa ô đang được chọn (nếu có).
-  void _syncExpandedTray() {
-    final detailId = widget.selectedModulaLocationDetailId;
-    if (detailId == null) return;
+  /// Khoá node Modula của 1 tray.
+  static String _modulaTrayKey(int id) => 'modula:tray:$id';
 
-    for (final detail in widget.modulaLocations) {
-      if (detail.detailId != detailId) continue;
-      final groupId = detail.modulaLocationId;
-      if (groupId == null) return;
-      if (_expandedTrayId == groupId) return;
-      setState(() => _expandedTrayId = groupId);
-      return;
+  /// Khoá node Modula của 1 vị trí chi tiết.
+  static String _modulaDetailKey(int id) => 'modula:detail:$id';
+
+  /// Khoá các node cha của vị trí Modula đang được chọn.
+  ///
+  /// Chọn tray → mở nút gốc `Modula`; chọn ô → mở thêm cả tray chứa ô đó.
+  List<String> _modulaParentKeys() {
+    final trayId = widget.selectedModulaLocationId;
+    final detailId = widget.selectedModulaDetailId;
+    if (trayId == null && detailId == null) return const [];
+
+    final keys = <String>['modula:root'];
+    if (trayId != null) keys.add(_modulaTrayKey(trayId));
+    if (detailId != null) {
+      // Ô đang chọn có thể thuộc tray khác tray đang chọn → tìm tray của nó.
+      for (final tray in buildModulaLocationTree(widget.modulaItems)) {
+        if (tray.children.any((child) => child.id == detailId)) {
+          keys.add(_modulaTrayKey(tray.id));
+          break;
+        }
+      }
     }
+    return keys;
+  }
+
+  /// Mở các node cha chứa vị trí Modula đang được chọn (nếu có).
+  void _syncExpandedModula() {
+    final keys = _modulaParentKeys();
+    if (keys.isEmpty) return;
+    setState(() => _expandedNodes.addAll(keys));
   }
 
   /// Mở các node cha chứa vị trí kho đang được chọn (nếu có).
@@ -145,8 +167,6 @@ class _InventoryCheckLocationListState
         return _buildNoLocationList();
       case InventoryLocationGroup.productLocation:
         return _buildProductLocationList();
-      case InventoryLocationGroup.modula:
-        return _buildModulaList();
     }
   }
 
@@ -166,14 +186,19 @@ class _InventoryCheckLocationListState
     );
   }
 
-  /// Danh sách vị trí kho — dạng cây kệ (cha) → tầng → vị trí cụ thể.
+  /// Danh sách vị trí của "Kho Demo" — cây vị trí kho + cây vị trí Modula.
   ///
-  /// Các vị trí có cùng tiền tố (cùng kệ, cùng tủ) được gom vào 1 node cha,
-  /// bên trong là các node con tầng, cuối cùng là từng vị trí cụ thể — cùng
-  /// cấu trúc với cây tủ → ô của Modula.
+  /// Cây vị trí kho: các vị trí có cùng tiền tố (cùng kệ, cùng tủ) được gom
+  /// vào 1 node cha, bên trong là các node con tầng, cuối cùng là từng vị trí
+  /// cụ thể.
+  ///
+  /// Cây vị trí Modula: gốc `Modula` → các tray → các vị trí trong tray, dựng
+  /// từ các dòng sản phẩm có `isModulaLocation` và nhóm theo id do API trả
+  /// (`ModulaLocationID` → `ModulaLocationDetailID`), tên lấy từ
+  /// `ModulaLocationName`.
   ///
   /// Vị trí còn mã chưa kiểm được đưa lên đầu để người kiểm kê biết cần
-  /// đi kệ nào trước.
+  /// đi kệ / tủ nào trước.
   Widget _buildProductLocationList() {
     final tree = InventoryLocationTree.build(widget.productLocations);
 
@@ -184,7 +209,11 @@ class _InventoryCheckLocationListState
       return _matchNode(node);
     }).toList();
 
-    if (groups.isEmpty) {
+    final modulaTrays = buildModulaLocationTree(
+      widget.modulaItems,
+    ).where(_matchModulaNode).toList();
+
+    if (groups.isEmpty && modulaTrays.isEmpty) {
       return ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
@@ -201,7 +230,48 @@ class _InventoryCheckLocationListState
       children: [
         const _SectionLabel('Danh sách vị trí sản phẩm'),
         const SizedBox(height: 6),
+        // Vị trí Modula đứng trước để người kiểm kê thấy ngay tủ cần đi.
+        if (modulaTrays.isNotEmpty) _buildModulaRoot(modulaTrays),
         for (final group in groups) _buildLocationNode(group),
+      ],
+    );
+  }
+
+  /// Nút gốc `Modula` — bấm mở ra danh sách tray, bấm tray mở ra các vị trí.
+  ///
+  /// Số liệu của nút gốc là tổng của toàn bộ tray bên dưới.
+  Widget _buildModulaRoot(List<InventoryModulaNode> trays) {
+    const key = 'modula:root';
+    final isSearching = widget.keyword.trim().isNotEmpty;
+    final isExpanded = isSearching || _expandedNodes.contains(key);
+
+    final total = trays.fold(0, (sum, tray) => sum + tray.totalCount);
+    final counted = trays.fold(0, (sum, tray) => sum + tray.countedCount);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _LocationRow(
+          title: 'Modula',
+          subtitle: '${trays.length} tray',
+          icon: Icons.inventory_2_outlined,
+          isSelected: false,
+          isExpanded: isExpanded,
+          hasChildren: true,
+          totalCount: total,
+          countedCount: counted,
+          uncountedCount: total - counted,
+          // Nút gốc chỉ mở / đóng danh sách tray, không lọc sản phẩm.
+          onTap: () => setState(() {
+            if (isExpanded) {
+              _expandedNodes.remove(key);
+            } else {
+              _expandedNodes.add(key);
+            }
+          }),
+        ),
+        if (isExpanded)
+          for (final tray in trays) _buildModulaNode(tray, indent: 16),
       ],
     );
   }
@@ -269,111 +339,68 @@ class _InventoryCheckLocationListState
     return node.children.any(_matchNode);
   }
 
-  /// Danh sách vị trí Modula — dạng cây tủ (cha) → ô chi tiết.
+  /// Node vị trí Modula (tray / vị trí chi tiết) — kèm nhánh con là các vị
+  /// trí thuộc tray.
   ///
-  /// Tủ còn mã chưa kiểm được đưa lên đầu để người kiểm kê biết cần đi
-  /// tủ nào trước.
-  Widget _buildModulaList() {
-    final trays =
-        widget.modulaLocationGroups
-            .where((e) => (e.id ?? 0) > 0)
-            .where((e) => _match(e.name, e.code))
-            .toList()
-          ..sort(_sortTrayByNeedCheck);
-
-    if (trays.isEmpty) {
-      return ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        children: [
-          if (widget.keyword.trim().isNotEmpty)
-            const _EmptyHint('Không tìm thấy tủ Modula phù hợp')
-          else
-            const _EmptyHint('Kho này không có tủ Modula nào'),
-        ],
-      );
-    }
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-      children: [
-        const _SectionLabel('Danh sách vị trí sản phẩm'),
-        const SizedBox(height: 6),
-        for (final tray in trays) _buildTrayNode(tray),
-      ],
-    );
-  }
-
-  /// Node tủ Modula — kèm nhánh con là các ô thuộc tủ đó.
-  Widget _buildTrayNode(InventoryModulaLocationGroup tray) {
-    final trayId = tray.id;
-    final isExpanded = trayId != null && _expandedTrayId == trayId;
-
-    final children =
-        widget.modulaLocations
-            .where((detail) => detail.modulaLocationId == trayId)
-            .where((detail) => (detail.detailId ?? 0) > 0)
-            .where((detail) => _match(detail.locationName, detail.detailCode))
-            .toList()
-          ..sort(_sortDetailByNeedCheck);
+  /// Node nào cũng chọn được: bấm tray lọc cả tray, bấm vị trí lọc đúng vị trí.
+  Widget _buildModulaNode(InventoryModulaNode node, {int indent = 0}) {
+    // Đang tìm kiếm → mở sẵn các node có kết quả khớp để thấy ngay vị trí.
+    final isSearching = widget.keyword.trim().isNotEmpty;
+    final key = node.isDetail
+        ? _modulaDetailKey(node.id)
+        : _modulaTrayKey(node.id);
+    final isExpanded = isSearching || _expandedNodes.contains(key);
+    final children = node.children.where(_matchModulaNode).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _LocationRow(
-          title: tray.name ?? '--',
-          subtitle: tray.code,
-          icon: Icons.inventory_2_outlined,
-          indent: 0,
-          isSelected: false,
+          title: node.title,
+          subtitle: node.hasChildren ? '${node.children.length} vị trí' : null,
+          icon: node.hasChildren
+              ? Icons.inventory_2_outlined
+              : Icons.square_foot_outlined,
+          indent: indent.toDouble(),
+          isSelected: node.isDetail
+              ? widget.selectedModulaDetailId == node.id
+              : widget.selectedModulaLocationId == node.id &&
+                    widget.selectedModulaDetailId == null,
           isExpanded: isExpanded,
-          hasChildren: true,
-          totalCount: tray.totalCount,
-          countedCount: tray.countedCount,
-          uncountedCount: tray.uncountedCount,
-          // Node cha (tủ) chỉ mở/đóng nhánh con, không lọc sản phẩm.
-          onTap: () =>
-              setState(() => _expandedTrayId = isExpanded ? null : trayId),
+          hasChildren: node.hasChildren,
+          totalCount: node.totalCount,
+          countedCount: node.countedCount,
+          uncountedCount: node.uncountedCount,
+          onTap: () {
+            // Node còn nhánh con → chỉ mở / đóng nhánh (giống cây vị trí kho).
+            if (node.hasChildren) {
+              setState(() {
+                if (isExpanded) {
+                  _expandedNodes.remove(key);
+                } else {
+                  _expandedNodes.add(key);
+                }
+              });
+              return;
+            }
+            widget.onSelectModulaLocation(
+              node.isDetail ? null : node.id,
+              node.isDetail ? node.id : null,
+              node.title,
+            );
+          },
         ),
         if (isExpanded)
-          for (final detail in children)
-            _LocationRow(
-              title: detail.locationName ?? detail.detailName ?? '--',
-              subtitle: detail.detailCode,
-              icon: Icons.square_foot_outlined,
-              indent: 16,
-              isSelected:
-                  widget.selectedModulaLocationDetailId == detail.detailId,
-              totalCount: detail.totalCount,
-              countedCount: detail.countedCount,
-              uncountedCount: detail.uncountedCount,
-              onTap: () => widget.onSelectModulaDetail(detail.detailId),
-            ),
+          for (final child in children)
+            _buildModulaNode(child, indent: indent + 16),
       ],
     );
   }
 
-  /// Sắp xếp tủ Modula: còn mã chưa kiểm lên đầu, nhiều mã chưa kiểm hơn
-  /// thì lên trước, sau cùng theo thứ tự hiển thị của máy.
-  static int _sortTrayByNeedCheck(
-    InventoryModulaLocationGroup a,
-    InventoryModulaLocationGroup b,
-  ) {
-    if (a.uncountedCount != b.uncountedCount) {
-      return b.uncountedCount.compareTo(a.uncountedCount);
-    }
-    return (a.stt ?? 0).compareTo(b.stt ?? 0);
-  }
-
-  /// Sắp xếp ô Modula: còn mã chưa kiểm lên đầu, nhiều mã chưa kiểm hơn
-  /// thì lên trước, sau cùng theo thứ tự hiển thị của máy.
-  static int _sortDetailByNeedCheck(
-    InventoryModulaLocationDetail a,
-    InventoryModulaLocationDetail b,
-  ) {
-    if (a.uncountedCount != b.uncountedCount) {
-      return b.uncountedCount.compareTo(a.uncountedCount);
-    }
-    return (a.detailStt ?? 0).compareTo(b.detailStt ?? 0);
+  /// So khớp node Modula (tên node, tên các node con) với từ khoá đang tìm.
+  bool _matchModulaNode(InventoryModulaNode node) {
+    if (_match(node.title, null)) return true;
+    return node.children.any(_matchModulaNode);
   }
 
   /// So khớp tên / mã vị trí với từ khoá đang tìm.

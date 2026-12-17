@@ -52,13 +52,12 @@ class InventoryCheckEvent with _$InventoryCheckEvent {
     String? keyword,
   }) = _FetchLocationProgress;
 
-  /// Chọn nhóm vị trí (1 trong 3 ô của card "Tiến độ theo vị trí") để lọc
+  /// Chọn nhóm vị trí (1 trong 2 ô của card "Tiến độ theo vị trí") để lọc
   /// danh sách sản phẩm.
   ///
   /// - [InventoryLocationGroup.noLocation] → sản phẩm chưa có vị trí kho lẫn
   ///   vị trí Modula.
   /// - [InventoryLocationGroup.productLocation] → toàn bộ sản phẩm của đợt.
-  /// - [InventoryLocationGroup.modula] → sản phẩm đang có vị trí Modula.
   const factory InventoryCheckEvent.selectLocationScope(
     InventoryLocationGroup group,
   ) = _SelectLocationScope;
@@ -67,24 +66,18 @@ class InventoryCheckEvent with _$InventoryCheckEvent {
   ///
   /// [productLocationId] = `null` → bỏ lọc; `0` → sản phẩm chưa có vị trí;
   /// `> 0` → vị trí cụ thể.
-  const factory InventoryCheckEvent.selectProductLocation(int? productLocationId) =
-      _SelectProductLocation;
+  const factory InventoryCheckEvent.selectProductLocation(
+    int? productLocationId,
+  ) = _SelectProductLocation;
 
-  /// Chọn tủ Modula (tray) để lọc danh sách sản phẩm.
+  /// Chọn vị trí Modula (tray hoặc ô) để lọc danh sách sản phẩm.
   ///
-  /// [modulaLocationId] = `null` → bỏ lọc; `0` → chưa có vị trí Modula;
-  /// `> 0` → tủ cụ thể.
-  const factory InventoryCheckEvent.selectModulaLocation(int? modulaLocationId) =
-      _SelectModulaLocation;
-
-  /// Chọn ô Modula chi tiết để lọc danh sách sản phẩm.
-  ///
-  /// Theo quy ước API, khi chọn ô chi tiết thì chỉ truyền
-  /// `modulaLocationDetailId`, còn `modulaLocationId` giữ ở -1 (bỏ lọc).
-  /// `null` → bỏ lọc.
-  const factory InventoryCheckEvent.selectModulaLocationDetail({
-    int? detailId,
-  }) = _SelectModulaLocationDetail;
+  /// [modulaLocationId] là id tray, [modulaLocationDetailId] là id ô chi tiết.
+  /// Truyền id ô thì bỏ id tray (tránh lọc AND quá chặt); cả hai `null` → bỏ lọc.
+  const factory InventoryCheckEvent.selectModulaLocation({
+    int? modulaLocationId,
+    int? modulaLocationDetailId,
+  }) = _SelectModulaLocation;
 
   /// Bỏ lọc theo vị trí (xem toàn bộ sản phẩm của đợt kiểm kê).
   const factory InventoryCheckEvent.clearLocationFilter() =

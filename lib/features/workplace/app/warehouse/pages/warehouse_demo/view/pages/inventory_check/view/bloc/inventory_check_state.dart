@@ -7,17 +7,14 @@ part of 'inventory_check_bloc.dart';
 ///
 /// - [noLocation]: sản phẩm chưa có vị trí nào (gom cả vị trí kho lẫn
 ///   vị trí Modula).
-/// - [productLocation]: vị trí kho / kệ — hiển thị phẳng, mỗi kệ 1 dòng.
-/// - [modula]: vị trí Modula — hiển thị dạng cây tủ (cha) → ô chi tiết.
+/// - [productLocation]: vị trí kho / kệ + cây vị trí Modula (khi sản phẩm
+///   có `isModulaLocation = true`).
 enum InventoryLocationGroup {
   /// Sản phẩm chưa có vị trí nào (gom cả vị trí kho lẫn vị trí Modula).
   noLocation,
 
-  /// Vị trí kho / kệ (ProductLocations).
+  /// Vị trí kho / kệ và vị trí Modula.
   productLocation,
-
-  /// Vị trí Modula — 2 cấp: tủ cha → ô chi tiết.
-  modula,
 }
 
 /// Số sản phẩm thuộc từng nhóm vị trí.
@@ -38,8 +35,6 @@ class InventoryLocationCounts extends Equatable {
     this.noLocationCounted = 0,
     this.warehouse = 0,
     this.warehouseCounted = 0,
-    this.modula = 0,
-    this.modulaCounted = 0,
   });
 
   /// Số sản phẩm không có cả vị trí kho lẫn vị trí Modula.
@@ -54,20 +49,12 @@ class InventoryLocationCounts extends Equatable {
   /// Số sản phẩm đã được kiểm.
   final int warehouseCounted;
 
-  /// Số sản phẩm đang có vị trí Modula.
-  final int modula;
-
-  /// Số sản phẩm có vị trí Modula đã được kiểm.
-  final int modulaCounted;
-
   @override
   List<Object?> get props => [
     noLocation,
     noLocationCounted,
     warehouse,
     warehouseCounted,
-    modula,
-    modulaCounted,
   ];
 }
 
@@ -195,7 +182,7 @@ class InventoryCheckState extends BaseBlocState {
 
   /// Toàn bộ sản phẩm của đợt kiểm kê (không lọc theo vị trí).
   ///
-  /// Dùng làm nguồn đếm cho 3 ô "Tiến độ theo vị trí" — số hiển thị luôn
+  /// Dùng làm nguồn đếm cho 2 ô "Tiến độ theo vị trí" — số hiển thị luôn
   /// khớp với danh sách sản phẩm, không phụ thuộc bộ lọc vị trí đang áp dụng.
   final List<InventoryCountSheetItem> allSheetItems;
 
@@ -206,9 +193,9 @@ class InventoryCheckState extends BaseBlocState {
   /// chính xác với danh sách hiện ra khi bấm ô "Chưa có".
   final List<InventoryCountSheetItem> noLocationSheetItems;
 
-  /// Đang tải số liệu của 3 ô "Tiến độ theo vị trí".
+  /// Đang tải số liệu của 2 ô "Tiến độ theo vị trí".
   ///
-  /// Khi đang tải thì 3 ô hiển thị `--` thay vì `0/0` để không nhầm là
+  /// Khi đang tải thì 2 ô hiển thị `--` thay vì `0/0` để không nhầm là
   /// sản phẩm bằng 0.
   final bool isLoadingLocationCounts;
 
@@ -226,22 +213,22 @@ class InventoryCheckState extends BaseBlocState {
   /// `null` → không lọc theo vị trí kho.
   final int? productLocationId;
 
-  /// Id tủ Modula đang chọn để lọc sản phẩm.
-  ///
-  /// `null` → không lọc theo tủ Modula.
-  final int? modulaLocationId;
-
-  /// Id ô Modula chi tiết đang chọn để lọc sản phẩm.
-  ///
-  /// `null` → không lọc theo ô Modula chi tiết.
-  final int? modulaLocationDetailId;
-
   /// Nhóm vị trí đang chọn trong card "Tiến độ theo vị trí".
   ///
-  /// Dùng để lọc danh sách sản phẩm theo nhóm: [InventoryLocationGroup.modula]
-  /// lọc ở client (chỉ giữ sản phẩm có vị trí Modula), 2 nhóm còn lại do
-  /// API xử lý qua tham số vị trí.
+  /// Dùng để lọc danh sách sản phẩm theo nhóm: [InventoryLocationGroup.noLocation]
+  /// do API xử lý qua tham số vị trí, [InventoryLocationGroup.productLocation]
+  /// xem toàn bộ sản phẩm của đợt.
   final InventoryLocationGroup? locationScope;
+
+  /// Id tray Modula đang chọn để lọc sản phẩm.
+  ///
+  /// `null` → không lọc theo tray Modula.
+  final int? modulaLocationId;
+
+  /// Id vị trí (ô) Modula chi tiết đang chọn để lọc sản phẩm.
+  ///
+  /// `null` → không lọc theo ô chi tiết.
+  final int? modulaLocationDetailId;
 
   /// Đang tải phiếu kiểm kê chi tiết.
   final bool isLoadingSheet;
@@ -393,13 +380,13 @@ class InventoryCheckState extends BaseBlocState {
   List<InventoryProductLocation> get visibleProductLocations =>
       locationProgress?.productLocations ?? const [];
 
-  /// Danh sách tủ Modula đang hiển thị.
-  List<InventoryModulaLocationGroup> get visibleModulaLocationGroups =>
-      locationProgress?.modulaLocationGroups ?? const [];
-
-  /// Danh sách ô Modula chi tiết đang hiển thị.
-  List<InventoryModulaLocationDetail> get visibleModulaLocations =>
-      locationProgress?.modulaLocations ?? const [];
+  /// Các dòng sản phẩm thuộc vị trí Modula (dựng cây tray → vị trí ở UI).
+  ///
+  /// Lọc theo [InventoryCountSheetItem.isModulaLocation] do API trả về, lấy
+  /// từ toàn bộ sản phẩm của đợt để cây vị trí ổn định, không bị co lại theo
+  /// bộ lọc vị trí đang áp dụng.
+  List<InventoryCountSheetItem> get modulaLocationItems =>
+      allSheetItems.where((item) => item.isModulaLocation).toList();
 
   /// Số sản phẩm thuộc từng nhóm vị trí.
   ///
@@ -409,15 +396,12 @@ class InventoryCheckState extends BaseBlocState {
   /// cập nhật ngay khi người dùng đếm.
   InventoryLocationCounts get locationCounts {
     final all = allSheetItems;
-    final modula = all.where(_hasModulaLocation).toList();
 
     return InventoryLocationCounts(
       noLocation: noLocationSheetItems.length,
       noLocationCounted: noLocationSheetItems.where(isCounted).length,
       warehouse: all.length,
       warehouseCounted: all.where(isCounted).length,
-      modula: modula.length,
-      modulaCounted: modula.where(isCounted).length,
     );
   }
 
@@ -428,13 +412,17 @@ class InventoryCheckState extends BaseBlocState {
   List<InventoryCountSheetItem> get _scopedSheetItems {
     final items = sheet?.items ?? const <InventoryCountSheetItem>[];
     final keyword = sheetKeyword.toLowerCase().trim();
+    final trayId = modulaLocationId;
+    final detailId = modulaLocationDetailId;
 
     return items.where((item) {
       final groupId = sheetProductGroupId;
       if (groupId != null && item.productGroupRtcId != groupId) return false;
-      if (locationScope == InventoryLocationGroup.modula &&
-          !_hasModulaLocation(item)) {
-        return false;
+      // Có id vị trí chi tiết → lọc đúng ô đó; chỉ có id tray → lọc cả tray.
+      if (detailId != null) {
+        if (item.modulaLocationDetailId != detailId) return false;
+      } else if (trayId != null) {
+        if (item.modulaLocationId != trayId) return false;
       }
       if (keyword.isEmpty) return true;
       return _matchesSheetKeyword(item, keyword);
@@ -476,19 +464,19 @@ class InventoryCheckState extends BaseBlocState {
   /// Tổng lượng chênh lệch (cộng dồn giá trị tuyệt đối) trong phạm vi đang xem.
   ///
   /// Dùng làm mẫu số khi hiển thị số liệu cho bộ lọc "Chênh lệch".
-  double get scopedDifferenceQuantity =>
-      _scopedSheetItems.fold(0, (sum, item) {
-        final difference = differenceOf(item);
-        if (difference == null || difference == 0) return sum;
-        return sum + difference.abs();
-      });
+  double get scopedDifferenceQuantity => _scopedSheetItems.fold(0, (sum, item) {
+    final difference = differenceOf(item);
+    if (difference == null || difference == 0) return sum;
+    return sum + difference.abs();
+  });
 
   /// Số sản phẩm đã xử lý trong danh sách đang lọc theo trạng thái.
   ///
   /// Tính cả dòng đã quét (còn trong nháp) để tiêu đề như "(0/10)" cập nhật
   /// ngay khi quét, dù server chưa lưu kết quả.
-  int get filteredCountedCount =>
-      visibleSheetItems.where((item) => isCounted(item) || isScanned(item)).length;
+  int get filteredCountedCount => visibleSheetItems
+      .where((item) => isCounted(item) || isScanned(item))
+      .length;
 
   /// Số dòng chênh lệch đã được đối chiếu trong danh sách đang lọc.
   ///
@@ -505,8 +493,9 @@ class InventoryCheckState extends BaseBlocState {
     return {
       InventoryCheckSheetFilter.all: items.length,
       InventoryCheckSheetFilter.counted: items.where(isCounted).length,
-      InventoryCheckSheetFilter.notCounted:
-          items.where((item) => !isCounted(item)).length,
+      InventoryCheckSheetFilter.notCounted: items
+          .where((item) => !isCounted(item))
+          .length,
       InventoryCheckSheetFilter.difference: items.where((item) {
         final difference = differenceOf(item);
         return difference != null && difference != 0;
@@ -525,14 +514,6 @@ class InventoryCheckState extends BaseBlocState {
   /// Sản phẩm vừa quét mã (đang nằm trong nháp) không tính là đã kiểm — nháp
   /// chỉ thành "đã kiểm" sau khi bấm "Xác nhận đã kiểm vị trí" và server lưu.
   bool isCounted(InventoryCountSheetItem item) => item.hasCounted;
-
-  /// Dòng sản phẩm có đang có vị trí Modula hay không.
-  ///
-  /// Dùng để lọc ở client cho nhóm "Modula" — API không có tham số tương
-  /// đương cho trường hợp "có vị trí Modula" (chỉ có `-1` / `0` / `> 0`).
-  static bool _hasModulaLocation(InventoryCountSheetItem item) {
-    return (item.modulaLocationName ?? '').trim().isNotEmpty;
-  }
 
   /// So khớp từ khoá với một dòng sản phẩm.
   ///

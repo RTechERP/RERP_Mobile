@@ -35,8 +35,9 @@ mixin _$InventoryCheckEvent {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -73,8 +74,8 @@ mixin _$InventoryCheckEvent {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -110,8 +111,8 @@ mixin _$InventoryCheckEvent {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -149,8 +150,6 @@ mixin _$InventoryCheckEvent {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -186,8 +185,6 @@ mixin _$InventoryCheckEvent {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -220,8 +217,6 @@ mixin _$InventoryCheckEvent {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -313,8 +308,9 @@ class _$FetchImpl implements _Fetch {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -354,8 +350,8 @@ class _$FetchImpl implements _Fetch {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -394,8 +390,8 @@ class _$FetchImpl implements _Fetch {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -439,8 +435,6 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -479,8 +473,6 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -516,8 +508,6 @@ class _$FetchImpl implements _Fetch {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -599,8 +589,9 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -640,8 +631,8 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -680,8 +671,8 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -725,8 +716,6 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -765,8 +754,6 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -802,8 +789,6 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -911,8 +896,9 @@ class _$SearchImpl implements _Search {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -952,8 +938,8 @@ class _$SearchImpl implements _Search {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -992,8 +978,8 @@ class _$SearchImpl implements _Search {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -1037,8 +1023,6 @@ class _$SearchImpl implements _Search {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -1077,8 +1061,6 @@ class _$SearchImpl implements _Search {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -1114,8 +1096,6 @@ class _$SearchImpl implements _Search {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -1230,8 +1210,9 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -1271,8 +1252,8 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -1311,8 +1292,8 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -1356,8 +1337,6 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -1396,8 +1375,6 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -1433,8 +1410,6 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -1550,8 +1525,9 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -1591,8 +1567,8 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -1631,8 +1607,8 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -1676,8 +1652,6 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -1716,8 +1690,6 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -1753,8 +1725,6 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -1878,8 +1848,9 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -1919,8 +1890,8 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -1959,8 +1930,8 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -2004,8 +1975,6 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -2044,8 +2013,6 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -2081,8 +2048,6 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -2198,8 +2163,9 @@ class _$GenerateCodeImpl implements _GenerateCode {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -2239,8 +2205,8 @@ class _$GenerateCodeImpl implements _GenerateCode {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -2279,8 +2245,8 @@ class _$GenerateCodeImpl implements _GenerateCode {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -2324,8 +2290,6 @@ class _$GenerateCodeImpl implements _GenerateCode {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -2364,8 +2328,6 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -2401,8 +2363,6 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -2524,8 +2484,9 @@ class _$SaveImpl implements _Save {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -2565,8 +2526,8 @@ class _$SaveImpl implements _Save {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -2605,8 +2566,8 @@ class _$SaveImpl implements _Save {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -2650,8 +2611,6 @@ class _$SaveImpl implements _Save {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -2690,8 +2649,6 @@ class _$SaveImpl implements _Save {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -2727,8 +2684,6 @@ class _$SaveImpl implements _Save {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -2841,8 +2796,9 @@ class _$GetByIdImpl implements _GetById {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -2882,8 +2838,8 @@ class _$GetByIdImpl implements _GetById {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -2922,8 +2878,8 @@ class _$GetByIdImpl implements _GetById {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -2967,8 +2923,6 @@ class _$GetByIdImpl implements _GetById {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -3007,8 +2961,6 @@ class _$GetByIdImpl implements _GetById {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -3044,8 +2996,6 @@ class _$GetByIdImpl implements _GetById {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -3158,8 +3108,9 @@ class _$DeleteImpl implements _Delete {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -3199,8 +3150,8 @@ class _$DeleteImpl implements _Delete {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -3239,8 +3190,8 @@ class _$DeleteImpl implements _Delete {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -3284,8 +3235,6 @@ class _$DeleteImpl implements _Delete {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -3324,8 +3273,6 @@ class _$DeleteImpl implements _Delete {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -3361,8 +3308,6 @@ class _$DeleteImpl implements _Delete {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -3475,8 +3420,9 @@ class _$FetchSheetImpl implements _FetchSheet {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -3516,8 +3462,8 @@ class _$FetchSheetImpl implements _FetchSheet {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -3556,8 +3502,8 @@ class _$FetchSheetImpl implements _FetchSheet {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -3601,8 +3547,6 @@ class _$FetchSheetImpl implements _FetchSheet {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -3641,8 +3585,6 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -3678,8 +3620,6 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -3828,8 +3768,9 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -3870,8 +3811,8 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -3911,8 +3852,8 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -3957,8 +3898,6 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -3997,8 +3936,6 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -4034,8 +3971,6 @@ class _$FetchLocationProgressImpl implements _FetchLocationProgress {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -4156,8 +4091,9 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -4197,8 +4133,8 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -4237,8 +4173,8 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -4282,8 +4218,6 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -4322,8 +4256,6 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -4359,8 +4291,6 @@ class _$SelectLocationScopeImpl implements _SelectLocationScope {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -4477,8 +4407,9 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -4518,8 +4449,8 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -4558,8 +4489,8 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -4603,8 +4534,6 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -4643,8 +4572,6 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -4680,8 +4607,6 @@ class _$SelectProductLocationImpl implements _SelectProductLocation {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -4720,7 +4645,7 @@ abstract class _$$SelectModulaLocationImplCopyWith<$Res> {
           $Res Function(_$SelectModulaLocationImpl) then) =
       __$$SelectModulaLocationImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({int? modulaLocationId});
+  $Res call({int? modulaLocationId, int? modulaLocationDetailId});
 }
 
 /// @nodoc
@@ -4735,11 +4660,16 @@ class __$$SelectModulaLocationImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? modulaLocationId = freezed,
+    Object? modulaLocationDetailId = freezed,
   }) {
     return _then(_$SelectModulaLocationImpl(
-      freezed == modulaLocationId
+      modulaLocationId: freezed == modulaLocationId
           ? _value.modulaLocationId
           : modulaLocationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      modulaLocationDetailId: freezed == modulaLocationDetailId
+          ? _value.modulaLocationDetailId
+          : modulaLocationDetailId // ignore: cast_nullable_to_non_nullable
               as int?,
     ));
   }
@@ -4748,14 +4678,17 @@ class __$$SelectModulaLocationImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$SelectModulaLocationImpl implements _SelectModulaLocation {
-  const _$SelectModulaLocationImpl(this.modulaLocationId);
+  const _$SelectModulaLocationImpl(
+      {this.modulaLocationId, this.modulaLocationDetailId});
 
   @override
   final int? modulaLocationId;
+  @override
+  final int? modulaLocationDetailId;
 
   @override
   String toString() {
-    return 'InventoryCheckEvent.selectModulaLocation(modulaLocationId: $modulaLocationId)';
+    return 'InventoryCheckEvent.selectModulaLocation(modulaLocationId: $modulaLocationId, modulaLocationDetailId: $modulaLocationDetailId)';
   }
 
   @override
@@ -4764,11 +4697,14 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
         (other.runtimeType == runtimeType &&
             other is _$SelectModulaLocationImpl &&
             (identical(other.modulaLocationId, modulaLocationId) ||
-                other.modulaLocationId == modulaLocationId));
+                other.modulaLocationId == modulaLocationId) &&
+            (identical(other.modulaLocationDetailId, modulaLocationDetailId) ||
+                other.modulaLocationDetailId == modulaLocationDetailId));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, modulaLocationId);
+  int get hashCode =>
+      Object.hash(runtimeType, modulaLocationId, modulaLocationDetailId);
 
   @JsonKey(ignore: true)
   @override
@@ -4798,8 +4734,9 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -4817,7 +4754,7 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
   }) {
-    return selectModulaLocation(modulaLocationId);
+    return selectModulaLocation(modulaLocationId, modulaLocationDetailId);
   }
 
   @override
@@ -4839,8 +4776,8 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -4857,7 +4794,7 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
   }) {
-    return selectModulaLocation?.call(modulaLocationId);
+    return selectModulaLocation?.call(modulaLocationId, modulaLocationDetailId);
   }
 
   @override
@@ -4879,8 +4816,8 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -4898,7 +4835,7 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     required TResult orElse(),
   }) {
     if (selectModulaLocation != null) {
-      return selectModulaLocation(modulaLocationId);
+      return selectModulaLocation(modulaLocationId, modulaLocationDetailId);
     }
     return orElse();
   }
@@ -4924,8 +4861,6 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -4964,8 +4899,6 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -5001,8 +4934,6 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -5026,335 +4957,14 @@ class _$SelectModulaLocationImpl implements _SelectModulaLocation {
 }
 
 abstract class _SelectModulaLocation implements InventoryCheckEvent {
-  const factory _SelectModulaLocation(final int? modulaLocationId) =
-      _$SelectModulaLocationImpl;
+  const factory _SelectModulaLocation(
+      {final int? modulaLocationId,
+      final int? modulaLocationDetailId}) = _$SelectModulaLocationImpl;
 
   int? get modulaLocationId;
+  int? get modulaLocationDetailId;
   @JsonKey(ignore: true)
   _$$SelectModulaLocationImplCopyWith<_$SelectModulaLocationImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class _$$SelectModulaLocationDetailImplCopyWith<$Res> {
-  factory _$$SelectModulaLocationDetailImplCopyWith(
-          _$SelectModulaLocationDetailImpl value,
-          $Res Function(_$SelectModulaLocationDetailImpl) then) =
-      __$$SelectModulaLocationDetailImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({int? detailId});
-}
-
-/// @nodoc
-class __$$SelectModulaLocationDetailImplCopyWithImpl<$Res>
-    extends _$InventoryCheckEventCopyWithImpl<$Res,
-        _$SelectModulaLocationDetailImpl>
-    implements _$$SelectModulaLocationDetailImplCopyWith<$Res> {
-  __$$SelectModulaLocationDetailImplCopyWithImpl(
-      _$SelectModulaLocationDetailImpl _value,
-      $Res Function(_$SelectModulaLocationDetailImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? detailId = freezed,
-  }) {
-    return _then(_$SelectModulaLocationDetailImpl(
-      detailId: freezed == detailId
-          ? _value.detailId
-          : detailId // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ));
-  }
-}
-
-/// @nodoc
-
-class _$SelectModulaLocationDetailImpl implements _SelectModulaLocationDetail {
-  const _$SelectModulaLocationDetailImpl({this.detailId});
-
-  @override
-  final int? detailId;
-
-  @override
-  String toString() {
-    return 'InventoryCheckEvent.selectModulaLocationDetail(detailId: $detailId)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SelectModulaLocationDetailImpl &&
-            (identical(other.detailId, detailId) ||
-                other.detailId == detailId));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, detailId);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SelectModulaLocationDetailImplCopyWith<_$SelectModulaLocationDetailImpl>
-      get copyWith => __$$SelectModulaLocationDetailImplCopyWithImpl<
-          _$SelectModulaLocationDetailImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
-    required TResult Function() fetchEmployees,
-    required TResult Function(String keyword) search,
-    required TResult Function(int? employeeId) selectEmployee,
-    required TResult Function(int? warehouseId) changeWarehouseFilter,
-    required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
-    required TResult Function(DateTime date) generateCode,
-    required TResult Function(InventoryCountSavePayload payload) save,
-    required TResult Function(int id) getById,
-    required TResult Function(int id) delete,
-    required TResult Function(int countId) fetchSheet,
-    required TResult Function(
-            int countId, int warehouseId, int modulaLocationId, String? keyword)
-        fetchLocationProgress,
-    required TResult Function(InventoryLocationGroup group) selectLocationScope,
-    required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
-    required TResult Function() clearLocationFilter,
-    required TResult Function(String keyword) searchSheet,
-    required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
-    required TResult Function(int? groupId) filterSheetProductGroup,
-    required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
-    required TResult Function(InventoryCountStagedEdit edit) stageCountDetail,
-    required TResult Function(String rowKey) unstageCountDetail,
-    required TResult Function() clearStagedCountDetails,
-    required TResult Function(InventoryCountSheetItem item) countScannedItem,
-    required TResult Function(String code) findCountByCode,
-    required TResult Function() clearScanCountResult,
-    required TResult Function(int id, bool isComplete) confirmComplete,
-  }) {
-    return selectModulaLocationDetail(detailId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
-    TResult? Function()? fetchEmployees,
-    TResult? Function(String keyword)? search,
-    TResult? Function(int? employeeId)? selectEmployee,
-    TResult? Function(int? warehouseId)? changeWarehouseFilter,
-    TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
-    TResult? Function(DateTime date)? generateCode,
-    TResult? Function(InventoryCountSavePayload payload)? save,
-    TResult? Function(int id)? getById,
-    TResult? Function(int id)? delete,
-    TResult? Function(int countId)? fetchSheet,
-    TResult? Function(int countId, int warehouseId, int modulaLocationId,
-            String? keyword)?
-        fetchLocationProgress,
-    TResult? Function(InventoryLocationGroup group)? selectLocationScope,
-    TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
-    TResult? Function()? clearLocationFilter,
-    TResult? Function(String keyword)? searchSheet,
-    TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
-    TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
-    TResult? Function(InventoryCountStagedEdit edit)? stageCountDetail,
-    TResult? Function(String rowKey)? unstageCountDetail,
-    TResult? Function()? clearStagedCountDetails,
-    TResult? Function(InventoryCountSheetItem item)? countScannedItem,
-    TResult? Function(String code)? findCountByCode,
-    TResult? Function()? clearScanCountResult,
-    TResult? Function(int id, bool isComplete)? confirmComplete,
-  }) {
-    return selectModulaLocationDetail?.call(detailId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
-    TResult Function()? fetchEmployees,
-    TResult Function(String keyword)? search,
-    TResult Function(int? employeeId)? selectEmployee,
-    TResult Function(int? warehouseId)? changeWarehouseFilter,
-    TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
-    TResult Function(DateTime date)? generateCode,
-    TResult Function(InventoryCountSavePayload payload)? save,
-    TResult Function(int id)? getById,
-    TResult Function(int id)? delete,
-    TResult Function(int countId)? fetchSheet,
-    TResult Function(int countId, int warehouseId, int modulaLocationId,
-            String? keyword)?
-        fetchLocationProgress,
-    TResult Function(InventoryLocationGroup group)? selectLocationScope,
-    TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
-    TResult Function()? clearLocationFilter,
-    TResult Function(String keyword)? searchSheet,
-    TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
-    TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
-    TResult Function(InventoryCountStagedEdit edit)? stageCountDetail,
-    TResult Function(String rowKey)? unstageCountDetail,
-    TResult Function()? clearStagedCountDetails,
-    TResult Function(InventoryCountSheetItem item)? countScannedItem,
-    TResult Function(String code)? findCountByCode,
-    TResult Function()? clearScanCountResult,
-    TResult Function(int id, bool isComplete)? confirmComplete,
-    required TResult orElse(),
-  }) {
-    if (selectModulaLocationDetail != null) {
-      return selectModulaLocationDetail(detailId);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Fetch value) fetch,
-    required TResult Function(_FetchEmployees value) fetchEmployees,
-    required TResult Function(_Search value) search,
-    required TResult Function(_SelectEmployee value) selectEmployee,
-    required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
-    required TResult Function(_ChangeDateRange value) changeDateRange,
-    required TResult Function(_GenerateCode value) generateCode,
-    required TResult Function(_Save value) save,
-    required TResult Function(_GetById value) getById,
-    required TResult Function(_Delete value) delete,
-    required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_FetchLocationProgress value)
-        fetchLocationProgress,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
-    required TResult Function(_SelectProductLocation value)
-        selectProductLocation,
-    required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
-    required TResult Function(_ClearLocationFilter value) clearLocationFilter,
-    required TResult Function(_SearchSheet value) searchSheet,
-    required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
-    required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
-    required TResult Function(_SaveCountDetails value) saveCountDetails,
-    required TResult Function(_StageCountDetail value) stageCountDetail,
-    required TResult Function(_UnstageCountDetail value) unstageCountDetail,
-    required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
-    required TResult Function(_CountScannedItem value) countScannedItem,
-    required TResult Function(_FindCountByCode value) findCountByCode,
-    required TResult Function(_ClearScanCountResult value) clearScanCountResult,
-    required TResult Function(_ConfirmComplete value) confirmComplete,
-  }) {
-    return selectModulaLocationDetail(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Fetch value)? fetch,
-    TResult? Function(_FetchEmployees value)? fetchEmployees,
-    TResult? Function(_Search value)? search,
-    TResult? Function(_SelectEmployee value)? selectEmployee,
-    TResult? Function(_ChangeWarehouseFilter value)? changeWarehouseFilter,
-    TResult? Function(_ChangeDateRange value)? changeDateRange,
-    TResult? Function(_GenerateCode value)? generateCode,
-    TResult? Function(_Save value)? save,
-    TResult? Function(_GetById value)? getById,
-    TResult? Function(_Delete value)? delete,
-    TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_FetchLocationProgress value)? fetchLocationProgress,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
-    TResult? Function(_SelectProductLocation value)? selectProductLocation,
-    TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
-    TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
-    TResult? Function(_SearchSheet value)? searchSheet,
-    TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
-    TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
-    TResult? Function(_SaveCountDetails value)? saveCountDetails,
-    TResult? Function(_StageCountDetail value)? stageCountDetail,
-    TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
-    TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_CountScannedItem value)? countScannedItem,
-    TResult? Function(_FindCountByCode value)? findCountByCode,
-    TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
-    TResult? Function(_ConfirmComplete value)? confirmComplete,
-  }) {
-    return selectModulaLocationDetail?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Fetch value)? fetch,
-    TResult Function(_FetchEmployees value)? fetchEmployees,
-    TResult Function(_Search value)? search,
-    TResult Function(_SelectEmployee value)? selectEmployee,
-    TResult Function(_ChangeWarehouseFilter value)? changeWarehouseFilter,
-    TResult Function(_ChangeDateRange value)? changeDateRange,
-    TResult Function(_GenerateCode value)? generateCode,
-    TResult Function(_Save value)? save,
-    TResult Function(_GetById value)? getById,
-    TResult Function(_Delete value)? delete,
-    TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_FetchLocationProgress value)? fetchLocationProgress,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
-    TResult Function(_SelectProductLocation value)? selectProductLocation,
-    TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
-    TResult Function(_ClearLocationFilter value)? clearLocationFilter,
-    TResult Function(_SearchSheet value)? searchSheet,
-    TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
-    TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
-    TResult Function(_SaveCountDetails value)? saveCountDetails,
-    TResult Function(_StageCountDetail value)? stageCountDetail,
-    TResult Function(_UnstageCountDetail value)? unstageCountDetail,
-    TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_CountScannedItem value)? countScannedItem,
-    TResult Function(_FindCountByCode value)? findCountByCode,
-    TResult Function(_ClearScanCountResult value)? clearScanCountResult,
-    TResult Function(_ConfirmComplete value)? confirmComplete,
-    required TResult orElse(),
-  }) {
-    if (selectModulaLocationDetail != null) {
-      return selectModulaLocationDetail(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _SelectModulaLocationDetail implements InventoryCheckEvent {
-  const factory _SelectModulaLocationDetail({final int? detailId}) =
-      _$SelectModulaLocationDetailImpl;
-
-  int? get detailId;
-  @JsonKey(ignore: true)
-  _$$SelectModulaLocationDetailImplCopyWith<_$SelectModulaLocationDetailImpl>
       get copyWith => throw _privateConstructorUsedError;
 }
 
@@ -5414,8 +5024,9 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -5455,8 +5066,8 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -5495,8 +5106,8 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -5540,8 +5151,6 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -5580,8 +5189,6 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -5617,8 +5224,6 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -5726,8 +5331,9 @@ class _$SearchSheetImpl implements _SearchSheet {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -5767,8 +5373,8 @@ class _$SearchSheetImpl implements _SearchSheet {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -5807,8 +5413,8 @@ class _$SearchSheetImpl implements _SearchSheet {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -5852,8 +5458,6 @@ class _$SearchSheetImpl implements _SearchSheet {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -5892,8 +5496,6 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -5929,8 +5531,6 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -6043,8 +5643,9 @@ class _$FilterSheetImpl implements _FilterSheet {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -6084,8 +5685,8 @@ class _$FilterSheetImpl implements _FilterSheet {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -6124,8 +5725,8 @@ class _$FilterSheetImpl implements _FilterSheet {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -6169,8 +5770,6 @@ class _$FilterSheetImpl implements _FilterSheet {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -6209,8 +5808,6 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -6246,8 +5843,6 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -6374,8 +5969,9 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -6415,8 +6011,8 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -6455,8 +6051,8 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -6500,8 +6096,6 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -6540,8 +6134,6 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -6577,8 +6169,6 @@ class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -6698,8 +6288,9 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -6739,8 +6330,8 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -6779,8 +6370,8 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -6824,8 +6415,6 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -6864,8 +6453,6 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -6901,8 +6488,6 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -7035,8 +6620,9 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -7076,8 +6662,8 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -7116,8 +6702,8 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -7161,8 +6747,6 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -7201,8 +6785,6 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -7238,8 +6820,6 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -7357,8 +6937,9 @@ class _$StageCountDetailImpl implements _StageCountDetail {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -7398,8 +6979,8 @@ class _$StageCountDetailImpl implements _StageCountDetail {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -7438,8 +7019,8 @@ class _$StageCountDetailImpl implements _StageCountDetail {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -7483,8 +7064,6 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -7523,8 +7102,6 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -7560,8 +7137,6 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -7676,8 +7251,9 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -7717,8 +7293,8 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -7757,8 +7333,8 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -7802,8 +7378,6 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -7842,8 +7416,6 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -7879,8 +7451,6 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -7972,8 +7542,9 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -8013,8 +7584,8 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -8053,8 +7624,8 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -8098,8 +7669,6 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -8138,8 +7707,6 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -8175,8 +7742,6 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -8295,8 +7860,9 @@ class _$CountScannedItemImpl implements _CountScannedItem {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -8336,8 +7902,8 @@ class _$CountScannedItemImpl implements _CountScannedItem {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -8376,8 +7942,8 @@ class _$CountScannedItemImpl implements _CountScannedItem {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -8421,8 +7987,6 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -8461,8 +8025,6 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -8498,8 +8060,6 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -8614,8 +8174,9 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -8655,8 +8216,8 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -8695,8 +8256,8 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -8740,8 +8301,6 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -8780,8 +8339,6 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -8817,8 +8374,6 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -8906,8 +8461,9 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -8947,8 +8503,8 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -8987,8 +8543,8 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -9032,8 +8588,6 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -9072,8 +8626,6 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -9109,8 +8661,6 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
@@ -9228,8 +8778,9 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
         fetchLocationProgress,
     required TResult Function(InventoryLocationGroup group) selectLocationScope,
     required TResult Function(int? productLocationId) selectProductLocation,
-    required TResult Function(int? modulaLocationId) selectModulaLocation,
-    required TResult Function(int? detailId) selectModulaLocationDetail,
+    required TResult Function(
+            int? modulaLocationId, int? modulaLocationDetailId)
+        selectModulaLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSheetFilter? filter) filterSheet,
@@ -9269,8 +8820,8 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
         fetchLocationProgress,
     TResult? Function(InventoryLocationGroup group)? selectLocationScope,
     TResult? Function(int? productLocationId)? selectProductLocation,
-    TResult? Function(int? modulaLocationId)? selectModulaLocation,
-    TResult? Function(int? detailId)? selectModulaLocationDetail,
+    TResult? Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -9309,8 +8860,8 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
         fetchLocationProgress,
     TResult Function(InventoryLocationGroup group)? selectLocationScope,
     TResult Function(int? productLocationId)? selectProductLocation,
-    TResult Function(int? modulaLocationId)? selectModulaLocation,
-    TResult Function(int? detailId)? selectModulaLocationDetail,
+    TResult Function(int? modulaLocationId, int? modulaLocationDetailId)?
+        selectModulaLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSheetFilter? filter)? filterSheet,
@@ -9354,8 +8905,6 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     required TResult Function(_SelectProductLocation value)
         selectProductLocation,
     required TResult Function(_SelectModulaLocation value) selectModulaLocation,
-    required TResult Function(_SelectModulaLocationDetail value)
-        selectModulaLocationDetail,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
@@ -9394,8 +8943,6 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectProductLocation value)? selectProductLocation,
     TResult? Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult? Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
@@ -9431,8 +8978,6 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectProductLocation value)? selectProductLocation,
     TResult Function(_SelectModulaLocation value)? selectModulaLocation,
-    TResult Function(_SelectModulaLocationDetail value)?
-        selectModulaLocationDetail,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,

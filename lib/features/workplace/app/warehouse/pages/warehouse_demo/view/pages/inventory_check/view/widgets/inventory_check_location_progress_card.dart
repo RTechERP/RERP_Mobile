@@ -3,13 +3,14 @@ import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
 
-/// Card "Tiến độ theo vị trí" — chia thành 3 ô: Chưa có / Kho / Modula.
+/// Card "Tiến độ theo vị trí" — chia thành 2 ô: Chưa có / Kho Demo.
 ///
 /// Mỗi ô tổng hợp số liệu của 1 nhóm vị trí và là nút chọn nhóm đang xem.
 /// Bấm vào 1 ô sẽ lọc danh sách sản phẩm theo nhóm đó; bấm 1 vị trí cụ thể
 /// trong danh sách chi tiết bên dưới sẽ lọc theo vị trí đó.
 ///
-/// Dữ liệu lấy từ API `GET /WarehouseInventoryCount/get-location-progress-mobile`.
+/// Vị trí Modula không còn là 1 ô riêng: nó nằm chung trong danh sách của
+/// "Kho Demo" dưới dạng 1 nhánh cây (xem `InventoryCheckLocationList`).
 class InventoryCheckLocationProgressCard extends StatelessWidget {
   const InventoryCheckLocationProgressCard({
     super.key,
@@ -26,13 +27,13 @@ class InventoryCheckLocationProgressCard extends StatelessWidget {
   /// Số sản phẩm thuộc từng nhóm vị trí (tính từ danh sách sản phẩm).
   final InventoryLocationCounts counts;
 
-  /// Đang tải số liệu 3 nhóm vị trí (hiển thị `--` thay cho `0/0`).
+  /// Đang tải số liệu 2 nhóm vị trí (hiển thị `--` thay cho `0/0`).
   final bool isLoadingCounts;
 
   /// Nhóm vị trí đang được chọn.
   final InventoryLocationGroup activeGroup;
 
-  /// Callback khi bấm 1 trong 3 ô.
+  /// Callback khi bấm 1 trong 2 ô.
   final void Function(InventoryLocationGroup group) onSelectGroup;
 
   @override
@@ -41,7 +42,6 @@ class InventoryCheckLocationProgressCard extends StatelessWidget {
 
     final noLocation = counts.noLocation;
     final warehouse = counts.warehouse;
-    final modula = counts.modula;
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
@@ -70,9 +70,9 @@ class InventoryCheckLocationProgressCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
 
-          /// ===== 3 Ô CHỌN NHÓM VỊ TRÍ =====
+          /// ===== 2 Ô CHỌN NHÓM VỊ TRÍ =====
           ///
-          /// Bọc trong [IntrinsicHeight] để 3 ô cao bằng nhau: `stretch` yêu cầu
+          /// Bọc trong [IntrinsicHeight] để 2 ô cao bằng nhau: `stretch` yêu cầu
           /// chiều cao hữu hạn, mà `Column` cha lại không giới hạn chiều cao.
           IntrinsicHeight(
             child: Row(
@@ -94,7 +94,7 @@ class InventoryCheckLocationProgressCard extends StatelessWidget {
                 Expanded(
                   child: _ScopeTile(
                     icon: Icons.warehouse_outlined,
-                    label: 'Kho',
+                    label: 'Kho Demo',
                     total: warehouse,
                     counted: counts.warehouseCounted,
                     isLoading: isLoadingCounts,
@@ -102,18 +102,6 @@ class InventoryCheckLocationProgressCard extends StatelessWidget {
                         activeGroup == InventoryLocationGroup.productLocation,
                     onTap: () =>
                         onSelectGroup(InventoryLocationGroup.productLocation),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _ScopeTile(
-                    icon: Icons.grid_view_outlined,
-                    label: 'Modula',
-                    total: modula,
-                    counted: counts.modulaCounted,
-                    isLoading: isLoadingCounts,
-                    isActive: activeGroup == InventoryLocationGroup.modula,
-                    onTap: () => onSelectGroup(InventoryLocationGroup.modula),
                   ),
                 ),
               ],
