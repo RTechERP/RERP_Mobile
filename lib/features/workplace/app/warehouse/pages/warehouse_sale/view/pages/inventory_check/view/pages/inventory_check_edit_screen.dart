@@ -52,6 +52,9 @@ class _InventoryCheckSaleEditScreenState
   /// Controller của ô kho kiểm kê — nhận tên kho được chọn trong sheet.
   final _warehouseController = TextEditingController();
 
+  /// Controller của ô nhóm sản phẩm — nhận tên nhóm được chọn trong sheet.
+  final _productGroupController = TextEditingController();
+
   /// Ngày kiểm kê đang chọn.
   late DateTime _dateCount;
 
@@ -66,6 +69,9 @@ class _InventoryCheckSaleEditScreenState
 
   /// Kho kiểm kê đang chọn (để lấy id khi submit).
   InventoryCheckSaleWarehouse? _selectedWarehouse;
+
+  /// Id nhóm sản phẩm fill từ API (null = kiểm kê toàn kho).
+  int? _productGroupId;
 
   /// Id nhân viên kiểm kê fill từ API.
   int? _employeeId;
@@ -96,6 +102,7 @@ class _InventoryCheckSaleEditScreenState
     _codeController.dispose();
     _employeeController.dispose();
     _warehouseController.dispose();
+    _productGroupController.dispose();
     super.dispose();
   }
 
@@ -122,15 +129,18 @@ class _InventoryCheckSaleEditScreenState
       _note = (detail.note ?? '').trim();
       _warehouseId = detail.warehouseId;
       _employeeId = detail.employeeId;
+      _productGroupId = detail.productGroupId;
       _isComplete = detail.isComplete ?? false;
       _dateCount = _parseDate(detail.dateCount);
       _syncEmployeeName(state.employees);
       _syncWarehouseName(state.warehouses);
+      unawaited(_syncProductGroupName());
       if (mounted) setState(() {});
     } else {
       // Danh sách nhân viên / kho về sau → bổ sung tên vào ô (no-op nếu đã đủ).
       _syncEmployeeName(state.employees);
       _syncWarehouseName(state.warehouses);
+      unawaited(_syncProductGroupName());
     }
 
     if (state.saveSuccess) {
@@ -178,6 +188,31 @@ class _InventoryCheckSaleEditScreenState
     }
   }
 
+  /// Đồng bộ tên nhóm sản phẩm vào ô nhập.
+  ///
+  /// Danh sách nhóm phải gọi API theo kho nên chạy bất đồng bộ: tải xong thì
+  /// tìm đúng nhóm theo `_productGroupId` và điền tên vào ô (không ghi đè nếu
+  /// người dùng đã chọn nhóm khác trong lúc chờ).
+  Future<void> _syncProductGroupName() async {
+    final id = _productGroupId;
+    final warehouseId = _warehouseId;
+    if (id == null || warehouseId == null) return;
+
+    final groups = await bloc.loadProductGroups(warehouseId);
+    if (!mounted || _productGroupId != id) return;
+
+    for (final group in groups) {
+      if (group.id != id) continue;
+      final name = (group.groupName ?? '').trim();
+      if (name.isEmpty) return;
+      _productGroupController.text = name;
+      _formKey.currentState?.fields['inventory_check_product_group']?.didChange(
+        name,
+      );
+      return;
+    }
+  }
+
   /// Parse ngày kiểm kê từ API (`yyyy-MM-ddTHH:mm:ss`) — lấy phần ngày.
   static DateTime _parseDate(String? raw) {
     final parsed = DateTime.tryParse(raw ?? '');
@@ -218,6 +253,7 @@ class _InventoryCheckSaleEditScreenState
                       formKey: _formKey,
                       codeController: _codeController,
                       employeeController: _employeeController,
+                      productGroupController: _productGroupController,
                       name: _name,
                       dateCount: _dateCount,
                       warehouseController: _warehouseController,
@@ -227,6 +263,7 @@ class _InventoryCheckSaleEditScreenState
                       onDateChanged: (value) => _dateCount = value,
                       onTapWarehouse: _openWarehouseSheet,
                       onTapEmployee: _openEmployeeSheet,
+                      onTapProductGroup: _openProductGroupSheet,
                     ),
                   ],
                 ),
@@ -319,7 +356,13 @@ class _InventoryCheckSaleEditScreenState
         return name.isEmpty ? code : '$code - $name';
       },
       onSelected: (item) {
-        setState(() => _selectedWarehouse = item);
+        setState(() {
+          _selectedWarehouse = item;
+          _warehouseId = item.id;
+          // Nhóm sản phẩm thuộc kho cũ → bỏ chọn để người dùng chọn lại.
+          _productGroupId = null;
+          _productGroupController.clear();
+        });
         final name = (item.warehouseName ?? '').trim();
         if (_warehouseController.text != name) {
           _warehouseController.text = name;
@@ -327,6 +370,57 @@ class _InventoryCheckSaleEditScreenState
         _formKey.currentState?.fields['inventory_check_warehouse']?.didChange(
           name,
         );
+        _formKey.currentState?.fields['inventory_check_product_group']
+            ?.didChange('');
+      },
+    );
+  }
+
+  /// Mở sheet chọn nhóm sản phẩm (không bắt buộc) rồi đồng bộ giá trị vào form.
+  ///
+  /// Danh sách nhóm lấy từ API `product-group-new` theo kho đang chọn; phải
+  /// chọn kho trước vì nhóm gắn với từng kho.
+  Future<void> _openProductGroupSheet() async {
+    final warehouseId = _selectedWarehouse?.id ?? _warehouseId;
+    if (warehouseId == null) {
+      context.showMessage(
+        'Vui lòng chọn kho kiểm kê trước',
+        type: SnackBarType.info,
+      );
+      return;
+    }
+
+    final groups = await bloc.loadProductGroups(warehouseId);
+    if (!mounted) return;
+    if (groups.isEmpty) {
+      context.showMessage(
+        'Kho này chưa có nhóm sản phẩm',
+        type: SnackBarType.error,
+      );
+      return;
+    }
+
+    await openSelectBottomSheet<InventoryCheckSaleProductGroup>(
+      context: context,
+      title: 'Chọn nhóm sản phẩm',
+      items: groups,
+      hintText: 'Tìm theo mã hoặc tên nhóm...',
+      displayText: (item) {
+        final code = (item.groupCode ?? '').trim();
+        final name = (item.groupName ?? '').trim();
+        if (code.isEmpty) return name;
+        return name.isEmpty ? code : '$code - $name';
+      },
+      onSelected: (item) {
+        setState(() {
+          _productGroupId = item.id;
+        });
+        final name = (item.groupName ?? '').trim();
+        if (_productGroupController.text != name) {
+          _productGroupController.text = name;
+        }
+        _formKey.currentState?.fields['inventory_check_product_group']
+            ?.didChange(name);
       },
     );
   }
@@ -401,6 +495,7 @@ class _InventoryCheckSaleEditScreenState
           name: name,
           warehouseId: warehouseId,
           employeeId: employeeId,
+          productGroupId: _productGroupId,
           dateCount: _buildDateCount(),
           note: note.isEmpty ? null : note,
           isComplete: isComplete,

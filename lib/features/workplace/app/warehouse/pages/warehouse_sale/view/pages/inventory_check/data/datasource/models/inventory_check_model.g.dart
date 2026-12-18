@@ -74,6 +74,7 @@ _$$InventoryCountSaleSavePayloadImplFromJson(Map<String, dynamic> json) =>
       name: json['Name'] as String,
       warehouseId: (json['WarehouseID'] as num).toInt(),
       employeeId: (json['EmployeeID'] as num).toInt(),
+      productGroupId: (json['ProductGroupID'] as num?)?.toInt(),
       dateCount: json['DateCount'] as String,
       note: json['Note'] as String?,
       isComplete: json['IsComplete'] as bool? ?? false,
@@ -87,6 +88,7 @@ Map<String, dynamic> _$$InventoryCountSaleSavePayloadImplToJson(
   'Name': instance.name,
   'WarehouseID': instance.warehouseId,
   'EmployeeID': instance.employeeId,
+  'ProductGroupID': instance.productGroupId,
   'DateCount': instance.dateCount,
   'Note': instance.note,
   'IsComplete': instance.isComplete,
@@ -136,6 +138,7 @@ _$InventoryCountSaleDetailImpl _$$InventoryCountSaleDetailImplFromJson(
   name: json['Name'] as String?,
   warehouseId: (json['WareHouseID'] as num?)?.toInt(),
   employeeId: (json['EmployeeID'] as num?)?.toInt(),
+  productGroupId: (json['ProductGroupID'] as num?)?.toInt(),
   dateCount: json['DateCount'] as String?,
   note: json['Note'] as String?,
   createdDate: json['CreatedDate'] as String?,
@@ -154,6 +157,7 @@ Map<String, dynamic> _$$InventoryCountSaleDetailImplToJson(
   'Name': instance.name,
   'WareHouseID': instance.warehouseId,
   'EmployeeID': instance.employeeId,
+  'ProductGroupID': instance.productGroupId,
   'DateCount': instance.dateCount,
   'Note': instance.note,
   'CreatedDate': instance.createdDate,
@@ -242,6 +246,32 @@ Map<String, dynamic> _$$InventoryCheckSaleWarehouseImplToJson(
   'ID': instance.id,
   'WarehouseCode': instance.warehouseCode,
   'WarehouseName': instance.warehouseName,
+};
+
+_$InventoryCheckSaleProductGroupImpl
+_$$InventoryCheckSaleProductGroupImplFromJson(Map<String, dynamic> json) =>
+    _$InventoryCheckSaleProductGroupImpl(
+      id: (json['ID'] as num?)?.toInt(),
+      groupCode: json['ProductGroupID'] as String?,
+      groupName: json['ProductGroupName'] as String?,
+      isVisible: json['IsVisible'] as bool?,
+      employeeId: (json['EmployeeID'] as num?)?.toInt(),
+      parentId: (json['ParentID'] as num?)?.toInt(),
+      stt: (json['STT'] as num?)?.toInt(),
+      isView: (json['IsView'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$$InventoryCheckSaleProductGroupImplToJson(
+  _$InventoryCheckSaleProductGroupImpl instance,
+) => <String, dynamic>{
+  'ID': instance.id,
+  'ProductGroupID': instance.groupCode,
+  'ProductGroupName': instance.groupName,
+  'IsVisible': instance.isVisible,
+  'EmployeeID': instance.employeeId,
+  'ParentID': instance.parentId,
+  'STT': instance.stt,
+  'IsView': instance.isView,
 };
 
 _$InventoryProductGroupRtcSaleImpl _$$InventoryProductGroupRtcSaleImplFromJson(

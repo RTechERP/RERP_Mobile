@@ -97,6 +97,9 @@ class InventoryCountSaleSavePayload with _$InventoryCountSaleSavePayload {
     /// Id nhân viên kiểm kê.
     @JsonKey(name: 'EmployeeID') required int employeeId,
 
+    /// Id nhóm sản phẩm cần kiểm kê (null = kiểm kê toàn kho).
+    @JsonKey(name: 'ProductGroupID') int? productGroupId,
+
     /// Thời điểm kiểm kê (ISO).
     @JsonKey(name: 'DateCount') required String dateCount,
 
@@ -152,6 +155,10 @@ class InventoryCountSaleDetail with _$InventoryCountSaleDetail {
     /// Id kho thực hiện kiểm kê (khớp `ID` của API `get-warehouses`).
     @JsonKey(name: 'WareHouseID') int? warehouseId,
     @JsonKey(name: 'EmployeeID') int? employeeId,
+
+    /// Id nhóm sản phẩm của đợt kiểm kê (null = toàn kho).
+    @JsonKey(name: 'ProductGroupID') int? productGroupId,
+
     @JsonKey(name: 'DateCount') String? dateCount,
     @JsonKey(name: 'Note') String? note,
     @JsonKey(name: 'CreatedDate') String? createdDate,
@@ -233,6 +240,43 @@ class InventoryCheckSaleWarehouse with _$InventoryCheckSaleWarehouse {
 
   factory InventoryCheckSaleWarehouse.fromJson(Map<String, dynamic> json) =>
       _$InventoryCheckSaleWarehouseFromJson(json);
+}
+
+/// Nhóm sản phẩm (loại kho) dùng cho đợt kiểm kê.
+///
+/// Trả về từ API
+/// `GET /ProductGroup/product-group-new?warehouseId=1&isDeleted=false&isVisible=true`:
+/// `{ "ID": 4, "ProductGroupID": "V", "ProductGroupName": "VISION", ... }`.
+@freezed
+class InventoryCheckSaleProductGroup with _$InventoryCheckSaleProductGroup {
+  const factory InventoryCheckSaleProductGroup({
+    /// Id nhóm sản phẩm (khớp `ProductGroupID` trong payload lưu đợt kiểm kê).
+    @JsonKey(name: 'ID') int? id,
+
+    /// Mã nhóm sản phẩm (vd. `V`).
+    @JsonKey(name: 'ProductGroupID') String? groupCode,
+
+    /// Tên nhóm sản phẩm (vd. `VISION`).
+    @JsonKey(name: 'ProductGroupName') String? groupName,
+
+    /// Nhóm đang hiển thị hay bị ẩn.
+    @JsonKey(name: 'IsVisible') bool? isVisible,
+
+    /// Id nhân viên phụ trách nhóm.
+    @JsonKey(name: 'EmployeeID') int? employeeId,
+
+    /// Id nhóm cha (0 = nhóm gốc).
+    @JsonKey(name: 'ParentID') int? parentId,
+
+    /// Thứ tự hiển thị.
+    @JsonKey(name: 'STT') int? stt,
+
+    /// Cờ xem của nhóm.
+    @JsonKey(name: 'IsView') int? isView,
+  }) = _InventoryCheckSaleProductGroup;
+
+  factory InventoryCheckSaleProductGroup.fromJson(Map<String, dynamic> json) =>
+      _$InventoryCheckSaleProductGroupFromJson(json);
 }
 
 /// Nhóm sản phẩm RTC trong kho.

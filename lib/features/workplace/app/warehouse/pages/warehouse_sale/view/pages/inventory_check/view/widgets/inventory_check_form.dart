@@ -14,6 +14,7 @@ class InventoryCheckSaleForm extends StatelessWidget {
     required this.formKey,
     required this.codeController,
     required this.employeeController,
+    required this.productGroupController,
     required this.name,
     required this.dateCount,
     required this.warehouseController,
@@ -23,6 +24,7 @@ class InventoryCheckSaleForm extends StatelessWidget {
     required this.onDateChanged,
     required this.onTapWarehouse,
     required this.onTapEmployee,
+    required this.onTapProductGroup,
     this.isGeneratingCode = false,
   });
 
@@ -45,6 +47,9 @@ class InventoryCheckSaleForm extends StatelessWidget {
   /// Controller của ô kho kiểm kê — nhận tên kho được chọn trong sheet.
   final TextEditingController warehouseController;
 
+  /// Controller của ô nhóm sản phẩm — nhận tên nhóm được chọn trong sheet.
+  final TextEditingController productGroupController;
+
   /// Id nhân viên kiểm kê đang chọn (null = chưa chọn).
   final int? employeeId;
 
@@ -62,6 +67,9 @@ class InventoryCheckSaleForm extends StatelessWidget {
 
   /// Callback mở sheet chọn người kiểm kê.
   final VoidCallback onTapEmployee;
+
+  /// Callback mở sheet chọn nhóm sản phẩm.
+  final VoidCallback onTapProductGroup;
 
   /// Đang sinh mã đợt từ API (chỉ có ở màn tạo mới).
   final bool isGeneratingCode;
@@ -151,6 +159,25 @@ class InventoryCheckSaleForm extends StatelessWidget {
                   validator: (_) => warehouseController.text.trim().isEmpty
                       ? 'Vui lòng chọn kho kiểm kê'
                       : null,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            /// ===== NHÓM SẢN PHẨM =====
+            /// Không bắt buộc: bỏ trống nghĩa là kiểm kê toàn kho.
+            /// Danh sách nhóm từ `product-group-new` theo kho đang chọn.
+            GestureDetector(
+              onTap: onTapProductGroup,
+              child: AbsorbPointer(
+                child: FormInputField(
+                  nameForm: 'inventory_check_product_group',
+                  nameTextField: 'inventory_check_product_group_field',
+                  label: 'Nhóm sản phẩm',
+                  icon: Icons.category_outlined,
+                  controller: productGroupController,
+                  readOnly: true,
+                  isRequired: false,
                 ),
               ),
             ),

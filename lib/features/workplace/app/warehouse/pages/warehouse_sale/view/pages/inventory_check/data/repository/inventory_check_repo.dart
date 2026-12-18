@@ -11,6 +11,10 @@ abstract class InventoryCheckSaleRepo {
   /// Lấy danh sách kho dùng cho đợt kiểm kê (từ `get-warehouses`).
   Future<Either<BaseError, List<InventoryCheckSaleWarehouse>>> getWarehouses();
 
+  /// Lấy danh sách nhóm sản phẩm của kho (từ `product-group-new`).
+  Future<Either<BaseError, List<InventoryCheckSaleProductGroup>>>
+  getProductGroups({required int warehouseId});
+
   /// Lấy danh sách đợt kiểm kê trong khoảng ngày [dateStart] → [dateEnd]
   /// (định dạng `yyyy-MM-dd`).
   Future<Either<BaseError, List<InventoryCountSaleItem>>>

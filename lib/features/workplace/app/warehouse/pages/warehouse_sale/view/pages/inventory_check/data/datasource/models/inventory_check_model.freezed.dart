@@ -892,6 +892,10 @@ mixin _$InventoryCountSaleSavePayload {
   @JsonKey(name: 'EmployeeID')
   int get employeeId => throw _privateConstructorUsedError;
 
+  /// Id nhóm sản phẩm cần kiểm kê (null = kiểm kê toàn kho).
+  @JsonKey(name: 'ProductGroupID')
+  int? get productGroupId => throw _privateConstructorUsedError;
+
   /// Thời điểm kiểm kê (ISO).
   @JsonKey(name: 'DateCount')
   String get dateCount => throw _privateConstructorUsedError;
@@ -927,6 +931,7 @@ abstract class $InventoryCountSaleSavePayloadCopyWith<$Res> {
     @JsonKey(name: 'Name') String name,
     @JsonKey(name: 'WarehouseID') int warehouseId,
     @JsonKey(name: 'EmployeeID') int employeeId,
+    @JsonKey(name: 'ProductGroupID') int? productGroupId,
     @JsonKey(name: 'DateCount') String dateCount,
     @JsonKey(name: 'Note') String? note,
     @JsonKey(name: 'IsComplete') bool isComplete,
@@ -954,6 +959,7 @@ class _$InventoryCountSaleSavePayloadCopyWithImpl<
     Object? name = null,
     Object? warehouseId = null,
     Object? employeeId = null,
+    Object? productGroupId = freezed,
     Object? dateCount = null,
     Object? note = freezed,
     Object? isComplete = null,
@@ -980,6 +986,10 @@ class _$InventoryCountSaleSavePayloadCopyWithImpl<
                 ? _value.employeeId
                 : employeeId // ignore: cast_nullable_to_non_nullable
                       as int,
+            productGroupId: freezed == productGroupId
+                ? _value.productGroupId
+                : productGroupId // ignore: cast_nullable_to_non_nullable
+                      as int?,
             dateCount: null == dateCount
                 ? _value.dateCount
                 : dateCount // ignore: cast_nullable_to_non_nullable
@@ -1013,6 +1023,7 @@ abstract class _$$InventoryCountSaleSavePayloadImplCopyWith<$Res>
     @JsonKey(name: 'Name') String name,
     @JsonKey(name: 'WarehouseID') int warehouseId,
     @JsonKey(name: 'EmployeeID') int employeeId,
+    @JsonKey(name: 'ProductGroupID') int? productGroupId,
     @JsonKey(name: 'DateCount') String dateCount,
     @JsonKey(name: 'Note') String? note,
     @JsonKey(name: 'IsComplete') bool isComplete,
@@ -1040,6 +1051,7 @@ class __$$InventoryCountSaleSavePayloadImplCopyWithImpl<$Res>
     Object? name = null,
     Object? warehouseId = null,
     Object? employeeId = null,
+    Object? productGroupId = freezed,
     Object? dateCount = null,
     Object? note = freezed,
     Object? isComplete = null,
@@ -1066,6 +1078,10 @@ class __$$InventoryCountSaleSavePayloadImplCopyWithImpl<$Res>
             ? _value.employeeId
             : employeeId // ignore: cast_nullable_to_non_nullable
                   as int,
+        productGroupId: freezed == productGroupId
+            ? _value.productGroupId
+            : productGroupId // ignore: cast_nullable_to_non_nullable
+                  as int?,
         dateCount: null == dateCount
             ? _value.dateCount
             : dateCount // ignore: cast_nullable_to_non_nullable
@@ -1093,6 +1109,7 @@ class _$InventoryCountSaleSavePayloadImpl
     @JsonKey(name: 'Name') required this.name,
     @JsonKey(name: 'WarehouseID') required this.warehouseId,
     @JsonKey(name: 'EmployeeID') required this.employeeId,
+    @JsonKey(name: 'ProductGroupID') this.productGroupId,
     @JsonKey(name: 'DateCount') required this.dateCount,
     @JsonKey(name: 'Note') this.note,
     @JsonKey(name: 'IsComplete') this.isComplete = false,
@@ -1127,6 +1144,11 @@ class _$InventoryCountSaleSavePayloadImpl
   @JsonKey(name: 'EmployeeID')
   final int employeeId;
 
+  /// Id nhóm sản phẩm cần kiểm kê (null = kiểm kê toàn kho).
+  @override
+  @JsonKey(name: 'ProductGroupID')
+  final int? productGroupId;
+
   /// Thời điểm kiểm kê (ISO).
   @override
   @JsonKey(name: 'DateCount')
@@ -1144,7 +1166,7 @@ class _$InventoryCountSaleSavePayloadImpl
 
   @override
   String toString() {
-    return 'InventoryCountSaleSavePayload(id: $id, code: $code, name: $name, warehouseId: $warehouseId, employeeId: $employeeId, dateCount: $dateCount, note: $note, isComplete: $isComplete)';
+    return 'InventoryCountSaleSavePayload(id: $id, code: $code, name: $name, warehouseId: $warehouseId, employeeId: $employeeId, productGroupId: $productGroupId, dateCount: $dateCount, note: $note, isComplete: $isComplete)';
   }
 
   @override
@@ -1159,6 +1181,8 @@ class _$InventoryCountSaleSavePayloadImpl
                 other.warehouseId == warehouseId) &&
             (identical(other.employeeId, employeeId) ||
                 other.employeeId == employeeId) &&
+            (identical(other.productGroupId, productGroupId) ||
+                other.productGroupId == productGroupId) &&
             (identical(other.dateCount, dateCount) ||
                 other.dateCount == dateCount) &&
             (identical(other.note, note) || other.note == note) &&
@@ -1175,6 +1199,7 @@ class _$InventoryCountSaleSavePayloadImpl
     name,
     warehouseId,
     employeeId,
+    productGroupId,
     dateCount,
     note,
     isComplete,
@@ -1205,6 +1230,7 @@ abstract class _InventoryCountSaleSavePayload
     @JsonKey(name: 'Name') required final String name,
     @JsonKey(name: 'WarehouseID') required final int warehouseId,
     @JsonKey(name: 'EmployeeID') required final int employeeId,
+    @JsonKey(name: 'ProductGroupID') final int? productGroupId,
     @JsonKey(name: 'DateCount') required final String dateCount,
     @JsonKey(name: 'Note') final String? note,
     @JsonKey(name: 'IsComplete') final bool isComplete,
@@ -1233,6 +1259,10 @@ abstract class _InventoryCountSaleSavePayload
   /// Id nhân viên kiểm kê.
   @JsonKey(name: 'EmployeeID')
   int get employeeId;
+  @override
+  /// Id nhóm sản phẩm cần kiểm kê (null = kiểm kê toàn kho).
+  @JsonKey(name: 'ProductGroupID')
+  int? get productGroupId;
   @override
   /// Thời điểm kiểm kê (ISO).
   @JsonKey(name: 'DateCount')
@@ -1749,6 +1779,10 @@ mixin _$InventoryCountSaleDetail {
   int? get warehouseId => throw _privateConstructorUsedError;
   @JsonKey(name: 'EmployeeID')
   int? get employeeId => throw _privateConstructorUsedError;
+
+  /// Id nhóm sản phẩm của đợt kiểm kê (null = toàn kho).
+  @JsonKey(name: 'ProductGroupID')
+  int? get productGroupId => throw _privateConstructorUsedError;
   @JsonKey(name: 'DateCount')
   String? get dateCount => throw _privateConstructorUsedError;
   @JsonKey(name: 'Note')
@@ -1785,6 +1819,7 @@ abstract class $InventoryCountSaleDetailCopyWith<$Res> {
     @JsonKey(name: 'Name') String? name,
     @JsonKey(name: 'WareHouseID') int? warehouseId,
     @JsonKey(name: 'EmployeeID') int? employeeId,
+    @JsonKey(name: 'ProductGroupID') int? productGroupId,
     @JsonKey(name: 'DateCount') String? dateCount,
     @JsonKey(name: 'Note') String? note,
     @JsonKey(name: 'CreatedDate') String? createdDate,
@@ -1817,6 +1852,7 @@ class _$InventoryCountSaleDetailCopyWithImpl<
     Object? name = freezed,
     Object? warehouseId = freezed,
     Object? employeeId = freezed,
+    Object? productGroupId = freezed,
     Object? dateCount = freezed,
     Object? note = freezed,
     Object? createdDate = freezed,
@@ -1847,6 +1883,10 @@ class _$InventoryCountSaleDetailCopyWithImpl<
             employeeId: freezed == employeeId
                 ? _value.employeeId
                 : employeeId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            productGroupId: freezed == productGroupId
+                ? _value.productGroupId
+                : productGroupId // ignore: cast_nullable_to_non_nullable
                       as int?,
             dateCount: freezed == dateCount
                 ? _value.dateCount
@@ -1901,6 +1941,7 @@ abstract class _$$InventoryCountSaleDetailImplCopyWith<$Res>
     @JsonKey(name: 'Name') String? name,
     @JsonKey(name: 'WareHouseID') int? warehouseId,
     @JsonKey(name: 'EmployeeID') int? employeeId,
+    @JsonKey(name: 'ProductGroupID') int? productGroupId,
     @JsonKey(name: 'DateCount') String? dateCount,
     @JsonKey(name: 'Note') String? note,
     @JsonKey(name: 'CreatedDate') String? createdDate,
@@ -1933,6 +1974,7 @@ class __$$InventoryCountSaleDetailImplCopyWithImpl<$Res>
     Object? name = freezed,
     Object? warehouseId = freezed,
     Object? employeeId = freezed,
+    Object? productGroupId = freezed,
     Object? dateCount = freezed,
     Object? note = freezed,
     Object? createdDate = freezed,
@@ -1963,6 +2005,10 @@ class __$$InventoryCountSaleDetailImplCopyWithImpl<$Res>
         employeeId: freezed == employeeId
             ? _value.employeeId
             : employeeId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        productGroupId: freezed == productGroupId
+            ? _value.productGroupId
+            : productGroupId // ignore: cast_nullable_to_non_nullable
                   as int?,
         dateCount: freezed == dateCount
             ? _value.dateCount
@@ -2010,6 +2056,7 @@ class _$InventoryCountSaleDetailImpl implements _InventoryCountSaleDetail {
     @JsonKey(name: 'Name') this.name,
     @JsonKey(name: 'WareHouseID') this.warehouseId,
     @JsonKey(name: 'EmployeeID') this.employeeId,
+    @JsonKey(name: 'ProductGroupID') this.productGroupId,
     @JsonKey(name: 'DateCount') this.dateCount,
     @JsonKey(name: 'Note') this.note,
     @JsonKey(name: 'CreatedDate') this.createdDate,
@@ -2040,6 +2087,11 @@ class _$InventoryCountSaleDetailImpl implements _InventoryCountSaleDetail {
   @override
   @JsonKey(name: 'EmployeeID')
   final int? employeeId;
+
+  /// Id nhóm sản phẩm của đợt kiểm kê (null = toàn kho).
+  @override
+  @JsonKey(name: 'ProductGroupID')
+  final int? productGroupId;
   @override
   @JsonKey(name: 'DateCount')
   final String? dateCount;
@@ -2067,7 +2119,7 @@ class _$InventoryCountSaleDetailImpl implements _InventoryCountSaleDetail {
 
   @override
   String toString() {
-    return 'InventoryCountSaleDetail(id: $id, code: $code, name: $name, warehouseId: $warehouseId, employeeId: $employeeId, dateCount: $dateCount, note: $note, createdDate: $createdDate, createdBy: $createdBy, updatedDate: $updatedDate, updatedBy: $updatedBy, isDeleted: $isDeleted, isComplete: $isComplete)';
+    return 'InventoryCountSaleDetail(id: $id, code: $code, name: $name, warehouseId: $warehouseId, employeeId: $employeeId, productGroupId: $productGroupId, dateCount: $dateCount, note: $note, createdDate: $createdDate, createdBy: $createdBy, updatedDate: $updatedDate, updatedBy: $updatedBy, isDeleted: $isDeleted, isComplete: $isComplete)';
   }
 
   @override
@@ -2082,6 +2134,8 @@ class _$InventoryCountSaleDetailImpl implements _InventoryCountSaleDetail {
                 other.warehouseId == warehouseId) &&
             (identical(other.employeeId, employeeId) ||
                 other.employeeId == employeeId) &&
+            (identical(other.productGroupId, productGroupId) ||
+                other.productGroupId == productGroupId) &&
             (identical(other.dateCount, dateCount) ||
                 other.dateCount == dateCount) &&
             (identical(other.note, note) || other.note == note) &&
@@ -2108,6 +2162,7 @@ class _$InventoryCountSaleDetailImpl implements _InventoryCountSaleDetail {
     name,
     warehouseId,
     employeeId,
+    productGroupId,
     dateCount,
     note,
     createdDate,
@@ -2140,6 +2195,7 @@ abstract class _InventoryCountSaleDetail implements InventoryCountSaleDetail {
     @JsonKey(name: 'Name') final String? name,
     @JsonKey(name: 'WareHouseID') final int? warehouseId,
     @JsonKey(name: 'EmployeeID') final int? employeeId,
+    @JsonKey(name: 'ProductGroupID') final int? productGroupId,
     @JsonKey(name: 'DateCount') final String? dateCount,
     @JsonKey(name: 'Note') final String? note,
     @JsonKey(name: 'CreatedDate') final String? createdDate,
@@ -2169,6 +2225,10 @@ abstract class _InventoryCountSaleDetail implements InventoryCountSaleDetail {
   @override
   @JsonKey(name: 'EmployeeID')
   int? get employeeId;
+  @override
+  /// Id nhóm sản phẩm của đợt kiểm kê (null = toàn kho).
+  @JsonKey(name: 'ProductGroupID')
+  int? get productGroupId;
   @override
   @JsonKey(name: 'DateCount')
   String? get dateCount;
@@ -3209,6 +3269,396 @@ abstract class _InventoryCheckSaleWarehouse
   @override
   @JsonKey(ignore: true)
   _$$InventoryCheckSaleWarehouseImplCopyWith<_$InventoryCheckSaleWarehouseImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+InventoryCheckSaleProductGroup _$InventoryCheckSaleProductGroupFromJson(
+  Map<String, dynamic> json,
+) {
+  return _InventoryCheckSaleProductGroup.fromJson(json);
+}
+
+/// @nodoc
+mixin _$InventoryCheckSaleProductGroup {
+  /// Id nhóm sản phẩm (khớp `ProductGroupID` trong payload lưu đợt kiểm kê).
+  @JsonKey(name: 'ID')
+  int? get id => throw _privateConstructorUsedError;
+
+  /// Mã nhóm sản phẩm (vd. `V`).
+  @JsonKey(name: 'ProductGroupID')
+  String? get groupCode => throw _privateConstructorUsedError;
+
+  /// Tên nhóm sản phẩm (vd. `VISION`).
+  @JsonKey(name: 'ProductGroupName')
+  String? get groupName => throw _privateConstructorUsedError;
+
+  /// Nhóm đang hiển thị hay bị ẩn.
+  @JsonKey(name: 'IsVisible')
+  bool? get isVisible => throw _privateConstructorUsedError;
+
+  /// Id nhân viên phụ trách nhóm.
+  @JsonKey(name: 'EmployeeID')
+  int? get employeeId => throw _privateConstructorUsedError;
+
+  /// Id nhóm cha (0 = nhóm gốc).
+  @JsonKey(name: 'ParentID')
+  int? get parentId => throw _privateConstructorUsedError;
+
+  /// Thứ tự hiển thị.
+  @JsonKey(name: 'STT')
+  int? get stt => throw _privateConstructorUsedError;
+
+  /// Cờ xem của nhóm.
+  @JsonKey(name: 'IsView')
+  int? get isView => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $InventoryCheckSaleProductGroupCopyWith<InventoryCheckSaleProductGroup>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $InventoryCheckSaleProductGroupCopyWith<$Res> {
+  factory $InventoryCheckSaleProductGroupCopyWith(
+    InventoryCheckSaleProductGroup value,
+    $Res Function(InventoryCheckSaleProductGroup) then,
+  ) =
+      _$InventoryCheckSaleProductGroupCopyWithImpl<
+        $Res,
+        InventoryCheckSaleProductGroup
+      >;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'ID') int? id,
+    @JsonKey(name: 'ProductGroupID') String? groupCode,
+    @JsonKey(name: 'ProductGroupName') String? groupName,
+    @JsonKey(name: 'IsVisible') bool? isVisible,
+    @JsonKey(name: 'EmployeeID') int? employeeId,
+    @JsonKey(name: 'ParentID') int? parentId,
+    @JsonKey(name: 'STT') int? stt,
+    @JsonKey(name: 'IsView') int? isView,
+  });
+}
+
+/// @nodoc
+class _$InventoryCheckSaleProductGroupCopyWithImpl<
+  $Res,
+  $Val extends InventoryCheckSaleProductGroup
+>
+    implements $InventoryCheckSaleProductGroupCopyWith<$Res> {
+  _$InventoryCheckSaleProductGroupCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? groupCode = freezed,
+    Object? groupName = freezed,
+    Object? isVisible = freezed,
+    Object? employeeId = freezed,
+    Object? parentId = freezed,
+    Object? stt = freezed,
+    Object? isView = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: freezed == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            groupCode: freezed == groupCode
+                ? _value.groupCode
+                : groupCode // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            groupName: freezed == groupName
+                ? _value.groupName
+                : groupName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            isVisible: freezed == isVisible
+                ? _value.isVisible
+                : isVisible // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            employeeId: freezed == employeeId
+                ? _value.employeeId
+                : employeeId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            parentId: freezed == parentId
+                ? _value.parentId
+                : parentId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            stt: freezed == stt
+                ? _value.stt
+                : stt // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            isView: freezed == isView
+                ? _value.isView
+                : isView // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$InventoryCheckSaleProductGroupImplCopyWith<$Res>
+    implements $InventoryCheckSaleProductGroupCopyWith<$Res> {
+  factory _$$InventoryCheckSaleProductGroupImplCopyWith(
+    _$InventoryCheckSaleProductGroupImpl value,
+    $Res Function(_$InventoryCheckSaleProductGroupImpl) then,
+  ) = __$$InventoryCheckSaleProductGroupImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'ID') int? id,
+    @JsonKey(name: 'ProductGroupID') String? groupCode,
+    @JsonKey(name: 'ProductGroupName') String? groupName,
+    @JsonKey(name: 'IsVisible') bool? isVisible,
+    @JsonKey(name: 'EmployeeID') int? employeeId,
+    @JsonKey(name: 'ParentID') int? parentId,
+    @JsonKey(name: 'STT') int? stt,
+    @JsonKey(name: 'IsView') int? isView,
+  });
+}
+
+/// @nodoc
+class __$$InventoryCheckSaleProductGroupImplCopyWithImpl<$Res>
+    extends
+        _$InventoryCheckSaleProductGroupCopyWithImpl<
+          $Res,
+          _$InventoryCheckSaleProductGroupImpl
+        >
+    implements _$$InventoryCheckSaleProductGroupImplCopyWith<$Res> {
+  __$$InventoryCheckSaleProductGroupImplCopyWithImpl(
+    _$InventoryCheckSaleProductGroupImpl _value,
+    $Res Function(_$InventoryCheckSaleProductGroupImpl) _then,
+  ) : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? groupCode = freezed,
+    Object? groupName = freezed,
+    Object? isVisible = freezed,
+    Object? employeeId = freezed,
+    Object? parentId = freezed,
+    Object? stt = freezed,
+    Object? isView = freezed,
+  }) {
+    return _then(
+      _$InventoryCheckSaleProductGroupImpl(
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        groupCode: freezed == groupCode
+            ? _value.groupCode
+            : groupCode // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        groupName: freezed == groupName
+            ? _value.groupName
+            : groupName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        isVisible: freezed == isVisible
+            ? _value.isVisible
+            : isVisible // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        employeeId: freezed == employeeId
+            ? _value.employeeId
+            : employeeId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        parentId: freezed == parentId
+            ? _value.parentId
+            : parentId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        stt: freezed == stt
+            ? _value.stt
+            : stt // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        isView: freezed == isView
+            ? _value.isView
+            : isView // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$InventoryCheckSaleProductGroupImpl
+    implements _InventoryCheckSaleProductGroup {
+  const _$InventoryCheckSaleProductGroupImpl({
+    @JsonKey(name: 'ID') this.id,
+    @JsonKey(name: 'ProductGroupID') this.groupCode,
+    @JsonKey(name: 'ProductGroupName') this.groupName,
+    @JsonKey(name: 'IsVisible') this.isVisible,
+    @JsonKey(name: 'EmployeeID') this.employeeId,
+    @JsonKey(name: 'ParentID') this.parentId,
+    @JsonKey(name: 'STT') this.stt,
+    @JsonKey(name: 'IsView') this.isView,
+  });
+
+  factory _$InventoryCheckSaleProductGroupImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$InventoryCheckSaleProductGroupImplFromJson(json);
+
+  /// Id nhóm sản phẩm (khớp `ProductGroupID` trong payload lưu đợt kiểm kê).
+  @override
+  @JsonKey(name: 'ID')
+  final int? id;
+
+  /// Mã nhóm sản phẩm (vd. `V`).
+  @override
+  @JsonKey(name: 'ProductGroupID')
+  final String? groupCode;
+
+  /// Tên nhóm sản phẩm (vd. `VISION`).
+  @override
+  @JsonKey(name: 'ProductGroupName')
+  final String? groupName;
+
+  /// Nhóm đang hiển thị hay bị ẩn.
+  @override
+  @JsonKey(name: 'IsVisible')
+  final bool? isVisible;
+
+  /// Id nhân viên phụ trách nhóm.
+  @override
+  @JsonKey(name: 'EmployeeID')
+  final int? employeeId;
+
+  /// Id nhóm cha (0 = nhóm gốc).
+  @override
+  @JsonKey(name: 'ParentID')
+  final int? parentId;
+
+  /// Thứ tự hiển thị.
+  @override
+  @JsonKey(name: 'STT')
+  final int? stt;
+
+  /// Cờ xem của nhóm.
+  @override
+  @JsonKey(name: 'IsView')
+  final int? isView;
+
+  @override
+  String toString() {
+    return 'InventoryCheckSaleProductGroup(id: $id, groupCode: $groupCode, groupName: $groupName, isVisible: $isVisible, employeeId: $employeeId, parentId: $parentId, stt: $stt, isView: $isView)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$InventoryCheckSaleProductGroupImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.groupCode, groupCode) ||
+                other.groupCode == groupCode) &&
+            (identical(other.groupName, groupName) ||
+                other.groupName == groupName) &&
+            (identical(other.isVisible, isVisible) ||
+                other.isVisible == isVisible) &&
+            (identical(other.employeeId, employeeId) ||
+                other.employeeId == employeeId) &&
+            (identical(other.parentId, parentId) ||
+                other.parentId == parentId) &&
+            (identical(other.stt, stt) || other.stt == stt) &&
+            (identical(other.isView, isView) || other.isView == isView));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    groupCode,
+    groupName,
+    isVisible,
+    employeeId,
+    parentId,
+    stt,
+    isView,
+  );
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$InventoryCheckSaleProductGroupImplCopyWith<
+    _$InventoryCheckSaleProductGroupImpl
+  >
+  get copyWith =>
+      __$$InventoryCheckSaleProductGroupImplCopyWithImpl<
+        _$InventoryCheckSaleProductGroupImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$InventoryCheckSaleProductGroupImplToJson(this);
+  }
+}
+
+abstract class _InventoryCheckSaleProductGroup
+    implements InventoryCheckSaleProductGroup {
+  const factory _InventoryCheckSaleProductGroup({
+    @JsonKey(name: 'ID') final int? id,
+    @JsonKey(name: 'ProductGroupID') final String? groupCode,
+    @JsonKey(name: 'ProductGroupName') final String? groupName,
+    @JsonKey(name: 'IsVisible') final bool? isVisible,
+    @JsonKey(name: 'EmployeeID') final int? employeeId,
+    @JsonKey(name: 'ParentID') final int? parentId,
+    @JsonKey(name: 'STT') final int? stt,
+    @JsonKey(name: 'IsView') final int? isView,
+  }) = _$InventoryCheckSaleProductGroupImpl;
+
+  factory _InventoryCheckSaleProductGroup.fromJson(Map<String, dynamic> json) =
+      _$InventoryCheckSaleProductGroupImpl.fromJson;
+
+  @override
+  /// Id nhóm sản phẩm (khớp `ProductGroupID` trong payload lưu đợt kiểm kê).
+  @JsonKey(name: 'ID')
+  int? get id;
+  @override
+  /// Mã nhóm sản phẩm (vd. `V`).
+  @JsonKey(name: 'ProductGroupID')
+  String? get groupCode;
+  @override
+  /// Tên nhóm sản phẩm (vd. `VISION`).
+  @JsonKey(name: 'ProductGroupName')
+  String? get groupName;
+  @override
+  /// Nhóm đang hiển thị hay bị ẩn.
+  @JsonKey(name: 'IsVisible')
+  bool? get isVisible;
+  @override
+  /// Id nhân viên phụ trách nhóm.
+  @JsonKey(name: 'EmployeeID')
+  int? get employeeId;
+  @override
+  /// Id nhóm cha (0 = nhóm gốc).
+  @JsonKey(name: 'ParentID')
+  int? get parentId;
+  @override
+  /// Thứ tự hiển thị.
+  @JsonKey(name: 'STT')
+  int? get stt;
+  @override
+  /// Cờ xem của nhóm.
+  @JsonKey(name: 'IsView')
+  int? get isView;
+  @override
+  @JsonKey(ignore: true)
+  _$$InventoryCheckSaleProductGroupImplCopyWith<
+    _$InventoryCheckSaleProductGroupImpl
+  >
   get copyWith => throw _privateConstructorUsedError;
 }
 

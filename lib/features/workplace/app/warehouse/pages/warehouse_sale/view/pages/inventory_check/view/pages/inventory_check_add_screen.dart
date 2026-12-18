@@ -50,10 +50,15 @@ class _InventoryCheckSaleAddScreenState
   /// Controller của ô kho kiểm kê — nhận tên kho được chọn trong sheet.
   final _warehouseController = TextEditingController();
 
+  /// Controller của ô nhóm sản phẩm — nhận tên nhóm được chọn trong sheet.
+  final _productGroupController = TextEditingController();
+
   /// Ngày kiểm kê đang chọn — dùng để sinh mã đợt.
   late DateTime _dateCount;
 
   /// Tên đợt kiểm kê mặc định, cố định theo ngày mở form.
+  ///
+  /// Không có tiền tố "Đợt kiểm kê" (vd. `Ngày 18/12/2026`).
   late final String _defaultName;
 
   /// Nhân viên kiểm kê đang chọn (null = chưa chọn).
@@ -62,13 +67,15 @@ class _InventoryCheckSaleAddScreenState
   /// Kho kiểm kê đang chọn (null = chưa chọn).
   InventoryCheckSaleWarehouse? _selectedWarehouse;
 
+  /// Nhóm sản phẩm đang chọn (null = kiểm kê toàn kho).
+  InventoryCheckSaleProductGroup? _selectedProductGroup;
+
   @override
   void initState() {
     super.initState();
     final now = DateTime.now();
     _dateCount = DateTime(now.year, now.month, now.day);
-    _defaultName =
-        'Đợt kiểm kê ngày ${DateFormat('dd/MM/yyyy').format(_dateCount)}';
+    _defaultName = 'Ngày ${DateFormat('dd/MM/yyyy').format(_dateCount)}';
 
     bloc.add(const InventoryCheckSaleEvent.fetchEmployees());
     bloc.add(const InventoryCheckSaleEvent.fetchWarehouses());
@@ -80,6 +87,7 @@ class _InventoryCheckSaleAddScreenState
     _codeController.dispose();
     _employeeController.dispose();
     _warehouseController.dispose();
+    _productGroupController.dispose();
     super.dispose();
   }
 
@@ -161,6 +169,7 @@ class _InventoryCheckSaleAddScreenState
                       formKey: _formKey,
                       codeController: _codeController,
                       employeeController: _employeeController,
+                      productGroupController: _productGroupController,
                       name: _defaultName,
                       dateCount: _dateCount,
                       warehouseController: _warehouseController,
@@ -175,6 +184,7 @@ class _InventoryCheckSaleAddScreenState
                       },
                       onTapWarehouse: _openWarehouseSheet,
                       onTapEmployee: _openEmployeeSheet,
+                      onTapProductGroup: _openProductGroupSheet,
                     );
                   },
                 ),
@@ -261,7 +271,12 @@ class _InventoryCheckSaleAddScreenState
         return name.isEmpty ? code : '$code - $name';
       },
       onSelected: (item) {
-        setState(() => _selectedWarehouse = item);
+        setState(() {
+          _selectedWarehouse = item;
+          // Nhóm sản phẩm thuộc kho cũ → bỏ chọn để người dùng chọn lại.
+          _selectedProductGroup = null;
+          _productGroupController.clear();
+        });
         final name = (item.warehouseName ?? '').trim();
         if (_warehouseController.text != name) {
           _warehouseController.text = name;
@@ -269,6 +284,55 @@ class _InventoryCheckSaleAddScreenState
         _formKey.currentState?.fields['inventory_check_warehouse']?.didChange(
           name,
         );
+        _formKey.currentState?.fields['inventory_check_product_group']
+            ?.didChange('');
+      },
+    );
+  }
+
+  /// Mở sheet chọn nhóm sản phẩm (không bắt buộc) rồi đồng bộ giá trị vào form.
+  ///
+  /// Danh sách nhóm lấy từ API `product-group-new` theo kho đang chọn; phải
+  /// chọn kho trước vì nhóm gắn với từng kho.
+  Future<void> _openProductGroupSheet() async {
+    final warehouseId = _selectedWarehouse?.id;
+    if (warehouseId == null) {
+      context.showMessage(
+        'Vui lòng chọn kho kiểm kê trước',
+        type: SnackBarType.info,
+      );
+      return;
+    }
+
+    final groups = await bloc.loadProductGroups(warehouseId);
+    if (!mounted) return;
+    if (groups.isEmpty) {
+      context.showMessage(
+        'Kho này chưa có nhóm sản phẩm',
+        type: SnackBarType.error,
+      );
+      return;
+    }
+
+    await openSelectBottomSheet<InventoryCheckSaleProductGroup>(
+      context: context,
+      title: 'Chọn nhóm sản phẩm',
+      items: groups,
+      hintText: 'Tìm theo mã hoặc tên nhóm...',
+      displayText: (item) {
+        final code = (item.groupCode ?? '').trim();
+        final name = (item.groupName ?? '').trim();
+        if (code.isEmpty) return name;
+        return name.isEmpty ? code : '$code - $name';
+      },
+      onSelected: (item) {
+        setState(() => _selectedProductGroup = item);
+        final name = (item.groupName ?? '').trim();
+        if (_productGroupController.text != name) {
+          _productGroupController.text = name;
+        }
+        _formKey.currentState?.fields['inventory_check_product_group']
+            ?.didChange(name);
       },
     );
   }
@@ -342,6 +406,7 @@ class _InventoryCheckSaleAddScreenState
           name: name,
           warehouseId: warehouseId,
           employeeId: employeeId,
+          productGroupId: _selectedProductGroup?.id,
           dateCount: _buildDateCount(),
           note: note.isEmpty ? null : note,
           isComplete: isComplete,

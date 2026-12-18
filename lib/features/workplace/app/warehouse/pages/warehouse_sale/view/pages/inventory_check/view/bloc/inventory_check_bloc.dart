@@ -38,6 +38,13 @@ class InventoryCheckSaleBloc
   /// (UI có thể lấy danh sách trực tiếp qua [loadWarehouses]).
   List<InventoryCheckSaleWarehouse> _warehousesCache = const [];
 
+  /// Cache nhóm sản phẩm theo id kho (mỗi kho có danh sách nhóm riêng).
+  final Map<int, List<InventoryCheckSaleProductGroup>> _productGroupsCache = {};
+
+  /// Request tải nhóm sản phẩm đang chạy theo id kho.
+  final Map<int, Future<List<InventoryCheckSaleProductGroup>>>
+  _productGroupsRequests = {};
+
   /// Mã lần tải bảng sản phẩm gần nhất.
   ///
   /// Dùng để loại bỏ kết quả của request cũ: khi người dùng đổi vị trí lúc
@@ -183,6 +190,50 @@ class InventoryCheckSaleBloc
       return const <InventoryCheckSaleWarehouse>[];
     } finally {
       _warehousesRequest = null;
+    }
+  }
+
+  /// Trả về danh sách nhóm sản phẩm của kho [warehouseId], gọi API khi chưa có.
+  ///
+  /// Giống [loadWarehouses]: nhiều lời gọi song song dùng chung một request, và
+  /// lần gọi sau khi lỗi sẽ thử lại. Kết quả cũng được emit vào state để UI
+  /// khác (nếu cần) đọc được.
+  Future<List<InventoryCheckSaleProductGroup>> loadProductGroups(
+    int warehouseId,
+  ) {
+    final cached = _productGroupsCache[warehouseId];
+    if (cached != null && cached.isNotEmpty) return Future.value(cached);
+
+    final pending = _productGroupsRequests[warehouseId];
+    if (pending != null) return pending;
+
+    final request = _fetchProductGroups(warehouseId);
+    _productGroupsRequests[warehouseId] = request;
+    return request;
+  }
+
+  Future<List<InventoryCheckSaleProductGroup>> _fetchProductGroups(
+    int warehouseId,
+  ) async {
+    try {
+      final res = await _repo.getProductGroups(warehouseId: warehouseId);
+
+      return res.fold(
+        (err) {
+          _log.logE('❌ getProductGroupNew failed: $err');
+          return const <InventoryCheckSaleProductGroup>[];
+        },
+        (groups) {
+          _log.logI('✅ getProductGroupNew success - total: ${groups.length}');
+          _productGroupsCache[warehouseId] = groups;
+          return groups;
+        },
+      );
+    } catch (e) {
+      _log.logE('❌ getProductGroupNew exception: $e');
+      return const <InventoryCheckSaleProductGroup>[];
+    } finally {
+      _productGroupsRequests.remove(warehouseId);
     }
   }
 
