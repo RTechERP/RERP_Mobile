@@ -2035,12 +2035,15 @@ class AppRouter {
         path: RouteNames.warehouseSaleInventoryCheckSheet,
         builder: (context, state) {
           final extra = state.extra;
-          if (extra is! int) {
+          if (extra is! InventoryCheckSaleSheetArgs) {
             return const Scaffold(
               body: Center(child: Text('Thiếu id đợt kiểm kê')),
             );
           }
-          return InventoryCheckSaleSheetScreen(countId: extra);
+          return InventoryCheckSaleSheetScreen(
+            countId: extra.countId,
+            productGroupId: extra.productGroupId,
+          );
         },
       ),
 

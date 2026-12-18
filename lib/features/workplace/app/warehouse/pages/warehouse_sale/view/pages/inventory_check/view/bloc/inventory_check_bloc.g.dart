@@ -16,14 +16,15 @@ abstract class _$InventoryCheckSaleStateCWProxy {
   InventoryCheckSaleState employees(List<InventoryCheckSaleEmployee> employees);
 
   InventoryCheckSaleState warehouses(
-    List<InventoryCheckSaleWarehouse> warehouses,
-  );
+      List<InventoryCheckSaleWarehouse> warehouses);
 
   InventoryCheckSaleState searchKeyword(String searchKeyword);
 
   InventoryCheckSaleState employeeId(int? employeeId);
 
   InventoryCheckSaleState warehouseId(int? warehouseId);
+
+  InventoryCheckSaleState productGroupId(int? productGroupId);
 
   InventoryCheckSaleState dateStart(DateTime? dateStart);
 
@@ -38,8 +39,7 @@ abstract class _$InventoryCheckSaleStateCWProxy {
   InventoryCheckSaleState saveSuccess(bool saveSuccess);
 
   InventoryCheckSaleState savedResult(
-    InventoryCountSaleSaveResult? savedResult,
-  );
+      InventoryCountSaleSaveResult? savedResult);
 
   InventoryCheckSaleState detail(InventoryCountSaleDetail? detail);
 
@@ -54,8 +54,7 @@ abstract class _$InventoryCheckSaleStateCWProxy {
   InventoryCheckSaleState sheet(InventoryCountSaleSheet? sheet);
 
   InventoryCheckSaleState allSheetItems(
-    List<InventoryCountSaleSheetItem> allSheetItems,
-  );
+      List<InventoryCountSaleSheetItem> allSheetItems);
 
   InventoryCheckSaleState sheetCountId(int? sheetCountId);
 
@@ -66,30 +65,26 @@ abstract class _$InventoryCheckSaleStateCWProxy {
   InventoryCheckSaleState sheetKeyword(String sheetKeyword);
 
   InventoryCheckSaleState sheetFilter(
-    InventoryCheckSaleSheetFilter? sheetFilter,
-  );
+      InventoryCheckSaleSheetFilter? sheetFilter);
 
   InventoryCheckSaleState sheetProductGroupId(int? sheetProductGroupId);
 
   InventoryCheckSaleState saveCountDetailsSuccess(bool saveCountDetailsSuccess);
 
   InventoryCheckSaleState stagedCountEdits(
-    Map<String, InventoryCountSaleStagedEdit> stagedCountEdits,
-  );
+      Map<String, InventoryCountSaleStagedEdit> stagedCountEdits);
 
   InventoryCheckSaleState scannedItemKeys(Set<String> scannedItemKeys);
 
   InventoryCheckSaleState openedCountFromScan(
-    InventoryCountSaleItem? openedCountFromScan,
-  );
+      InventoryCountSaleItem? openedCountFromScan);
 
   InventoryCheckSaleState scanCountMessage(String? scanCountMessage);
 
   InventoryCheckSaleState confirmCompleteSuccess(bool confirmCompleteSuccess);
 
   InventoryCheckSaleState confirmCompleteMessage(
-    String? confirmCompleteMessage,
-  );
+      String? confirmCompleteMessage);
 
   InventoryCheckSaleState confirmCompleteError(String? confirmCompleteError);
 
@@ -108,6 +103,7 @@ abstract class _$InventoryCheckSaleStateCWProxy {
     String? searchKeyword,
     int? employeeId,
     int? warehouseId,
+    int? productGroupId,
     DateTime? dateStart,
     DateTime? dateEnd,
     String? generatedCode,
@@ -159,13 +155,13 @@ class _$InventoryCheckSaleStateCWProxyImpl
 
   @override
   InventoryCheckSaleState employees(
-    List<InventoryCheckSaleEmployee> employees,
-  ) => this(employees: employees);
+          List<InventoryCheckSaleEmployee> employees) =>
+      this(employees: employees);
 
   @override
   InventoryCheckSaleState warehouses(
-    List<InventoryCheckSaleWarehouse> warehouses,
-  ) => this(warehouses: warehouses);
+          List<InventoryCheckSaleWarehouse> warehouses) =>
+      this(warehouses: warehouses);
 
   @override
   InventoryCheckSaleState searchKeyword(String searchKeyword) =>
@@ -178,6 +174,10 @@ class _$InventoryCheckSaleStateCWProxyImpl
   @override
   InventoryCheckSaleState warehouseId(int? warehouseId) =>
       this(warehouseId: warehouseId);
+
+  @override
+  InventoryCheckSaleState productGroupId(int? productGroupId) =>
+      this(productGroupId: productGroupId);
 
   @override
   InventoryCheckSaleState dateStart(DateTime? dateStart) =>
@@ -203,8 +203,8 @@ class _$InventoryCheckSaleStateCWProxyImpl
 
   @override
   InventoryCheckSaleState savedResult(
-    InventoryCountSaleSaveResult? savedResult,
-  ) => this(savedResult: savedResult);
+          InventoryCountSaleSaveResult? savedResult) =>
+      this(savedResult: savedResult);
 
   @override
   InventoryCheckSaleState detail(InventoryCountSaleDetail? detail) =>
@@ -232,8 +232,8 @@ class _$InventoryCheckSaleStateCWProxyImpl
 
   @override
   InventoryCheckSaleState allSheetItems(
-    List<InventoryCountSaleSheetItem> allSheetItems,
-  ) => this(allSheetItems: allSheetItems);
+          List<InventoryCountSaleSheetItem> allSheetItems) =>
+      this(allSheetItems: allSheetItems);
 
   @override
   InventoryCheckSaleState sheetCountId(int? sheetCountId) =>
@@ -253,8 +253,8 @@ class _$InventoryCheckSaleStateCWProxyImpl
 
   @override
   InventoryCheckSaleState sheetFilter(
-    InventoryCheckSaleSheetFilter? sheetFilter,
-  ) => this(sheetFilter: sheetFilter);
+          InventoryCheckSaleSheetFilter? sheetFilter) =>
+      this(sheetFilter: sheetFilter);
 
   @override
   InventoryCheckSaleState sheetProductGroupId(int? sheetProductGroupId) =>
@@ -262,13 +262,13 @@ class _$InventoryCheckSaleStateCWProxyImpl
 
   @override
   InventoryCheckSaleState saveCountDetailsSuccess(
-    bool saveCountDetailsSuccess,
-  ) => this(saveCountDetailsSuccess: saveCountDetailsSuccess);
+          bool saveCountDetailsSuccess) =>
+      this(saveCountDetailsSuccess: saveCountDetailsSuccess);
 
   @override
   InventoryCheckSaleState stagedCountEdits(
-    Map<String, InventoryCountSaleStagedEdit> stagedCountEdits,
-  ) => this(stagedCountEdits: stagedCountEdits);
+          Map<String, InventoryCountSaleStagedEdit> stagedCountEdits) =>
+      this(stagedCountEdits: stagedCountEdits);
 
   @override
   InventoryCheckSaleState scannedItemKeys(Set<String> scannedItemKeys) =>
@@ -276,8 +276,8 @@ class _$InventoryCheckSaleStateCWProxyImpl
 
   @override
   InventoryCheckSaleState openedCountFromScan(
-    InventoryCountSaleItem? openedCountFromScan,
-  ) => this(openedCountFromScan: openedCountFromScan);
+          InventoryCountSaleItem? openedCountFromScan) =>
+      this(openedCountFromScan: openedCountFromScan);
 
   @override
   InventoryCheckSaleState scanCountMessage(String? scanCountMessage) =>
@@ -289,14 +289,15 @@ class _$InventoryCheckSaleStateCWProxyImpl
 
   @override
   InventoryCheckSaleState confirmCompleteMessage(
-    String? confirmCompleteMessage,
-  ) => this(confirmCompleteMessage: confirmCompleteMessage);
+          String? confirmCompleteMessage) =>
+      this(confirmCompleteMessage: confirmCompleteMessage);
 
   @override
   InventoryCheckSaleState confirmCompleteError(String? confirmCompleteError) =>
       this(confirmCompleteError: confirmCompleteError);
 
   @override
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `InventoryCheckSaleState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -312,6 +313,7 @@ class _$InventoryCheckSaleStateCWProxyImpl
     Object? searchKeyword = const $CopyWithPlaceholder(),
     Object? employeeId = const $CopyWithPlaceholder(),
     Object? warehouseId = const $CopyWithPlaceholder(),
+    Object? productGroupId = const $CopyWithPlaceholder(),
     Object? dateStart = const $CopyWithPlaceholder(),
     Object? dateEnd = const $CopyWithPlaceholder(),
     Object? generatedCode = const $CopyWithPlaceholder(),
@@ -360,14 +362,14 @@ class _$InventoryCheckSaleStateCWProxyImpl
           : employees as List<InventoryCheckSaleEmployee>,
       warehouses:
           warehouses == const $CopyWithPlaceholder() || warehouses == null
-          ? _value.warehouses
-          // ignore: cast_nullable_to_non_nullable
-          : warehouses as List<InventoryCheckSaleWarehouse>,
+              ? _value.warehouses
+              // ignore: cast_nullable_to_non_nullable
+              : warehouses as List<InventoryCheckSaleWarehouse>,
       searchKeyword:
           searchKeyword == const $CopyWithPlaceholder() || searchKeyword == null
-          ? _value.searchKeyword
-          // ignore: cast_nullable_to_non_nullable
-          : searchKeyword as String,
+              ? _value.searchKeyword
+              // ignore: cast_nullable_to_non_nullable
+              : searchKeyword as String,
       employeeId: employeeId == const $CopyWithPlaceholder()
           ? _value.employeeId
           // ignore: cast_nullable_to_non_nullable
@@ -376,6 +378,10 @@ class _$InventoryCheckSaleStateCWProxyImpl
           ? _value.warehouseId
           // ignore: cast_nullable_to_non_nullable
           : warehouseId as int?,
+      productGroupId: productGroupId == const $CopyWithPlaceholder()
+          ? _value.productGroupId
+          // ignore: cast_nullable_to_non_nullable
+          : productGroupId as int?,
       dateStart: dateStart == const $CopyWithPlaceholder()
           ? _value.dateStart
           // ignore: cast_nullable_to_non_nullable
@@ -388,8 +394,7 @@ class _$InventoryCheckSaleStateCWProxyImpl
           ? _value.generatedCode
           // ignore: cast_nullable_to_non_nullable
           : generatedCode as String?,
-      isGeneratingCode:
-          isGeneratingCode == const $CopyWithPlaceholder() ||
+      isGeneratingCode: isGeneratingCode == const $CopyWithPlaceholder() ||
               isGeneratingCode == null
           ? _value.isGeneratingCode
           // ignore: cast_nullable_to_non_nullable
@@ -400,9 +405,9 @@ class _$InventoryCheckSaleStateCWProxyImpl
           : isSaving as bool,
       saveSuccess:
           saveSuccess == const $CopyWithPlaceholder() || saveSuccess == null
-          ? _value.saveSuccess
-          // ignore: cast_nullable_to_non_nullable
-          : saveSuccess as bool,
+              ? _value.saveSuccess
+              // ignore: cast_nullable_to_non_nullable
+              : saveSuccess as bool,
       savedResult: savedResult == const $CopyWithPlaceholder()
           ? _value.savedResult
           // ignore: cast_nullable_to_non_nullable
@@ -411,22 +416,21 @@ class _$InventoryCheckSaleStateCWProxyImpl
           ? _value.detail
           // ignore: cast_nullable_to_non_nullable
           : detail as InventoryCountSaleDetail?,
-      isLoadingDetail:
-          isLoadingDetail == const $CopyWithPlaceholder() ||
+      isLoadingDetail: isLoadingDetail == const $CopyWithPlaceholder() ||
               isLoadingDetail == null
           ? _value.isLoadingDetail
           // ignore: cast_nullable_to_non_nullable
           : isLoadingDetail as bool,
       isDeleting:
           isDeleting == const $CopyWithPlaceholder() || isDeleting == null
-          ? _value.isDeleting
-          // ignore: cast_nullable_to_non_nullable
-          : isDeleting as bool,
+              ? _value.isDeleting
+              // ignore: cast_nullable_to_non_nullable
+              : isDeleting as bool,
       deleteSuccess:
           deleteSuccess == const $CopyWithPlaceholder() || deleteSuccess == null
-          ? _value.deleteSuccess
-          // ignore: cast_nullable_to_non_nullable
-          : deleteSuccess as bool,
+              ? _value.deleteSuccess
+              // ignore: cast_nullable_to_non_nullable
+              : deleteSuccess as bool,
       deleteError: deleteError == const $CopyWithPlaceholder()
           ? _value.deleteError
           // ignore: cast_nullable_to_non_nullable
@@ -437,9 +441,9 @@ class _$InventoryCheckSaleStateCWProxyImpl
           : sheet as InventoryCountSaleSheet?,
       allSheetItems:
           allSheetItems == const $CopyWithPlaceholder() || allSheetItems == null
-          ? _value.allSheetItems
-          // ignore: cast_nullable_to_non_nullable
-          : allSheetItems as List<InventoryCountSaleSheetItem>,
+              ? _value.allSheetItems
+              // ignore: cast_nullable_to_non_nullable
+              : allSheetItems as List<InventoryCountSaleSheetItem>,
       sheetCountId: sheetCountId == const $CopyWithPlaceholder()
           ? _value.sheetCountId
           // ignore: cast_nullable_to_non_nullable
@@ -448,17 +452,16 @@ class _$InventoryCheckSaleStateCWProxyImpl
           ? _value.locationFilter
           // ignore: cast_nullable_to_non_nullable
           : locationFilter as String?,
-      isLoadingSheet:
-          isLoadingSheet == const $CopyWithPlaceholder() ||
+      isLoadingSheet: isLoadingSheet == const $CopyWithPlaceholder() ||
               isLoadingSheet == null
           ? _value.isLoadingSheet
           // ignore: cast_nullable_to_non_nullable
           : isLoadingSheet as bool,
       sheetKeyword:
           sheetKeyword == const $CopyWithPlaceholder() || sheetKeyword == null
-          ? _value.sheetKeyword
-          // ignore: cast_nullable_to_non_nullable
-          : sheetKeyword as String,
+              ? _value.sheetKeyword
+              // ignore: cast_nullable_to_non_nullable
+              : sheetKeyword as String,
       sheetFilter: sheetFilter == const $CopyWithPlaceholder()
           ? _value.sheetFilter
           // ignore: cast_nullable_to_non_nullable
@@ -469,18 +472,16 @@ class _$InventoryCheckSaleStateCWProxyImpl
           : sheetProductGroupId as int?,
       saveCountDetailsSuccess:
           saveCountDetailsSuccess == const $CopyWithPlaceholder() ||
-              saveCountDetailsSuccess == null
-          ? _value.saveCountDetailsSuccess
-          // ignore: cast_nullable_to_non_nullable
-          : saveCountDetailsSuccess as bool,
-      stagedCountEdits:
-          stagedCountEdits == const $CopyWithPlaceholder() ||
+                  saveCountDetailsSuccess == null
+              ? _value.saveCountDetailsSuccess
+              // ignore: cast_nullable_to_non_nullable
+              : saveCountDetailsSuccess as bool,
+      stagedCountEdits: stagedCountEdits == const $CopyWithPlaceholder() ||
               stagedCountEdits == null
           ? _value.stagedCountEdits
           // ignore: cast_nullable_to_non_nullable
           : stagedCountEdits as Map<String, InventoryCountSaleStagedEdit>,
-      scannedItemKeys:
-          scannedItemKeys == const $CopyWithPlaceholder() ||
+      scannedItemKeys: scannedItemKeys == const $CopyWithPlaceholder() ||
               scannedItemKeys == null
           ? _value.scannedItemKeys
           // ignore: cast_nullable_to_non_nullable
@@ -495,15 +496,15 @@ class _$InventoryCheckSaleStateCWProxyImpl
           : scanCountMessage as String?,
       confirmCompleteSuccess:
           confirmCompleteSuccess == const $CopyWithPlaceholder() ||
-              confirmCompleteSuccess == null
-          ? _value.confirmCompleteSuccess
-          // ignore: cast_nullable_to_non_nullable
-          : confirmCompleteSuccess as bool,
+                  confirmCompleteSuccess == null
+              ? _value.confirmCompleteSuccess
+              // ignore: cast_nullable_to_non_nullable
+              : confirmCompleteSuccess as bool,
       confirmCompleteMessage:
           confirmCompleteMessage == const $CopyWithPlaceholder()
-          ? _value.confirmCompleteMessage
-          // ignore: cast_nullable_to_non_nullable
-          : confirmCompleteMessage as String?,
+              ? _value.confirmCompleteMessage
+              // ignore: cast_nullable_to_non_nullable
+              : confirmCompleteMessage as String?,
       confirmCompleteError: confirmCompleteError == const $CopyWithPlaceholder()
           ? _value.confirmCompleteError
           // ignore: cast_nullable_to_non_nullable

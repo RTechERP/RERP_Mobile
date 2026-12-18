@@ -53,6 +53,11 @@ class InventoryCheckSaleCard extends StatelessWidget {
               const SizedBox(height: 10),
               _WarehouseRow(warehouseName: item.warehouseName),
               const SizedBox(height: 8),
+              _ProductGroupRow(
+                productGroupName: item.productGroupName,
+                productGroupCode: item.productGroupCode,
+              ),
+              const SizedBox(height: 8),
               _EmployeeRow(
                 employeeName: item.employeeName,
                 employeeCode: item.employeeCode,
@@ -148,6 +153,59 @@ class _WarehouseRow extends StatelessWidget {
                     color: AppColors.enableText,
                   ),
                 ),
+              ],
+            ),
+            style: const TextStyle(fontSize: 12, height: 1.2),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Dòng nhóm sản phẩm của đợt kiểm kê: icon + tên nhóm + mã nhóm.
+///
+/// API trả null cả 3 field khi đợt kiểm kê toàn bộ kho → hiển thị `Tất cả`.
+class _ProductGroupRow extends StatelessWidget {
+  const _ProductGroupRow({
+    required this.productGroupName,
+    required this.productGroupCode,
+  });
+
+  final String? productGroupName;
+  final String? productGroupCode;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = (productGroupName ?? '').trim();
+    final code = (productGroupCode ?? '').trim();
+
+    return Row(
+      children: [
+        const Icon(Icons.category_outlined, size: 14, color: AppColors.gray),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              children: [
+                const TextSpan(
+                  text: 'Nhóm SP: ',
+                  style: TextStyle(color: AppColors.gray),
+                ),
+                TextSpan(
+                  text: name.isEmpty ? 'Tất cả' : name,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.enableText,
+                  ),
+                ),
+                if (code.isNotEmpty)
+                  TextSpan(
+                    text: ' ($code)',
+                    style: const TextStyle(color: AppColors.gray),
+                  ),
               ],
             ),
             style: const TextStyle(fontSize: 12, height: 1.2),

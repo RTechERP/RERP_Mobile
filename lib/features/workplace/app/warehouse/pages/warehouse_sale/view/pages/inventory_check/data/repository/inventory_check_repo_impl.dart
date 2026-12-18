@@ -42,7 +42,7 @@ class InventoryCheckSaleRepoImpl implements InventoryCheckSaleRepo {
 
   @override
   Future<Either<BaseError, List<InventoryCheckSaleProductGroup>>>
-  getProductGroups({required int warehouseId}) async {
+  getProductGroups({required int? warehouseId}) async {
     try {
       final res = await _service.getProductGroups(warehouseId: warehouseId);
       return right(res.data ?? const <InventoryCheckSaleProductGroup>[]);

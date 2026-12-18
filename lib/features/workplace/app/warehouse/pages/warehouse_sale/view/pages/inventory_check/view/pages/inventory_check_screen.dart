@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -8,12 +10,14 @@ import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
 import 'package:rtc_erp/base/widgets/qr_barcode_scanner_page.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/common/services/device/pda_helper.dart';
 import 'package:rtc_erp/common/utils/dialog/dialog_service.dart';
 import 'package:rtc_erp/common/utils/navigation/navigation_utils.dart';
 import 'package:rtc_erp/common/utils/snack_bar_helper.dart' show SnackBarType;
 import 'package:rtc_erp/common/widgets/date_range_picker.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_sheet_screen.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_menu_sheet.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_card.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_filter_sheet.dart';
@@ -39,11 +43,65 @@ class _InventoryCheckSaleScreenState
           InventoryCheckSaleState,
           InventoryCheckSaleBloc
         > {
+  /// Subscription nhận mã quét từ phần cứng PDA (chỉ dùng trên thiết bị PDA).
+  ///
+  /// Mỗi mã quét được coi như mã đợt kiểm kê: tìm đợt theo mã rồi mở thẳng màn
+  /// chi tiết phiếu, giống hệt thao tác quét QR bằng camera.
+  StreamSubscription<Map<String, dynamic>>? _scanSub;
+
+  /// Thiết bị hiện tại có phải PDA hay không (null = đang kiểm tra).
+  bool? _isPda;
+
   @override
   void initState() {
     super.initState();
     bloc.add(const InventoryCheckSaleEvent.fetch());
     bloc.add(const InventoryCheckSaleEvent.fetchEmployees());
+    // Danh sách kho cho bottom sheet lọc theo kho.
+    bloc.add(const InventoryCheckSaleEvent.fetchWarehouses());
+    _initPdaTrigger();
+  }
+
+  /// Kiểm tra thiết bị 1 lần rồi mở nghe trigger phần cứng nếu là PDA.
+  Future<void> _initPdaTrigger() async {
+    final isPda = await PdaHelper.isPdaDevice();
+    if (!mounted) return;
+    setState(() => _isPda = isPda);
+    if (isPda) _startScanListening();
+  }
+
+  @override
+  void dispose() {
+    _stopScanListening();
+    super.dispose();
+  }
+
+  /// Bắt đầu nghe mã quét từ phần cứng PDA.
+  ///
+  /// Không đăng ký EventChannel trên máy thường (Android / iOS) để tránh lỗi
+  /// thiếu plugin — các máy đó vẫn dùng action quét QR bằng camera.
+  void _startScanListening() {
+    if (_scanSub != null || _isPda != true) return;
+    _scanSub = PdaHelper.scanStream.listen(_handleScanEvent);
+  }
+
+  /// Ngừng nghe trigger (khi rời màn hoặc đang mở màn chi tiết khác).
+  void _stopScanListening() {
+    _scanSub?.cancel();
+    _scanSub = null;
+  }
+
+  /// Nhận sự kiện quét từ phần cứng PDA.
+  void _handleScanEvent(Map<String, dynamic> event) {
+    if (!mounted) return;
+
+    // Sự kiện bấm nút quét native — mã quét sẽ đến ở event tiếp theo.
+    if (event.containsKey('keyEvent')) return;
+
+    final code = event['code']?.toString().trim();
+    if (code == null || code.isEmpty) return;
+
+    bloc.add(InventoryCheckSaleEvent.findCountByCode(code));
   }
 
   @override
@@ -95,10 +153,7 @@ class _InventoryCheckSaleScreenState
     final opened = state.openedCountFromScan;
     if (opened != null) {
       bloc.add(const InventoryCheckSaleEvent.clearScanCountResult());
-      final id = opened.id;
-      if (id != null) {
-        _openSheetScreen(id);
-      }
+      _openSheetScreen(opened);
       return;
     }
 
@@ -133,7 +188,8 @@ class _InventoryCheckSaleScreenState
             buildWhen: (prev, curr) =>
                 prev.searchKeyword != curr.searchKeyword ||
                 prev.employeeId != curr.employeeId ||
-                prev.warehouseId != curr.warehouseId,
+                prev.warehouseId != curr.warehouseId ||
+                prev.productGroupId != curr.productGroupId,
             builder: (context, state) => IconButton(
               icon: Icon(
                 Icons.tune,
@@ -169,7 +225,8 @@ class _InventoryCheckSaleScreenState
   bool _hasFilter(InventoryCheckSaleState state) =>
       state.searchKeyword.isNotEmpty ||
       state.employeeId != null ||
-      state.warehouseId != null;
+      state.warehouseId != null ||
+      state.productGroupId != null;
 
   /// Nội dung chính: loading / lỗi / rỗng / danh sách theo bộ lọc hiện tại.
   Widget _buildContent() {
@@ -222,13 +279,16 @@ class _InventoryCheckSaleScreenState
   ///
   /// Mã đợt được in trên phiếu kiểm kê (vd. `KiemKe_20261106_01`).
   Future<void> _handleScanCountCode() async {
+    // Tạm ngừng trigger trong lúc mở màn quét camera để tránh nhận mã 2 lần.
+    _stopScanListening();
     final code = await QrBarcodeScannerPage.open(
       context,
       scanMode: ScanMode.all,
       title: 'Quét mã đợt kiểm kê',
     );
-    if (!mounted || code == null || code.trim().isEmpty) return;
-
+    if (!mounted) return;
+    _startScanListening();
+    if (code == null || code.trim().isEmpty) return;
     bloc.add(InventoryCheckSaleEvent.findCountByCode(code.trim()));
   }
 
@@ -250,7 +310,7 @@ class _InventoryCheckSaleScreenState
 
     switch (actionId) {
       case 'detail':
-        await _openSheetScreen(id);
+        await _openSheetScreen(item);
         break;
       case 'edit':
         await _openEditScreen(id);
@@ -281,13 +341,25 @@ class _InventoryCheckSaleScreenState
 
   /// Mở màn chi tiết phiếu kiểm kê (danh sách sản phẩm đã kiểm kê).
   ///
+  /// Truyền kèm nhóm sản phẩm của đợt để màn chi tiết dựng đúng giao diện 2 tab
+  /// (đợt chỉ kiểm kê 1 nhóm) ngay từ đầu, không phải chờ API phiếu trả về.
+  ///
   /// Quay lại sẽ tải lại danh sách vì trạng thái hoàn thành có thể đã đổi.
-  Future<void> _openSheetScreen(int id) async {
+  Future<void> _openSheetScreen(InventoryCountSaleItem item) async {
+    final id = item.id;
+    if (id == null) return;
+    // Tạm ngừng nghe trigger để mã quét ở màn chi tiết không bị xử lý 2 lần
+    // (màn chi tiết tự nghe trigger để quét sản phẩm).
+    _stopScanListening();
     await context.push<bool>(
       RouteNames.warehouseSaleInventoryCheckSheet,
-      extra: id,
+      extra: InventoryCheckSaleSheetArgs(
+        countId: id,
+        productGroupId: item.productGroupId,
+      ),
     );
     if (!mounted) return;
+    _startScanListening();
     bloc.add(const InventoryCheckSaleEvent.fetch());
   }
 
@@ -352,23 +424,33 @@ class _InventoryCheckSaleScreenState
     );
   }
 
-  /// Mở bottom sheet bộ lọc (từ khoá, nhân viên kiểm kê, kho, khoảng ngày).
+  /// Mở bottom sheet bộ lọc (từ khoá, nhân viên kiểm kê, kho, nhóm SP,
+  /// khoảng ngày).
   void _showFilterSheet() {
     final state = bloc.state;
+
+    // Danh sách kho của sheet cần dữ liệu API → tải nếu chưa có.
+    if (state.warehouses.isEmpty) {
+      bloc.add(const InventoryCheckSaleEvent.fetchWarehouses());
+    }
 
     InventoryCheckSaleFilterSheet.show(
       context,
       employees: state.employees,
+      warehouses: state.warehouses,
       initialKeyword: state.searchKeyword,
       initialEmployeeId: state.employeeId,
       initialWarehouseId: state.warehouseId,
+      initialProductGroupId: state.productGroupId,
       initialDateStart: state.dateStart,
       initialDateEnd: state.dateEnd,
-      onApply:
+      onLoadProductGroups: (warehouseId) =>
+          bloc.loadProductGroups(warehouseId),      onApply:
           ({
             required String keyword,
             required int? employeeId,
             required int? warehouseId,
+            required int? productGroupId,
             required DateTime? dateStart,
             required DateTime? dateEnd,
           }) {
@@ -376,6 +458,10 @@ class _InventoryCheckSaleScreenState
             bloc.add(InventoryCheckSaleEvent.selectEmployee(employeeId));
             bloc.add(
               InventoryCheckSaleEvent.changeWarehouseFilter(warehouseId),
+            );
+            // Nhóm SP phải gửi sau kho vì đổi kho sẽ bỏ chọn nhóm.
+            bloc.add(
+              InventoryCheckSaleEvent.changeProductGroupFilter(productGroupId),
             );
             // Khoảng ngày là tham số server → chỉ gọi lại API khi thực sự đổi.
             if (dateStart != null &&

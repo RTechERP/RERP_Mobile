@@ -2,55 +2,35 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
-import 'package:rtc_erp/common/widgets/form/form_choice_group.dart';
+import 'package:rtc_erp/common/helpers/index.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
-
-/// Tùy chọn lọc theo kho. `null` (Tất cả) = không lọc theo kho.
-enum InventoryWarehouseOptionSale {
-  all(null, 'Tất cả'),
-  demo(1, 'Kho Demo'),
-  modula(2, 'Kho Modula'),
-  agv(3, 'Kho AGV');
-
-  const InventoryWarehouseOptionSale(this.warehouseId, this.label);
-
-  /// Id kho tương ứng với `WarehouseID` của API (null = tất cả).
-  final int? warehouseId;
-
-  /// Nhãn hiển thị trên choice group.
-  final String label;
-
-  /// Choice group dạng chip cho [FormChoiceGroup].
-  static List<FormChoiceOption<int?>> get choiceOptions => [
-    for (final option in InventoryWarehouseOptionSale.values)
-      FormChoiceOption(
-        value: option.warehouseId,
-        label: option.label,
-        selectedColor: AppColors.primaryERP,
-      ),
-  ];
-}
 
 /// Bottom sheet bộ lọc danh sách đợt kiểm kê.
 ///
-/// Gồm: ô tìm kiếm theo từ khoá, chọn nhân viên kiểm kê, choice group chọn
-/// kho và chọn khoảng ngày. Áp dụng xong gọi [onApply] với toàn bộ giá trị
-/// đang chọn.
+/// Gồm: ô tìm kiếm theo từ khoá, chọn nhân viên kiểm kê, chọn kho và chọn nhóm
+/// sản phẩm (2 ô mở bottom sheet riêng, dữ liệu lấy từ API). Áp dụng xong gọi
+/// [onApply] với toàn bộ giá trị đang chọn.
 class InventoryCheckSaleFilterSheet extends StatefulWidget {
   const InventoryCheckSaleFilterSheet({
     super.key,
     required this.employees,
+    required this.warehouses,
     required this.initialKeyword,
     required this.initialEmployeeId,
     required this.initialWarehouseId,
+    required this.initialProductGroupId,
     required this.initialDateStart,
     required this.initialDateEnd,
     required this.onApply,
     required this.onPickDateRange,
+    required this.onLoadProductGroups,
   });
 
   /// Danh sách nhân viên được giao kiểm kê (từ API).
   final List<InventoryCheckSaleEmployee> employees;
+
+  /// Danh sách kho kiểm kê (từ API `get-warehouses`).
+  final List<InventoryCheckSaleWarehouse> warehouses;
 
   /// Từ khoá đang tìm kiếm.
   final String initialKeyword;
@@ -61,18 +41,22 @@ class InventoryCheckSaleFilterSheet extends StatefulWidget {
   /// Id kho đang lọc (null = tất cả).
   final int? initialWarehouseId;
 
+  /// Id nhóm sản phẩm đang lọc (null = tất cả).
+  final int? initialProductGroupId;
+
   /// Ngày bắt đầu của khoảng ngày đang lọc.
   final DateTime? initialDateStart;
 
   /// Ngày kết thúc của khoảng ngày đang lọc.
   final DateTime? initialDateEnd;
 
-  /// Áp dụng bộ lọc. [employeeId] / [warehouseId] null = không lọc.
-  /// [dateStart] / [dateEnd] null = không đổi khoảng ngày.
+  /// Áp dụng bộ lọc. [employeeId] / [warehouseId] / [productGroupId] null =
+  /// không lọc. [dateStart] / [dateEnd] null = không đổi khoảng ngày.
   final void Function({
     required String keyword,
     required int? employeeId,
     required int? warehouseId,
+    required int? productGroupId,
     required DateTime? dateStart,
     required DateTime? dateEnd,
   })
@@ -82,25 +66,38 @@ class InventoryCheckSaleFilterSheet extends StatefulWidget {
   final Future<DateTimeRange?> Function(DateTime? start, DateTime? end)
   onPickDateRange;
 
+  /// Tải danh sách nhóm sản phẩm của một kho (nhóm gắn với từng kho).
+  ///
+  /// [warehouseId] null → lấy toàn bộ nhóm sản phẩm.
+  final Future<List<InventoryCheckSaleProductGroup>> Function(int? warehouseId)
+  onLoadProductGroups;
+
   /// Mở sheet bộ lọc.
   static Future<void> show(
     BuildContext context, {
     required List<InventoryCheckSaleEmployee> employees,
+    required List<InventoryCheckSaleWarehouse> warehouses,
     required String initialKeyword,
     required int? initialEmployeeId,
     required int? initialWarehouseId,
+    required int? initialProductGroupId,
     required DateTime? initialDateStart,
     required DateTime? initialDateEnd,
     required void Function({
       required String keyword,
       required int? employeeId,
       required int? warehouseId,
+      required int? productGroupId,
       required DateTime? dateStart,
       required DateTime? dateEnd,
     })
     onApply,
     required Future<DateTimeRange?> Function(DateTime? start, DateTime? end)
     onPickDateRange,
+    required Future<List<InventoryCheckSaleProductGroup>> Function(
+      int? warehouseId,
+    )
+    onLoadProductGroups,
   }) {
     return showModalBottomSheet<void>(
       context: context,
@@ -108,13 +105,16 @@ class InventoryCheckSaleFilterSheet extends StatefulWidget {
       backgroundColor: Colors.transparent,
       builder: (_) => InventoryCheckSaleFilterSheet(
         employees: employees,
+        warehouses: warehouses,
         initialKeyword: initialKeyword,
         initialEmployeeId: initialEmployeeId,
         initialWarehouseId: initialWarehouseId,
+        initialProductGroupId: initialProductGroupId,
         initialDateStart: initialDateStart,
         initialDateEnd: initialDateEnd,
         onApply: onApply,
         onPickDateRange: onPickDateRange,
+        onLoadProductGroups: onLoadProductGroups,
       ),
     );
   }
@@ -131,6 +131,16 @@ class _InventoryCheckSaleFilterSheetState
   late final TextEditingController _keywordController;
   late int? _employeeId;
   late int? _warehouseId;
+
+  /// Nhóm sản phẩm đang chọn (null = tất cả).
+  int? _productGroupId;
+
+  /// Danh sách nhóm sản phẩm theo kho đang chọn (cache theo kho).
+  ///
+  /// Key `null` = danh sách toàn bộ nhóm khi chưa chọn kho.
+  final Map<int?, List<InventoryCheckSaleProductGroup>>
+  _productGroupsByWarehouse = {};
+
   DateTime? _dateStart;
   DateTime? _dateEnd;
 
@@ -140,6 +150,7 @@ class _InventoryCheckSaleFilterSheetState
     _keywordController = TextEditingController(text: widget.initialKeyword);
     _employeeId = widget.initialEmployeeId;
     _warehouseId = widget.initialWarehouseId;
+    _productGroupId = widget.initialProductGroupId;
     _dateStart = widget.initialDateStart;
     _dateEnd = widget.initialDateEnd;
   }
@@ -156,10 +167,121 @@ class _InventoryCheckSaleFilterSheetState
       keyword: _keywordController.text.trim(),
       employeeId: _employeeId,
       warehouseId: _warehouseId,
+      productGroupId: _productGroupId,
       dateStart: _dateStart,
       dateEnd: _dateEnd,
     );
     context.pop();
+  }
+
+  /// Nhãn kho đang chọn (mã - tên, hoặc "Tất cả kho").
+  String _warehouseLabel() {
+    final id = _warehouseId;
+    if (id == null) return 'Tất cả kho';
+    for (final warehouse in widget.warehouses) {
+      if (warehouse.id != id) continue;
+      final code = (warehouse.warehouseCode ?? '').trim();
+      final name = (warehouse.warehouseName ?? '').trim();
+      if (code.isEmpty) return name.isEmpty ? '--' : name;
+      return name.isEmpty ? code : '$code - $name';
+    }
+    return 'Tất cả kho';
+  }
+
+  /// Nhãn nhóm sản phẩm đang chọn (mã - tên, hoặc "Tất cả nhóm sản phẩm").
+  String _productGroupLabel() {
+    final id = _productGroupId;
+    if (id == null) return 'Tất cả nhóm sản phẩm';
+    final groups =
+        _productGroupsByWarehouse[_warehouseId] ??
+        const <InventoryCheckSaleProductGroup>[];
+    for (final group in groups) {
+      if (group.id != id) continue;
+      final code = (group.groupCode ?? '').trim();
+      final name = (group.groupName ?? '').trim();
+      if (code.isEmpty) return name.isEmpty ? '--' : name;
+      return name.isEmpty ? code : '$code - $name';
+    }
+    return 'Tất cả nhóm sản phẩm';
+  }
+
+  /// Mở sheet chọn kho từ danh sách kho thật (API `get-warehouses`).
+  ///
+  /// Đổi kho thì bỏ nhóm sản phẩm đang chọn vì nhóm gắn với từng kho.
+  Future<void> _openWarehouseSheet() async {
+    final warehouses = widget.warehouses;
+    if (warehouses.isEmpty) return;
+
+    InventoryCheckSaleWarehouse? selected;
+    for (final warehouse in warehouses) {
+      if (warehouse.id == _warehouseId) {
+        selected = warehouse;
+        break;
+      }
+    }
+
+    await openSelectBottomSheet<InventoryCheckSaleWarehouse>(
+      context: context,
+      title: 'Chọn kho',
+      items: warehouses,
+      hintText: 'Tìm theo mã hoặc tên kho...',
+      initialSelectedItem: selected,
+      displayText: (item) {
+        final code = (item.warehouseCode ?? '').trim();
+        final name = (item.warehouseName ?? '').trim();
+        if (code.isEmpty) return name;
+        return name.isEmpty ? code : '$code - $name';
+      },
+      onSelected: (item) => setState(() {
+        if (_warehouseId != item.id) _productGroupId = null;
+        _warehouseId = item.id;
+      }),
+    );
+  }
+
+  /// Mở sheet chọn nhóm sản phẩm.
+  ///
+  /// Chưa chọn kho thì gọi API không kèm `warehouseId` để vẫn hiện đủ danh sách
+  /// nhóm như web, không chặn thao tác của người dùng.
+  Future<void> _openProductGroupSheet() async {
+    final warehouseId = _warehouseId;
+
+    final groups =
+        _productGroupsByWarehouse[warehouseId] ??
+        await _loadProductGroups(warehouseId);
+    if (!mounted || groups.isEmpty) return;
+
+    InventoryCheckSaleProductGroup? selected;
+    for (final group in groups) {
+      if (group.id == _productGroupId) {
+        selected = group;
+        break;
+      }
+    }
+
+    await openSelectBottomSheet<InventoryCheckSaleProductGroup>(
+      context: context,
+      title: 'Chọn nhóm sản phẩm',
+      items: groups,
+      hintText: 'Tìm theo mã hoặc tên nhóm...',
+      initialSelectedItem: selected,
+      displayText: (item) {
+        final code = (item.groupCode ?? '').trim();
+        final name = (item.groupName ?? '').trim();
+        if (code.isEmpty) return name;
+        return name.isEmpty ? code : '$code - $name';
+      },
+      onSelected: (item) => setState(() => _productGroupId = item.id),
+    );
+  }
+
+  /// Tải nhóm sản phẩm của kho rồi cache lại để không gọi lặp.
+  Future<List<InventoryCheckSaleProductGroup>> _loadProductGroups(
+    int? warehouseId,
+  ) async {
+    final groups = await widget.onLoadProductGroups(warehouseId);
+    _productGroupsByWarehouse[warehouseId] = groups;
+    return groups;
   }
 
   @override
@@ -278,15 +400,37 @@ class _InventoryCheckSaleFilterSheetState
                     const SizedBox(height: 20),
 
                     /// ===== KHO =====
-                    FormChoiceGroup<int?>(
-                      name: 'inventory_check_warehouse',
-                      label: 'Kho',
+                    const Text(
+                      'Kho',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.heading,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    _PickerField(
                       icon: Icons.warehouse_outlined,
-                      initialValue: _warehouseId,
-                      columns: 2,
-                      options: InventoryWarehouseOptionSale.choiceOptions,
-                      onChanged: (value) =>
-                          setState(() => _warehouseId = value),
+                      label: _warehouseLabel(),
+                      onTap: _openWarehouseSheet,
+                    ),
+                    const SizedBox(height: 20),
+
+                    /// ===== NHÓM SẢN PHẨM =====
+                    // Nhóm sản phẩm gắn với từng kho → phải chọn kho trước.
+                    const Text(
+                      'Nhóm sản phẩm',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.heading,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    _PickerField(
+                      icon: Icons.category_outlined,
+                      label: _productGroupLabel(),
+                      onTap: _openProductGroupSheet,
                     ),
                   ],
                 ),
@@ -303,11 +447,13 @@ class _InventoryCheckSaleFilterSheetState
                           _keywordController.clear();
                           _employeeId = null;
                           _warehouseId = null;
+                          _productGroupId = null;
                         });
                         widget.onApply(
                           keyword: '',
                           employeeId: null,
                           warehouseId: null,
+                          productGroupId: null,
                           dateStart: _dateStart,
                           dateEnd: _dateEnd,
                         );
@@ -352,6 +498,54 @@ class _InventoryCheckSaleFilterSheetState
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Ô chọn 1 giá trị: icon + nhãn + mũi tên, bấm để mở bottom sheet chọn.
+class _PickerField extends StatelessWidget {
+  const _PickerField({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        decoration: BoxDecoration(
+          color: AppColors.background,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.borderColor),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 18, color: AppColors.gray),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.enableText,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            const Icon(Icons.chevron_right, size: 18, color: AppColors.gray),
           ],
         ),
       ),

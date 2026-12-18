@@ -21,6 +21,7 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_sheet_item_card.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_sheet_item_detail_sheet.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_sheet_item_edit_sheet.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_summary_row.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/widgets/sale_gdn_error_view.dart';
 
 /// Tab hiển thị trong màn chi tiết đợt kiểm kê.
@@ -38,15 +39,43 @@ enum _SheetTab {
   products,
 }
 
+/// Tham số điều hướng sang màn chi tiết đợt kiểm kê.
+///
+/// Truyền qua `GoRoute.extra` thay cho id trần: [productGroupId] cho phép màn
+/// chi tiết dựng đúng giao diện 2 tab / 3 tab ngay từ frame đầu tiên.
+class InventoryCheckSaleSheetArgs {
+  const InventoryCheckSaleSheetArgs({
+    required this.countId,
+    this.productGroupId,
+  });
+
+  /// Id đợt kiểm kê cần xem chi tiết.
+  final int countId;
+
+  /// Nhóm sản phẩm của đợt (null = kiểm kê tất cả nhóm).
+  final int? productGroupId;
+}
+
 /// Màn chi tiết phiếu kiểm kê: thông tin đợt kiểm kê + danh sách sản phẩm
 /// đã kiểm kê.
 ///
 /// Dữ liệu lấy từ API `GET /WarehouseInventoryCountSale/get-inventory-sheet?countId=X`.
 class InventoryCheckSaleSheetScreen extends StatefulWidget {
-  const InventoryCheckSaleSheetScreen({super.key, required this.countId});
+  const InventoryCheckSaleSheetScreen({
+    super.key,
+    required this.countId,
+    this.productGroupId,
+  });
 
   /// Id của đợt kiểm kê cần xem chi tiết.
   final int countId;
+
+  /// Nhóm sản phẩm của đợt kiểm kê lấy từ card danh sách.
+  ///
+  /// Có giá trị → màn hình dựng ngay giao diện 2 tab "Vị trí - Sản phẩm" thay vì
+  /// hiện 3 tab rồi mới rút gọn sau khi API phiếu trả về. `null` = kiểm kê tất
+  /// cả nhóm → giữ flow 3 tab.
+  final int? productGroupId;
 
   @override
   State<InventoryCheckSaleSheetScreen> createState() =>
@@ -73,6 +102,16 @@ class _InventoryCheckSaleSheetScreenState
   /// Giữ cục bộ để tab vị trí phản hồi ngay khi bấm nhóm, không phải chờ bloc
   /// emit state mới.
   bool _hasPickedProductGroup = false;
+
+  /// Phiếu chỉ có đúng 1 nhóm sản phẩm hay chưa biết.
+  ///
+  /// Khi phiếu chỉ có 1 nhóm thì bước chọn nhóm là thừa: màn hình rút gọn còn
+  /// 2 tab "Vị trí - Sản phẩm" và tự chọn sẵn nhóm đó. Có nhiều nhóm thì giữ
+  /// nguyên flow 3 tab.
+  bool _singleProductGroup = false;
+
+  /// Đã đồng bộ trạng thái rút gọn tab từ dữ liệu phiếu hay chưa (chạy 1 lần).
+  bool _tabModeSynced = false;
 
   /// Người dùng đã chọn vị trí (hoặc "Tất cả") để xem sản phẩm hay chưa.
   bool _hasPickedLocation = false;
@@ -124,7 +163,22 @@ class _InventoryCheckSaleSheetScreenState
   @override
   void initState() {
     super.initState();
+    // Biết trước nhóm sản phẩm từ card danh sách → dựng thẳng giao diện 2 tab,
+    // tránh chớp sang 3 tab rồi mới rút gọn khi API phiếu trả về.
+    if (widget.productGroupId != null) {
+      _singleProductGroup = true;
+      _hasPickedProductGroup = true;
+      _tab = _SheetTab.locations;
+      _tabModeSynced = true;
+    }
     bloc.add(InventoryCheckSaleEvent.fetchSheet(widget.countId));
+    // Lọc theo nhóm ngay khi biết trước; fetchSheet chạy trước nên sẽ không bị
+    // reset bởi lần emit khởi tạo của nó.
+    if (widget.productGroupId != null) {
+      bloc.add(
+        InventoryCheckSaleEvent.filterSheetProductGroup(widget.productGroupId),
+      );
+    }
     _checkPdaDevice();
   }
 
@@ -168,6 +222,9 @@ class _InventoryCheckSaleSheetScreenState
       return;
     }
 
+    // Phiếu vừa tải xong → quyết định UI 2 tab hay 3 tab theo số nhóm sản phẩm.
+    _syncTabMode(state);
+
     // Lưu kết quả kiểm kê thành công → báo cho người dùng (phiếu đã được
     // tải lại trong bloc) và quay lại tab vị trí, vị trí đã chọn vẫn giữ.
     if (state.saveCountDetailsSuccess) {
@@ -197,6 +254,8 @@ class _InventoryCheckSaleSheetScreenState
         _hasPickedLocation = false;
         _locationFilterLabel = null;
         _tab = _SheetTab.productGroups;
+        // Tải lại từ đầu nên phải quyết định lại UI 2 tab / 3 tab.
+        _resetTabMode();
       });
       bloc.add(InventoryCheckSaleEvent.fetchSheet(widget.countId));
       return;
@@ -423,6 +482,9 @@ class _InventoryCheckSaleSheetScreenState
   /// Hiển thị như một stepper thu nhỏ: số thứ tự bước nằm trong vòng tròn, bước
   /// đang xem được tô đậm, bước đã hoàn thành đổi sang màu xanh để người dùng
   /// biết mình đang ở đâu trong flow.
+  ///
+  /// Phiếu chỉ có 1 nhóm sản phẩm thì bỏ tab "Nhóm SP" (nhóm đã được chọn sẵn),
+  /// chỉ còn "Vị trí - Sản phẩm".
   Widget _buildTabBar() {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
@@ -438,19 +500,21 @@ class _InventoryCheckSaleSheetScreenState
         ),
         child: Row(
           children: [
-            Expanded(
-              child: _SheetTabButton(
-                step: 1,
-                label: 'Nhóm SP',
-                isActive: _tab == _SheetTab.productGroups,
-                isDone: _hasPickedProductGroup,
-                onTap: () => _switchTab(_SheetTab.productGroups),
+            if (!_singleProductGroup) ...[
+              Expanded(
+                child: _SheetTabButton(
+                  step: 1,
+                  label: 'Nhóm SP',
+                  isActive: _tab == _SheetTab.productGroups,
+                  isDone: _hasPickedProductGroup,
+                  onTap: () => _switchTab(_SheetTab.productGroups),
+                ),
               ),
-            ),
-            const SizedBox(width: 4),
+              const SizedBox(width: 4),
+            ],
             Expanded(
               child: _SheetTabButton(
-                step: 2,
+                step: _singleProductGroup ? 1 : 2,
                 label: 'Vị trí',
                 isActive: _tab == _SheetTab.locations,
                 isDone: _hasPickedLocation,
@@ -460,7 +524,7 @@ class _InventoryCheckSaleSheetScreenState
             const SizedBox(width: 4),
             Expanded(
               child: _SheetTabButton(
-                step: 3,
+                step: _singleProductGroup ? 2 : 3,
                 label: 'Sản phẩm',
                 isActive: _tab == _SheetTab.products,
                 isDone: false,
@@ -636,6 +700,16 @@ class _InventoryCheckSaleSheetScreenState
           counted: state.scopedCountedItems,
         ),
 
+        /// ===== TỔNG QUAN (chỉ khi phiếu có 1 nhóm sản phẩm) =====
+        /// Lúc này không có tab "Nhóm SP" để hiển thị dòng tổng, nên đặt luôn
+        /// ở tab vị trí.
+        if (_singleProductGroup)
+          InventoryCheckSaleSummaryRow(
+            margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+            totalItems: state.sheetTotalItems,
+            stockTotal: state.sheetStockTotal,
+          ),
+
         /// ===== DANH SÁCH VỊ TRÍ =====
         Expanded(
           child: InventoryCheckSaleLocationList(
@@ -717,6 +791,51 @@ class _InventoryCheckSaleSheetScreenState
     // (lưu nháp trước). Số liệu tiến độ theo vị trí không cần gọi lại API vì
     // đã được cập nhật từ dữ liệu server + nháp trong phiếu.
     _stopScanListening();
+  }
+
+  /// Đồng bộ chế độ tab theo nhóm sản phẩm của đợt kiểm kê.
+  ///
+  /// - Đợt có `ProductGroupID` (chỉ kiểm kê 1 nhóm) → chọn sẵn nhóm đó, rút gọn
+  ///   còn 2 tab "Vị trí - Sản phẩm".
+  /// - `ProductGroupID` null (kiểm kê tất cả) → giữ nguyên flow 3 tab.
+  ///
+  /// Chỉ chạy 1 lần cho mỗi lần tải phiếu để không ghi đè thao tác của người dùng
+  /// (vd. đang ở tab sản phẩm mà bị kéo về tab vị trí).
+  void _syncTabMode(InventoryCheckSaleState state) {
+    if (_tabModeSynced) return;
+    if (state.isLoadingSheet) return;
+
+    final master = state.sheet?.master;
+    if (master == null) return;
+
+    _tabModeSynced = true;
+
+    final groupId = master.productGroupId;
+    if (groupId == null) {
+      if (_singleProductGroup) setState(() => _singleProductGroup = false);
+      return;
+    }
+
+    bloc.add(InventoryCheckSaleEvent.filterSheetProductGroup(groupId));
+    setState(() {
+      _singleProductGroup = true;
+      _hasPickedProductGroup = true;
+      _tab = _SheetTab.locations;
+    });
+  }
+
+  /// Đặt lại trạng thái tab khi phiếu được tải lại từ đầu.
+  ///
+  /// Biết trước nhóm sản phẩm từ card danh sách thì dựng lại ngay giao diện 2
+  /// tab thay vì quay về flow 3 tab.
+  void _resetTabMode() {
+    final groupId = widget.productGroupId;
+    _tabModeSynced = groupId != null;
+    _singleProductGroup = groupId != null;
+    if (groupId != null) {
+      _hasPickedProductGroup = true;
+      _tab = _SheetTab.locations;
+    }
   }
 
   /// Nội dung màn: header thông tin đợt + thanh tìm kiếm + danh sách sản phẩm.

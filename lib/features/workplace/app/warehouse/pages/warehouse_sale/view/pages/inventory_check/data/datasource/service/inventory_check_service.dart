@@ -77,16 +77,19 @@ class InventoryCheckSaleService extends DioBaseApiService {
   /// Lấy danh sách nhóm sản phẩm của kho dùng cho đợt kiểm kê —
   /// `GET /ProductGroup/product-group-new?warehouseId=&isDeleted=&isVisible=`.
   ///
+  /// [warehouseId] null → bỏ tham số kho, server trả về toàn bộ nhóm sản phẩm
+  /// (dùng cho bộ lọc khi người dùng chưa chọn kho).
+  ///
   /// Server bọc payload 2 tầng: `{ "data": { "data": [...] } }`.
   Future<BaseData<List<InventoryCheckSaleProductGroup>>> getProductGroups({
-    required int warehouseId,
+    required int? warehouseId,
     bool isDeleted = false,
     bool isVisible = true,
   }) async {
     return get<BaseData<List<InventoryCheckSaleProductGroup>>>(
       ApiEndPoint.getProductGroupNew,
       query: {
-        'warehouseId': warehouseId,
+        if (warehouseId != null) 'warehouseId': warehouseId,
         'isDeleted': isDeleted,
         'isVisible': isVisible,
       },

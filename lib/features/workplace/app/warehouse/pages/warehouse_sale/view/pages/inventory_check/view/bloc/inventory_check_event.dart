@@ -23,6 +23,11 @@ class InventoryCheckSaleEvent with _$InventoryCheckSaleEvent {
     int? warehouseId,
   ) = _ChangeWarehouseFilter;
 
+  /// Lọc danh sách đợt kiểm kê theo nhóm sản phẩm. `null` = tất cả nhóm.
+  const factory InventoryCheckSaleEvent.changeProductGroupFilter(
+    int? productGroupId,
+  ) = _ChangeProductGroupFilter;
+
   /// Đổi khoảng ngày lọc và tải lại danh sách.
   const factory InventoryCheckSaleEvent.changeDateRange({
     required DateTime dateStart,

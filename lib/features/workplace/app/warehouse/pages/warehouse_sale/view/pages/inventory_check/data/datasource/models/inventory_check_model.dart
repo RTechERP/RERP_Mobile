@@ -43,6 +43,15 @@ class InventoryCountSaleItem with _$InventoryCountSaleItem {
     /// Tên kho.
     @JsonKey(name: 'WarehouseName') String? warehouseName,
 
+    /// Id nhóm sản phẩm của đợt kiểm kê (null = kiểm kê tất cả nhóm).
+    @JsonKey(name: 'ProductGroupID') int? productGroupId,
+
+    /// Tên nhóm sản phẩm của đợt kiểm kê (vd. `VISION`, `Tất cả`).
+    @JsonKey(name: 'ProductGroupName') String? productGroupName,
+
+    /// Mã nhóm sản phẩm của đợt kiểm kê (vd. `V`).
+    @JsonKey(name: 'ProductGroupCode') String? productGroupCode,
+
     /// Id nhân viên kiểm kê.
     @JsonKey(name: 'EmployeeID') int? employeeId,
 
@@ -204,6 +213,13 @@ class InventoryCountSaleSheetMaster with _$InventoryCountSaleSheetMaster {
     /// Id kho thực hiện kiểm kê (khớp `ID` của API `get-warehouses`).
     @JsonKey(name: 'WareHouseID') int? warehouseId,
     @JsonKey(name: 'WarehouseName') String? warehouseName,
+
+    /// Id nhóm sản phẩm của đợt (null = kiểm kê tất cả nhóm).
+    @JsonKey(name: 'ProductGroupID') int? productGroupId,
+
+    /// Tên nhóm sản phẩm của đợt (vd. `VISION`, `Tất cả`).
+    @JsonKey(name: 'ProductGroupName') String? productGroupName,
+
     @JsonKey(name: 'EmployeeID') int? employeeId,
     @JsonKey(name: 'EmployeeName') String? employeeName,
     @JsonKey(name: 'EmployeeCode') String? employeeCode,

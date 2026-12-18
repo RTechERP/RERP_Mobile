@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_progress_chip.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_summary_row.dart';
 
 /// Danh sách nhóm sản phẩm của phiếu kiểm kê kho Sale (tab đầu tiên).
 ///
@@ -70,7 +70,11 @@ class InventoryCheckSaleProductGroupList extends StatelessWidget {
         const SizedBox(height: 6),
 
         /// ===== TỔNG QUAN: TỔNG SP - TỔNG TỒN =====
-        _SummaryRow(totalItems: totalItems, stockTotal: stockTotal),
+        InventoryCheckSaleSummaryRow(
+          margin: const EdgeInsets.only(top: 2),
+          totalItems: totalItems,
+          stockTotal: stockTotal,
+        ),
         const SizedBox(height: 4),
         for (final group in visible)
           _ProductGroupCard(
@@ -78,103 +82,6 @@ class InventoryCheckSaleProductGroupList extends StatelessWidget {
             isSelected: selectedGroupId == group.id,
             onTap: () => onSelectGroup(group),
           ),
-      ],
-    );
-  }
-}
-
-/// Dòng tổng quan của tab nhóm sản phẩm: Tổng SP - Tổng tồn.
-class _SummaryRow extends StatelessWidget {
-  const _SummaryRow({required this.totalItems, required this.stockTotal});
-
-  /// Tổng số sản phẩm của phiếu.
-  final int totalItems;
-
-  /// Tổng tồn kho của các sản phẩm trong phiếu.
-  final int stockTotal;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(top: 2),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-      decoration: BoxDecoration(
-        color: AppColors.secondaryERP.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: AppColors.secondaryERP.withValues(alpha: 0.18),
-        ),
-      ),
-      child: IntrinsicHeight(
-        child: Row(
-          children: [
-            Expanded(
-              child: _SummaryCell(label: 'Tổng SP', value: '$totalItems'),
-            ),
-            VerticalDivider(
-              width: 17,
-              thickness: 1,
-              color: AppColors.secondaryERP.withValues(alpha: 0.18),
-            ),
-            Expanded(
-              child: _SummaryCell(
-                label: 'Tổng tồn',
-                value: _groupThousands(stockTotal),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Nhóm hàng nghìn bằng dấu phẩy: 30335 -> 30,335.
-///
-/// Ép locale `en` để không phụ thuộc locale đang chạy của app (vi_VN sẽ ra dấu chấm).
-String _groupThousands(int value) => NumberFormat('#,###', 'en').format(value);
-
-/// Một ô số liệu trong dòng tổng quan: nhãn nhỏ trên, giá trị lớn đậm dưới.
-class _SummaryCell extends StatelessWidget {
-  const _SummaryCell({required this.label, required this.value});
-
-  /// Nhãn số liệu.
-  final String label;
-
-  /// Giá trị hiển thị (đã format sẵn).
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-            color: AppColors.gray,
-            letterSpacing: 0.2,
-          ),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        const SizedBox(height: 3),
-        Text(
-          value,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w800,
-            color: AppColors.secondaryERP,
-            height: 1.1,
-          ),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
       ],
     );
   }

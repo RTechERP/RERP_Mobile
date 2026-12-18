@@ -247,6 +247,11 @@ class InventoryCheckSaleState extends BaseBlocState {
   /// Id kho đang lọc (null = tất cả).
   final int? warehouseId;
 
+  /// Id nhóm sản phẩm đang lọc (null = tất cả).
+  ///
+  /// Nhóm sản phẩm gắn với từng kho nên khi đổi kho bộ lọc này được bỏ chọn.
+  final int? productGroupId;
+
   /// Khoảng ngày đang lọc.
   final DateTime? dateStart;
   final DateTime? dateEnd;
@@ -361,6 +366,7 @@ class InventoryCheckSaleState extends BaseBlocState {
     this.searchKeyword = '',
     this.employeeId,
     this.warehouseId,
+    this.productGroupId,
     this.dateStart,
     this.dateEnd,
     this.generatedCode,
@@ -411,12 +417,17 @@ class InventoryCheckSaleState extends BaseBlocState {
   }
 
   /// Danh sách đợt kiểm kê sau khi áp dụng toàn bộ bộ lọc cục bộ
-  /// (từ khoá, nhân viên kiểm kê, kho).
+  /// (từ khoá, nhân viên kiểm kê, kho, nhóm sản phẩm).
   List<InventoryCountSaleItem> get visibleItems {
     final keyword = searchKeyword.toLowerCase();
     return items.where((item) {
       if (employeeId != null && item.employeeId != employeeId) return false;
       if (warehouseId != null && item.warehouseId != warehouseId) return false;
+      // Đợt kiểm kê toàn kho ("Tất cả") có ProductGroupID null nên không khớp
+      // khi đang lọc theo một nhóm cụ thể.
+      if (productGroupId != null && item.productGroupId != productGroupId) {
+        return false;
+      }
       if (keyword.isEmpty) return true;
       return (item.code ?? '').toLowerCase().contains(keyword) ||
           (item.name ?? '').toLowerCase().contains(keyword) ||
@@ -781,6 +792,7 @@ class InventoryCheckSaleState extends BaseBlocState {
     searchKeyword,
     employeeId,
     warehouseId,
+    productGroupId,
     dateStart,
     dateEnd,
     generatedCode,

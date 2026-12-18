@@ -39,10 +39,13 @@ class InventoryCheckSaleBloc
   List<InventoryCheckSaleWarehouse> _warehousesCache = const [];
 
   /// Cache nhóm sản phẩm theo id kho (mỗi kho có danh sách nhóm riêng).
-  final Map<int, List<InventoryCheckSaleProductGroup>> _productGroupsCache = {};
+  ///
+  /// Key `null` = danh sách toàn bộ nhóm (khi bộ lọc chưa chọn kho).
+  final Map<int?, List<InventoryCheckSaleProductGroup>> _productGroupsCache =
+      {};
 
   /// Request tải nhóm sản phẩm đang chạy theo id kho.
-  final Map<int, Future<List<InventoryCheckSaleProductGroup>>>
+  final Map<int?, Future<List<InventoryCheckSaleProductGroup>>>
   _productGroupsRequests = {};
 
   /// Mã lần tải bảng sản phẩm gần nhất.
@@ -65,6 +68,8 @@ class InventoryCheckSaleBloc
             _onSelectEmployee(emit, employeeId: employeeId),
         changeWarehouseFilter: (warehouseId) async =>
             _onChangeWarehouseFilter(emit, warehouseId: warehouseId),
+        changeProductGroupFilter: (productGroupId) async =>
+            _onChangeProductGroupFilter(emit, productGroupId: productGroupId),
         changeDateRange: (dateStart, dateEnd) =>
             _onChangeDateRange(emit, dateStart: dateStart, dateEnd: dateEnd),
         generateCode: (date) => _onGenerateCode(emit, date: date),
@@ -195,11 +200,13 @@ class InventoryCheckSaleBloc
 
   /// Trả về danh sách nhóm sản phẩm của kho [warehouseId], gọi API khi chưa có.
   ///
+  /// [warehouseId] null → lấy toàn bộ nhóm sản phẩm (bộ lọc chưa chọn kho).
+  ///
   /// Giống [loadWarehouses]: nhiều lời gọi song song dùng chung một request, và
   /// lần gọi sau khi lỗi sẽ thử lại. Kết quả cũng được emit vào state để UI
   /// khác (nếu cần) đọc được.
   Future<List<InventoryCheckSaleProductGroup>> loadProductGroups(
-    int warehouseId,
+    int? warehouseId,
   ) {
     final cached = _productGroupsCache[warehouseId];
     if (cached != null && cached.isNotEmpty) return Future.value(cached);
@@ -213,7 +220,7 @@ class InventoryCheckSaleBloc
   }
 
   Future<List<InventoryCheckSaleProductGroup>> _fetchProductGroups(
-    int warehouseId,
+    int? warehouseId,
   ) async {
     try {
       final res = await _repo.getProductGroups(warehouseId: warehouseId);
@@ -254,11 +261,21 @@ class InventoryCheckSaleBloc
   }
 
   /// Lọc theo kho. `null` = tất cả kho.
+  ///
+  /// Nhóm sản phẩm gắn với từng kho nên đổi kho sẽ bỏ chọn nhóm đang lọc.
   void _onChangeWarehouseFilter(
     Emitter<InventoryCheckSaleState> emit, {
     required int? warehouseId,
   }) {
-    emit(state.copyWith(warehouseId: warehouseId));
+    emit(state.copyWith(warehouseId: warehouseId, productGroupId: null));
+  }
+
+  /// Lọc danh sách đợt kiểm kê theo nhóm sản phẩm. `null` = tất cả nhóm.
+  void _onChangeProductGroupFilter(
+    Emitter<InventoryCheckSaleState> emit, {
+    required int? productGroupId,
+  }) {
+    emit(state.copyWith(productGroupId: productGroupId));
   }
 
   /// Đổi khoảng ngày lọc rồi tải lại danh sách.
