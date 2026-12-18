@@ -74,9 +74,7 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                       _gridCell('Vị trí kho', _orDash(item.locationName)),
                       _gridCell('Địa chỉ ô', _orDash(item.addressBox)),
                     ),
-                    _gridRow(
-                      _gridCell('Mã QR', _orDash(item.qCode)),
-                    ),
+                    _gridRow(_gridCell('Mã QR', _orDash(item.qCode))),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -85,10 +83,7 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                   title: 'Số lượng',
                   children: [
                     _gridRow(
-                      _gridCell(
-                        'Tồn thực tế',
-                        _formatQty(item.numberInStore),
-                      ),
+                      _gridCell('Tồn thực tế', _formatQty(item.numberInStore)),
                       _gridCell('SL kiểm', _formatQty(item.quantityActual)),
                     ),
                     _gridRow(

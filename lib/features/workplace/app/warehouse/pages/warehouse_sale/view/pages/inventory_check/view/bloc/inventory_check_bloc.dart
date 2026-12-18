@@ -65,17 +65,10 @@ class InventoryCheckSaleBloc
         getById: (id) => _onGetById(emit, id: id),
         delete: (id) => _onDelete(emit, id: id),
         fetchSheet: (countId) => _onFetchSheet(emit, countId: countId),
-        selectLocationScope: (group) => _onSelectLocationScope(emit, group),
         selectLocation: (name) => _onSelectLocation(emit, name: name),
         clearLocationFilter: () => _onClearLocationFilter(emit),
         searchSheet: (keyword) async => _onSearchSheet(emit, keyword: keyword),
         filterSheet: (filter) async => _onFilterSheet(emit, filter: filter),
-        fetchProductGroupsRtc: (warehouseId, warehouseType) =>
-            _onFetchProductGroupsRtc(
-              emit,
-              warehouseId: warehouseId,
-              warehouseType: warehouseType,
-            ),
         filterSheetProductGroup: (groupId) async =>
             _onFilterSheetProductGroup(emit, groupId: groupId),
         saveCountDetails: (countId, changedItems) => _onSaveCountDetails(
@@ -406,7 +399,8 @@ class InventoryCheckSaleBloc
         sheetFilter: InventoryCheckSaleSheetFilter.defaultFilter,
         scannedItemKeys: const {},
         locationFilter: null,
-        locationScope: InventoryLocationSaleGroup.productLocation,
+        // Nhóm sản phẩm chọn từ phiếu trước không còn đúng với phiếu mới.
+        sheetProductGroupId: null,
       ),
     );
 
@@ -424,25 +418,6 @@ class InventoryCheckSaleBloc
     await _fetchSheet(emit);
   }
 
-  /// Chọn nhóm vị trí (1 trong 2 ô của card "Vị trí sản phẩm") để lọc
-  /// danh sách sản phẩm.
-  ///
-  /// - [InventoryLocationSaleGroup.noLocation] → sản phẩm chưa có vị trí.
-  /// - [InventoryLocationSaleGroup.productLocation] → toàn bộ sản phẩm.
-  Future<void> _onSelectLocationScope(
-    Emitter<InventoryCheckSaleState> emit,
-    InventoryLocationSaleGroup group,
-  ) async {
-    emit(
-      state.copyWith(
-        locationScope: group,
-        locationFilter: group == InventoryLocationSaleGroup.noLocation
-            ? kNoLocationFilter
-            : null,
-      ),
-    );
-  }
-
   /// Chọn một vị trí cụ thể (hoặc "Chưa có vị trí") để lọc sản phẩm.
   ///
   /// [name] = `null` → bỏ lọc.
@@ -450,26 +425,14 @@ class InventoryCheckSaleBloc
     Emitter<InventoryCheckSaleState> emit, {
     required String? name,
   }) async {
-    emit(
-      state.copyWith(
-        locationFilter: name,
-        locationScope: name == kNoLocationFilter
-            ? InventoryLocationSaleGroup.noLocation
-            : InventoryLocationSaleGroup.productLocation,
-      ),
-    );
+    emit(state.copyWith(locationFilter: name));
   }
 
   /// Bỏ lọc theo vị trí → xem toàn bộ sản phẩm của đợt.
   Future<void> _onClearLocationFilter(
     Emitter<InventoryCheckSaleState> emit,
   ) async {
-    emit(
-      state.copyWith(
-        locationFilter: null,
-        locationScope: InventoryLocationSaleGroup.productLocation,
-      ),
-    );
+    emit(state.copyWith(locationFilter: null));
   }
 
   /// Tải bảng sản phẩm kiểm kê của đợt đang xem.
@@ -533,7 +496,7 @@ class InventoryCheckSaleBloc
   /// Format ngày theo `yyyy-MM-dd` đúng format API `get-all` yêu cầu.
   String _formatApiDate(DateTime date) => DateFormat('yyyy-MM-dd').format(date);
 
-  /// Lọc danh sách sản phẩm của phiếu theo nhóm sản phẩm (hãng).
+  /// Lọc danh sách sản phẩm của phiếu theo nhóm sản phẩm.
   ///
   /// [groupId] null = không lọc theo nhóm sản phẩm.
   void _onFilterSheetProductGroup(
@@ -541,43 +504,6 @@ class InventoryCheckSaleBloc
     required int? groupId,
   }) {
     emit(state.copyWith(sheetProductGroupId: groupId));
-  }
-
-  /// Tải nhóm sản phẩm RTC để bổ sung sản phẩm vào phiếu kiểm kê.
-  Future<void> _onFetchProductGroupsRtc(
-    Emitter<InventoryCheckSaleState> emit, {
-    required int warehouseId,
-    required int warehouseType,
-  }) async {
-    emit(state.copyWith(isLoadingProductGroupsRtc: true));
-
-    final res = await _repo.getProductGroupRtcNew(
-      warehouseId: warehouseId,
-      warehouseType: warehouseType,
-    );
-
-    res.fold(
-      (err) {
-        _log.logE('❌ getProductGroupRtcNew failed: $err');
-        emit(
-          state.copyWith(
-            isLoadingProductGroupsRtc: false,
-            productGroupsRtcWarehouseId: warehouseId,
-            message: err.getErrorMessage,
-          ),
-        );
-      },
-      (groups) {
-        _log.logI('✅ getProductGroupRtcNew success - total: ${groups.length}');
-        emit(
-          state.copyWith(
-            isLoadingProductGroupsRtc: false,
-            productGroupsRtc: groups,
-            productGroupsRtcWarehouseId: warehouseId,
-          ),
-        );
-      },
-    );
   }
 
   /// Lưu kết quả kiểm kê thực tế cho các dòng sản phẩm trong phiếu.

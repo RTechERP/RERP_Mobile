@@ -7,7 +7,7 @@ import 'package:rtc_erp/base/bloc/bloc_status.dart';
 import 'package:rtc_erp/base/network/errors/extension.dart';
 import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
-  import 'package:rtc_erp/base/widgets/qr_barcode_scanner_page.dart';
+import 'package:rtc_erp/base/widgets/qr_barcode_scanner_page.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/common/services/device/pda_helper.dart';
 import 'package:rtc_erp/common/utils/dialog/dialog_service.dart';
@@ -16,6 +16,7 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_location_list.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_location_progress_card.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_product_group_list.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_sheet_filter_sheet.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_sheet_item_card.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_sheet_item_detail_sheet.dart';
@@ -23,11 +24,17 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/widgets/sale_gdn_error_view.dart';
 
 /// Tab hiển thị trong màn chi tiết đợt kiểm kê.
+///
+/// Flow đi theo thứ tự: chọn nhóm sản phẩm → chọn vị trí của nhóm đó → xem
+/// sản phẩm của vị trí đã chọn.
 enum _SheetTab {
-  /// Danh sách vị trí kiểm kê (vị trí kho / tủ Modula / ô Modula).
+  /// Danh sách nhóm sản phẩm của phiếu (bước 1).
+  productGroups,
+
+  /// Danh sách vị trí thuộc nhóm sản phẩm đang chọn (bước 2).
   locations,
 
-  /// Danh sách sản phẩm của vị trí đang chọn.
+  /// Danh sách sản phẩm của vị trí đang chọn (bước 3).
   products,
 }
 
@@ -54,15 +61,18 @@ class _InventoryCheckSaleSheetScreenState
           InventoryCheckSaleState,
           InventoryCheckSaleBloc
         > {
-  /// Đang xem tab nào: vị trí hay sản phẩm.
+  /// Đang xem tab nào: nhóm sản phẩm / vị trí / sản phẩm.
   ///
-  /// Mặc định hiển thị danh sách vị trí; chỉ khi người dùng chọn 1 vị trí
-  /// mới chuyển sang tab sản phẩm của vị trí đó.
-  _SheetTab _tab = _SheetTab.locations;
+  /// Mặc định mở tab nhóm sản phẩm vì flow bắt đầu bằng việc chọn nhóm; chỉ
+  /// khi chọn nhóm mới sang được tab vị trí, và chọn vị trí mới sang tab sản
+  /// phẩm.
+  _SheetTab _tab = _SheetTab.productGroups;
 
-  /// Nhóm vị trí đang xem trong tab vị trí.
-  InventoryLocationSaleGroup _locationGroup =
-      InventoryLocationSaleGroup.productLocation;
+  /// Người dùng đã chọn nhóm sản phẩm hay chưa.
+  ///
+  /// Giữ cục bộ để tab vị trí phản hồi ngay khi bấm nhóm, không phải chờ bloc
+  /// emit state mới.
+  bool _hasPickedProductGroup = false;
 
   /// Người dùng đã chọn vị trí (hoặc "Tất cả") để xem sản phẩm hay chưa.
   bool _hasPickedLocation = false;
@@ -75,6 +85,9 @@ class _InventoryCheckSaleSheetScreenState
 
   /// Focus node của ô nhập tìm kiếm để tự mở bàn phím.
   final FocusNode _searchFocusNode = FocusNode();
+
+  /// Từ khoá tìm kiếm nhóm sản phẩm (lọc cục bộ danh sách nhóm).
+  String _productGroupKeyword = '';
 
   /// Từ khoá tìm kiếm vị trí (lọc cục bộ danh sách vị trí).
   String _locationKeyword = '';
@@ -177,6 +190,14 @@ class _InventoryCheckSaleSheetScreenState
         state.confirmCompleteMessage ?? '',
         type: SnackBarType.success,
       );
+      // Phiếu được tải lại và bỏ nhóm/vị trí đang chọn → đồng bộ lại bước
+      // điều hướng để người dùng chọn lại từ tab "Nhóm SP".
+      setState(() {
+        _hasPickedProductGroup = false;
+        _hasPickedLocation = false;
+        _locationFilterLabel = null;
+        _tab = _SheetTab.productGroups;
+      });
       bloc.add(InventoryCheckSaleEvent.fetchSheet(widget.countId));
       return;
     }
@@ -184,20 +205,7 @@ class _InventoryCheckSaleSheetScreenState
     final confirmCompleteError = state.confirmCompleteError;
     if (confirmCompleteError != null && confirmCompleteError.isNotEmpty) {
       context.showMessage(confirmCompleteError, type: SnackBarType.error);
-      return;
     }
-
-    // Nhóm sản phẩm phụ thuộc kho của phiếu → tải lại khi biết kho.
-    final warehouseId = state.sheet?.master?.warehouseId;
-    if (warehouseId == null) return;
-    if (warehouseId == state.productGroupsRtcWarehouseId) return;
-
-    bloc.add(
-      InventoryCheckSaleEvent.fetchProductGroupsRtc(
-        warehouseId: warehouseId,
-        warehouseType: warehouseId,
-      ),
-    );
   }
 
   @override
@@ -210,23 +218,36 @@ class _InventoryCheckSaleSheetScreenState
             : const Text('Chi tiết đợt kiểm kê'),
         onBackTap: () => context.pop(),
         actions: [
-          /// Bộ lọc chỉ dùng cho tab sản phẩm; tab vị trí đã có ô tìm kiếm riêng.
-          if (_tab == _SheetTab.products)
-            BlocBuilder<InventoryCheckSaleBloc, InventoryCheckSaleState>(
-              bloc: bloc,
-              buildWhen: (prev, curr) =>
-                  prev.sheetKeyword != curr.sheetKeyword ||
-                  prev.sheetFilter != curr.sheetFilter ||
-                  prev.sheetProductGroupId != curr.sheetProductGroupId,
-              builder: (context, state) => IconButton(
-                icon: Icon(
-                  Icons.tune,
-                  color: _hasFilter(state) ? AppColors.primaryERP : null,
+          /// Khi đang tìm kiếm, ô nhập chiếm toàn bộ chiều rộng: ẩn bộ lọc và
+          /// quét QR, chỉ giữ nút đóng để thoát chế độ tìm kiếm.
+          if (!_isSearching) ...[
+            /// Bộ lọc chỉ dùng cho tab sản phẩm; tab vị trí đã có ô tìm kiếm riêng.
+            if (_tab == _SheetTab.products)
+              BlocBuilder<InventoryCheckSaleBloc, InventoryCheckSaleState>(
+                bloc: bloc,
+                buildWhen: (prev, curr) =>
+                    prev.sheetKeyword != curr.sheetKeyword ||
+                    prev.sheetFilter != curr.sheetFilter ||
+                    prev.sheetProductGroupId != curr.sheetProductGroupId,
+                builder: (context, state) => IconButton(
+                  icon: Icon(
+                    Icons.tune,
+                    color: _hasFilter(state) ? AppColors.primaryERP : null,
+                  ),
+                  tooltip: 'Bộ lọc',
+                  onPressed: _showFilterSheet,
                 ),
-                tooltip: 'Bộ lọc',
-                onPressed: _showFilterSheet,
               ),
-            ),
+
+            /// Quét QR chỉ hiện ở tab sản phẩm trên máy thường (Android / iOS):
+            /// PDA đã có nút trigger phần cứng để quét.
+            if (_tab == _SheetTab.products && _isPda == false)
+              IconButton(
+                icon: const Icon(Icons.qr_code_scanner),
+                tooltip: 'Quét QR sản phẩm',
+                onPressed: _openQrScanner,
+              ),
+          ],
           IconButton(
             icon: Icon(
               _isSearching ? Icons.close : Icons.search,
@@ -235,15 +256,6 @@ class _InventoryCheckSaleSheetScreenState
             tooltip: 'Tìm kiếm',
             onPressed: _toggleSearch,
           ),
-
-          /// Quét QR chỉ hiện ở tab sản phẩm trên máy thường (Android / iOS):
-          /// PDA đã có nút trigger phần cứng để quét.
-          if (_tab == _SheetTab.products && _isPda == false)
-            IconButton(
-              icon: const Icon(Icons.qr_code_scanner),
-              tooltip: 'Quét QR sản phẩm',
-              onPressed: _openQrScanner,
-            ),
           const SizedBox(width: 4),
         ],
         bottom: PreferredSize(
@@ -268,7 +280,16 @@ class _InventoryCheckSaleSheetScreenState
             prev.filteredCountedDifferenceCount !=
                 curr.filteredCountedDifferenceCount,
         builder: (context, state) {
+          /// ===== TAB 1: NHÓM SẢN PHẨM =====
+          if (_tab == _SheetTab.productGroups) {
+            return _buildProductGroupsTab(context, state);
+          }
+
+          /// ===== TAB 2: VỊ TRÍ (chỉ sau khi đã chọn nhóm sản phẩm) =====
           if (_tab == _SheetTab.locations) {
+            if (!_hasPickedProductGroup) {
+              return _buildNoProductGroupSelected(context);
+            }
             return _buildLocationsTab(context, state);
           }
 
@@ -305,7 +326,9 @@ class _InventoryCheckSaleSheetScreenState
       setState(() => _isSearching = false);
       _searchController.clear();
       // Xoá từ khoá theo tab đang mở để không ảnh hưởng tab còn lại.
-      if (_tab == _SheetTab.locations) {
+      if (_tab == _SheetTab.productGroups) {
+        setState(() => _productGroupKeyword = '');
+      } else if (_tab == _SheetTab.locations) {
         _applyLocationKeyword('');
       } else {
         bloc.add(const InventoryCheckSaleEvent.searchSheet(''));
@@ -329,13 +352,18 @@ class _InventoryCheckSaleSheetScreenState
       autofocus: true,
       textInputAction: TextInputAction.search,
       onChanged: _onSearchChanged,
-      onSubmitted: (_) => _searchController.clear(),
+
+      /// Bấm "search" trên bàn phím chỉ thu bàn phím lại: từ khoá vẫn giữ
+      /// nguyên để danh sách đang lọc khớp với nội dung ô nhập.
+      onSubmitted: (_) => _searchFocusNode.unfocus(),
       style: const TextStyle(fontSize: 15),
       decoration: InputDecoration(
         isDense: true,
-        hintText: _tab == _SheetTab.locations
-            ? 'Tìm vị trí theo tên / mã'
-            : 'Tìm sản phẩm theo mã / tên',
+        hintText: switch (_tab) {
+          _SheetTab.productGroups => 'Tìm nhóm sản phẩm',
+          _SheetTab.locations => 'Tìm vị trí theo tên / mã',
+          _SheetTab.products => 'Tìm sản phẩm theo mã / tên',
+        },
         hintStyle: const TextStyle(fontSize: 14, color: AppColors.gray),
         prefixIcon: const Icon(Icons.search, size: 18, color: AppColors.gray),
         prefixIconConstraints: const BoxConstraints(
@@ -372,6 +400,10 @@ class _InventoryCheckSaleSheetScreenState
   /// - Tab vị trí → lọc cục bộ danh sách vị trí.
   /// - Tab sản phẩm → lọc danh sách sản phẩm trong phiếu.
   void _onSearchChanged(String value) {
+    if (_tab == _SheetTab.productGroups) {
+      setState(() => _productGroupKeyword = value.trim());
+      return;
+    }
     if (_tab == _SheetTab.locations) {
       _applyLocationKeyword(value);
       return;
@@ -386,35 +418,57 @@ class _InventoryCheckSaleSheetScreenState
     setState(() => _locationKeyword = keyword);
   }
 
-  /// Thanh chuyển tab: Vị trí / Sản phẩm.
+  /// Thanh chuyển tab: Nhóm SP / Vị trí / Sản phẩm.
+  ///
+  /// Hiển thị như một stepper thu nhỏ: số thứ tự bước nằm trong vòng tròn, bước
+  /// đang xem được tô đậm, bước đã hoàn thành đổi sang màu xanh để người dùng
+  /// biết mình đang ở đâu trong flow.
   Widget _buildTabBar() {
     return Container(
-      height: 52,
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
       decoration: const BoxDecoration(
         color: AppColors.white,
         border: Border(bottom: BorderSide(color: AppColors.borderColor)),
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _SheetTabButton(
-              label: 'Vị trí',
-              icon: Icons.place_outlined,
-              isActive: _tab == _SheetTab.locations,
-              onTap: () => _switchTab(_SheetTab.locations),
+      child: Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: AppColors.backgroundLight,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: _SheetTabButton(
+                step: 1,
+                label: 'Nhóm SP',
+                isActive: _tab == _SheetTab.productGroups,
+                isDone: _hasPickedProductGroup,
+                onTap: () => _switchTab(_SheetTab.productGroups),
+              ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: _SheetTabButton(
-              label: 'Sản phẩm',
-              icon: Icons.inventory_2_outlined,
-              isActive: _tab == _SheetTab.products,
-              onTap: () => _switchTab(_SheetTab.products),
+            const SizedBox(width: 4),
+            Expanded(
+              child: _SheetTabButton(
+                step: 2,
+                label: 'Vị trí',
+                isActive: _tab == _SheetTab.locations,
+                isDone: _hasPickedLocation,
+                onTap: () => _switchTab(_SheetTab.locations),
+              ),
             ),
-          ),
-        ],
+            const SizedBox(width: 4),
+            Expanded(
+              child: _SheetTabButton(
+                step: 3,
+                label: 'Sản phẩm',
+                isActive: _tab == _SheetTab.products,
+                isDone: false,
+                onTap: () => _switchTab(_SheetTab.products),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -470,7 +524,102 @@ class _InventoryCheckSaleSheetScreenState
     );
   }
 
-  /// Nội dung tab vị trí: card nhóm vị trí + danh sách vị trí.
+  /// Nội dung tab nhóm sản phẩm: danh sách nhóm lấy từ `ProductGroupID` /
+  /// `ProductGroupName` của các dòng sản phẩm trong phiếu.
+  ///
+  /// Chọn 1 nhóm → tự chuyển sang tab vị trí của nhóm đó.
+  Widget _buildProductGroupsTab(
+    BuildContext context,
+    InventoryCheckSaleState state,
+  ) {
+    final groups = state.sheetProductGroups;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: InventoryCheckSaleProductGroupList(
+            groups: groups,
+            selectedGroupId: state.sheetProductGroupId,
+            keyword: _productGroupKeyword,
+            totalItems: state.sheetTotalItems,
+            stockTotal: state.sheetStockTotal,
+            onSelectGroup: _handleProductGroupSelected,
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Xử lý chọn nhóm sản phẩm → lọc vị trí / sản phẩm theo nhóm rồi sang tab
+  /// vị trí.
+  ///
+  /// Đổi nhóm thì vị trí đã chọn không còn ý nghĩa (vị trí thuộc nhóm cũ) nên
+  /// bỏ luôn lựa chọn vị trí để người dùng chọn lại.
+  void _handleProductGroupSelected(InventorySheetProductGroupSale group) {
+    bloc.add(InventoryCheckSaleEvent.filterSheetProductGroup(group.id));
+    bloc.add(const InventoryCheckSaleEvent.clearLocationFilter());
+    setState(() {
+      _hasPickedProductGroup = true;
+      _hasPickedLocation = false;
+      _locationFilterLabel = null;
+    });
+    _switchTab(_SheetTab.locations);
+  }
+
+  /// Nội dung tab vị trí khi chưa chọn nhóm sản phẩm.
+  Widget _buildNoProductGroupSelected(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.category_outlined,
+              size: 46,
+              color: AppColors.gray.withValues(alpha: 0.5),
+            ),
+            const SizedBox(height: 14),
+            const Text(
+              'Chưa chọn nhóm sản phẩm',
+              style: TextStyle(
+                fontSize: 14.5,
+                fontWeight: FontWeight.w700,
+                color: AppColors.enableText,
+              ),
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Vui lòng chọn nhóm sản phẩm ở tab "Nhóm SP" để xem vị trí',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12.5, color: AppColors.gray),
+            ),
+            const SizedBox(height: 18),
+            ElevatedButton.icon(
+              onPressed: () => _switchTab(_SheetTab.productGroups),
+              icon: const Icon(Icons.arrow_back, size: 16),
+              label: const Text('Chọn nhóm sản phẩm'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primaryERP,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 12,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Nội dung tab vị trí: card tiến độ + danh sách vị trí (gồm cả "Chưa có
+  /// vị trí", không tách riêng nữa).
   Widget _buildLocationsTab(
     BuildContext context,
     InventoryCheckSaleState state,
@@ -480,22 +629,21 @@ class _InventoryCheckSaleSheetScreenState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        /// ===== CARD NHÓM VỊ TRÍ =====
+        /// ===== CARD TIẾN ĐỘ CỦA NHÓM SẢN PHẨM ĐANG XEM =====
         InventoryCheckSaleLocationProgressCard(
-          counts: state.locationCounts,
-          activeGroup: _locationGroup,
-          onSelectGroup: _handleLocationGroupSelected,
+          title: state.selectedProductGroup?.name,
+          total: state.scopedTotalItems,
+          counted: state.scopedCountedItems,
         ),
 
         /// ===== DANH SÁCH VỊ TRÍ =====
         Expanded(
           child: InventoryCheckSaleLocationList(
             groups: groups,
-            group: _locationGroup,
             selectedLocation: state.locationFilter,
             keyword: _locationKeyword,
-            allTotal: state.locationCounts.warehouse,
-            allCounted: state.locationCounts.warehouseCounted,
+            noLocationTotal: state.scopedNoLocationItems,
+            noLocationCounted: state.scopedNoLocationCountedItems,
             onSelectLocation: _handleLocationSelected,
           ),
         ),
@@ -503,41 +651,16 @@ class _InventoryCheckSaleSheetScreenState
     );
   }
 
-  /// Xử lý bấm 1 trong 2 ô của card "Vị trí sản phẩm".
+  /// Chọn 1 vị trí → lọc sản phẩm theo vị trí đó rồi chuyển tab sản phẩm.
   ///
-  /// - Ô "Chưa có vị trí" → nhảy sang tab sản phẩm, lọc sản phẩm chưa có vị trí.
-  /// - Ô "Có vị trí" → chỉ đổi danh sách vị trí bên dưới, không nhảy tab.
-  ///   Người dùng bấm 1 vị trí cụ thể mới lọc sản phẩm.
-  void _handleLocationGroupSelected(InventoryLocationSaleGroup group) {
-    bloc.add(InventoryCheckSaleEvent.selectLocationScope(group));
-
-    if (group == InventoryLocationSaleGroup.noLocation) {
-      setState(() {
-        _locationGroup = group;
-        _hasPickedLocation = true;
-        _locationFilterLabel = 'Chưa có vị trí';
-      });
-      _switchTab(_SheetTab.products);
-      return;
-    }
-
-    setState(() {
-      _locationGroup = group;
-      _hasPickedLocation = false;
-      _locationFilterLabel = null;
-    });
-  }
-
-  /// Chọn 1 vị trí → lọc sản phẩm theo vị trí đó rồi chuyển tab.
-  ///
-  /// [name] = `null` → bỏ lọc vị trí, xem toàn bộ sản phẩm.
+  /// [name] = `null` → xem toàn bộ sản phẩm của nhóm đang chọn.
   void _handleLocationSelected(String? name) {
     bloc.add(InventoryCheckSaleEvent.selectLocation(name));
     setState(() {
       _hasPickedLocation = true;
       _locationFilterLabel = switch (name) {
         null => 'Tất cả vị trí',
-        kAnyLocationFilter => 'Tất cả vị trí có sản phẩm',
+        kAnyLocationFilter => 'Tất cả vị trí',
         kNoLocationFilter => 'Chưa có vị trí',
         _ => name,
       };
@@ -546,12 +669,34 @@ class _InventoryCheckSaleSheetScreenState
   }
 
   /// Chuyển tab hiển thị.
+  ///
+  /// Tab bị khoá theo flow: phải chọn nhóm sản phẩm mới sang được tab vị trí,
+  /// phải chọn vị trí mới sang được tab sản phẩm. Bấm khi chưa đủ điều kiện thì
+  /// hiện thông báo hướng dẫn thay vì mở tab rỗng.
   void _switchTab(_SheetTab tab) {
     if (_tab == tab) return;
 
-    // Đang tìm kiếm thì xoá từ khoá vì 2 tab lọc theo 2 tiêu chí khác nhau.
+    if (tab == _SheetTab.locations && !_hasPickedProductGroup) {
+      context.showMessage(
+        'Vui lòng chọn nhóm sản phẩm trước',
+        type: SnackBarType.info,
+      );
+      return;
+    }
+    if (tab == _SheetTab.products && !_hasPickedLocation) {
+      context.showMessage(
+        'Vui lòng chọn vị trí trước',
+        type: SnackBarType.info,
+      );
+      return;
+    }
+
+    // Đang tìm kiếm thì xoá từ khoá vì mỗi tab lọc theo tiêu chí khác nhau.
     if (_isSearching) {
       _searchController.clear();
+      if (_tab == _SheetTab.productGroups) {
+        setState(() => _productGroupKeyword = '');
+      }
       if (_tab == _SheetTab.locations) _applyLocationKeyword('');
       if (tab == _SheetTab.products) {
         bloc.add(const InventoryCheckSaleEvent.searchSheet(''));
@@ -953,13 +1098,18 @@ class _InventoryCheckSaleSheetScreenState
           state.sheetFilter != InventoryCheckSaleSheetFilter.all);
 
   /// Bỏ lọc theo vị trí → xem lại toàn bộ sản phẩm của đợt.
+  /// Bỏ lọc theo vị trí → quay lại tab vị trí để chọn vị trí khác.
+  ///
+  /// Nút x nằm trên thanh "Vị trí đang kiểm" ở tab sản phẩm, nên bấm x nghĩa là
+  /// người dùng muốn đổi vị trí: xoá lọc rồi nhảy về tab vị trí, đồng thời bỏ
+  /// cờ đã chọn vị trí để tab sản phẩm yêu cầu chọn lại.
   void _clearLocationFilter() {
     bloc.add(InventoryCheckSaleEvent.clearLocationFilter());
     setState(() {
-      _hasPickedLocation = true;
+      _hasPickedLocation = false;
       _locationFilterLabel = null;
     });
-    _switchTab(_SheetTab.products);
+    _switchTab(_SheetTab.locations);
   }
 
   /// Tên vị trí đang được chọn để lọc (null = không lọc theo vị trí).
@@ -1032,25 +1182,16 @@ class _InventoryCheckSaleSheetScreenState
     return value.toStringAsFixed(2);
   }
 
-  /// Mở bottom sheet bộ lọc sản phẩm (trạng thái, nhóm SP).
+  /// Mở bottom sheet bộ lọc sản phẩm (trạng thái kiểm kê).
   void _showFilterSheet() {
     final state = bloc.state;
     InventoryCheckSaleSheetFilterSheet.show(
       context,
       initialFilter: state.sheetFilter ?? InventoryCheckSaleSheetFilter.all,
-      productGroups: state.productGroupsRtc,
-      initialProductGroupId: state.sheetProductGroupId,
       filterCounts: state.scopedFilterCounts,
-      onApply:
-          ({
-            required InventoryCheckSaleSheetFilter? filter,
-            required int? productGroupId,
-          }) {
-            bloc.add(InventoryCheckSaleEvent.filterSheet(filter));
-            bloc.add(
-              InventoryCheckSaleEvent.filterSheetProductGroup(productGroupId),
-            );
-          },
+      onApply: (filter) {
+        bloc.add(InventoryCheckSaleEvent.filterSheet(filter));
+      },
     );
   }
 }
@@ -1246,62 +1387,100 @@ class _ScanField extends StatelessWidget {
   }
 }
 
-/// Nút chuyển tab Vị trí / Sản phẩm.
+/// Nút chuyển tab Nhóm SP / Vị trí / Sản phẩm (dạng stepper thu nhỏ).
 class _SheetTabButton extends StatelessWidget {
   const _SheetTabButton({
+    required this.step,
     required this.label,
-    required this.icon,
     required this.isActive,
+    required this.isDone,
     required this.onTap,
   });
+
+  /// Số thứ tự bước (1 → 3).
+  final int step;
 
   /// Nhãn tab.
   final String label;
 
-  /// Icon tab.
-  final IconData icon;
-
   /// Tab đang active.
   final bool isActive;
+
+  /// Bước đã hoàn thành (đã chọn nhóm / vị trí) → tô màu xanh.
+  final bool isDone;
 
   /// Callback khi bấm tab.
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final activeColor = isDone
+        ? AppColors.stateSuccessColor
+        : AppColors.primaryERP;
+    final color = isActive
+        ? activeColor
+        : isDone
+        ? AppColors.stateSuccessColor
+        : AppColors.gray;
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
-        child: Container(
+        borderRadius: BorderRadius.circular(9),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: isActive
-                ? AppColors.primaryERP.withValues(alpha: 0.1)
-                : AppColors.backgroundLight,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: isActive
-                  ? AppColors.primaryERP.withValues(alpha: 0.4)
-                  : Colors.transparent,
-            ),
+            color: isActive ? AppColors.white : Colors.transparent,
+            borderRadius: BorderRadius.circular(9),
+            boxShadow: isActive
+                ? [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.06),
+                      blurRadius: 6,
+                      offset: const Offset(0, 2),
+                    ),
+                  ]
+                : null,
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                icon,
-                size: 15,
-                color: isActive ? AppColors.primaryERP : AppColors.gray,
+              /// Vòng tròn số bước: đã xong hiện dấu check.
+              Container(
+                width: 17,
+                height: 17,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: color.withValues(
+                    alpha: isActive || isDone ? 0.16 : 0.1,
+                  ),
+                  shape: BoxShape.circle,
+                ),
+                child: isDone
+                    ? Icon(Icons.check, size: 11, color: color)
+                    : Text(
+                        '$step',
+                        style: TextStyle(
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w800,
+                          color: color,
+                        ),
+                      ),
               ),
               const SizedBox(width: 5),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: isActive ? AppColors.primaryERP : AppColors.gray,
+              Flexible(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: color,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],

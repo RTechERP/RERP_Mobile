@@ -12,7 +12,8 @@ part of 'inventory_check_bloc.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$InventoryCheckSaleEvent {
@@ -25,36 +26,33 @@ mixin _$InventoryCheckSaleEvent {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? fetch,
@@ -69,16 +67,13 @@ mixin _$InventoryCheckSaleEvent {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -86,8 +81,7 @@ mixin _$InventoryCheckSaleEvent {
     TResult? Function(String code)? findCountByCode,
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? fetch,
@@ -102,15 +96,13 @@ mixin _$InventoryCheckSaleEvent {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -119,8 +111,7 @@ mixin _$InventoryCheckSaleEvent {
     TResult Function()? clearScanCountResult,
     TResult Function(int id, bool isComplete)? confirmComplete,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Fetch value) fetch,
@@ -129,33 +120,29 @@ mixin _$InventoryCheckSaleEvent {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
     required TResult Function(_ConfirmComplete value) confirmComplete,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Fetch value)? fetch,
@@ -170,12 +157,10 @@ mixin _$InventoryCheckSaleEvent {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -185,8 +170,7 @@ mixin _$InventoryCheckSaleEvent {
     TResult? Function(_FindCountByCode value)? findCountByCode,
     TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult? Function(_ConfirmComplete value)? confirmComplete,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Fetch value)? fetch,
@@ -201,12 +185,10 @@ mixin _$InventoryCheckSaleEvent {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -217,20 +199,22 @@ mixin _$InventoryCheckSaleEvent {
     TResult Function(_ClearScanCountResult value)? clearScanCountResult,
     TResult Function(_ConfirmComplete value)? confirmComplete,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $InventoryCheckSaleEventCopyWith<$Res> {
-  factory $InventoryCheckSaleEventCopyWith(InventoryCheckSaleEvent value,
-          $Res Function(InventoryCheckSaleEvent) then) =
-      _$InventoryCheckSaleEventCopyWithImpl<$Res, InventoryCheckSaleEvent>;
+  factory $InventoryCheckSaleEventCopyWith(
+    InventoryCheckSaleEvent value,
+    $Res Function(InventoryCheckSaleEvent) then,
+  ) = _$InventoryCheckSaleEventCopyWithImpl<$Res, InventoryCheckSaleEvent>;
 }
 
 /// @nodoc
-class _$InventoryCheckSaleEventCopyWithImpl<$Res,
-        $Val extends InventoryCheckSaleEvent>
+class _$InventoryCheckSaleEventCopyWithImpl<
+  $Res,
+  $Val extends InventoryCheckSaleEvent
+>
     implements $InventoryCheckSaleEventCopyWith<$Res> {
   _$InventoryCheckSaleEventCopyWithImpl(this._value, this._then);
 
@@ -243,8 +227,9 @@ class _$InventoryCheckSaleEventCopyWithImpl<$Res,
 /// @nodoc
 abstract class _$$FetchImplCopyWith<$Res> {
   factory _$$FetchImplCopyWith(
-          _$FetchImpl value, $Res Function(_$FetchImpl) then) =
-      __$$FetchImplCopyWithImpl<$Res>;
+    _$FetchImpl value,
+    $Res Function(_$FetchImpl) then,
+  ) = __$$FetchImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -252,8 +237,9 @@ class __$$FetchImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$FetchImpl>
     implements _$$FetchImplCopyWith<$Res> {
   __$$FetchImplCopyWithImpl(
-      _$FetchImpl _value, $Res Function(_$FetchImpl) _then)
-      : super(_value, _then);
+    _$FetchImpl _value,
+    $Res Function(_$FetchImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -285,31 +271,29 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -332,16 +316,13 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -368,15 +349,13 @@ class _$FetchImpl implements _Fetch {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -401,27 +380,24 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -445,12 +421,10 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -479,12 +453,10 @@ class _$FetchImpl implements _Fetch {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -509,9 +481,10 @@ abstract class _Fetch implements InventoryCheckSaleEvent {
 
 /// @nodoc
 abstract class _$$FetchEmployeesImplCopyWith<$Res> {
-  factory _$$FetchEmployeesImplCopyWith(_$FetchEmployeesImpl value,
-          $Res Function(_$FetchEmployeesImpl) then) =
-      __$$FetchEmployeesImplCopyWithImpl<$Res>;
+  factory _$$FetchEmployeesImplCopyWith(
+    _$FetchEmployeesImpl value,
+    $Res Function(_$FetchEmployeesImpl) then,
+  ) = __$$FetchEmployeesImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -519,8 +492,9 @@ class __$$FetchEmployeesImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$FetchEmployeesImpl>
     implements _$$FetchEmployeesImplCopyWith<$Res> {
   __$$FetchEmployeesImplCopyWithImpl(
-      _$FetchEmployeesImpl _value, $Res Function(_$FetchEmployeesImpl) _then)
-      : super(_value, _then);
+    _$FetchEmployeesImpl _value,
+    $Res Function(_$FetchEmployeesImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -552,31 +526,29 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -599,16 +571,13 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -635,15 +604,13 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -668,27 +635,24 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -712,12 +676,10 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -746,12 +708,10 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -776,9 +736,10 @@ abstract class _FetchEmployees implements InventoryCheckSaleEvent {
 
 /// @nodoc
 abstract class _$$FetchWarehousesImplCopyWith<$Res> {
-  factory _$$FetchWarehousesImplCopyWith(_$FetchWarehousesImpl value,
-          $Res Function(_$FetchWarehousesImpl) then) =
-      __$$FetchWarehousesImplCopyWithImpl<$Res>;
+  factory _$$FetchWarehousesImplCopyWith(
+    _$FetchWarehousesImpl value,
+    $Res Function(_$FetchWarehousesImpl) then,
+  ) = __$$FetchWarehousesImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -786,8 +747,9 @@ class __$$FetchWarehousesImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$FetchWarehousesImpl>
     implements _$$FetchWarehousesImplCopyWith<$Res> {
   __$$FetchWarehousesImplCopyWithImpl(
-      _$FetchWarehousesImpl _value, $Res Function(_$FetchWarehousesImpl) _then)
-      : super(_value, _then);
+    _$FetchWarehousesImpl _value,
+    $Res Function(_$FetchWarehousesImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -819,31 +781,29 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -866,16 +826,13 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -902,15 +859,13 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -935,27 +890,24 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -979,12 +931,10 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -1013,12 +963,10 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -1044,8 +992,9 @@ abstract class _FetchWarehouses implements InventoryCheckSaleEvent {
 /// @nodoc
 abstract class _$$SearchImplCopyWith<$Res> {
   factory _$$SearchImplCopyWith(
-          _$SearchImpl value, $Res Function(_$SearchImpl) then) =
-      __$$SearchImplCopyWithImpl<$Res>;
+    _$SearchImpl value,
+    $Res Function(_$SearchImpl) then,
+  ) = __$$SearchImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String keyword});
 }
@@ -1055,20 +1004,21 @@ class __$$SearchImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$SearchImpl>
     implements _$$SearchImplCopyWith<$Res> {
   __$$SearchImplCopyWithImpl(
-      _$SearchImpl _value, $Res Function(_$SearchImpl) _then)
-      : super(_value, _then);
+    _$SearchImpl _value,
+    $Res Function(_$SearchImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? keyword = null,
-  }) {
-    return _then(_$SearchImpl(
-      null == keyword
-          ? _value.keyword
-          : keyword // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? keyword = null}) {
+    return _then(
+      _$SearchImpl(
+        null == keyword
+            ? _value.keyword
+            : keyword // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -1112,31 +1062,29 @@ class _$SearchImpl implements _Search {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -1159,16 +1107,13 @@ class _$SearchImpl implements _Search {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -1195,15 +1140,13 @@ class _$SearchImpl implements _Search {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -1228,27 +1171,24 @@ class _$SearchImpl implements _Search {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -1272,12 +1212,10 @@ class _$SearchImpl implements _Search {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -1306,12 +1244,10 @@ class _$SearchImpl implements _Search {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -1341,9 +1277,10 @@ abstract class _Search implements InventoryCheckSaleEvent {
 
 /// @nodoc
 abstract class _$$SelectEmployeeImplCopyWith<$Res> {
-  factory _$$SelectEmployeeImplCopyWith(_$SelectEmployeeImpl value,
-          $Res Function(_$SelectEmployeeImpl) then) =
-      __$$SelectEmployeeImplCopyWithImpl<$Res>;
+  factory _$$SelectEmployeeImplCopyWith(
+    _$SelectEmployeeImpl value,
+    $Res Function(_$SelectEmployeeImpl) then,
+  ) = __$$SelectEmployeeImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int? employeeId});
 }
@@ -1353,20 +1290,21 @@ class __$$SelectEmployeeImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$SelectEmployeeImpl>
     implements _$$SelectEmployeeImplCopyWith<$Res> {
   __$$SelectEmployeeImplCopyWithImpl(
-      _$SelectEmployeeImpl _value, $Res Function(_$SelectEmployeeImpl) _then)
-      : super(_value, _then);
+    _$SelectEmployeeImpl _value,
+    $Res Function(_$SelectEmployeeImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? employeeId = freezed,
-  }) {
-    return _then(_$SelectEmployeeImpl(
-      freezed == employeeId
-          ? _value.employeeId
-          : employeeId // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ));
+  $Res call({Object? employeeId = freezed}) {
+    return _then(
+      _$SelectEmployeeImpl(
+        freezed == employeeId
+            ? _value.employeeId
+            : employeeId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
   }
 }
 
@@ -1400,7 +1338,9 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
   @pragma('vm:prefer-inline')
   _$$SelectEmployeeImplCopyWith<_$SelectEmployeeImpl> get copyWith =>
       __$$SelectEmployeeImplCopyWithImpl<_$SelectEmployeeImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -1412,31 +1352,29 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -1459,16 +1397,13 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -1495,15 +1430,13 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -1528,27 +1461,24 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -1572,12 +1502,10 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -1606,12 +1534,10 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -1642,33 +1568,34 @@ abstract class _SelectEmployee implements InventoryCheckSaleEvent {
 /// @nodoc
 abstract class _$$ChangeWarehouseFilterImplCopyWith<$Res> {
   factory _$$ChangeWarehouseFilterImplCopyWith(
-          _$ChangeWarehouseFilterImpl value,
-          $Res Function(_$ChangeWarehouseFilterImpl) then) =
-      __$$ChangeWarehouseFilterImplCopyWithImpl<$Res>;
+    _$ChangeWarehouseFilterImpl value,
+    $Res Function(_$ChangeWarehouseFilterImpl) then,
+  ) = __$$ChangeWarehouseFilterImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int? warehouseId});
 }
 
 /// @nodoc
 class __$$ChangeWarehouseFilterImplCopyWithImpl<$Res>
-    extends _$InventoryCheckSaleEventCopyWithImpl<$Res,
-        _$ChangeWarehouseFilterImpl>
+    extends
+        _$InventoryCheckSaleEventCopyWithImpl<$Res, _$ChangeWarehouseFilterImpl>
     implements _$$ChangeWarehouseFilterImplCopyWith<$Res> {
-  __$$ChangeWarehouseFilterImplCopyWithImpl(_$ChangeWarehouseFilterImpl _value,
-      $Res Function(_$ChangeWarehouseFilterImpl) _then)
-      : super(_value, _then);
+  __$$ChangeWarehouseFilterImplCopyWithImpl(
+    _$ChangeWarehouseFilterImpl _value,
+    $Res Function(_$ChangeWarehouseFilterImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? warehouseId = freezed,
-  }) {
-    return _then(_$ChangeWarehouseFilterImpl(
-      freezed == warehouseId
-          ? _value.warehouseId
-          : warehouseId // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ));
+  $Res call({Object? warehouseId = freezed}) {
+    return _then(
+      _$ChangeWarehouseFilterImpl(
+        freezed == warehouseId
+            ? _value.warehouseId
+            : warehouseId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
   }
 }
 
@@ -1701,8 +1628,11 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
   @override
   @pragma('vm:prefer-inline')
   _$$ChangeWarehouseFilterImplCopyWith<_$ChangeWarehouseFilterImpl>
-      get copyWith => __$$ChangeWarehouseFilterImplCopyWithImpl<
-          _$ChangeWarehouseFilterImpl>(this, _$identity);
+  get copyWith =>
+      __$$ChangeWarehouseFilterImplCopyWithImpl<_$ChangeWarehouseFilterImpl>(
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -1714,31 +1644,29 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -1761,16 +1689,13 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -1797,15 +1722,13 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -1830,27 +1753,24 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -1874,12 +1794,10 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -1908,12 +1826,10 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -1939,14 +1855,15 @@ abstract class _ChangeWarehouseFilter implements InventoryCheckSaleEvent {
   int? get warehouseId;
   @JsonKey(ignore: true)
   _$$ChangeWarehouseFilterImplCopyWith<_$ChangeWarehouseFilterImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$ChangeDateRangeImplCopyWith<$Res> {
-  factory _$$ChangeDateRangeImplCopyWith(_$ChangeDateRangeImpl value,
-          $Res Function(_$ChangeDateRangeImpl) then) =
-      __$$ChangeDateRangeImplCopyWithImpl<$Res>;
+  factory _$$ChangeDateRangeImplCopyWith(
+    _$ChangeDateRangeImpl value,
+    $Res Function(_$ChangeDateRangeImpl) then,
+  ) = __$$ChangeDateRangeImplCopyWithImpl<$Res>;
   @useResult
   $Res call({DateTime dateStart, DateTime dateEnd});
 }
@@ -1956,25 +1873,25 @@ class __$$ChangeDateRangeImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$ChangeDateRangeImpl>
     implements _$$ChangeDateRangeImplCopyWith<$Res> {
   __$$ChangeDateRangeImplCopyWithImpl(
-      _$ChangeDateRangeImpl _value, $Res Function(_$ChangeDateRangeImpl) _then)
-      : super(_value, _then);
+    _$ChangeDateRangeImpl _value,
+    $Res Function(_$ChangeDateRangeImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? dateStart = null,
-    Object? dateEnd = null,
-  }) {
-    return _then(_$ChangeDateRangeImpl(
-      dateStart: null == dateStart
-          ? _value.dateStart
-          : dateStart // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      dateEnd: null == dateEnd
-          ? _value.dateEnd
-          : dateEnd // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-    ));
+  $Res call({Object? dateStart = null, Object? dateEnd = null}) {
+    return _then(
+      _$ChangeDateRangeImpl(
+        dateStart: null == dateStart
+            ? _value.dateStart
+            : dateStart // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        dateEnd: null == dateEnd
+            ? _value.dateEnd
+            : dateEnd // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
   }
 }
 
@@ -2011,7 +1928,9 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
   @pragma('vm:prefer-inline')
   _$$ChangeDateRangeImplCopyWith<_$ChangeDateRangeImpl> get copyWith =>
       __$$ChangeDateRangeImplCopyWithImpl<_$ChangeDateRangeImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -2023,31 +1942,29 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -2070,16 +1987,13 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -2106,15 +2020,13 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -2139,27 +2051,24 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -2183,12 +2092,10 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -2217,12 +2124,10 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -2242,9 +2147,10 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
 }
 
 abstract class _ChangeDateRange implements InventoryCheckSaleEvent {
-  const factory _ChangeDateRange(
-      {required final DateTime dateStart,
-      required final DateTime dateEnd}) = _$ChangeDateRangeImpl;
+  const factory _ChangeDateRange({
+    required final DateTime dateStart,
+    required final DateTime dateEnd,
+  }) = _$ChangeDateRangeImpl;
 
   DateTime get dateStart;
   DateTime get dateEnd;
@@ -2256,8 +2162,9 @@ abstract class _ChangeDateRange implements InventoryCheckSaleEvent {
 /// @nodoc
 abstract class _$$GenerateCodeImplCopyWith<$Res> {
   factory _$$GenerateCodeImplCopyWith(
-          _$GenerateCodeImpl value, $Res Function(_$GenerateCodeImpl) then) =
-      __$$GenerateCodeImplCopyWithImpl<$Res>;
+    _$GenerateCodeImpl value,
+    $Res Function(_$GenerateCodeImpl) then,
+  ) = __$$GenerateCodeImplCopyWithImpl<$Res>;
   @useResult
   $Res call({DateTime date});
 }
@@ -2267,20 +2174,21 @@ class __$$GenerateCodeImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$GenerateCodeImpl>
     implements _$$GenerateCodeImplCopyWith<$Res> {
   __$$GenerateCodeImplCopyWithImpl(
-      _$GenerateCodeImpl _value, $Res Function(_$GenerateCodeImpl) _then)
-      : super(_value, _then);
+    _$GenerateCodeImpl _value,
+    $Res Function(_$GenerateCodeImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? date = null,
-  }) {
-    return _then(_$GenerateCodeImpl(
-      null == date
-          ? _value.date
-          : date // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-    ));
+  $Res call({Object? date = null}) {
+    return _then(
+      _$GenerateCodeImpl(
+        null == date
+            ? _value.date
+            : date // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
   }
 }
 
@@ -2324,31 +2232,29 @@ class _$GenerateCodeImpl implements _GenerateCode {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -2371,16 +2277,13 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -2407,15 +2310,13 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -2440,27 +2341,24 @@ class _$GenerateCodeImpl implements _GenerateCode {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -2484,12 +2382,10 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -2518,12 +2414,10 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -2554,8 +2448,9 @@ abstract class _GenerateCode implements InventoryCheckSaleEvent {
 /// @nodoc
 abstract class _$$SaveImplCopyWith<$Res> {
   factory _$$SaveImplCopyWith(
-          _$SaveImpl value, $Res Function(_$SaveImpl) then) =
-      __$$SaveImplCopyWithImpl<$Res>;
+    _$SaveImpl value,
+    $Res Function(_$SaveImpl) then,
+  ) = __$$SaveImplCopyWithImpl<$Res>;
   @useResult
   $Res call({InventoryCountSaleSavePayload payload});
 
@@ -2567,26 +2462,27 @@ class __$$SaveImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$SaveImpl>
     implements _$$SaveImplCopyWith<$Res> {
   __$$SaveImplCopyWithImpl(_$SaveImpl _value, $Res Function(_$SaveImpl) _then)
-      : super(_value, _then);
+    : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? payload = null,
-  }) {
-    return _then(_$SaveImpl(
-      null == payload
-          ? _value.payload
-          : payload // ignore: cast_nullable_to_non_nullable
-              as InventoryCountSaleSavePayload,
-    ));
+  $Res call({Object? payload = null}) {
+    return _then(
+      _$SaveImpl(
+        null == payload
+            ? _value.payload
+            : payload // ignore: cast_nullable_to_non_nullable
+                  as InventoryCountSaleSavePayload,
+      ),
+    );
   }
 
   @override
   @pragma('vm:prefer-inline')
   $InventoryCountSaleSavePayloadCopyWith<$Res> get payload {
-    return $InventoryCountSaleSavePayloadCopyWith<$Res>(_value.payload,
-        (value) {
+    return $InventoryCountSaleSavePayloadCopyWith<$Res>(_value.payload, (
+      value,
+    ) {
       return _then(_value.copyWith(payload: value));
     });
   }
@@ -2632,31 +2528,29 @@ class _$SaveImpl implements _Save {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -2679,16 +2573,13 @@ class _$SaveImpl implements _Save {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -2715,15 +2606,13 @@ class _$SaveImpl implements _Save {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -2748,27 +2637,24 @@ class _$SaveImpl implements _Save {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -2792,12 +2678,10 @@ class _$SaveImpl implements _Save {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -2826,12 +2710,10 @@ class _$SaveImpl implements _Save {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -2862,8 +2744,9 @@ abstract class _Save implements InventoryCheckSaleEvent {
 /// @nodoc
 abstract class _$$GetByIdImplCopyWith<$Res> {
   factory _$$GetByIdImplCopyWith(
-          _$GetByIdImpl value, $Res Function(_$GetByIdImpl) then) =
-      __$$GetByIdImplCopyWithImpl<$Res>;
+    _$GetByIdImpl value,
+    $Res Function(_$GetByIdImpl) then,
+  ) = __$$GetByIdImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int id});
 }
@@ -2873,20 +2756,21 @@ class __$$GetByIdImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$GetByIdImpl>
     implements _$$GetByIdImplCopyWith<$Res> {
   __$$GetByIdImplCopyWithImpl(
-      _$GetByIdImpl _value, $Res Function(_$GetByIdImpl) _then)
-      : super(_value, _then);
+    _$GetByIdImpl _value,
+    $Res Function(_$GetByIdImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? id = null,
-  }) {
-    return _then(_$GetByIdImpl(
-      null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
+  $Res call({Object? id = null}) {
+    return _then(
+      _$GetByIdImpl(
+        null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
   }
 }
 
@@ -2930,31 +2814,29 @@ class _$GetByIdImpl implements _GetById {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -2977,16 +2859,13 @@ class _$GetByIdImpl implements _GetById {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -3013,15 +2892,13 @@ class _$GetByIdImpl implements _GetById {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -3046,27 +2923,24 @@ class _$GetByIdImpl implements _GetById {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -3090,12 +2964,10 @@ class _$GetByIdImpl implements _GetById {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -3124,12 +2996,10 @@ class _$GetByIdImpl implements _GetById {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -3160,8 +3030,9 @@ abstract class _GetById implements InventoryCheckSaleEvent {
 /// @nodoc
 abstract class _$$DeleteImplCopyWith<$Res> {
   factory _$$DeleteImplCopyWith(
-          _$DeleteImpl value, $Res Function(_$DeleteImpl) then) =
-      __$$DeleteImplCopyWithImpl<$Res>;
+    _$DeleteImpl value,
+    $Res Function(_$DeleteImpl) then,
+  ) = __$$DeleteImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int id});
 }
@@ -3171,20 +3042,21 @@ class __$$DeleteImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$DeleteImpl>
     implements _$$DeleteImplCopyWith<$Res> {
   __$$DeleteImplCopyWithImpl(
-      _$DeleteImpl _value, $Res Function(_$DeleteImpl) _then)
-      : super(_value, _then);
+    _$DeleteImpl _value,
+    $Res Function(_$DeleteImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? id = null,
-  }) {
-    return _then(_$DeleteImpl(
-      null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
+  $Res call({Object? id = null}) {
+    return _then(
+      _$DeleteImpl(
+        null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
   }
 }
 
@@ -3228,31 +3100,29 @@ class _$DeleteImpl implements _Delete {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -3275,16 +3145,13 @@ class _$DeleteImpl implements _Delete {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -3311,15 +3178,13 @@ class _$DeleteImpl implements _Delete {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -3344,27 +3209,24 @@ class _$DeleteImpl implements _Delete {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -3388,12 +3250,10 @@ class _$DeleteImpl implements _Delete {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -3422,12 +3282,10 @@ class _$DeleteImpl implements _Delete {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -3458,8 +3316,9 @@ abstract class _Delete implements InventoryCheckSaleEvent {
 /// @nodoc
 abstract class _$$FetchSheetImplCopyWith<$Res> {
   factory _$$FetchSheetImplCopyWith(
-          _$FetchSheetImpl value, $Res Function(_$FetchSheetImpl) then) =
-      __$$FetchSheetImplCopyWithImpl<$Res>;
+    _$FetchSheetImpl value,
+    $Res Function(_$FetchSheetImpl) then,
+  ) = __$$FetchSheetImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int countId});
 }
@@ -3469,20 +3328,21 @@ class __$$FetchSheetImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$FetchSheetImpl>
     implements _$$FetchSheetImplCopyWith<$Res> {
   __$$FetchSheetImplCopyWithImpl(
-      _$FetchSheetImpl _value, $Res Function(_$FetchSheetImpl) _then)
-      : super(_value, _then);
+    _$FetchSheetImpl _value,
+    $Res Function(_$FetchSheetImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? countId = null,
-  }) {
-    return _then(_$FetchSheetImpl(
-      null == countId
-          ? _value.countId
-          : countId // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
+  $Res call({Object? countId = null}) {
+    return _then(
+      _$FetchSheetImpl(
+        null == countId
+            ? _value.countId
+            : countId // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
   }
 }
 
@@ -3526,31 +3386,29 @@ class _$FetchSheetImpl implements _FetchSheet {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -3573,16 +3431,13 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -3609,15 +3464,13 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -3642,27 +3495,24 @@ class _$FetchSheetImpl implements _FetchSheet {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -3686,12 +3536,10 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -3720,12 +3568,10 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -3754,311 +3600,11 @@ abstract class _FetchSheet implements InventoryCheckSaleEvent {
 }
 
 /// @nodoc
-abstract class _$$SelectLocationScopeImplCopyWith<$Res> {
-  factory _$$SelectLocationScopeImplCopyWith(_$SelectLocationScopeImpl value,
-          $Res Function(_$SelectLocationScopeImpl) then) =
-      __$$SelectLocationScopeImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({InventoryLocationSaleGroup group});
-}
-
-/// @nodoc
-class __$$SelectLocationScopeImplCopyWithImpl<$Res>
-    extends _$InventoryCheckSaleEventCopyWithImpl<$Res,
-        _$SelectLocationScopeImpl>
-    implements _$$SelectLocationScopeImplCopyWith<$Res> {
-  __$$SelectLocationScopeImplCopyWithImpl(_$SelectLocationScopeImpl _value,
-      $Res Function(_$SelectLocationScopeImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? group = null,
-  }) {
-    return _then(_$SelectLocationScopeImpl(
-      null == group
-          ? _value.group
-          : group // ignore: cast_nullable_to_non_nullable
-              as InventoryLocationSaleGroup,
-    ));
-  }
-}
-
-/// @nodoc
-
-class _$SelectLocationScopeImpl implements _SelectLocationScope {
-  const _$SelectLocationScopeImpl(this.group);
-
-  @override
-  final InventoryLocationSaleGroup group;
-
-  @override
-  String toString() {
-    return 'InventoryCheckSaleEvent.selectLocationScope(group: $group)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SelectLocationScopeImpl &&
-            (identical(other.group, group) || other.group == group));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, group);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SelectLocationScopeImplCopyWith<_$SelectLocationScopeImpl> get copyWith =>
-      __$$SelectLocationScopeImplCopyWithImpl<_$SelectLocationScopeImpl>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
-    required TResult Function() fetchEmployees,
-    required TResult Function() fetchWarehouses,
-    required TResult Function(String keyword) search,
-    required TResult Function(int? employeeId) selectEmployee,
-    required TResult Function(int? warehouseId) changeWarehouseFilter,
-    required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
-    required TResult Function(DateTime date) generateCode,
-    required TResult Function(InventoryCountSaleSavePayload payload) save,
-    required TResult Function(int id) getById,
-    required TResult Function(int id) delete,
-    required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
-    required TResult Function(String? name) selectLocation,
-    required TResult Function() clearLocationFilter,
-    required TResult Function(String keyword) searchSheet,
-    required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
-    required TResult Function(int? groupId) filterSheetProductGroup,
-    required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
-    required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
-    required TResult Function(String rowKey) unstageCountDetail,
-    required TResult Function() clearStagedCountDetails,
-    required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
-    required TResult Function(String code) findCountByCode,
-    required TResult Function() clearScanCountResult,
-    required TResult Function(int id, bool isComplete) confirmComplete,
-  }) {
-    return selectLocationScope(group);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
-    TResult? Function()? fetchEmployees,
-    TResult? Function()? fetchWarehouses,
-    TResult? Function(String keyword)? search,
-    TResult? Function(int? employeeId)? selectEmployee,
-    TResult? Function(int? warehouseId)? changeWarehouseFilter,
-    TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
-    TResult? Function(DateTime date)? generateCode,
-    TResult? Function(InventoryCountSaleSavePayload payload)? save,
-    TResult? Function(int id)? getById,
-    TResult? Function(int id)? delete,
-    TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
-    TResult? Function(String? name)? selectLocation,
-    TResult? Function()? clearLocationFilter,
-    TResult? Function(String keyword)? searchSheet,
-    TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
-    TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
-    TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
-    TResult? Function(String rowKey)? unstageCountDetail,
-    TResult? Function()? clearStagedCountDetails,
-    TResult? Function(InventoryCountSaleSheetItem item)? countScannedItem,
-    TResult? Function(String code)? findCountByCode,
-    TResult? Function()? clearScanCountResult,
-    TResult? Function(int id, bool isComplete)? confirmComplete,
-  }) {
-    return selectLocationScope?.call(group);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
-    TResult Function()? fetchEmployees,
-    TResult Function()? fetchWarehouses,
-    TResult Function(String keyword)? search,
-    TResult Function(int? employeeId)? selectEmployee,
-    TResult Function(int? warehouseId)? changeWarehouseFilter,
-    TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
-    TResult Function(DateTime date)? generateCode,
-    TResult Function(InventoryCountSaleSavePayload payload)? save,
-    TResult Function(int id)? getById,
-    TResult Function(int id)? delete,
-    TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
-    TResult Function(String? name)? selectLocation,
-    TResult Function()? clearLocationFilter,
-    TResult Function(String keyword)? searchSheet,
-    TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
-    TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
-    TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
-    TResult Function(String rowKey)? unstageCountDetail,
-    TResult Function()? clearStagedCountDetails,
-    TResult Function(InventoryCountSaleSheetItem item)? countScannedItem,
-    TResult Function(String code)? findCountByCode,
-    TResult Function()? clearScanCountResult,
-    TResult Function(int id, bool isComplete)? confirmComplete,
-    required TResult orElse(),
-  }) {
-    if (selectLocationScope != null) {
-      return selectLocationScope(group);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Fetch value) fetch,
-    required TResult Function(_FetchEmployees value) fetchEmployees,
-    required TResult Function(_FetchWarehouses value) fetchWarehouses,
-    required TResult Function(_Search value) search,
-    required TResult Function(_SelectEmployee value) selectEmployee,
-    required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
-    required TResult Function(_ChangeDateRange value) changeDateRange,
-    required TResult Function(_GenerateCode value) generateCode,
-    required TResult Function(_Save value) save,
-    required TResult Function(_GetById value) getById,
-    required TResult Function(_Delete value) delete,
-    required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
-    required TResult Function(_SelectLocation value) selectLocation,
-    required TResult Function(_ClearLocationFilter value) clearLocationFilter,
-    required TResult Function(_SearchSheet value) searchSheet,
-    required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
-    required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
-    required TResult Function(_SaveCountDetails value) saveCountDetails,
-    required TResult Function(_StageCountDetail value) stageCountDetail,
-    required TResult Function(_UnstageCountDetail value) unstageCountDetail,
-    required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
-    required TResult Function(_CountScannedItem value) countScannedItem,
-    required TResult Function(_FindCountByCode value) findCountByCode,
-    required TResult Function(_ClearScanCountResult value) clearScanCountResult,
-    required TResult Function(_ConfirmComplete value) confirmComplete,
-  }) {
-    return selectLocationScope(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Fetch value)? fetch,
-    TResult? Function(_FetchEmployees value)? fetchEmployees,
-    TResult? Function(_FetchWarehouses value)? fetchWarehouses,
-    TResult? Function(_Search value)? search,
-    TResult? Function(_SelectEmployee value)? selectEmployee,
-    TResult? Function(_ChangeWarehouseFilter value)? changeWarehouseFilter,
-    TResult? Function(_ChangeDateRange value)? changeDateRange,
-    TResult? Function(_GenerateCode value)? generateCode,
-    TResult? Function(_Save value)? save,
-    TResult? Function(_GetById value)? getById,
-    TResult? Function(_Delete value)? delete,
-    TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
-    TResult? Function(_SelectLocation value)? selectLocation,
-    TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
-    TResult? Function(_SearchSheet value)? searchSheet,
-    TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
-    TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
-    TResult? Function(_SaveCountDetails value)? saveCountDetails,
-    TResult? Function(_StageCountDetail value)? stageCountDetail,
-    TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
-    TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_CountScannedItem value)? countScannedItem,
-    TResult? Function(_FindCountByCode value)? findCountByCode,
-    TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
-    TResult? Function(_ConfirmComplete value)? confirmComplete,
-  }) {
-    return selectLocationScope?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Fetch value)? fetch,
-    TResult Function(_FetchEmployees value)? fetchEmployees,
-    TResult Function(_FetchWarehouses value)? fetchWarehouses,
-    TResult Function(_Search value)? search,
-    TResult Function(_SelectEmployee value)? selectEmployee,
-    TResult Function(_ChangeWarehouseFilter value)? changeWarehouseFilter,
-    TResult Function(_ChangeDateRange value)? changeDateRange,
-    TResult Function(_GenerateCode value)? generateCode,
-    TResult Function(_Save value)? save,
-    TResult Function(_GetById value)? getById,
-    TResult Function(_Delete value)? delete,
-    TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
-    TResult Function(_SelectLocation value)? selectLocation,
-    TResult Function(_ClearLocationFilter value)? clearLocationFilter,
-    TResult Function(_SearchSheet value)? searchSheet,
-    TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
-    TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
-    TResult Function(_SaveCountDetails value)? saveCountDetails,
-    TResult Function(_StageCountDetail value)? stageCountDetail,
-    TResult Function(_UnstageCountDetail value)? unstageCountDetail,
-    TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_CountScannedItem value)? countScannedItem,
-    TResult Function(_FindCountByCode value)? findCountByCode,
-    TResult Function(_ClearScanCountResult value)? clearScanCountResult,
-    TResult Function(_ConfirmComplete value)? confirmComplete,
-    required TResult orElse(),
-  }) {
-    if (selectLocationScope != null) {
-      return selectLocationScope(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _SelectLocationScope implements InventoryCheckSaleEvent {
-  const factory _SelectLocationScope(final InventoryLocationSaleGroup group) =
-      _$SelectLocationScopeImpl;
-
-  InventoryLocationSaleGroup get group;
-  @JsonKey(ignore: true)
-  _$$SelectLocationScopeImplCopyWith<_$SelectLocationScopeImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
 abstract class _$$SelectLocationImplCopyWith<$Res> {
-  factory _$$SelectLocationImplCopyWith(_$SelectLocationImpl value,
-          $Res Function(_$SelectLocationImpl) then) =
-      __$$SelectLocationImplCopyWithImpl<$Res>;
+  factory _$$SelectLocationImplCopyWith(
+    _$SelectLocationImpl value,
+    $Res Function(_$SelectLocationImpl) then,
+  ) = __$$SelectLocationImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String? name});
 }
@@ -4068,20 +3614,21 @@ class __$$SelectLocationImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$SelectLocationImpl>
     implements _$$SelectLocationImplCopyWith<$Res> {
   __$$SelectLocationImplCopyWithImpl(
-      _$SelectLocationImpl _value, $Res Function(_$SelectLocationImpl) _then)
-      : super(_value, _then);
+    _$SelectLocationImpl _value,
+    $Res Function(_$SelectLocationImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? name = freezed,
-  }) {
-    return _then(_$SelectLocationImpl(
-      freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
+  $Res call({Object? name = freezed}) {
+    return _then(
+      _$SelectLocationImpl(
+        freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
   }
 }
 
@@ -4114,7 +3661,9 @@ class _$SelectLocationImpl implements _SelectLocation {
   @pragma('vm:prefer-inline')
   _$$SelectLocationImplCopyWith<_$SelectLocationImpl> get copyWith =>
       __$$SelectLocationImplCopyWithImpl<_$SelectLocationImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -4126,31 +3675,29 @@ class _$SelectLocationImpl implements _SelectLocation {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -4173,16 +3720,13 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -4209,15 +3753,13 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -4242,27 +3784,24 @@ class _$SelectLocationImpl implements _SelectLocation {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -4286,12 +3825,10 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -4320,12 +3857,10 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -4355,19 +3890,21 @@ abstract class _SelectLocation implements InventoryCheckSaleEvent {
 
 /// @nodoc
 abstract class _$$ClearLocationFilterImplCopyWith<$Res> {
-  factory _$$ClearLocationFilterImplCopyWith(_$ClearLocationFilterImpl value,
-          $Res Function(_$ClearLocationFilterImpl) then) =
-      __$$ClearLocationFilterImplCopyWithImpl<$Res>;
+  factory _$$ClearLocationFilterImplCopyWith(
+    _$ClearLocationFilterImpl value,
+    $Res Function(_$ClearLocationFilterImpl) then,
+  ) = __$$ClearLocationFilterImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$ClearLocationFilterImplCopyWithImpl<$Res>
-    extends _$InventoryCheckSaleEventCopyWithImpl<$Res,
-        _$ClearLocationFilterImpl>
+    extends
+        _$InventoryCheckSaleEventCopyWithImpl<$Res, _$ClearLocationFilterImpl>
     implements _$$ClearLocationFilterImplCopyWith<$Res> {
-  __$$ClearLocationFilterImplCopyWithImpl(_$ClearLocationFilterImpl _value,
-      $Res Function(_$ClearLocationFilterImpl) _then)
-      : super(_value, _then);
+  __$$ClearLocationFilterImplCopyWithImpl(
+    _$ClearLocationFilterImpl _value,
+    $Res Function(_$ClearLocationFilterImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -4400,31 +3937,29 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -4447,16 +3982,13 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -4483,15 +4015,13 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -4516,27 +4046,24 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -4560,12 +4087,10 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -4594,12 +4119,10 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -4625,8 +4148,9 @@ abstract class _ClearLocationFilter implements InventoryCheckSaleEvent {
 /// @nodoc
 abstract class _$$SearchSheetImplCopyWith<$Res> {
   factory _$$SearchSheetImplCopyWith(
-          _$SearchSheetImpl value, $Res Function(_$SearchSheetImpl) then) =
-      __$$SearchSheetImplCopyWithImpl<$Res>;
+    _$SearchSheetImpl value,
+    $Res Function(_$SearchSheetImpl) then,
+  ) = __$$SearchSheetImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String keyword});
 }
@@ -4636,20 +4160,21 @@ class __$$SearchSheetImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$SearchSheetImpl>
     implements _$$SearchSheetImplCopyWith<$Res> {
   __$$SearchSheetImplCopyWithImpl(
-      _$SearchSheetImpl _value, $Res Function(_$SearchSheetImpl) _then)
-      : super(_value, _then);
+    _$SearchSheetImpl _value,
+    $Res Function(_$SearchSheetImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? keyword = null,
-  }) {
-    return _then(_$SearchSheetImpl(
-      null == keyword
-          ? _value.keyword
-          : keyword // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? keyword = null}) {
+    return _then(
+      _$SearchSheetImpl(
+        null == keyword
+            ? _value.keyword
+            : keyword // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -4693,31 +4218,29 @@ class _$SearchSheetImpl implements _SearchSheet {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -4740,16 +4263,13 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -4776,15 +4296,13 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -4809,27 +4327,24 @@ class _$SearchSheetImpl implements _SearchSheet {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -4853,12 +4368,10 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -4887,12 +4400,10 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -4923,8 +4434,9 @@ abstract class _SearchSheet implements InventoryCheckSaleEvent {
 /// @nodoc
 abstract class _$$FilterSheetImplCopyWith<$Res> {
   factory _$$FilterSheetImplCopyWith(
-          _$FilterSheetImpl value, $Res Function(_$FilterSheetImpl) then) =
-      __$$FilterSheetImplCopyWithImpl<$Res>;
+    _$FilterSheetImpl value,
+    $Res Function(_$FilterSheetImpl) then,
+  ) = __$$FilterSheetImplCopyWithImpl<$Res>;
   @useResult
   $Res call({InventoryCheckSaleSheetFilter? filter});
 }
@@ -4934,20 +4446,21 @@ class __$$FilterSheetImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$FilterSheetImpl>
     implements _$$FilterSheetImplCopyWith<$Res> {
   __$$FilterSheetImplCopyWithImpl(
-      _$FilterSheetImpl _value, $Res Function(_$FilterSheetImpl) _then)
-      : super(_value, _then);
+    _$FilterSheetImpl _value,
+    $Res Function(_$FilterSheetImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? filter = freezed,
-  }) {
-    return _then(_$FilterSheetImpl(
-      freezed == filter
-          ? _value.filter
-          : filter // ignore: cast_nullable_to_non_nullable
-              as InventoryCheckSaleSheetFilter?,
-    ));
+  $Res call({Object? filter = freezed}) {
+    return _then(
+      _$FilterSheetImpl(
+        freezed == filter
+            ? _value.filter
+            : filter // ignore: cast_nullable_to_non_nullable
+                  as InventoryCheckSaleSheetFilter?,
+      ),
+    );
   }
 }
 
@@ -4991,31 +4504,29 @@ class _$FilterSheetImpl implements _FilterSheet {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -5038,16 +4549,13 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -5074,15 +4582,13 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -5107,27 +4613,24 @@ class _$FilterSheetImpl implements _FilterSheet {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -5151,12 +4654,10 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -5185,12 +4686,10 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -5220,351 +4719,39 @@ abstract class _FilterSheet implements InventoryCheckSaleEvent {
 }
 
 /// @nodoc
-abstract class _$$FetchProductGroupsRtcImplCopyWith<$Res> {
-  factory _$$FetchProductGroupsRtcImplCopyWith(
-          _$FetchProductGroupsRtcImpl value,
-          $Res Function(_$FetchProductGroupsRtcImpl) then) =
-      __$$FetchProductGroupsRtcImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({int warehouseId, int warehouseType});
-}
-
-/// @nodoc
-class __$$FetchProductGroupsRtcImplCopyWithImpl<$Res>
-    extends _$InventoryCheckSaleEventCopyWithImpl<$Res,
-        _$FetchProductGroupsRtcImpl>
-    implements _$$FetchProductGroupsRtcImplCopyWith<$Res> {
-  __$$FetchProductGroupsRtcImplCopyWithImpl(_$FetchProductGroupsRtcImpl _value,
-      $Res Function(_$FetchProductGroupsRtcImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? warehouseId = null,
-    Object? warehouseType = null,
-  }) {
-    return _then(_$FetchProductGroupsRtcImpl(
-      warehouseId: null == warehouseId
-          ? _value.warehouseId
-          : warehouseId // ignore: cast_nullable_to_non_nullable
-              as int,
-      warehouseType: null == warehouseType
-          ? _value.warehouseType
-          : warehouseType // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
-  }
-}
-
-/// @nodoc
-
-class _$FetchProductGroupsRtcImpl implements _FetchProductGroupsRtc {
-  const _$FetchProductGroupsRtcImpl(
-      {required this.warehouseId, required this.warehouseType});
-
-  @override
-  final int warehouseId;
-  @override
-  final int warehouseType;
-
-  @override
-  String toString() {
-    return 'InventoryCheckSaleEvent.fetchProductGroupsRtc(warehouseId: $warehouseId, warehouseType: $warehouseType)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$FetchProductGroupsRtcImpl &&
-            (identical(other.warehouseId, warehouseId) ||
-                other.warehouseId == warehouseId) &&
-            (identical(other.warehouseType, warehouseType) ||
-                other.warehouseType == warehouseType));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, warehouseId, warehouseType);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$FetchProductGroupsRtcImplCopyWith<_$FetchProductGroupsRtcImpl>
-      get copyWith => __$$FetchProductGroupsRtcImplCopyWithImpl<
-          _$FetchProductGroupsRtcImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() fetch,
-    required TResult Function() fetchEmployees,
-    required TResult Function() fetchWarehouses,
-    required TResult Function(String keyword) search,
-    required TResult Function(int? employeeId) selectEmployee,
-    required TResult Function(int? warehouseId) changeWarehouseFilter,
-    required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
-    required TResult Function(DateTime date) generateCode,
-    required TResult Function(InventoryCountSaleSavePayload payload) save,
-    required TResult Function(int id) getById,
-    required TResult Function(int id) delete,
-    required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
-    required TResult Function(String? name) selectLocation,
-    required TResult Function() clearLocationFilter,
-    required TResult Function(String keyword) searchSheet,
-    required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
-    required TResult Function(int? groupId) filterSheetProductGroup,
-    required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
-    required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
-    required TResult Function(String rowKey) unstageCountDetail,
-    required TResult Function() clearStagedCountDetails,
-    required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
-    required TResult Function(String code) findCountByCode,
-    required TResult Function() clearScanCountResult,
-    required TResult Function(int id, bool isComplete) confirmComplete,
-  }) {
-    return fetchProductGroupsRtc(warehouseId, warehouseType);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? fetch,
-    TResult? Function()? fetchEmployees,
-    TResult? Function()? fetchWarehouses,
-    TResult? Function(String keyword)? search,
-    TResult? Function(int? employeeId)? selectEmployee,
-    TResult? Function(int? warehouseId)? changeWarehouseFilter,
-    TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
-    TResult? Function(DateTime date)? generateCode,
-    TResult? Function(InventoryCountSaleSavePayload payload)? save,
-    TResult? Function(int id)? getById,
-    TResult? Function(int id)? delete,
-    TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
-    TResult? Function(String? name)? selectLocation,
-    TResult? Function()? clearLocationFilter,
-    TResult? Function(String keyword)? searchSheet,
-    TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
-    TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
-    TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
-    TResult? Function(String rowKey)? unstageCountDetail,
-    TResult? Function()? clearStagedCountDetails,
-    TResult? Function(InventoryCountSaleSheetItem item)? countScannedItem,
-    TResult? Function(String code)? findCountByCode,
-    TResult? Function()? clearScanCountResult,
-    TResult? Function(int id, bool isComplete)? confirmComplete,
-  }) {
-    return fetchProductGroupsRtc?.call(warehouseId, warehouseType);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? fetch,
-    TResult Function()? fetchEmployees,
-    TResult Function()? fetchWarehouses,
-    TResult Function(String keyword)? search,
-    TResult Function(int? employeeId)? selectEmployee,
-    TResult Function(int? warehouseId)? changeWarehouseFilter,
-    TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
-    TResult Function(DateTime date)? generateCode,
-    TResult Function(InventoryCountSaleSavePayload payload)? save,
-    TResult Function(int id)? getById,
-    TResult Function(int id)? delete,
-    TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
-    TResult Function(String? name)? selectLocation,
-    TResult Function()? clearLocationFilter,
-    TResult Function(String keyword)? searchSheet,
-    TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
-    TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
-    TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
-    TResult Function(String rowKey)? unstageCountDetail,
-    TResult Function()? clearStagedCountDetails,
-    TResult Function(InventoryCountSaleSheetItem item)? countScannedItem,
-    TResult Function(String code)? findCountByCode,
-    TResult Function()? clearScanCountResult,
-    TResult Function(int id, bool isComplete)? confirmComplete,
-    required TResult orElse(),
-  }) {
-    if (fetchProductGroupsRtc != null) {
-      return fetchProductGroupsRtc(warehouseId, warehouseType);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Fetch value) fetch,
-    required TResult Function(_FetchEmployees value) fetchEmployees,
-    required TResult Function(_FetchWarehouses value) fetchWarehouses,
-    required TResult Function(_Search value) search,
-    required TResult Function(_SelectEmployee value) selectEmployee,
-    required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
-    required TResult Function(_ChangeDateRange value) changeDateRange,
-    required TResult Function(_GenerateCode value) generateCode,
-    required TResult Function(_Save value) save,
-    required TResult Function(_GetById value) getById,
-    required TResult Function(_Delete value) delete,
-    required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
-    required TResult Function(_SelectLocation value) selectLocation,
-    required TResult Function(_ClearLocationFilter value) clearLocationFilter,
-    required TResult Function(_SearchSheet value) searchSheet,
-    required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
-    required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
-    required TResult Function(_SaveCountDetails value) saveCountDetails,
-    required TResult Function(_StageCountDetail value) stageCountDetail,
-    required TResult Function(_UnstageCountDetail value) unstageCountDetail,
-    required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
-    required TResult Function(_CountScannedItem value) countScannedItem,
-    required TResult Function(_FindCountByCode value) findCountByCode,
-    required TResult Function(_ClearScanCountResult value) clearScanCountResult,
-    required TResult Function(_ConfirmComplete value) confirmComplete,
-  }) {
-    return fetchProductGroupsRtc(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Fetch value)? fetch,
-    TResult? Function(_FetchEmployees value)? fetchEmployees,
-    TResult? Function(_FetchWarehouses value)? fetchWarehouses,
-    TResult? Function(_Search value)? search,
-    TResult? Function(_SelectEmployee value)? selectEmployee,
-    TResult? Function(_ChangeWarehouseFilter value)? changeWarehouseFilter,
-    TResult? Function(_ChangeDateRange value)? changeDateRange,
-    TResult? Function(_GenerateCode value)? generateCode,
-    TResult? Function(_Save value)? save,
-    TResult? Function(_GetById value)? getById,
-    TResult? Function(_Delete value)? delete,
-    TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
-    TResult? Function(_SelectLocation value)? selectLocation,
-    TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
-    TResult? Function(_SearchSheet value)? searchSheet,
-    TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
-    TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
-    TResult? Function(_SaveCountDetails value)? saveCountDetails,
-    TResult? Function(_StageCountDetail value)? stageCountDetail,
-    TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
-    TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult? Function(_CountScannedItem value)? countScannedItem,
-    TResult? Function(_FindCountByCode value)? findCountByCode,
-    TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
-    TResult? Function(_ConfirmComplete value)? confirmComplete,
-  }) {
-    return fetchProductGroupsRtc?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Fetch value)? fetch,
-    TResult Function(_FetchEmployees value)? fetchEmployees,
-    TResult Function(_FetchWarehouses value)? fetchWarehouses,
-    TResult Function(_Search value)? search,
-    TResult Function(_SelectEmployee value)? selectEmployee,
-    TResult Function(_ChangeWarehouseFilter value)? changeWarehouseFilter,
-    TResult Function(_ChangeDateRange value)? changeDateRange,
-    TResult Function(_GenerateCode value)? generateCode,
-    TResult Function(_Save value)? save,
-    TResult Function(_GetById value)? getById,
-    TResult Function(_Delete value)? delete,
-    TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
-    TResult Function(_SelectLocation value)? selectLocation,
-    TResult Function(_ClearLocationFilter value)? clearLocationFilter,
-    TResult Function(_SearchSheet value)? searchSheet,
-    TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
-    TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
-    TResult Function(_SaveCountDetails value)? saveCountDetails,
-    TResult Function(_StageCountDetail value)? stageCountDetail,
-    TResult Function(_UnstageCountDetail value)? unstageCountDetail,
-    TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
-    TResult Function(_CountScannedItem value)? countScannedItem,
-    TResult Function(_FindCountByCode value)? findCountByCode,
-    TResult Function(_ClearScanCountResult value)? clearScanCountResult,
-    TResult Function(_ConfirmComplete value)? confirmComplete,
-    required TResult orElse(),
-  }) {
-    if (fetchProductGroupsRtc != null) {
-      return fetchProductGroupsRtc(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _FetchProductGroupsRtc implements InventoryCheckSaleEvent {
-  const factory _FetchProductGroupsRtc(
-      {required final int warehouseId,
-      required final int warehouseType}) = _$FetchProductGroupsRtcImpl;
-
-  int get warehouseId;
-  int get warehouseType;
-  @JsonKey(ignore: true)
-  _$$FetchProductGroupsRtcImplCopyWith<_$FetchProductGroupsRtcImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
 abstract class _$$FilterSheetProductGroupImplCopyWith<$Res> {
   factory _$$FilterSheetProductGroupImplCopyWith(
-          _$FilterSheetProductGroupImpl value,
-          $Res Function(_$FilterSheetProductGroupImpl) then) =
-      __$$FilterSheetProductGroupImplCopyWithImpl<$Res>;
+    _$FilterSheetProductGroupImpl value,
+    $Res Function(_$FilterSheetProductGroupImpl) then,
+  ) = __$$FilterSheetProductGroupImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int? groupId});
 }
 
 /// @nodoc
 class __$$FilterSheetProductGroupImplCopyWithImpl<$Res>
-    extends _$InventoryCheckSaleEventCopyWithImpl<$Res,
-        _$FilterSheetProductGroupImpl>
+    extends
+        _$InventoryCheckSaleEventCopyWithImpl<
+          $Res,
+          _$FilterSheetProductGroupImpl
+        >
     implements _$$FilterSheetProductGroupImplCopyWith<$Res> {
   __$$FilterSheetProductGroupImplCopyWithImpl(
-      _$FilterSheetProductGroupImpl _value,
-      $Res Function(_$FilterSheetProductGroupImpl) _then)
-      : super(_value, _then);
+    _$FilterSheetProductGroupImpl _value,
+    $Res Function(_$FilterSheetProductGroupImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? groupId = freezed,
-  }) {
-    return _then(_$FilterSheetProductGroupImpl(
-      freezed == groupId
-          ? _value.groupId
-          : groupId // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ));
+  $Res call({Object? groupId = freezed}) {
+    return _then(
+      _$FilterSheetProductGroupImpl(
+        freezed == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
   }
 }
 
@@ -5596,8 +4783,10 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
   @override
   @pragma('vm:prefer-inline')
   _$$FilterSheetProductGroupImplCopyWith<_$FilterSheetProductGroupImpl>
-      get copyWith => __$$FilterSheetProductGroupImplCopyWithImpl<
-          _$FilterSheetProductGroupImpl>(this, _$identity);
+  get copyWith =>
+      __$$FilterSheetProductGroupImplCopyWithImpl<
+        _$FilterSheetProductGroupImpl
+      >(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -5609,31 +4798,29 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -5656,16 +4843,13 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -5692,15 +4876,13 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -5725,27 +4907,24 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -5769,12 +4948,10 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -5803,12 +4980,10 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -5834,14 +5009,15 @@ abstract class _FilterSheetProductGroup implements InventoryCheckSaleEvent {
   int? get groupId;
   @JsonKey(ignore: true)
   _$$FilterSheetProductGroupImplCopyWith<_$FilterSheetProductGroupImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$SaveCountDetailsImplCopyWith<$Res> {
-  factory _$$SaveCountDetailsImplCopyWith(_$SaveCountDetailsImpl value,
-          $Res Function(_$SaveCountDetailsImpl) then) =
-      __$$SaveCountDetailsImplCopyWithImpl<$Res>;
+  factory _$$SaveCountDetailsImplCopyWith(
+    _$SaveCountDetailsImpl value,
+    $Res Function(_$SaveCountDetailsImpl) then,
+  ) = __$$SaveCountDetailsImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int countId, List<Map<String, dynamic>> changedItems});
 }
@@ -5850,36 +5026,36 @@ abstract class _$$SaveCountDetailsImplCopyWith<$Res> {
 class __$$SaveCountDetailsImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$SaveCountDetailsImpl>
     implements _$$SaveCountDetailsImplCopyWith<$Res> {
-  __$$SaveCountDetailsImplCopyWithImpl(_$SaveCountDetailsImpl _value,
-      $Res Function(_$SaveCountDetailsImpl) _then)
-      : super(_value, _then);
+  __$$SaveCountDetailsImplCopyWithImpl(
+    _$SaveCountDetailsImpl _value,
+    $Res Function(_$SaveCountDetailsImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? countId = null,
-    Object? changedItems = null,
-  }) {
-    return _then(_$SaveCountDetailsImpl(
-      countId: null == countId
-          ? _value.countId
-          : countId // ignore: cast_nullable_to_non_nullable
-              as int,
-      changedItems: null == changedItems
-          ? _value._changedItems
-          : changedItems // ignore: cast_nullable_to_non_nullable
-              as List<Map<String, dynamic>>,
-    ));
+  $Res call({Object? countId = null, Object? changedItems = null}) {
+    return _then(
+      _$SaveCountDetailsImpl(
+        countId: null == countId
+            ? _value.countId
+            : countId // ignore: cast_nullable_to_non_nullable
+                  as int,
+        changedItems: null == changedItems
+            ? _value._changedItems
+            : changedItems // ignore: cast_nullable_to_non_nullable
+                  as List<Map<String, dynamic>>,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$SaveCountDetailsImpl implements _SaveCountDetails {
-  const _$SaveCountDetailsImpl(
-      {required this.countId,
-      required final List<Map<String, dynamic>> changedItems})
-      : _changedItems = changedItems;
+  const _$SaveCountDetailsImpl({
+    required this.countId,
+    required final List<Map<String, dynamic>> changedItems,
+  }) : _changedItems = changedItems;
 
   @override
   final int countId;
@@ -5902,20 +5078,27 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
         (other.runtimeType == runtimeType &&
             other is _$SaveCountDetailsImpl &&
             (identical(other.countId, countId) || other.countId == countId) &&
-            const DeepCollectionEquality()
-                .equals(other._changedItems, _changedItems));
+            const DeepCollectionEquality().equals(
+              other._changedItems,
+              _changedItems,
+            ));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, countId, const DeepCollectionEquality().hash(_changedItems));
+    runtimeType,
+    countId,
+    const DeepCollectionEquality().hash(_changedItems),
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$SaveCountDetailsImplCopyWith<_$SaveCountDetailsImpl> get copyWith =>
       __$$SaveCountDetailsImplCopyWithImpl<_$SaveCountDetailsImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -5927,31 +5110,29 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -5974,16 +5155,13 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -6010,15 +5188,13 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -6043,27 +5219,24 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -6087,12 +5260,10 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -6121,12 +5292,10 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -6146,10 +5315,10 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
 }
 
 abstract class _SaveCountDetails implements InventoryCheckSaleEvent {
-  const factory _SaveCountDetails(
-          {required final int countId,
-          required final List<Map<String, dynamic>> changedItems}) =
-      _$SaveCountDetailsImpl;
+  const factory _SaveCountDetails({
+    required final int countId,
+    required final List<Map<String, dynamic>> changedItems,
+  }) = _$SaveCountDetailsImpl;
 
   int get countId;
   List<Map<String, dynamic>> get changedItems;
@@ -6160,9 +5329,10 @@ abstract class _SaveCountDetails implements InventoryCheckSaleEvent {
 
 /// @nodoc
 abstract class _$$StageCountDetailImplCopyWith<$Res> {
-  factory _$$StageCountDetailImplCopyWith(_$StageCountDetailImpl value,
-          $Res Function(_$StageCountDetailImpl) then) =
-      __$$StageCountDetailImplCopyWithImpl<$Res>;
+  factory _$$StageCountDetailImplCopyWith(
+    _$StageCountDetailImpl value,
+    $Res Function(_$StageCountDetailImpl) then,
+  ) = __$$StageCountDetailImplCopyWithImpl<$Res>;
   @useResult
   $Res call({InventoryCountSaleStagedEdit edit});
 }
@@ -6171,21 +5341,22 @@ abstract class _$$StageCountDetailImplCopyWith<$Res> {
 class __$$StageCountDetailImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$StageCountDetailImpl>
     implements _$$StageCountDetailImplCopyWith<$Res> {
-  __$$StageCountDetailImplCopyWithImpl(_$StageCountDetailImpl _value,
-      $Res Function(_$StageCountDetailImpl) _then)
-      : super(_value, _then);
+  __$$StageCountDetailImplCopyWithImpl(
+    _$StageCountDetailImpl _value,
+    $Res Function(_$StageCountDetailImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? edit = null,
-  }) {
-    return _then(_$StageCountDetailImpl(
-      null == edit
-          ? _value.edit
-          : edit // ignore: cast_nullable_to_non_nullable
-              as InventoryCountSaleStagedEdit,
-    ));
+  $Res call({Object? edit = null}) {
+    return _then(
+      _$StageCountDetailImpl(
+        null == edit
+            ? _value.edit
+            : edit // ignore: cast_nullable_to_non_nullable
+                  as InventoryCountSaleStagedEdit,
+      ),
+    );
   }
 }
 
@@ -6218,7 +5389,9 @@ class _$StageCountDetailImpl implements _StageCountDetail {
   @pragma('vm:prefer-inline')
   _$$StageCountDetailImplCopyWith<_$StageCountDetailImpl> get copyWith =>
       __$$StageCountDetailImplCopyWithImpl<_$StageCountDetailImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -6230,31 +5403,29 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -6277,16 +5448,13 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -6313,15 +5481,13 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -6346,27 +5512,24 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -6390,12 +5553,10 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -6424,12 +5585,10 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -6460,33 +5619,35 @@ abstract class _StageCountDetail implements InventoryCheckSaleEvent {
 
 /// @nodoc
 abstract class _$$UnstageCountDetailImplCopyWith<$Res> {
-  factory _$$UnstageCountDetailImplCopyWith(_$UnstageCountDetailImpl value,
-          $Res Function(_$UnstageCountDetailImpl) then) =
-      __$$UnstageCountDetailImplCopyWithImpl<$Res>;
+  factory _$$UnstageCountDetailImplCopyWith(
+    _$UnstageCountDetailImpl value,
+    $Res Function(_$UnstageCountDetailImpl) then,
+  ) = __$$UnstageCountDetailImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String rowKey});
 }
 
 /// @nodoc
 class __$$UnstageCountDetailImplCopyWithImpl<$Res>
-    extends _$InventoryCheckSaleEventCopyWithImpl<$Res,
-        _$UnstageCountDetailImpl>
+    extends
+        _$InventoryCheckSaleEventCopyWithImpl<$Res, _$UnstageCountDetailImpl>
     implements _$$UnstageCountDetailImplCopyWith<$Res> {
-  __$$UnstageCountDetailImplCopyWithImpl(_$UnstageCountDetailImpl _value,
-      $Res Function(_$UnstageCountDetailImpl) _then)
-      : super(_value, _then);
+  __$$UnstageCountDetailImplCopyWithImpl(
+    _$UnstageCountDetailImpl _value,
+    $Res Function(_$UnstageCountDetailImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? rowKey = null,
-  }) {
-    return _then(_$UnstageCountDetailImpl(
-      null == rowKey
-          ? _value.rowKey
-          : rowKey // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? rowKey = null}) {
+    return _then(
+      _$UnstageCountDetailImpl(
+        null == rowKey
+            ? _value.rowKey
+            : rowKey // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -6519,7 +5680,9 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
   @pragma('vm:prefer-inline')
   _$$UnstageCountDetailImplCopyWith<_$UnstageCountDetailImpl> get copyWith =>
       __$$UnstageCountDetailImplCopyWithImpl<_$UnstageCountDetailImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -6531,31 +5694,29 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -6578,16 +5739,13 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -6614,15 +5772,13 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -6647,27 +5803,24 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -6691,12 +5844,10 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -6725,12 +5876,10 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -6762,20 +5911,23 @@ abstract class _UnstageCountDetail implements InventoryCheckSaleEvent {
 /// @nodoc
 abstract class _$$ClearStagedCountDetailsImplCopyWith<$Res> {
   factory _$$ClearStagedCountDetailsImplCopyWith(
-          _$ClearStagedCountDetailsImpl value,
-          $Res Function(_$ClearStagedCountDetailsImpl) then) =
-      __$$ClearStagedCountDetailsImplCopyWithImpl<$Res>;
+    _$ClearStagedCountDetailsImpl value,
+    $Res Function(_$ClearStagedCountDetailsImpl) then,
+  ) = __$$ClearStagedCountDetailsImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$ClearStagedCountDetailsImplCopyWithImpl<$Res>
-    extends _$InventoryCheckSaleEventCopyWithImpl<$Res,
-        _$ClearStagedCountDetailsImpl>
+    extends
+        _$InventoryCheckSaleEventCopyWithImpl<
+          $Res,
+          _$ClearStagedCountDetailsImpl
+        >
     implements _$$ClearStagedCountDetailsImplCopyWith<$Res> {
   __$$ClearStagedCountDetailsImplCopyWithImpl(
-      _$ClearStagedCountDetailsImpl _value,
-      $Res Function(_$ClearStagedCountDetailsImpl) _then)
-      : super(_value, _then);
+    _$ClearStagedCountDetailsImpl _value,
+    $Res Function(_$ClearStagedCountDetailsImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -6808,31 +5960,29 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -6855,16 +6005,13 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -6891,15 +6038,13 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -6924,27 +6069,24 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -6968,12 +6110,10 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -7002,12 +6142,10 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -7032,9 +6170,10 @@ abstract class _ClearStagedCountDetails implements InventoryCheckSaleEvent {
 
 /// @nodoc
 abstract class _$$CountScannedItemImplCopyWith<$Res> {
-  factory _$$CountScannedItemImplCopyWith(_$CountScannedItemImpl value,
-          $Res Function(_$CountScannedItemImpl) then) =
-      __$$CountScannedItemImplCopyWithImpl<$Res>;
+  factory _$$CountScannedItemImplCopyWith(
+    _$CountScannedItemImpl value,
+    $Res Function(_$CountScannedItemImpl) then,
+  ) = __$$CountScannedItemImplCopyWithImpl<$Res>;
   @useResult
   $Res call({InventoryCountSaleSheetItem item});
 
@@ -7045,21 +6184,22 @@ abstract class _$$CountScannedItemImplCopyWith<$Res> {
 class __$$CountScannedItemImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$CountScannedItemImpl>
     implements _$$CountScannedItemImplCopyWith<$Res> {
-  __$$CountScannedItemImplCopyWithImpl(_$CountScannedItemImpl _value,
-      $Res Function(_$CountScannedItemImpl) _then)
-      : super(_value, _then);
+  __$$CountScannedItemImplCopyWithImpl(
+    _$CountScannedItemImpl _value,
+    $Res Function(_$CountScannedItemImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? item = null,
-  }) {
-    return _then(_$CountScannedItemImpl(
-      null == item
-          ? _value.item
-          : item // ignore: cast_nullable_to_non_nullable
-              as InventoryCountSaleSheetItem,
-    ));
+  $Res call({Object? item = null}) {
+    return _then(
+      _$CountScannedItemImpl(
+        null == item
+            ? _value.item
+            : item // ignore: cast_nullable_to_non_nullable
+                  as InventoryCountSaleSheetItem,
+      ),
+    );
   }
 
   @override
@@ -7100,7 +6240,9 @@ class _$CountScannedItemImpl implements _CountScannedItem {
   @pragma('vm:prefer-inline')
   _$$CountScannedItemImplCopyWith<_$CountScannedItemImpl> get copyWith =>
       __$$CountScannedItemImplCopyWithImpl<_$CountScannedItemImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -7112,31 +6254,29 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -7159,16 +6299,13 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -7195,15 +6332,13 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -7228,27 +6363,24 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -7272,12 +6404,10 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -7306,12 +6436,10 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -7342,9 +6470,10 @@ abstract class _CountScannedItem implements InventoryCheckSaleEvent {
 
 /// @nodoc
 abstract class _$$FindCountByCodeImplCopyWith<$Res> {
-  factory _$$FindCountByCodeImplCopyWith(_$FindCountByCodeImpl value,
-          $Res Function(_$FindCountByCodeImpl) then) =
-      __$$FindCountByCodeImplCopyWithImpl<$Res>;
+  factory _$$FindCountByCodeImplCopyWith(
+    _$FindCountByCodeImpl value,
+    $Res Function(_$FindCountByCodeImpl) then,
+  ) = __$$FindCountByCodeImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String code});
 }
@@ -7354,20 +6483,21 @@ class __$$FindCountByCodeImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$FindCountByCodeImpl>
     implements _$$FindCountByCodeImplCopyWith<$Res> {
   __$$FindCountByCodeImplCopyWithImpl(
-      _$FindCountByCodeImpl _value, $Res Function(_$FindCountByCodeImpl) _then)
-      : super(_value, _then);
+    _$FindCountByCodeImpl _value,
+    $Res Function(_$FindCountByCodeImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? code = null,
-  }) {
-    return _then(_$FindCountByCodeImpl(
-      null == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? code = null}) {
+    return _then(
+      _$FindCountByCodeImpl(
+        null == code
+            ? _value.code
+            : code // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -7400,7 +6530,9 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
   @pragma('vm:prefer-inline')
   _$$FindCountByCodeImplCopyWith<_$FindCountByCodeImpl> get copyWith =>
       __$$FindCountByCodeImplCopyWithImpl<_$FindCountByCodeImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -7412,31 +6544,29 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -7459,16 +6589,13 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -7495,15 +6622,13 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -7528,27 +6653,24 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -7572,12 +6694,10 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -7606,12 +6726,10 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -7641,19 +6759,21 @@ abstract class _FindCountByCode implements InventoryCheckSaleEvent {
 
 /// @nodoc
 abstract class _$$ClearScanCountResultImplCopyWith<$Res> {
-  factory _$$ClearScanCountResultImplCopyWith(_$ClearScanCountResultImpl value,
-          $Res Function(_$ClearScanCountResultImpl) then) =
-      __$$ClearScanCountResultImplCopyWithImpl<$Res>;
+  factory _$$ClearScanCountResultImplCopyWith(
+    _$ClearScanCountResultImpl value,
+    $Res Function(_$ClearScanCountResultImpl) then,
+  ) = __$$ClearScanCountResultImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$ClearScanCountResultImplCopyWithImpl<$Res>
-    extends _$InventoryCheckSaleEventCopyWithImpl<$Res,
-        _$ClearScanCountResultImpl>
+    extends
+        _$InventoryCheckSaleEventCopyWithImpl<$Res, _$ClearScanCountResultImpl>
     implements _$$ClearScanCountResultImplCopyWith<$Res> {
-  __$$ClearScanCountResultImplCopyWithImpl(_$ClearScanCountResultImpl _value,
-      $Res Function(_$ClearScanCountResultImpl) _then)
-      : super(_value, _then);
+  __$$ClearScanCountResultImplCopyWithImpl(
+    _$ClearScanCountResultImpl _value,
+    $Res Function(_$ClearScanCountResultImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -7686,31 +6806,29 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -7733,16 +6851,13 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -7769,15 +6884,13 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -7802,27 +6915,24 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -7846,12 +6956,10 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -7880,12 +6988,10 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -7910,9 +7016,10 @@ abstract class _ClearScanCountResult implements InventoryCheckSaleEvent {
 
 /// @nodoc
 abstract class _$$ConfirmCompleteImplCopyWith<$Res> {
-  factory _$$ConfirmCompleteImplCopyWith(_$ConfirmCompleteImpl value,
-          $Res Function(_$ConfirmCompleteImpl) then) =
-      __$$ConfirmCompleteImplCopyWithImpl<$Res>;
+  factory _$$ConfirmCompleteImplCopyWith(
+    _$ConfirmCompleteImpl value,
+    $Res Function(_$ConfirmCompleteImpl) then,
+  ) = __$$ConfirmCompleteImplCopyWithImpl<$Res>;
   @useResult
   $Res call({int id, bool isComplete});
 }
@@ -7922,25 +7029,25 @@ class __$$ConfirmCompleteImplCopyWithImpl<$Res>
     extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$ConfirmCompleteImpl>
     implements _$$ConfirmCompleteImplCopyWith<$Res> {
   __$$ConfirmCompleteImplCopyWithImpl(
-      _$ConfirmCompleteImpl _value, $Res Function(_$ConfirmCompleteImpl) _then)
-      : super(_value, _then);
+    _$ConfirmCompleteImpl _value,
+    $Res Function(_$ConfirmCompleteImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? id = null,
-    Object? isComplete = null,
-  }) {
-    return _then(_$ConfirmCompleteImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      isComplete: null == isComplete
-          ? _value.isComplete
-          : isComplete // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
+  $Res call({Object? id = null, Object? isComplete = null}) {
+    return _then(
+      _$ConfirmCompleteImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        isComplete: null == isComplete
+            ? _value.isComplete
+            : isComplete // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
   }
 }
 
@@ -7977,7 +7084,9 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
   @pragma('vm:prefer-inline')
   _$$ConfirmCompleteImplCopyWith<_$ConfirmCompleteImpl> get copyWith =>
       __$$ConfirmCompleteImplCopyWithImpl<_$ConfirmCompleteImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   @optionalTypeArgs
@@ -7989,31 +7098,29 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     required TResult Function(int? employeeId) selectEmployee,
     required TResult Function(int? warehouseId) changeWarehouseFilter,
     required TResult Function(DateTime dateStart, DateTime dateEnd)
-        changeDateRange,
+    changeDateRange,
     required TResult Function(DateTime date) generateCode,
     required TResult Function(InventoryCountSaleSavePayload payload) save,
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
-    required TResult Function(InventoryLocationSaleGroup group)
-        selectLocationScope,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
     required TResult Function(InventoryCheckSaleSheetFilter? filter)
-        filterSheet,
-    required TResult Function(int warehouseId, int warehouseType)
-        fetchProductGroupsRtc,
+    filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
-        saveCountDetails,
+      int countId,
+      List<Map<String, dynamic>> changedItems,
+    )
+    saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
-        stageCountDetail,
+    stageCountDetail,
     required TResult Function(String rowKey) unstageCountDetail,
     required TResult Function() clearStagedCountDetails,
     required TResult Function(InventoryCountSaleSheetItem item)
-        countScannedItem,
+    countScannedItem,
     required TResult Function(String code) findCountByCode,
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
@@ -8036,16 +7143,13 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
-    TResult? Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult? Function(int warehouseId, int warehouseType)?
-        fetchProductGroupsRtc,
     TResult? Function(int? groupId)? filterSheetProductGroup,
     TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
     TResult? Function()? clearStagedCountDetails,
@@ -8072,15 +7176,13 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
-    TResult Function(InventoryLocationSaleGroup group)? selectLocationScope,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
-    TResult Function(int warehouseId, int warehouseType)? fetchProductGroupsRtc,
     TResult Function(int? groupId)? filterSheetProductGroup,
     TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
-        saveCountDetails,
+    saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
     TResult Function()? clearStagedCountDetails,
@@ -8105,27 +7207,24 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     required TResult Function(_Search value) search,
     required TResult Function(_SelectEmployee value) selectEmployee,
     required TResult Function(_ChangeWarehouseFilter value)
-        changeWarehouseFilter,
+    changeWarehouseFilter,
     required TResult Function(_ChangeDateRange value) changeDateRange,
     required TResult Function(_GenerateCode value) generateCode,
     required TResult Function(_Save value) save,
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
-    required TResult Function(_SelectLocationScope value) selectLocationScope,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
     required TResult Function(_FilterSheet value) filterSheet,
-    required TResult Function(_FetchProductGroupsRtc value)
-        fetchProductGroupsRtc,
     required TResult Function(_FilterSheetProductGroup value)
-        filterSheetProductGroup,
+    filterSheetProductGroup,
     required TResult Function(_SaveCountDetails value) saveCountDetails,
     required TResult Function(_StageCountDetail value) stageCountDetail,
     required TResult Function(_UnstageCountDetail value) unstageCountDetail,
     required TResult Function(_ClearStagedCountDetails value)
-        clearStagedCountDetails,
+    clearStagedCountDetails,
     required TResult Function(_CountScannedItem value) countScannedItem,
     required TResult Function(_FindCountByCode value) findCountByCode,
     required TResult Function(_ClearScanCountResult value) clearScanCountResult,
@@ -8149,12 +7248,10 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
-    TResult? Function(_SelectLocationScope value)? selectLocationScope,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
     TResult? Function(_FilterSheet value)? filterSheet,
-    TResult? Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult? Function(_SaveCountDetails value)? saveCountDetails,
     TResult? Function(_StageCountDetail value)? stageCountDetail,
@@ -8183,12 +7280,10 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
-    TResult Function(_SelectLocationScope value)? selectLocationScope,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
     TResult Function(_FilterSheet value)? filterSheet,
-    TResult Function(_FetchProductGroupsRtc value)? fetchProductGroupsRtc,
     TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
     TResult Function(_SaveCountDetails value)? saveCountDetails,
     TResult Function(_StageCountDetail value)? stageCountDetail,
@@ -8208,9 +7303,10 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
 }
 
 abstract class _ConfirmComplete implements InventoryCheckSaleEvent {
-  const factory _ConfirmComplete(
-      {required final int id,
-      required final bool isComplete}) = _$ConfirmCompleteImpl;
+  const factory _ConfirmComplete({
+    required final int id,
+    required final bool isComplete,
+  }) = _$ConfirmCompleteImpl;
 
   int get id;
   bool get isComplete;

@@ -47,15 +47,6 @@ class InventoryCheckSaleEvent with _$InventoryCheckSaleEvent {
   /// Lấy phiếu kiểm kê kèm danh sách sản phẩm đã kiểm kê.
   const factory InventoryCheckSaleEvent.fetchSheet(int countId) = _FetchSheet;
 
-  /// Chọn nhóm vị trí (1 trong 2 ô của card "Vị trí sản phẩm") để lọc danh
-  /// sách sản phẩm.
-  ///
-  /// - [InventoryLocationSaleGroup.noLocation] → sản phẩm chưa có vị trí.
-  /// - [InventoryLocationSaleGroup.productLocation] → toàn bộ sản phẩm của đợt.
-  const factory InventoryCheckSaleEvent.selectLocationScope(
-    InventoryLocationSaleGroup group,
-  ) = _SelectLocationScope;
-
   /// Chọn một vị trí cụ thể để lọc danh sách sản phẩm.
   ///
   /// [name] = `null` → bỏ lọc; [kNoLocationFilter] → sản phẩm chưa có vị trí;
@@ -78,15 +69,9 @@ class InventoryCheckSaleEvent with _$InventoryCheckSaleEvent {
     InventoryCheckSaleSheetFilter? filter,
   ) = _FilterSheet;
 
-  /// Tải nhóm sản phẩm RTC để bổ sung sản phẩm vào phiếu kiểm kê.
-  const factory InventoryCheckSaleEvent.fetchProductGroupsRtc({
-    required int warehouseId,
-    required int warehouseType,
-  }) = _FetchProductGroupsRtc;
-
-  /// Lọc danh sách sản phẩm của phiếu theo nhóm sản phẩm (hãng).
+  /// Lọc danh sách sản phẩm của phiếu theo nhóm sản phẩm.
   ///
-  /// `null` = không lọc theo nhóm sản phẩm.
+  /// Dùng khi chọn nhóm ở tab "Nhóm SP". `null` = không lọc theo nhóm.
   const factory InventoryCheckSaleEvent.filterSheetProductGroup(int? groupId) =
       _FilterSheetProductGroup;
 

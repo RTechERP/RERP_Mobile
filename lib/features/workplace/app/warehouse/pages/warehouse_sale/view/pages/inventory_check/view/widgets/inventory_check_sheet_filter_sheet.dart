@@ -2,22 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
-import 'package:rtc_erp/common/helpers/index.dart';
 import 'package:rtc_erp/common/widgets/form/form_choice_group.dart';
-import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
 
 /// Bottom sheet bộ lọc danh sách sản phẩm của phiếu kiểm kê.
 ///
-/// Gồm: choice group chọn trạng thái kiểm kê (Tất cả / Đã kiểm / Chưa kiểm /
-/// Chênh lệch) và ô chọn nhóm sản phẩm (hãng). Tìm kiếm đã chuyển lên icon
-/// tìm kiếm trên AppBar nên không có ở đây.
+/// Chỉ còn choice group chọn trạng thái kiểm kê (Tất cả / Đã kiểm / Chưa kiểm /
+/// Chênh lệch). Nhóm sản phẩm đã tách thành tab riêng ("Nhóm SP") và tìm kiếm
+/// nằm trên icon AppBar nên không có ở đây.
 class InventoryCheckSaleSheetFilterSheet extends StatefulWidget {
   const InventoryCheckSaleSheetFilterSheet({
     super.key,
     required this.initialFilter,
-    required this.productGroups,
-    required this.initialProductGroupId,
     required this.filterCounts,
     required this.onApply,
   });
@@ -25,38 +21,21 @@ class InventoryCheckSaleSheetFilterSheet extends StatefulWidget {
   /// Bộ lọc trạng thái đang được áp dụng.
   final InventoryCheckSaleSheetFilter initialFilter;
 
-  /// Danh sách nhóm sản phẩm (hãng) để chọn.
-  final List<InventoryProductGroupRtcSale> productGroups;
-
-  /// Id nhóm sản phẩm đang được chọn (null = không lọc theo nhóm).
-  final int? initialProductGroupId;
-
   /// Số lượng sản phẩm ứng với từng trạng thái kiểm kê trong phạm vi đang xem.
   ///
   /// Hiển thị cạnh nhãn trạng thái để người dùng biết mỗi bộ lọc có bao nhiêu
   /// sản phẩm.
   final Map<InventoryCheckSaleSheetFilter, int> filterCounts;
 
-  /// Áp dụng bộ lọc. [filter] null = không lọc trạng thái (hiển thị tất cả),
-  /// [productGroupId] null = không lọc theo nhóm sản phẩm.
-  final void Function({
-    required InventoryCheckSaleSheetFilter? filter,
-    required int? productGroupId,
-  })
-  onApply;
+  /// Áp dụng bộ lọc. [filter] null = không lọc trạng thái (hiển thị tất cả).
+  final ValueChanged<InventoryCheckSaleSheetFilter?> onApply;
 
   /// Mở sheet bộ lọc.
   static Future<void> show(
     BuildContext context, {
     required InventoryCheckSaleSheetFilter initialFilter,
-    required List<InventoryProductGroupRtcSale> productGroups,
-    required int? initialProductGroupId,
     required Map<InventoryCheckSaleSheetFilter, int> filterCounts,
-    required void Function({
-      required InventoryCheckSaleSheetFilter? filter,
-      required int? productGroupId,
-    })
-    onApply,
+    required ValueChanged<InventoryCheckSaleSheetFilter?> onApply,
   }) {
     return showModalBottomSheet<void>(
       context: context,
@@ -64,8 +43,6 @@ class InventoryCheckSaleSheetFilterSheet extends StatefulWidget {
       backgroundColor: Colors.transparent,
       builder: (_) => InventoryCheckSaleSheetFilterSheet(
         initialFilter: initialFilter,
-        productGroups: productGroups,
-        initialProductGroupId: initialProductGroupId,
         filterCounts: filterCounts,
         onApply: onApply,
       ),
@@ -82,46 +59,19 @@ class _InventoryCheckSaleSheetFilterSheetState
   final GlobalKey<FormBuilderState> _formKey = GlobalKey<FormBuilderState>();
 
   late InventoryCheckSaleSheetFilter _filter;
-  late int? _productGroupId;
 
   @override
   void initState() {
     super.initState();
     _filter = widget.initialFilter;
-    _productGroupId = widget.initialProductGroupId;
   }
 
   /// Áp dụng bộ lọc và đóng sheet.
   void _apply() {
     // Giữ đúng 4 trạng thái để tiêu đề danh sách hiển thị tương ứng
     // (kể cả "Tất cả" cũng được lưu lại).
-    widget.onApply(filter: _filter, productGroupId: _productGroupId);
+    widget.onApply(_filter);
     context.pop();
-  }
-
-  /// Mở sheet chọn nhóm sản phẩm (hãng) bằng `openSelectBottomSheet`.
-  Future<void> _pickProductGroup() async {
-    final groups = widget.productGroups;
-    if (groups.isEmpty) return;
-
-    InventoryProductGroupRtcSale? selected;
-    for (final group in groups) {
-      if (group.id == _productGroupId) {
-        selected = group;
-        break;
-      }
-    }
-
-    await openSelectBottomSheet<InventoryProductGroupRtcSale>(
-      context: context,
-      title: 'Chọn nhóm sản phẩm',
-      items: groups,
-      hintText: 'Tìm theo mã hoặc tên nhóm...',
-      displayText: (item) =>
-          '${item.groupNo ?? ''} - ${item.groupName ?? ''}'.trim(),
-      initialSelectedItem: selected,
-      onSelected: (item) => setState(() => _productGroupId = item.id),
-    );
   }
 
   /// Nhãn trạng thái kèm số lượng sản phẩm tương ứng (vd "Chưa kiểm (12)").
@@ -131,22 +81,6 @@ class _InventoryCheckSaleSheetFilterSheetState
     final count = widget.filterCounts[filter];
     if (count == null) return label;
     return '$label ($count)';
-  }
-
-  /// Nhãn nhóm sản phẩm đang chọn.
-  String _productGroupLabel() {
-    final id = _productGroupId;
-    if (id == null) return 'Tất cả nhóm sản phẩm';
-    for (final group in widget.productGroups) {
-      if (group.id == id) {
-        final no = (group.groupNo ?? '').trim();
-        final name = (group.groupName ?? '').trim();
-        if (no.isEmpty) return name.isEmpty ? '--' : name;
-        if (name.isEmpty) return no;
-        return '$no - $name';
-      }
-    }
-    return 'Tất cả nhóm sản phẩm';
   }
 
   @override
@@ -188,61 +122,6 @@ class _InventoryCheckSaleSheetFilterSheetState
                   shrinkWrap: true,
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                   children: [
-                    /// ===== NHÓM SẢN PHẨM (HÃNG) =====
-                    const Text(
-                      'Nhóm sản phẩm',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.heading,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    InkWell(
-                      onTap: _pickProductGroup,
-                      borderRadius: BorderRadius.circular(12),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 14,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.background,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.borderColor),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(
-                              Icons.category_outlined,
-                              size: 18,
-                              color: AppColors.gray,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                _productGroupLabel(),
-                                style: const TextStyle(
-                                  fontSize: 13.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.enableText,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            const Icon(
-                              Icons.chevron_right,
-                              size: 18,
-                              color: AppColors.gray,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
                     /// ===== TRẠNG THÁI KIỂM KÊ =====
                     FormChoiceGroup<InventoryCheckSaleSheetFilter>(
                       name: 'inventory_check_sheet_filter',
@@ -301,11 +180,8 @@ class _InventoryCheckSaleSheetFilterSheetState
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () {
-                        // Xóa lọc → trạng thái trở về "Tất cả", bỏ nhóm sản phẩm.
-                        widget.onApply(
-                          filter: InventoryCheckSaleSheetFilter.all,
-                          productGroupId: null,
-                        );
+                        // Xóa lọc → trạng thái trở về "Tất cả".
+                        widget.onApply(InventoryCheckSaleSheetFilter.all);
                         context.pop();
                       },
                       style: OutlinedButton.styleFrom(

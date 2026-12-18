@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_progress_chip.dart';
 
 /// Danh sách vị trí kiểm kê trong phiếu kho Sale.
 ///
@@ -9,8 +10,9 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 /// mã vị trí (`G1.2`, `G1.5` → nhóm `G1`). Chạm vào nhóm để expand / thu gọn
 /// các vị trí con; chạm vào vị trí con để lọc sản phẩm theo đúng vị trí đó.
 ///
-/// Sản phẩm chưa có vị trí không nằm trong danh sách này — chúng được xử lý
-/// riêng bằng ô "Chưa có vị trí" trên card nhóm vị trí.
+/// Không tách riêng "Có vị trí" / "Chưa có vị trí": danh sách là một, gồm
+/// dòng "Tất cả vị trí", dòng "Chưa có vị trí" (nếu có sản phẩm chưa gán ô) và
+/// các nhóm vị trí.
 class InventoryCheckSaleLocationList extends StatefulWidget {
   const InventoryCheckSaleLocationList({
     super.key,
@@ -18,18 +20,12 @@ class InventoryCheckSaleLocationList extends StatefulWidget {
     required this.selectedLocation,
     required this.keyword,
     required this.onSelectLocation,
-    this.group,
-    this.allTotal = 0,
-    this.allCounted = 0,
+    this.noLocationTotal = 0,
+    this.noLocationCounted = 0,
   });
 
   /// Các nhóm vị trí kèm vị trí con đã gom sẵn.
   final List<InventorySheetLocationGroup> groups;
-
-  /// Nhóm vị trí đang xem (ô đang chọn trên card "Vị trí sản phẩm").
-  ///
-  /// `noLocation` → không có vị trí con nào để liệt kê, chỉ hiện gợi ý.
-  final InventoryLocationSaleGroup? group;
 
   /// Tên vị trí đang chọn (null = không lọc).
   final String? selectedLocation;
@@ -40,14 +36,11 @@ class InventoryCheckSaleLocationList extends StatefulWidget {
   /// Callback chọn vị trí. `null` = xem toàn bộ sản phẩm.
   final ValueChanged<String?> onSelectLocation;
 
-  /// Tổng số sản phẩm có vị trí (đếm theo dòng sản phẩm, không nhân theo số ô).
-  ///
-  /// Không cộng dồn từ các nhóm vì 1 dòng có thể nằm ở nhiều ô nên sẽ bị đếm
-  /// trùng, ra số lớn hơn số sản phẩm thực tế trên card "Có vị trí".
-  final int allTotal;
+  /// Số sản phẩm chưa có vị trí.
+  final int noLocationTotal;
 
-  /// Số sản phẩm có vị trí đã kiểm.
-  final int allCounted;
+  /// Số sản phẩm chưa có vị trí đã kiểm.
+  final int noLocationCounted;
 
   @override
   State<InventoryCheckSaleLocationList> createState() =>
@@ -77,28 +70,21 @@ class _InventoryCheckSaleLocationListState
 
   @override
   Widget build(BuildContext context) {
-    /// Nhóm "Chưa có vị trí" không có vị trí con để liệt kê: mọi sản phẩm của
-    /// nhóm này đều không có ô lưu trữ nào trong `AddressBox`, nên danh sách vị
-    /// trí không áp dụng. Chỉ hiện gợi ý giống kho Demo.
-    if (widget.group == InventoryLocationSaleGroup.noLocation) {
-      return ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        children: const [
-          _EmptyHint(
-            'Nhóm "Chưa có vị trí" gồm sản phẩm chưa được gán vị trí kho',
-          ),
-        ],
-      );
-    }
-
+    final keyword = widget.keyword.trim().toLowerCase();
     final groups = widget.groups.where(_matchGroup).toList();
 
-    if (groups.isEmpty) {
+    /// Dòng "Chưa có vị trí" chỉ hiện khi có sản phẩm chưa gán ô và (không tìm
+    /// kiếm hoặc từ khoá khớp nhãn của dòng này).
+    final showNoLocation =
+        widget.noLocationTotal > 0 &&
+        (keyword.isEmpty || 'chưa có vị trí'.contains(keyword));
+
+    if (groups.isEmpty && !showNoLocation) {
       return ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
           _EmptyHint(
-            widget.keyword.trim().isNotEmpty
+            keyword.isNotEmpty
                 ? 'Không tìm thấy vị trí phù hợp'
                 : 'Các sản phẩm trong phiếu chưa được gán vị trí',
           ),
@@ -106,24 +92,24 @@ class _InventoryCheckSaleLocationListState
       );
     }
 
-    final total = widget.allTotal;
-    final counted = widget.allCounted;
-
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         const _SectionLabel('DANH SÁCH VỊ TRÍ SẢN PHẨM'),
         const SizedBox(height: 6),
-        _LocationRow(
-          title: 'Tất cả vị trí',
-          icon: Icons.select_all,
-          totalCount: total,
-          countedCount: counted,
-          isSelected:
-              widget.selectedLocation == null ||
-              widget.selectedLocation == kAnyLocationFilter,
-          onTap: () => widget.onSelectLocation(kAnyLocationFilter),
-        ),
+
+        /// ===== CHƯA CÓ VỊ TRÍ =====
+        if (showNoLocation)
+          _LocationCard(
+            title: 'Chưa có vị trí',
+            subtitle: 'Sản phẩm chưa được gán ô lưu trữ',
+            icon: Icons.help_outline,
+            totalCount: widget.noLocationTotal,
+            countedCount: widget.noLocationCounted,
+            isSelected: widget.selectedLocation == kNoLocationFilter,
+            onTap: () => widget.onSelectLocation(kNoLocationFilter),
+          ),
+
         for (final group in groups) _buildGroup(group),
       ],
     );
@@ -137,7 +123,7 @@ class _InventoryCheckSaleLocationListState
     if (group.locations.length == 1) {
       final location = group.locations.first;
       if (!_matchLocation(location)) return const SizedBox.shrink();
-      return _LocationRow(
+      return _LocationCard(
         title: location.name,
         icon: Icons.place_outlined,
         totalCount: location.total,
@@ -154,8 +140,9 @@ class _InventoryCheckSaleLocationListState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _LocationRow(
+        _LocationCard(
           title: group.title,
+          subtitle: '${group.locations.length} vị trí',
           icon: Icons.warehouse_outlined,
           totalCount: group.total,
           countedCount: group.counted,
@@ -169,7 +156,7 @@ class _InventoryCheckSaleLocationListState
         ),
         if (isExpanded)
           for (final location in group.locations.where(_matchLocation))
-            _LocationRow(
+            _LocationCard(
               title: location.name,
               icon: Icons.place_outlined,
               indent: 16,
@@ -241,14 +228,18 @@ class _EmptyHint extends StatelessWidget {
   }
 }
 
-/// Một dòng trong danh sách vị trí (nhóm hoặc vị trí con).
-class _LocationRow extends StatelessWidget {
-  const _LocationRow({
+/// Một dòng trong danh sách vị trí (nhóm, vị trí con hoặc dòng tổng).
+///
+/// Bố cục: icon trong ô nền màu → tên + mô tả → badge tiến độ → mũi tên
+/// (nhóm) / chevron (điều hướng).
+class _LocationCard extends StatelessWidget {
+  const _LocationCard({
     required this.title,
     required this.icon,
     required this.totalCount,
     required this.countedCount,
     required this.onTap,
+    this.subtitle,
     this.indent = 0,
     this.isSelected = false,
     this.hasChildren = false,
@@ -257,6 +248,9 @@ class _LocationRow extends StatelessWidget {
 
   /// Tên hiển thị.
   final String title;
+
+  /// Mô tả phụ dưới tên (không bắt buộc).
+  final String? subtitle;
 
   /// Icon đại diện.
   final IconData icon;
@@ -284,125 +278,102 @@ class _LocationRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final accent = isSelected ? AppColors.secondaryERP : AppColors.gray;
+    final sub = (subtitle ?? '').trim();
+
     return Padding(
-      padding: EdgeInsets.only(top: 6, left: indent),
+      padding: EdgeInsets.only(top: 8, left: indent),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
             decoration: BoxDecoration(
               color: isSelected
-                  ? AppColors.secondaryERP.withValues(alpha: 0.08)
-                  : AppColors.backgroundLight,
-              borderRadius: BorderRadius.circular(12),
+                  ? AppColors.secondaryERP.withValues(alpha: 0.07)
+                  : AppColors.white,
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(
                 color: isSelected
                     ? AppColors.secondaryERP.withValues(alpha: 0.45)
-                    : Colors.transparent,
+                    : AppColors.borderColor,
               ),
             ),
             child: Row(
               children: [
-                Icon(
-                  icon,
-                  size: 17,
-                  color: isSelected ? AppColors.secondaryERP : AppColors.gray,
+                /// ===== ICON =====
+                Container(
+                  width: 32,
+                  height: 32,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: isSelected ? 0.14 : 0.08),
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: Icon(icon, size: 17, color: accent),
                 ),
                 const SizedBox(width: 10),
+
+                /// ===== TÊN + MÔ TẢ =====
                 Expanded(
-                  child: Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: isSelected
-                          ? AppColors.secondaryERP
-                          : AppColors.enableText,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: isSelected
+                              ? AppColors.secondaryERP
+                              : AppColors.enableText,
+                          height: 1.25,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (sub.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          sub,
+                          style: const TextStyle(
+                            fontSize: 10.5,
+                            color: AppColors.gray,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ],
                   ),
                 ),
                 const SizedBox(width: 8),
-                _StatusBadge(
-                  uncounted: (totalCount - countedCount).clamp(0, totalCount),
+
+                /// ===== CHIP TRẠNG THÁI =====
+                InventoryCheckSaleProgressChip(
                   counted: countedCount,
                   total: totalCount,
                 ),
+
+                /// ===== MŨI TÊN =====
                 if (hasChildren) ...[
-                  const SizedBox(width: 4),
+                  const SizedBox(width: 2),
                   Icon(
                     isExpanded ? Icons.expand_less : Icons.expand_more,
-                    size: 18,
+                    size: 19,
                     color: AppColors.secondaryERP,
                   ),
+                ] else ...[
+                  const SizedBox(width: 2),
+                  Icon(Icons.chevron_right, size: 18, color: accent),
                 ],
               ],
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Badge trạng thái kiểm kê của 1 vị trí.
-///
-/// - `N` (cam) → còn N sản phẩm chưa kiểm.
-/// - `Xong` (xanh) → đã kiểm đủ.
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({
-    required this.uncounted,
-    required this.counted,
-    required this.total,
-  });
-
-  /// Số sản phẩm chưa kiểm.
-  final int uncounted;
-
-  /// Số sản phẩm đã kiểm.
-  final int counted;
-
-  /// Tổng số sản phẩm của vị trí.
-  final int total;
-
-  @override
-  Widget build(BuildContext context) {
-    final (label, color) = switch (uncounted) {
-      > 0 => ('$uncounted', AppColors.stateWarningColor),
-      _ => ('Xong', AppColors.stateSuccessColor),
-    };
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 10.5,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
-          ),
-          Text(
-            '$counted/$total',
-            style: const TextStyle(
-              fontSize: 9.5,
-              fontWeight: FontWeight.w600,
-              color: AppColors.gray,
-            ),
-          ),
-        ],
       ),
     );
   }
