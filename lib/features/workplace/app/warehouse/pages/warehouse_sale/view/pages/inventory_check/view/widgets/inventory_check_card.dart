@@ -8,7 +8,7 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 /// Card hiển thị một đợt kiểm kê.
 ///
 /// Bố cục: mã đợt + tên đợt → chip trạng thái → kho → người kiểm kê → ngày
-/// kiểm kê → số sản phẩm → ghi chú.
+/// kiểm kê → ghi chú.
 class InventoryCheckSaleCard extends StatelessWidget {
   const InventoryCheckSaleCard({super.key, required this.item, this.onTap});
 
@@ -59,8 +59,6 @@ class InventoryCheckSaleCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               _DateRow(dateCount: item.dateCount),
-              const SizedBox(height: 10),
-              _TotalItemsStrip(totalItems: item.totalItems, accent: _accent),
               if ((item.note ?? '').trim().isNotEmpty) ...[
                 const SizedBox(height: 10),
                 _NoteRow(note: item.note!),
@@ -255,55 +253,6 @@ class _DateRow extends StatelessWidget {
     final date = DateTime.tryParse(raw ?? '');
     if (date == null) return '--';
     return DateFormat('dd/MM/yyyy HH:mm').format(date);
-  }
-}
-
-/// Dải nền hiển thị tổng số sản phẩm đã kiểm kê.
-class _TotalItemsStrip extends StatelessWidget {
-  const _TotalItemsStrip({required this.totalItems, required this.accent});
-
-  final int? totalItems;
-  final Color accent;
-
-  @override
-  Widget build(BuildContext context) {
-    final count = totalItems ?? 0;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: AppColors.grey_bg,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        children: [
-          const Icon(
-            Icons.inventory_2_outlined,
-            size: 16,
-            color: AppColors.gray,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              'Số sản phẩm',
-              style: const TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w500,
-                color: AppColors.enableText,
-              ),
-            ),
-          ),
-          Text(
-            '$count',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-              color: accent,
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 

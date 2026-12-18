@@ -5,9 +5,9 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 /// Danh sách vị trí kiểm kê trong phiếu kho Sale.
 ///
 /// Kho Sale không có cây vị trí kho / Modula như kho Demo: mỗi dòng sản phẩm
-/// chỉ mang 1 chuỗi `LocationName`, nên danh sách được gom theo tiền tố mã vị
-/// trí (`G1.2`, `G1.5` → nhóm `G1`). Chạm vào nhóm để expand / thu gọn các vị
-/// trí con; chạm vào vị trí con để lọc sản phẩm theo đúng vị trí đó.
+/// chỉ mang ô lưu trữ trong `AddressBox`, nên danh sách được gom theo tiền tố
+/// mã vị trí (`G1.2`, `G1.5` → nhóm `G1`). Chạm vào nhóm để expand / thu gọn
+/// các vị trí con; chạm vào vị trí con để lọc sản phẩm theo đúng vị trí đó.
 ///
 /// Sản phẩm chưa có vị trí không nằm trong danh sách này — chúng được xử lý
 /// riêng bằng ô "Chưa có vị trí" trên card nhóm vị trí.
@@ -18,10 +18,18 @@ class InventoryCheckSaleLocationList extends StatefulWidget {
     required this.selectedLocation,
     required this.keyword,
     required this.onSelectLocation,
+    this.group,
+    this.allTotal = 0,
+    this.allCounted = 0,
   });
 
   /// Các nhóm vị trí kèm vị trí con đã gom sẵn.
   final List<InventorySheetLocationGroup> groups;
+
+  /// Nhóm vị trí đang xem (ô đang chọn trên card "Vị trí sản phẩm").
+  ///
+  /// `noLocation` → không có vị trí con nào để liệt kê, chỉ hiện gợi ý.
+  final InventoryLocationSaleGroup? group;
 
   /// Tên vị trí đang chọn (null = không lọc).
   final String? selectedLocation;
@@ -31,6 +39,15 @@ class InventoryCheckSaleLocationList extends StatefulWidget {
 
   /// Callback chọn vị trí. `null` = xem toàn bộ sản phẩm.
   final ValueChanged<String?> onSelectLocation;
+
+  /// Tổng số sản phẩm có vị trí (đếm theo dòng sản phẩm, không nhân theo số ô).
+  ///
+  /// Không cộng dồn từ các nhóm vì 1 dòng có thể nằm ở nhiều ô nên sẽ bị đếm
+  /// trùng, ra số lớn hơn số sản phẩm thực tế trên card "Có vị trí".
+  final int allTotal;
+
+  /// Số sản phẩm có vị trí đã kiểm.
+  final int allCounted;
 
   @override
   State<InventoryCheckSaleLocationList> createState() =>
@@ -60,6 +77,20 @@ class _InventoryCheckSaleLocationListState
 
   @override
   Widget build(BuildContext context) {
+    /// Nhóm "Chưa có vị trí" không có vị trí con để liệt kê: mọi sản phẩm của
+    /// nhóm này đều không có ô lưu trữ nào trong `AddressBox`, nên danh sách vị
+    /// trí không áp dụng. Chỉ hiện gợi ý giống kho Demo.
+    if (widget.group == InventoryLocationSaleGroup.noLocation) {
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+        children: const [
+          _EmptyHint(
+            'Nhóm "Chưa có vị trí" gồm sản phẩm chưa được gán vị trí kho',
+          ),
+        ],
+      );
+    }
+
     final groups = widget.groups.where(_matchGroup).toList();
 
     if (groups.isEmpty) {
@@ -75,8 +106,8 @@ class _InventoryCheckSaleLocationListState
       );
     }
 
-    final total = widget.groups.fold(0, (sum, e) => sum + e.total);
-    final counted = widget.groups.fold(0, (sum, e) => sum + e.counted);
+    final total = widget.allTotal;
+    final counted = widget.allCounted;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
@@ -88,8 +119,10 @@ class _InventoryCheckSaleLocationListState
           icon: Icons.select_all,
           totalCount: total,
           countedCount: counted,
-          isSelected: widget.selectedLocation == null,
-          onTap: () => widget.onSelectLocation(null),
+          isSelected:
+              widget.selectedLocation == null ||
+              widget.selectedLocation == kAnyLocationFilter,
+          onTap: () => widget.onSelectLocation(kAnyLocationFilter),
         ),
         for (final group in groups) _buildGroup(group),
       ],

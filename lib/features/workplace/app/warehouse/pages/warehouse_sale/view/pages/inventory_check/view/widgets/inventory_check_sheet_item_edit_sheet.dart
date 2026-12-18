@@ -103,9 +103,12 @@ class _InventoryCheckSaleSheetItemEditSheetState
     // Số lượng thực tế khởi tạo lấy theo card đang hiển thị:
     // - đã có nháp trong phiếu → lấy số lượng đã nhập,
     // - đã kiểm kê rồi (server đã trả kết quả) → lấy số lượng thực tế đã lưu,
-    // - chưa kiểm kê → 0.
+    // - chưa kiểm kê → để trống, hiển thị "-" (không mặc định là 0 để tránh
+    //   lưu nhầm 0 khi người dùng chưa đếm).
     final staged = widget.stagedQuantity ?? item.quantityActual;
-    _quantityController = TextEditingController(text: _formatQty(staged ?? 0));
+    _quantityController = TextEditingController(
+      text: staged == null ? '-' : _formatQty(staged),
+    );
     _noteController = TextEditingController(
       text: widget.stagedNote ?? item.note ?? '',
     );
@@ -335,11 +338,12 @@ class _InventoryCheckSaleSheetItemEditSheetState
 
   /// Tăng / giảm số lượng thực tế theo [delta] đơn vị.
   ///
-  /// Số lượng luôn tính từ 0 khi chưa có giá trị nào — lần đầu bấm `+` sẽ ra 1.
+  /// Ô đang trống (hiển thị `-`) được coi là mốc `-1`: bấm `+` ra `0`, bấm `-`
+  /// ra `-1`. Cho phép giá trị âm vì người dùng có thể cần ghi nhận chênh lệch
+  /// âm khi kiểm kê.
   void _changeQuantity(int delta) {
-    final current = _quantity ?? _parseQty(_quantityController.text) ?? 0;
+    final current = _quantity ?? _parseQty(_quantityController.text) ?? -1;
     final next = current + delta;
-    if (next < 0) return;
 
     setState(() {
       _quantity = next;

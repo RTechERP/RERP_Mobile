@@ -7,6 +7,7 @@ import 'package:rtc_erp/base/bloc/bloc_status.dart';
 import 'package:rtc_erp/base/network/errors/extension.dart';
 import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
+  import 'package:rtc_erp/base/widgets/qr_barcode_scanner_page.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/common/services/device/pda_helper.dart';
 import 'package:rtc_erp/common/utils/dialog/dialog_service.dart';
@@ -81,8 +82,9 @@ class _InventoryCheckSaleSheetScreenState
   /// Subscription nhận mã quét từ phần cứng PDA ở tab sản phẩm.
   ///
   /// Màn là nguồn quét duy nhất: mỗi mã quét khớp sản phẩm sẽ fill mã/tên lên
-  /// ô hiển thị, cộng thẳng 1 vào số lượng thực tế của card và đưa card đó lên
-  /// đầu danh sách. Mã không khớp thì hiện thông báo lỗi.
+  /// ô hiển thị, đánh dấu card đã quét (đưa lên đầu danh sách) và mở bottom
+  /// sheet để người dùng tự nhập số lượng thực tế. Mã không khớp thì hiện
+  /// thông báo lỗi.
   StreamSubscription<Map<String, dynamic>>? _scanSub;
 
   /// Ô nhập mã sản phẩm (người dùng gõ tay hoặc quét PDA điền vào).
@@ -100,10 +102,28 @@ class _InventoryCheckSaleSheetScreenState
   /// (vd. "Tất cả vị trí kho" là bộ lọc rỗng).
   String? _locationFilterLabel;
 
+  /// Thiết bị hiện tại có phải PDA hay không (null = đang kiểm tra).
+  ///
+  /// PDA quét bằng nút trigger phần cứng nên không cần action quét QR bằng
+  /// camera; máy Android thường / iOS mới hiện action này ở tab sản phẩm.
+  bool? _isPda;
+
   @override
   void initState() {
     super.initState();
     bloc.add(InventoryCheckSaleEvent.fetchSheet(widget.countId));
+    _checkPdaDevice();
+  }
+
+  /// Kiểm tra thiết bị 1 lần khi mở màn để quyết định có hiện action quét QR.
+  Future<void> _checkPdaDevice() async {
+    final isPda = await PdaHelper.isPdaDevice();
+    if (!mounted) return;
+    setState(() => _isPda = isPda);
+
+    /// Người dùng có thể đã vào tab sản phẩm trước khi kiểm tra xong → bắt đầu
+    /// nghe trigger PDA ngay sau khi biết đúng loại thiết bị.
+    if (isPda && _tab == _SheetTab.products) _startScanListening();
   }
 
   @override
@@ -190,21 +210,23 @@ class _InventoryCheckSaleSheetScreenState
             : const Text('Chi tiết đợt kiểm kê'),
         onBackTap: () => context.pop(),
         actions: [
-          BlocBuilder<InventoryCheckSaleBloc, InventoryCheckSaleState>(
-            bloc: bloc,
-            buildWhen: (prev, curr) =>
-                prev.sheetKeyword != curr.sheetKeyword ||
-                prev.sheetFilter != curr.sheetFilter ||
-                prev.sheetProductGroupId != curr.sheetProductGroupId,
-            builder: (context, state) => IconButton(
-              icon: Icon(
-                Icons.tune,
-                color: _hasFilter(state) ? AppColors.primaryERP : null,
+          /// Bộ lọc chỉ dùng cho tab sản phẩm; tab vị trí đã có ô tìm kiếm riêng.
+          if (_tab == _SheetTab.products)
+            BlocBuilder<InventoryCheckSaleBloc, InventoryCheckSaleState>(
+              bloc: bloc,
+              buildWhen: (prev, curr) =>
+                  prev.sheetKeyword != curr.sheetKeyword ||
+                  prev.sheetFilter != curr.sheetFilter ||
+                  prev.sheetProductGroupId != curr.sheetProductGroupId,
+              builder: (context, state) => IconButton(
+                icon: Icon(
+                  Icons.tune,
+                  color: _hasFilter(state) ? AppColors.primaryERP : null,
+                ),
+                tooltip: 'Bộ lọc',
+                onPressed: _showFilterSheet,
               ),
-              tooltip: 'Bộ lọc',
-              onPressed: _tab == _SheetTab.products ? _showFilterSheet : null,
             ),
-          ),
           IconButton(
             icon: Icon(
               _isSearching ? Icons.close : Icons.search,
@@ -213,6 +235,15 @@ class _InventoryCheckSaleSheetScreenState
             tooltip: 'Tìm kiếm',
             onPressed: _toggleSearch,
           ),
+
+          /// Quét QR chỉ hiện ở tab sản phẩm trên máy thường (Android / iOS):
+          /// PDA đã có nút trigger phần cứng để quét.
+          if (_tab == _SheetTab.products && _isPda == false)
+            IconButton(
+              icon: const Icon(Icons.qr_code_scanner),
+              tooltip: 'Quét QR sản phẩm',
+              onPressed: _openQrScanner,
+            ),
           const SizedBox(width: 4),
         ],
         bottom: PreferredSize(
@@ -460,8 +491,11 @@ class _InventoryCheckSaleSheetScreenState
         Expanded(
           child: InventoryCheckSaleLocationList(
             groups: groups,
+            group: _locationGroup,
             selectedLocation: state.locationFilter,
             keyword: _locationKeyword,
+            allTotal: state.locationCounts.warehouse,
+            allCounted: state.locationCounts.warehouseCounted,
             onSelectLocation: _handleLocationSelected,
           ),
         ),
@@ -501,11 +535,12 @@ class _InventoryCheckSaleSheetScreenState
     bloc.add(InventoryCheckSaleEvent.selectLocation(name));
     setState(() {
       _hasPickedLocation = true;
-      _locationFilterLabel = name == null
-          ? 'Tất cả vị trí'
-          : name == kNoLocationFilter
-          ? 'Chưa có vị trí'
-          : name;
+      _locationFilterLabel = switch (name) {
+        null => 'Tất cả vị trí',
+        kAnyLocationFilter => 'Tất cả vị trí có sản phẩm',
+        kNoLocationFilter => 'Chưa có vị trí',
+        _ => name,
+      };
     });
     _switchTab(_SheetTab.products);
   }
@@ -732,19 +767,28 @@ class _InventoryCheckSaleSheetScreenState
 
   /// Mở bottom sheet nhập số lượng cho một sản phẩm.
   ///
-  /// Chỉ dùng khi người dùng bấm vào card để chỉnh sửa tay (quét mã không mở
-  /// sheet). Trả về kết quả nhập của bottom sheet (null = người dùng huỷ).
+  /// Dùng cho cả 2 luồng: bấm vào card để chỉnh sửa tay và quét mã xong (để
+  /// người dùng tự nhập số lượng, không tự cộng). Trả về kết quả nhập của
+  /// bottom sheet (null = người dùng huỷ).
   Future<InventoryCountSaleItemEditResult?> _openItemSheet(
     InventoryCountSaleSheetItem item,
-  ) {
+  ) async {
+    /// Quét liên tiếp khi sheet đang mở → bỏ qua lượt mới thay vì mở chồng.
+    if (_isItemSheetOpen) return null;
+    _isItemSheetOpen = true;
+
     final staged = bloc.state.stagedCountEdits[item.stagedKey];
 
-    return InventoryCheckSaleSheetItemEditSheet.show(
-      context,
-      item,
-      stagedQuantity: staged?.quantityActual,
-      stagedNote: staged?.note,
-    );
+    try {
+      return await InventoryCheckSaleSheetItemEditSheet.show(
+        context,
+        item,
+        stagedQuantity: staged?.quantityActual,
+        stagedNote: staged?.note,
+      );
+    } finally {
+      _isItemSheetOpen = false;
+    }
   }
 
   /// Lưu kết quả kiểm kê của 1 sản phẩm vào nháp trong phiếu.
@@ -780,6 +824,10 @@ class _InventoryCheckSaleSheetScreenState
   /// fill mã/tên lên ô 2 dòng và cộng thẳng vào card, không mở bottom sheet.
   void _startScanListening() {
     if (_scanSub != null) return;
+
+    /// Máy thường (Android / iOS) không có đầu đọc phần cứng: không đăng ký
+    /// EventChannel để tránh lỗi thiếu plugin, và đã có action quét QR camera.
+    if (_isPda != true) return;
     _scanSub = PdaHelper.scanStream.listen(_handleScanEvent);
   }
 
@@ -802,13 +850,17 @@ class _InventoryCheckSaleSheetScreenState
     _handleScannedCode(code);
   }
 
+  /// Đang mở bottom sheet cập nhật số lượng hay không (chặn mở chồng khi quét
+  /// liên tiếp lúc sheet đang hiển thị).
+  bool _isItemSheetOpen = false;
+
   /// Xử lý mã vừa quét ở tab sản phẩm.
   ///
   /// Người dùng không cần nhập mã: mã QR quét được tự fill lên ô mã và tên
   /// sản phẩm tương ứng, đồng thời:
-  /// - cộng 1 vào số lượng thực tế (nháp),
-  /// - đưa card sản phẩm lên đầu danh sách.
-  void _handleScannedCode(String code) {
+  /// - đánh dấu card là đã quét và đưa lên đầu danh sách,
+  /// - mở bottom sheet để người dùng tự nhập số lượng thực tế (không tự cộng).
+  Future<void> _handleScannedCode(String code) async {
     final target = _findItemByCode(code);
     if (target == null) {
       context.showMessage(
@@ -830,9 +882,24 @@ class _InventoryCheckSaleSheetScreenState
       selection: TextSelection.collapsed(offset: productCode.length),
     );
 
-    // Cộng dồn số lượng + xếp card lên đầu danh sách trong cùng 1 event để
-    // quét liên tiếp không bị mất lượt.
     bloc.add(InventoryCheckSaleEvent.countScannedItem(target));
+
+    // Mở sheet để nhập số lượng thực tế cho sản phẩm vừa quét.
+    await _openEditItemSheet(target);
+  }
+
+  /// Mở trang quét QR bằng camera để lấy mã sản phẩm (máy Android / iOS).
+  ///
+  /// Mã quét được xử lý y như mã từ trigger PDA: cùng đi qua
+  /// [_handleScannedCode] nên kết quả cộng nháp / đưa card lên đầu giống hệt.
+  Future<void> _openQrScanner() async {
+    final code = await QrBarcodeScannerPage.open(
+      context,
+      scanMode: ScanMode.all,
+      title: 'Quét mã sản phẩm',
+    );
+    if (!mounted || code == null || code.trim().isEmpty) return;
+    _handleScannedCode(code);
   }
 
   /// Xử lý khi mã sản phẩm trong ô nhập thay đổi.

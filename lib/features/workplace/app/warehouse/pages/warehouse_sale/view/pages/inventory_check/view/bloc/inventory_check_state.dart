@@ -5,11 +5,17 @@ part of 'inventory_check_bloc.dart';
 /// Dùng chuỗi hằng thay vì `null` vì `null` là "không lọc vị trí".
 const String kNoLocationFilter = '__no_location__';
 
+/// Giá trị lọc "mọi vị trí" trong [InventoryCheckSaleState.locationFilter].
+///
+/// Khác `null` ("không lọc, gồm cả sản phẩm chưa có vị trí"): chỉ lấy sản phẩm
+/// đã có ít nhất một ô trong `AddressBox`, đúng với số liệu ô "Có vị trí".
+const String kAnyLocationFilter = '__any_location__';
+
 /// Một vị trí cụ thể trong phiếu kiểm kê kho Sale, kèm số sản phẩm / số đã kiểm.
 ///
-/// Vị trí ở kho Sale chỉ là chuỗi `LocationName` trên từng dòng sản phẩm
-/// (không có cây vị trí / Modula như kho Demo), nên danh sách được gom nhóm
-/// theo tiền tố mã vị trí (xem [InventorySheetLocationGroup]).
+/// Vị trí ở kho Sale là các ô lưu trữ trong chuỗi `AddressBox` của từng dòng
+/// sản phẩm (không có cây vị trí / Modula như kho Demo), nên danh sách được
+/// gom nhóm theo tiền tố mã vị trí (xem [InventorySheetLocationGroup]).
 class InventorySheetLocationSale extends Equatable {
   const InventorySheetLocationSale({
     required this.name,
@@ -17,7 +23,7 @@ class InventorySheetLocationSale extends Equatable {
     required this.counted,
   });
 
-  /// Tên vị trí đầy đủ (đúng chuỗi `LocationName`).
+  /// Tên vị trí đầy đủ (một ô tách từ `AddressBox`).
   final String name;
 
   /// Tổng số sản phẩm thuộc vị trí.
@@ -117,9 +123,9 @@ List<Object> _splitDigits(String value) {
 /// Nhóm vị trí đang chọn trong card "Vị trí sản phẩm".
 ///
 /// Kho Sale không có cây vị trí kho / Modula như kho Demo: vị trí chỉ là
-/// chuỗi `LocationName` trên từng dòng sản phẩm, nên chỉ phân 2 nhóm:
+/// chuỗi `AddressBox` (ô lưu trữ) trên từng dòng sản phẩm, nên chỉ phân 2 nhóm:
 ///
-/// - [noLocation]: sản phẩm chưa có vị trí (`LocationName` rỗng).
+/// - [noLocation]: sản phẩm chưa có vị trí (`AddressBox` rỗng).
 /// - [productLocation]: sản phẩm đã có vị trí.
 enum InventoryLocationSaleGroup {
   /// Sản phẩm chưa có vị trí.
@@ -456,17 +462,18 @@ class InventoryCheckSaleState extends BaseBlocState {
 
   /// Các vị trí đang có sản phẩm trong phiếu, gom theo tiền tố mã vị trí.
   ///
-  /// Dựng trực tiếp từ `LocationName` của danh sách sản phẩm vì kho Sale
-  /// không có API cây vị trí. Ví dụ `G1.2`, `G1.5` cùng vào nhóm `G1`; chạm
-  /// vào nhóm mới expand ra từng vị trí con. Sản phẩm chưa có vị trí không
-  /// nằm trong danh sách này (đã có ô riêng "Chưa có vị trí" trên card).
+  /// Tổng hợp từ `AddressBox` của từng dòng sản phẩm (kho Sale không có API cây
+  /// vị trí) vì đây mới là ô lưu trữ thực tế của sản phẩm; `LocationName` có
+  /// thể rỗng dù sản phẩm đã nằm trong ô. Một dòng có thể nằm ở nhiều ô
+  /// (`B2.1, F5.3`) nên được tính cho từng ô. Ví dụ `G1.2`, `G1.5` cùng vào
+  /// nhóm `G1`; chạm vào nhóm mới expand ra từng vị trí con. Sản phẩm chưa có
+  /// vị trí không nằm trong danh sách này (đã có ô riêng "Chưa có vị trí").
   List<InventorySheetLocationGroup> get sheetLocationGroups {
     final buckets = <String, List<InventoryCountSaleSheetItem>>{};
     for (final item in allSheetItems) {
-      final name = (item.locationName ?? '').trim();
-      // Chưa có vị trí → không đưa vào cây vị trí.
-      if (name.isEmpty) continue;
-      buckets.putIfAbsent(name, () => []).add(item);
+      for (final name in locationBoxesOf(item)) {
+        buckets.putIfAbsent(name, () => []).add(item);
+      }
     }
 
     final groups = <String, List<InventorySheetLocationSale>>{};
@@ -537,8 +544,11 @@ class InventoryCheckSaleState extends BaseBlocState {
       if (groupId != null && item.productGroupRtcId != groupId) return false;
       if (location == kNoLocationFilter) {
         if (_hasLocation(item)) return false;
+      } else if (location == kAnyLocationFilter) {
+        if (!_hasLocation(item)) return false;
       } else if (location != null) {
-        if ((item.locationName ?? '').trim() != location) return false;
+        // Vị trí trên cây là 1 ô trong `AddressBox` → dòng thuộc ô đó là khớp.
+        if (!locationBoxesOf(item).contains(location)) return false;
       }
       if (keyword.isEmpty) return true;
       return _matchesSheetKeyword(item, keyword);
@@ -632,8 +642,34 @@ class InventoryCheckSaleState extends BaseBlocState {
   bool isCounted(InventoryCountSaleSheetItem item) => item.hasCounted;
 
   /// Dòng sản phẩm có vị trí kho hay không.
+  ///
+  /// Dựa trên `AddressBox` (ô lưu trữ thực tế) chứ không phải `LocationName`.
   static bool _hasLocation(InventoryCountSaleSheetItem item) {
-    return (item.locationName ?? '').trim().isNotEmpty;
+    return locationBoxesOf(item).isNotEmpty;
+  }
+
+  /// Các ô lưu trữ của một dòng sản phẩm, lấy nguyên chuỗi `AddressBox`.
+  ///
+  /// Không cắt chuỗi: `AddressBox` chứa cả mã ô lẫn mô tả (`G1.0\n\nKE GÓC`)
+  /// và dấu phẩy không nhất quán (khi là nhiều ô `B2.1, F5.3`, khi là mô tả
+  /// `G2.1\n\nSENSOR, RƠ LE`), nên tách theo dấu phẩy sẽ làm mất phần mô tả và
+  /// sinh nhiều dòng trùng mã (`G1.0` xuất hiện 2 lần).
+  ///
+  /// Chỉ chuẩn hoá khoảng trắng (gộp `\n`, tab, khoảng trắng thừa thành 1 dấu
+  /// cách) để `G1.0\n\nKE GÓC` và `G1.0\nKE GÓC` là cùng một vị trí. Chuỗi
+  /// rỗng / chỉ có dấu chấm thì coi như chưa có vị trí.
+  static List<String> locationBoxesOf(InventoryCountSaleSheetItem item) {
+    final name = normalizeLocationName(item.addressBox);
+    if (name.isEmpty) return const [];
+    return [name];
+  }
+
+  /// Chuẩn hoá 1 chuỗi vị trí: gộp mọi khoảng trắng về 1 dấu cách và bỏ khoảng
+  /// trắng đầu / cuối. Trả về chuỗi rỗng với giá trị rỗng hoặc `.`.
+  static String normalizeLocationName(String? raw) {
+    final text = (raw ?? '').replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (text.isEmpty || text == '.') return '';
+    return text;
   }
 
   /// So khớp từ khoá với một dòng sản phẩm.

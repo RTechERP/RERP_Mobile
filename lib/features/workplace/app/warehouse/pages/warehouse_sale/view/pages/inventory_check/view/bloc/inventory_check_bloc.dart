@@ -671,17 +671,14 @@ class InventoryCheckSaleBloc
     emit(state.copyWith(stagedCountEdits: const {}));
   }
 
-  /// Cộng 1 vào số lượng thực tế của sản phẩm vừa quét (ghi vào nháp) và đánh
-  /// dấu đã quét để card được đưa lên đầu danh sách.
+  /// Đánh dấu sản phẩm vừa quét là đã quét và đưa card lên đầu danh sách.
   ///
-  /// - Chưa có nháp → bắt đầu từ số lượng thực tế đang hiển thị trên phiếu.
-  /// - Đã có nháp → cộng tiếp trên nháp để quét lại cùng mã vẫn tăng đúng.
-  /// - Ghi chú sẵn có trong nháp được giữ nguyên.
+  /// Không cộng số lượng: số lượng thực tế chỉ được nhập qua bottom sheet khi
+  /// bấm vào card, tránh việc quét nhầm làm sai tồn đã kiểm.
   void _onCountScannedItem(
     Emitter<InventoryCheckSaleState> emit, {
     required InventoryCountSaleSheetItem item,
   }) {
-    final productSaleId = item.productSaleId;
     final rowKey = item.stagedKey;
 
     // Đưa khoá vừa quét xuống cuối Set (Set giữ thứ tự chèn) để UI hiển thị
@@ -691,27 +688,7 @@ class InventoryCheckSaleBloc
       rowKey,
     };
 
-    if (productSaleId == null) {
-      emit(state.copyWith(scannedItemKeys: scanned));
-      return;
-    }
-
-    final current = state.stagedCountEdits[rowKey];
-    final nextQuantity =
-        (current?.quantityActual ?? item.quantityActual ?? 0) + 1;
-
-    final edits = Map<String, InventoryCountSaleStagedEdit>.of(
-      state.stagedCountEdits,
-    );
-    edits[rowKey] = InventoryCountSaleStagedEdit(
-      rowKey: rowKey,
-      itemId: item.id ?? current?.itemId ?? 0,
-      productSaleId: productSaleId,
-      quantityActual: nextQuantity,
-      note: current?.note ?? '',
-    );
-
-    emit(state.copyWith(scannedItemKeys: scanned, stagedCountEdits: edits));
+    emit(state.copyWith(scannedItemKeys: scanned));
   }
 
   /// Tìm đợt kiểm kê theo mã đợt vừa quét (barcode/QR in trên phiếu).
