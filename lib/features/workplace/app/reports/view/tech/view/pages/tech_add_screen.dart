@@ -41,9 +41,17 @@ class _TechAddScreenState
   bool _showExtraInfo = false;
 
   /// Latch true khi submit gặp lỗi từ API.
-  /// Khi true: chặn thoát màn hình (OS back / AppBar back) và chặn luôn copy/share ở màn trước.
-  /// Reset về false khi người dùng nhấn Submit lại.
+  /// Khi true: OS back / AppBar back sẽ hỏi xác nhận trước khi thoát
+  /// (báo cáo có thể đã được lưu trên server dù client nhận lỗi).
+  /// Reset về false khi người dùng nhấn Submit lại hoặc chọn thoát.
   bool _hasSubmitError = false;
+
+  /// Cờ submit cục bộ của màn hình.
+  ///
+  /// Bật ngay khi người dùng nhấn Submit để chặn double-tap (bloc chỉ emit
+  /// `isSubmitting: true` sau khi event được xử lý, overlay chặn tap quá muộn).
+  /// Tắt khi bloc kết thúc submit (thành công hoặc lỗi).
+  bool _isSubmitting = false;
 
   DateTime? _initialReportDate() {
     final now = DateTime.now();
@@ -70,14 +78,36 @@ class _TechAddScreenState
   @override
   Widget renderUI(BuildContext context) {
     return PopScope(
-      canPop: !_hasSubmitError && !bloc.state.isSubmitting,
-      onPopInvokedWithResult: (didPop, result) {
+      // Chỉ chặn thoát khi đang submit. Khi submit lỗi thì vẫn cho thoát
+      // nhưng hỏi xác nhận (báo cáo có thể đã lưu trên server).
+      canPop: !_isSubmitting && !_hasSubmitError,
+      onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
-        showMessage(
-          context,
-          'Lỗi vui lòng tạo lại báo cáo trước khi thoát.',
-          type: SnackBarType.info,
-        );
+
+        if (_isSubmitting) {
+          showMessage(
+            context,
+            'Đang gửi báo cáo, vui lòng đợi.',
+            type: SnackBarType.info,
+          );
+          return;
+        }
+
+        if (_hasSubmitError) {
+          final navigator = Navigator.of(context);
+          final confirmed = await DialogService.showConfirmDialog(
+            context: context,
+            title: 'Thoát màn hình?',
+            message:
+                'Báo cáo có thể đã được lưu trên hệ thống dù gặp lỗi. '
+                'Bạn có chắc muốn thoát?',
+          );
+          if (!confirmed || !mounted) return;
+          navigator.pop();
+          return;
+        }
+
+        Navigator.of(context).pop();
       },
       child: Stack(
         children: [
@@ -655,7 +685,12 @@ class _TechAddScreenState
                       ),
                       child: FormActions(
                         mode: FormActionMode.add,
+                        submitEnabled: !_isSubmitting,
                         onSubmit: () async {
+                          // Chặn double-tap: bloc chỉ emit isSubmitting sau khi
+                          // event được xử lý nên cần cờ cục bộ bật ngay tại đây.
+                          if (_isSubmitting) return;
+
                           FocusScope.of(context).unfocus();
 
                           // Reset trạng thái lỗi của lần submit trước (nếu có) trước khi thử lại
@@ -710,7 +745,10 @@ class _TechAddScreenState
 
                           final pickedDate =
                               values['tech_add_date'] as DateTime;
-                          bloc.add(const TechEvent.resetSubmitFlags());
+                          // KHÔNG reset cờ submit trước khi gửi: reset sẽ tắt
+                          // overlay và cho phép bắn request trùng trong khi
+                          // request trước còn đang chạy.
+                          setState(() => _isSubmitting = true);
                           bloc.add(TechEvent.submitReport(pickedDate));
                         },
                       ),
@@ -724,18 +762,35 @@ class _TechAddScreenState
             listenWhen: (p, c) =>
                 p.submitSuccess != c.submitSuccess ||
                 p.status != c.status ||
-                p.message != c.message,
+                p.message != c.message ||
+                p.isSubmitting != c.isSubmitting,
             listener: (context, state) async {
+              // Đồng bộ cờ submit cục bộ theo state của bloc: bật khi bloc đang
+              // gửi, tắt khi bloc kết thúc (kể cả nhánh return sớm như hạng mục
+              // chưa đủ thông tin) → mở lại nút Submit và cho phép thoát.
+              if (state.isSubmitting && !_isSubmitting) {
+                setState(() => _isSubmitting = true);
+              } else if (!state.isSubmitting && _isSubmitting) {
+                setState(() => _isSubmitting = false);
+              }
+
               if (state.status == BaseStateStatus.failed &&
                   state.message != null &&
                   state.message!.isNotEmpty) {
-                setState(() => _hasSubmitError = true);
+                // Submit đã kết thúc lỗi → cho phép thử lại.
+                setState(() {
+                  _isSubmitting = false;
+                  _hasSubmitError = true;
+                });
                 showMessage(context, state.message!, type: SnackBarType.error);
                 return;
               }
 
               if (state.submitSuccess == true) {
-                setState(() => _hasSubmitError = false);
+                setState(() {
+                  _isSubmitting = false;
+                  _hasSubmitError = false;
+                });
                 if (context.mounted) {
                   final formState = _screenFormKey.currentState;
                   final pickedDate =

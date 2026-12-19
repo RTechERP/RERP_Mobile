@@ -405,6 +405,9 @@ class TechBloc extends BaseBloc<TechEvent, TechState> {
     List<ProjectResponse> rtcProject,
     Emitter<TechState> emit,
   ) async {
+    // Form được tạo lại → bỏ dấu "đã lưu" của phiên submit trước.
+    _savedReportDate = null;
+
     // Luôn cần thông tin user (employeeID) để tải người duyệt mặc định
     // và ca làm thêm của ngày báo cáo.
     final userRes = await _authRepo.getCurrentUser();
@@ -1033,6 +1036,9 @@ class TechBloc extends BaseBloc<TechEvent, TechState> {
     final safeDate = DateTime(picked.year, picked.month, picked.day);
     final dateStr = DateFormat('yyyy-MM-dd').format(safeDate);
 
+    // Đổi ngày → báo cáo đã lưu trước đó không còn áp dụng cho ngày mới.
+    _savedReportDate = null;
+
     // Ngày báo cáo áp dụng cho mọi hạng mục của mọi dự án.
     final newProjects = state.projects
         .map(
@@ -1601,6 +1607,24 @@ class TechBloc extends BaseBloc<TechEvent, TechState> {
 
   bool _isSubmittingReport = false;
 
+  /// Ngày (`yyyy-MM-dd`) của báo cáo đã lưu thành công ở [ _onSubmitReport ].
+  ///
+  /// Dùng để khi người dùng nhấn Submit lại (VD: bước đồng bộ ca làm thêm lỗi
+  /// hoặc response bị timeout dù server đã ghi) thì KHÔNG gửi lại bước 1 —
+  /// tránh server báo "đã báo cáo công việc rồi" và khoá người dùng ở màn hình.
+  /// Reset về `null` khi init lại form hoặc đổi ngày báo cáo.
+  String? _savedReportDate;
+
+  /// `true` khi message lỗi của BE nghĩa là ngày này đã được báo cáo.
+  ///
+  /// Trường hợp điển hình: request trước timeout/500 nhưng server đã ghi xong,
+  /// người dùng bấm Submit lại và server trả "đã báo cáo công việc rồi".
+  bool _isAlreadyReportedMessage(String message) {
+    final normalized = message.toLowerCase();
+    return normalized.contains('đã báo cáo') ||
+        normalized.contains('already report');
+  }
+
   /// Kiểm tra các quy tắc nghiệp vụ trước khi gửi báo cáo + ca làm thêm.
   ///
   /// Trả về thông báo lỗi (đã kèm tiền tố "Công việc N:") hoặc `null` nếu hợp lệ.
@@ -1882,31 +1906,49 @@ class TechBloc extends BaseBloc<TechEvent, TechState> {
         }
       }
 
-      final saveRes = await _reportRepo.saveReportTech(payload: reportPayloads);
+      // Ngày này đã lưu thành công ở lần Submit trước (VD: bước đồng bộ ca làm
+      // thêm lỗi, hoặc response timeout dù server đã ghi) → KHÔNG gửi lại bước 1
+      // để tránh server báo "đã báo cáo công việc rồi" và khoá người dùng.
+      final alreadySaved = _savedReportDate == dateStr;
 
-      // ===== STEP 1: Lưu báo cáo công việc =====
-      // Lấy đúng message do BE trả về để hiển thị cho người dùng.
-      final reportError = saveRes.fold<String?>((l) => l.getErrorMessage, (
-        ids,
-      ) {
-        // BE trả về status==1 nhưng data rỗng → coi như lỗi.
-        if (ids.isEmpty || ids.every((id) => id <= 0)) {
-          return 'Lưu dữ liệu thất bại. Vui lòng báo cáo lại';
-        }
-        return null;
-      });
-
-      // Lưu báo cáo lỗi → dừng ngay, KHÔNG chạy save-overtime.
-      if (reportError != null) {
-        emit(
-          state.copyWith(
-            isSubmitting: false,
-            submitSuccess: false,
-            status: BaseStateStatus.failed,
-            message: reportError,
-          ),
+      if (!alreadySaved) {
+        final saveRes = await _reportRepo.saveReportTech(
+          payload: reportPayloads,
         );
-        return;
+
+        // ===== STEP 1: Lưu báo cáo công việc =====
+        // Lấy đúng message do BE trả về để hiển thị cho người dùng.
+        final reportError = saveRes.fold<String?>((l) => l.getErrorMessage, (
+          ids,
+        ) {
+          // BE trả về status==1 nhưng data rỗng → coi như lỗi.
+          if (ids.isEmpty || ids.every((id) => id <= 0)) {
+            return 'Lưu dữ liệu thất bại. Vui lòng báo cáo lại';
+          }
+          return null;
+        });
+
+        // Lưu báo cáo lỗi → dừng ngay, KHÔNG chạy save-overtime.
+        if (reportError != null) {
+          // Server báo ngày này đã có báo cáo → thực chất đã lưu (VD: lần trước
+          // timeout dù server đã ghi). Coi như đã lưu để vẫn đồng bộ được ca
+          // làm thêm và thoát màn, không bắt người dùng bị kẹt lại.
+          if (!_isAlreadyReportedMessage(reportError)) {
+            emit(
+              state.copyWith(
+                isSubmitting: false,
+                submitSuccess: false,
+                status: BaseStateStatus.failed,
+                message: reportError,
+              ),
+            );
+            return;
+          }
+          _savedReportDate = dateStr;
+        } else {
+          // Lưu thành công → ghi nhớ ngày để lần Submit sau không gửi lại bước 1.
+          _savedReportDate = dateStr;
+        }
       }
 
       // ===== STEP 2: Đồng bộ ca làm thêm kèm liên kết hạng mục =====
@@ -1928,6 +1970,8 @@ class TechBloc extends BaseBloc<TechEvent, TechState> {
         state.copyWith(
           isSubmitting: false,
           submitSuccess: true,
+          // Trả status về success để listener không hiểu nhầm là lỗi cũ.
+          status: BaseStateStatus.success,
           // Xoá lỗi cũ để listener không hiển thị lại snackbar lỗi khi thành công.
           message: null,
           pendingMailDate: safeDate,
