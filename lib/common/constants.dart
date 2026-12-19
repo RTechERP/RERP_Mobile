@@ -571,6 +571,208 @@ class ApiEndPoint {
   /// API: POST /HistoryImportExport
   static const String getHistoryImportExport = '/HistoryImportExport';
 
+  /// Kiểm kê kho — danh sách nhân viên được giao kiểm kê.
+  /// API: GET /WarehouseInventoryCount/get-employees
+  static const String getInventoryCountEmployees =
+      '/WarehouseInventoryCount/get-employees';
+
+  /// Kiểm kê kho — danh sách đợt kiểm kê trong khoảng ngày.
+  /// API: GET /WarehouseInventoryCount/get-all?dateStart=yyyy-MM-dd&dateEnd=yyyy-MM-dd
+  static const String getInventoryCounts = '/WarehouseInventoryCount/get-all';
+
+  /// Kiểm kê kho — sinh mã đợt kiểm kê theo ngày.
+  /// API: GET /WarehouseInventoryCount/generate-code?date=yyyy-MM-dd
+  static const String generateInventoryCountCode =
+      '/WarehouseInventoryCount/generate-code';
+
+  /// Kiểm kê kho — tạo mới đợt kiểm kê.
+  /// API: POST /WarehouseInventoryCount/save-data
+  static const String saveInventoryCount = '/WarehouseInventoryCount/save-data';
+
+  /// Kiểm kê kho — chi tiết một đợt kiểm kê theo id (dùng để fill màn sửa).
+  /// API: GET /WarehouseInventoryCount/get-by-id?id=X
+  static const String getInventoryCountById =
+      '/WarehouseInventoryCount/get-by-id';
+
+  /// Kiểm kê kho — xoá một đợt kiểm kê (kèm toàn bộ chi tiết liên quan).
+  /// API: POST /WarehouseInventoryCount/delete?id=X
+  static const String deleteInventoryCount = '/WarehouseInventoryCount/delete';
+
+  /// Kiểm kê kho — phiếu kiểm kê kèm danh sách sản phẩm đã kiểm kê.
+  /// API: GET /WarehouseInventoryCount/get-inventory-sheet?countId=X
+  static const String getInventoryCountSheet =
+      '/WarehouseInventoryCount/get-inventory-sheet';
+
+  /// Kiểm kê kho (mobile) — lấy tiến độ kiểm kê theo vị trí kho & Modula.
+  /// API: GET /WarehouseInventoryCount/get-location-progress-mobile?countId=X
+  static const String getInventoryLocationProgressMobile =
+      '/WarehouseInventoryCount/get-location-progress-mobile';
+
+  /// Kiểm kê kho (mobile) — bảng sản phẩm kiểm kê, lọc theo vị trí.
+  /// API: GET /WarehouseInventoryCount/get-inventory-sheet-mobile?countId=X
+  static const String getInventorySheetMobile =
+      '/WarehouseInventoryCount/get-inventory-sheet-mobile';
+
+  /// Kiểm kê kho — lưu kết quả kiểm kê thực tế của các dòng sản phẩm.
+  /// API: POST /WarehouseInventoryCount/save-count-details
+  static const String saveInventoryCountDetails =
+      '/WarehouseInventoryCount/save-count-details';
+
+  /// Kiểm kê kho — xác nhận hoàn thành / mở lại một đợt kiểm kê.
+  /// API: POST /WarehouseInventoryCount/confirm-complete?id=X&isComplete=true
+  static const String confirmCompleteInventoryCount =
+      '/WarehouseInventoryCount/confirm-complete';
+
+  /// Kiểm kê kho Sale — danh sách nhân viên được giao kiểm kê.
+  /// API: GET /WarehouseInventoryCountSale/get-employees
+  static const String getInventoryCountSaleEmployees =
+      '/WarehouseInventoryCountSale/get-employees';
+
+  /// Kiểm kê kho Sale — danh sách đợt kiểm kê trong khoảng ngày.
+  /// API: GET /WarehouseInventoryCountSale/get-all?dateStart=yyyy-MM-dd&dateEnd=yyyy-MM-dd
+  static const String getInventoryCountSales =
+      '/WarehouseInventoryCountSale/get-all';
+
+  /// Kiểm kê kho Sale — sinh mã đợt kiểm kê theo ngày.
+  /// API: GET /WarehouseInventoryCountSale/generate-code?date=yyyy-MM-dd
+  static const String generateInventoryCountSaleCode =
+      '/WarehouseInventoryCountSale/generate-code';
+
+  /// Kiểm kê kho Sale — tạo mới đợt kiểm kê.
+  /// API: POST /WarehouseInventoryCountSale/save-data
+  static const String saveInventoryCountSale =
+      '/WarehouseInventoryCountSale/save-data';
+
+  /// Kiểm kê kho Sale — chi tiết một đợt kiểm kê theo id (fill màn sửa).
+  /// API: GET /WarehouseInventoryCountSale/get-by-id?id=X
+  static const String getInventoryCountSaleById =
+      '/WarehouseInventoryCountSale/get-by-id';
+
+  /// Kiểm kê kho Sale — xoá một đợt kiểm kê (kèm chi tiết liên quan).
+  /// API: POST /WarehouseInventoryCountSale/delete?id=X
+  static const String deleteInventoryCountSale =
+      '/WarehouseInventoryCountSale/delete';
+
+  /// Kiểm kê kho Sale — phiếu kiểm kê kèm danh sách sản phẩm đã kiểm kê.
+  /// API: GET /WarehouseInventoryCountSale/get-inventory-sheet?countId=X
+  static const String getInventoryCountSaleSheet =
+      '/WarehouseInventoryCountSale/get-inventory-sheet';
+
+  /// Kiểm kê kho Sale (mobile) — tiến độ kiểm kê theo vị trí kho & Modula.
+  /// API: GET /WarehouseInventoryCountSale/get-location-progress-mobile?countId=X
+  static const String getInventoryLocationSaleProgressMobile =
+      '/WarehouseInventoryCountSale/get-location-progress-mobile';
+
+  /// Kiểm kê kho Sale (mobile) — bảng sản phẩm kiểm kê, lọc theo vị trí.
+  /// API: GET /WarehouseInventoryCountSale/get-inventory-sheet-mobile?countId=X
+  static const String getInventorySheetSaleMobile =
+      '/WarehouseInventoryCountSale/get-inventory-sheet-mobile';
+
+  /// Kiểm kê kho Sale — lưu kết quả kiểm kê thực tế của các dòng sản phẩm.
+  /// API: POST /WarehouseInventoryCountSale/save-count-details
+  static const String saveInventoryCountSaleDetails =
+      '/WarehouseInventoryCountSale/save-count-details';
+
+  /// Kiểm kê kho Sale — xác nhận hoàn thành / mở lại một đợt kiểm kê.
+  /// API: POST /WarehouseInventoryCountSale/confirm-complete?id=X&isComplete=true
+  static const String confirmCompleteInventoryCountSale =
+      '/WarehouseInventoryCountSale/confirm-complete';
+
+  /// Kiểm kê kho Sale — danh sách kho dùng cho đợt kiểm kê.
+  /// API: GET /WarehouseInventoryCountSale/get-warehouses
+  static const String getInventoryCountSaleWarehouses =
+      '/WarehouseInventoryCountSale/get-warehouses';
+
+  /// Nhóm sản phẩm RTC trong kho — dùng để bổ sung sản phẩm vào phiếu kiểm kê.
+  /// API: GET /ProductRTC/product-group-rtc-new?warehouseId=1&isDeleted=false&isVisible=false&warehouseType=1
+  static const String getProductGroupRtcNew =
+      '/ProductRTC/product-group-rtc-new';
+
+  /// Duyệt trả sản phẩm — nhân viên (kèm phòng ban & nhóm) được giao duyệt.
+  /// API: GET /borrow/get-employee-team-and-department
+  static const String getBorrowEmployeeTeamAndDepartment =
+      '/borrow/get-employee-team-and-department';
+
+  /// Duyệt trả sản phẩm — lịch sử mượn / trả sản phẩm.
+  /// API: GET /borrow/get-product-history?keyWords=&dateStart=&dateEnd=&warehouseID=&userID=&status=&isDeleted=&warehouseType=&page=&size=
+  static const String getBorrowProductHistory = '/borrow/get-product-history';
+
+  /// Duyệt trả sản phẩm — chi tiết 1 phiếu trả sản phẩm.
+  /// API: GET /borrow/get-history-product-rtc-by-id?productHistoryID=X
+  static const String getBorrowHistoryProductRtcById =
+      '/borrow/get-history-product-rtc-by-id';
+
+  /// Duyệt trả sản phẩm — duyệt phiếu trả sản phẩm.
+  /// API: POST /borrow/return-productrtc
+  static const String returnBorrowProductRtc = '/borrow/return-productrtc';
+
+  /// Trả sản phẩm có QR — lấy danh sách sản phẩm trả theo các id phiếu.
+  /// API: POST /HistoryProductRTC/get-return-items-by-history-ids
+  static const String getReturnItemsByHistoryIds =
+      '/HistoryProductRTC/get-return-items-by-history-ids';
+
+  /// Trả sản phẩm có QR — đối chiếu mã vị trí quét với vị trí quy định.
+  /// API: GET /HistoryProductRTC/verify-return-location
+  static const String verifyReturnLocation =
+      '/HistoryProductRTC/verify-return-location';
+
+  /// Trả sản phẩm có QR — đăng ký trả kèm mã QR sản phẩm + vị trí đã quét.
+  /// API: POST /HistoryProductRTC/save-data-product-qr
+  static const String saveDataProductQr =
+      '/HistoryProductRTC/save-data-product-qr';
+
+  /// Tra cứu vị trí kho — danh sách kệ & giá để đồ.
+  /// API: GET /ProductLocationtechnical/get-rack-shelves?warehouseID=&warehouseType=
+  static const String getProductLocationRackShelves =
+      '/ProductLocationtechnical/get-rack-shelves';
+
+  /// Tra cứu vị trí kho — danh sách toàn bộ vị trí / hộp trong kho.
+  /// API: GET /ProductLocationtechnical/get-all?warehouseID=&warehouseType=
+  static const String getProductLocationAll =
+      '/ProductLocationtechnical/get-all';
+
+  /// Tra cứu vị trí kho — tìm sản phẩm theo kệ / giá / vị trí / từ khoá.
+  /// API: GET /ProductLocationtechnical/search-products-by-location
+  static const String searchProductsByLocation =
+      '/ProductLocationtechnical/search-products-by-location';
+
+  /// Chuyển vị trí — danh sách sản phẩm kèm mã QR và vị trí hiện tại.
+  /// API: GET /AddQRCode/get-product-and-qrcode?wareHouseID=1&filterText=
+  static const String getProductAndQrCode = '/AddQRCode/get-product-and-qrcode';
+
+  /// Chuyển vị trí — lấy id vị trí hiện tại của 1 mã QR sản phẩm.
+  /// API: GET /ProductLocationtechnical/get-qrcode-locations/{qrCodeId}
+  static const String getQrcodeLocations =
+      '/ProductLocationtechnical/get-qrcode-locations';
+
+  /// Chuyển vị trí — gán mã QR sản phẩm sang vị trí mới.
+  /// API: POST /ProductLocationtechnical/assign-qrcode-locations
+  static const String assignQrcodeLocations =
+      '/ProductLocationtechnical/assign-qrcode-locations';
+
+  /// Kho sale — sơ đồ vị trí (cây Zone → Rack/Aisle → Floor → Row → Bin).
+  /// API: GET /SaleWarehouseLocation/get-all
+  /// ?warehouseID=&productGroupID=&zoneName=&keyword=
+  static const String saleWarehouseLocationGetAll =
+      '/SaleWarehouseLocation/get-all';
+
+  /// Kho sale — danh sách sản phẩm theo vị trí / nhóm / từ khoá.
+  /// API: GET /SaleWarehouseLocation/search-products
+  /// ?warehouseID=&productGroupID=&zoneName=&rackName=&aisleName=&floorName=
+  /// &rowName=&locationID=&keyword=&includeUnassigned=
+  static const String saleWarehouseLocationSearchProducts =
+      '/SaleWarehouseLocation/search-products';
+
+  /// Kho sale — danh sách sản phẩm tồn dùng cho bước chuyển đổi vị trí.
+  /// API: GET /SaleWarehouseLocation/get-inventories-for-assign?warehouseID=
+  static const String saleWarehouseLocationGetInventoriesForAssign =
+      '/SaleWarehouseLocation/get-inventories-for-assign';
+
+  /// Kho sale — xác nhận gán sản phẩm tồn sang vị trí mới.
+  /// API: POST /SaleWarehouseLocation/assign-product-locations
+  static const String saleWarehouseLocationAssignProductLocations =
+      '/SaleWarehouseLocation/assign-product-locations';
+
   // Material Category
   static const String getMaterialCategories =
       '/MaterialCategory/get-material-categories';

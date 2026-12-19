@@ -427,14 +427,15 @@ class AppItemRegistry {
       imageUrl: AppImages.warehouse_sale,
       route: RouteNames.warehouseSaleArea,
     ),
-    // AppItemModel(
-    //   id: 'warehouse:demo',
-    //   name: 'warehouse.demo'.tr(),
-    //   iconCodePoint: Icons.warehouse_outlined.codePoint,
-    //   iconFontFamily: 'MaterialIcons',
-    //   tab: 'warehouse',
-    //   route: RouteNames.warehouseDemoArea,
-    // ),
+    AppItemModel(
+      id: 'warehouse:demo',
+      name: 'warehouse.demo'.tr(),
+      iconCodePoint: Icons.warehouse_outlined.codePoint,
+      iconFontFamily: 'MaterialIcons',
+      tab: 'warehouse',
+      imageUrl: AppImages.warehouse_demo,
+      route: RouteNames.warehouseDemoArea,
+    ),
     // AppItemModel(
     //   id: 'warehouse:agv',
     //   name: 'warehouse.agv'.tr(),
@@ -527,9 +528,59 @@ class AppItemRegistry {
       iconCodePoint: Icons.history_outlined.codePoint,
       iconFontFamily: 'MaterialIcons',
       tab: 'warehouse',
+      imageUrl: AppImages.warehouse_history,
       route: RouteNames.warehouseSaleHistoryImportExport,
     ),
+    AppItemModel(
+      id: 'warehouse_sale:product_lookup',
+      name: 'warehouse_sale.product_lookup'.tr(),
+      iconCodePoint: Icons.place_outlined.codePoint,
+      iconFontFamily: 'MaterialIcons',
+      tab: 'warehouse',
+      imageUrl: AppImages.warehouse_location,
+      route: RouteNames.warehouseSaleProductLookup,
+    ),
+    AppItemModel(
+      id: 'warehouse_sale:inventory_check',
+      name: 'warehouse_sale.inventory_check'.tr(),
+      iconCodePoint: Icons.fact_check_outlined.codePoint,
+      iconFontFamily: 'MaterialIcons',
+      tab: 'warehouse',
+      imageUrl: AppImages.warehouse_inventory_check,
+      route: RouteNames.warehouseSaleInventoryCheck,
+    ),
   ];
+  static final List<AppItemModel> warehouse_demo = [
+    /// ================= WAREHOUSE DEMO =================
+    AppItemModel(
+      id: 'warehouse_demo:inventory_check',
+      name: 'warehouse_demo.inventory_check'.tr(),
+      iconCodePoint: Icons.fact_check_outlined.codePoint,
+      iconFontFamily: 'MaterialIcons',
+      tab: 'warehouse',
+      imageUrl: AppImages.warehouse_inventory_check,
+      route: RouteNames.warehouseDemoInventoryCheck,
+    ),
+    AppItemModel(
+      id: 'warehouse_demo:product_return_approval',
+      name: 'warehouse_demo.product_return_approval'.tr(),
+      iconCodePoint: Icons.assignment_turned_in_outlined.codePoint,
+      iconFontFamily: 'MaterialIcons',
+      tab: 'warehouse',
+      imageUrl: AppImages.warehouse_approval,
+      route: RouteNames.warehouseDemoProductReturnApproval,
+    ),
+    AppItemModel(
+      id: 'warehouse_demo:product_lookup',
+      name: 'warehouse_demo.product_lookup'.tr(),
+      iconCodePoint: Icons.place_outlined.codePoint,
+      iconFontFamily: 'MaterialIcons',
+      tab: 'warehouse',
+      imageUrl: AppImages.warehouse_location,
+      route: RouteNames.warehouseDemoProductLookup,
+    ),
+  ];
+
   static final List<AppItemModel> all = [
     ...regwork,
     ...reggeneral,

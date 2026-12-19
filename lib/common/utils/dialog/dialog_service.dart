@@ -169,6 +169,21 @@ class DialogService {
     );
   }
 
+  /// Dialog thông báo thiết bị hiện tại không phải PDA nên không thao tác
+  /// được chức năng quét bằng phần cứng.
+  static Future<void> showPdaDeviceRequired({required BuildContext context}) {
+    return BaseDialog.oneOptionDialog(
+      context: context,
+      image: const Icon(Icons.qr_code_scanner, size: 56, color: AppColors.main),
+      title: 'Thiết bị không hỗ trợ',
+      description: 'Vui lòng sử dụng thiết bị PDA để thao tác',
+      contentButton: 'Đã hiểu',
+      onTapFunc: () {
+        Navigator.of(context, rootNavigator: true).pop();
+      },
+    );
+  }
+
   /// Dialog bắt buộc cập nhật phiên bản mới.
   /// - Cập nhật ngay: mở store.
   /// - Huỷ: thoát app.
@@ -850,14 +865,18 @@ class DialogService {
     return confirmed;
   }
 
-  static Future<bool> showConfirmDelete({required BuildContext context}) async {
+  static Future<bool> showConfirmDelete({
+    required BuildContext context,
+    String title = 'Xác nhận xoá',
+    String description = 'Bạn có chắc muốn xoá báo cáo này không?',
+  }) async {
     bool confirmed = false;
 
     await BaseDialog.twoOptionVerticalDialog(
       context: context,
       image: const Icon(Icons.delete_outline, size: 64, color: Colors.red),
-      title: 'Xác nhận xoá',
-      description: 'Bạn có chắc muốn xoá báo cáo này không?',
+      title: title,
+      description: description,
       contentTopButton: 'Xoá',
       topButtonFunc: () {
         confirmed = true;
@@ -1128,6 +1147,95 @@ class DialogService {
         context.pop();
       },
     );
+  }
+
+  /// Dialog xác nhận đã kiểm vị trí — gửi kết quả kiểm kê đã nhập lên server.
+  ///
+  /// [stagedCount] là số sản phẩm đang chờ lưu.
+  ///
+  /// Trả về `true` nếu người dùng đồng ý, `false` nếu huỷ.
+  static Future<bool> showConfirmInventoryCountLocation({
+    required BuildContext context,
+    required String countCode,
+    required int stagedCount,
+  }) async {
+    bool confirmed = false;
+
+    final code = countCode.trim();
+
+    await BaseDialog.twoOptionVerticalDialog(
+      context: context,
+      image: const Icon(
+        Icons.verified_outlined,
+        size: 64,
+        color: AppColors.stateSuccessColor,
+      ),
+      title: 'Xác nhận đã kiểm vị trí',
+      description:
+          'Bạn có chắc chắn muốn lưu kết quả kiểm kê cho [$code]?\n\n'
+          '$stagedCount sản phẩm đã cập nhật số lượng thực tế sẽ được gửi lên '
+          'hệ thống.',
+      contentTopButton: 'Xác nhận',
+      topButtonFunc: () {
+        confirmed = true;
+        onBack(context);
+      },
+      contentBottomButton: 'Huỷ',
+      bottomButtonFunc: () {
+        confirmed = false;
+        onBack(context);
+      },
+    );
+
+    return confirmed;
+  }
+
+  /// Dialog xác nhận hoàn thành / mở lại một đợt kiểm kê.
+  ///
+  /// [isComplete] = `true` → xác nhận hoàn thành (cache số lượng tồn kho &
+  /// mượn), `false` → mở lại (số lượng tính động theo dữ liệu kho hiện thời).
+  ///
+  /// Trả về `true` nếu người dùng đồng ý, `false` nếu huỷ.
+  static Future<bool> showConfirmInventoryCountComplete({
+    required BuildContext context,
+    required String countCode,
+    required bool isComplete,
+  }) async {
+    bool confirmed = false;
+
+    final code = countCode.trim();
+
+    await BaseDialog.twoOptionVerticalDialog(
+      context: context,
+      image: Icon(
+        isComplete ? Icons.task_alt : Icons.restart_alt,
+        size: 64,
+        color: isComplete
+            ? AppColors.stateSuccessColor
+            : AppColors.stateWarningColor,
+      ),
+      title: isComplete ? 'Xác nhận hoàn thành' : 'Mở lại đợt kiểm kê',
+      description: isComplete
+          ? 'Bạn có chắc chắn muốn xác nhận hoàn thành đợt kiểm kê [$code]?\n\n'
+                'Sau khi hoàn thành, số lượng tồn kho và mượn của các sản phẩm '
+                'đã kiểm sẽ được lưu cố định (cache) và không bị biến động '
+                'theo xuất/nhập sau này.'
+          : 'Bạn có chắc muốn mở lại đợt kiểm kê [$code]?\n\n'
+                'Số lượng tồn kho và mượn sẽ được tính động trở lại theo dữ liệu '
+                'kho hiện thời.',
+      contentTopButton: isComplete ? 'Hoàn thành' : 'Mở lại',
+      topButtonFunc: () {
+        confirmed = true;
+        onBack(context);
+      },
+      contentBottomButton: 'Huỷ',
+      bottomButtonFunc: () {
+        confirmed = false;
+        onBack(context);
+      },
+    );
+
+    return confirmed;
   }
 
   /// Dialog xác nhận trả bàn test (chỉ áp dụng với phiếu đã duyệt).

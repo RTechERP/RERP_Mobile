@@ -110,6 +110,11 @@ import '../features/workplace/app/general_form/data/datasource/service/general_f
 import '../features/workplace/app/general_form/data/repository/general_form_repo.dart';
 import '../features/workplace/app/general_form/data/repository/general_form_repo_impl.dart';
 import '../features/workplace/app/general_form/view/bloc/general_form_bloc.dart';
+import '../features/workplace/app/borrow_history/data/datasource/service/borrow_history_service.dart';
+import '../features/workplace/app/borrow_history/data/repository/borrow_history_repo.dart';
+import '../features/workplace/app/borrow_history/data/repository/borrow_history_repo_impl.dart';
+import '../features/workplace/app/borrow_history/view/bloc/borrow_history_bloc.dart';
+import '../features/workplace/app/borrow_history/view/bloc/borrow_return_qr_bloc.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/datasource/service/leave_service.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/repository/leave_repo.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/repository/leave_repo_impl.dart';
@@ -221,6 +226,26 @@ import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/hist
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/history_import_export/data/repository/history_import_export_repo.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/history_import_export/data/repository/history_import_export_repo_impl.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/history_import_export/view/bloc/history_import_export_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/data/datasource/service/inventory_check_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/data/repository/inventory_check_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/data/repository/inventory_check_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/service/inventory_check_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/repository/inventory_check_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/repository/inventory_check_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/data/datasource/service/product_return_approval_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/data/repository/product_return_approval_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/data/repository/product_return_approval_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/view/bloc/product_return_approval_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/datasource/service/product_lookup_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/repository/product_lookup_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/repository/product_lookup_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/datasource/service/product_lookup_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/repository/product_lookup_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/repository/product_lookup_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/datasource/service/sale_gdn_service.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/repository/sale_gdn_repo.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/repository/sale_gdn_repo_impl.dart';
@@ -419,6 +444,30 @@ void configureDependencies() {
 
   getIt.registerLazySingleton<HistoryImportExportService>(
     () => HistoryImportExportService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<InventoryCheckService>(
+    () => InventoryCheckService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<InventoryCheckSaleService>(
+    () => InventoryCheckSaleService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<ProductReturnApprovalService>(
+    () => ProductReturnApprovalService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<ProductLookupService>(
+    () => ProductLookupService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<ProductLookupSaleService>(
+    () => ProductLookupSaleService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<BorrowHistoryService>(
+    () => BorrowHistoryService(getIt<Dio>()),
   );
 
   getIt.registerLazySingleton<SignatureService>(
@@ -630,6 +679,30 @@ void configureDependencies() {
 
   getIt.registerLazySingleton<HistoryImportExportRepo>(
     () => HistoryImportExportRepoImpl(getIt<HistoryImportExportService>()),
+  );
+
+  getIt.registerLazySingleton<InventoryCheckRepo>(
+    () => InventoryCheckRepoImpl(getIt<InventoryCheckService>()),
+  );
+
+  getIt.registerLazySingleton<InventoryCheckSaleRepo>(
+    () => InventoryCheckSaleRepoImpl(getIt<InventoryCheckSaleService>()),
+  );
+
+  getIt.registerLazySingleton<ProductReturnApprovalRepo>(
+    () => ProductReturnApprovalRepoImpl(getIt<ProductReturnApprovalService>()),
+  );
+
+  getIt.registerLazySingleton<ProductLookupRepo>(
+    () => ProductLookupRepoImpl(getIt<ProductLookupService>()),
+  );
+
+  getIt.registerLazySingleton<ProductLookupSaleRepo>(
+    () => ProductLookupSaleRepoImpl(getIt<ProductLookupSaleService>()),
+  );
+
+  getIt.registerLazySingleton<BorrowHistoryRepo>(
+    () => BorrowHistoryRepoImpl(getIt<BorrowHistoryService>()),
   );
 
   getIt.registerLazySingleton<SignatureRepo>(
@@ -1008,6 +1081,56 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
   getIt.registerFactory<HistoryImportExportBloc>(
     () => HistoryImportExportBloc(
       getIt<HistoryImportExportRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<InventoryCheckBloc>(
+    () => InventoryCheckBloc(
+      getIt<InventoryCheckRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<InventoryCheckSaleBloc>(
+    () => InventoryCheckSaleBloc(
+      getIt<InventoryCheckSaleRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<ProductReturnApprovalBloc>(
+    () => ProductReturnApprovalBloc(
+      getIt<ProductReturnApprovalRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<ProductLookupBloc>(
+    () => ProductLookupBloc(
+      getIt<ProductLookupRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<ProductLookupSaleBloc>(
+    () => ProductLookupSaleBloc(
+      getIt<ProductLookupSaleRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<BorrowHistoryBloc>(
+    () => BorrowHistoryBloc(
+      getIt<BorrowHistoryRepo>(),
+      getIt<AuthRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<BorrowReturnQrBloc>(
+    () => BorrowReturnQrBloc(
+      getIt<BorrowHistoryRepo>(),
       getIt<LogUtils>(),
     ),
   );

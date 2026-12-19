@@ -169,12 +169,10 @@ class RouteNames {
   static const bookingGuestHouse = '/reg_general/booking_guest_house';
 
   /// Đặt phòng nhà nghỉ — thêm mới phiếu đặt.
-  static const bookingGuestHouseAdd =
-      '/reg_general/booking_guest_house/add';
+  static const bookingGuestHouseAdd = '/reg_general/booking_guest_house/add';
 
   /// Đặt phòng nhà nghỉ — chỉnh sửa phiếu đặt.
-  static const bookingGuestHouseEdit =
-      '/reg_general/booking_guest_house/edit';
+  static const bookingGuestHouseEdit = '/reg_general/booking_guest_house/edit';
 
   /// Đặt phòng nhà nghỉ — cập nhật TTQT (UI cũ, có file bill/hoá đơn).
   static const bookingGuestHouseSettlement =
@@ -199,6 +197,12 @@ class RouteNames {
   static const personalAssetDetail = '/reg_general/personal_asset/detail';
   static const personalPropertyDetail =
       '/reg_general/personal_asset/property/detail';
+
+  /// Lịch sử mượn sản phẩm (phần "Cá nhân") — phiếu đang mượn / đăng ký trả.
+  static const borrowHistory = '/borrow_history';
+
+  /// Đăng ký trả sản phẩm có quét QR (mở từ lịch sử mượn).
+  static const borrowReturnQr = '/borrow_history/return_qr';
 
   static const stationery = '/reg_general/stationery';
 
@@ -313,6 +317,37 @@ class RouteNames {
   static const warehouseSaleGdnDetail = '/warehouse_sale_gdn/detail';
   static const warehouseSaleHistoryImportExport =
       '/warehouse_sale_history_import_export';
+
+  // Kiểm kê kho Sale (copy từ kho Demo)
+  static const warehouseSaleInventoryCheck = '/warehouse_sale_inventory_check';
+  static const warehouseSaleInventoryCheckAdd =
+      '/warehouse_sale_inventory_check/add';
+  static const warehouseSaleInventoryCheckEdit =
+      '/warehouse_sale_inventory_check/edit';
+  static const warehouseSaleInventoryCheckSheet =
+      '/warehouse_sale_inventory_check/sheet';
+  static const warehouseDemoInventoryCheck = '/warehouse_demo_inventory_check';
+  static const warehouseDemoInventoryCheckAdd =
+      '/warehouse_demo_inventory_check/add';
+  static const warehouseDemoInventoryCheckEdit =
+      '/warehouse_demo_inventory_check/edit';
+  static const warehouseDemoInventoryCheckSheet =
+      '/warehouse_demo_inventory_check/sheet';
+  static const warehouseDemoProductReturnApproval =
+      '/warehouse_demo_product_return_approval';
+
+  /// Tra cứu tồn kho kho demo (danh sách sản phẩm + số lượng tồn).
+  static const warehouseDemoProductLookup = '/warehouse_demo_product_lookup';
+
+  /// Chuyển vị trí sản phẩm (kho demo) — dùng chung bloc với màn tra cứu.
+  static const warehouseDemoProductLocationTransfer =
+      '/warehouse_demo_product_location_transfer';
+
+  /// Tra cứu tồn kho kho sale theo sơ đồ vị trí (danh sách sản phẩm + số lượng).
+  static const warehouseSaleProductLookup = '/warehouse_sale_product_lookup';
+
+  /// Chuyển đổi vị trí sản phẩm tồn (kho sale) — dùng chung bloc với màn tra cứu.
+  static const warehouseSaleProductAssign = '/warehouse_sale_product_assign';
 
   // Summary Work
   static const summaryWorkLeaving = '/summary-work/leaving';

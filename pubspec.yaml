@@ -3,7 +3,7 @@ description: "RTC ERP"
 
 publish_to: 'none'
 
-version: 1.10.6+54
+version: 1.10.3+51
 
 environment:
   sdk: ^3.10.7
@@ -218,6 +218,11 @@ flutter:
     - assets/images/icons/apps/warehouse/82.png
     - assets/images/icons/apps/warehouse/83.png
     - assets/images/icons/apps/warehouse/84.png
+    - assets/images/icons/apps/warehouse/85.png
+    - assets/images/icons/apps/warehouse/86.png
+    - assets/images/icons/apps/warehouse/87.png
+    - assets/images/icons/apps/warehouse/88.png
+    - assets/images/icons/apps/warehouse/89.png
     - assets/images/icons/apps/week_plan/85.png
     - assets/images/icons/apps/week_plan/86.png
     - assets/images/icons/apps/week_plan/87.png

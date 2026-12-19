@@ -78,6 +78,22 @@ class AppImages {
   static const warehouse_project = 'assets/images/icons/apps/warehouse/81.png';
   static const warehouse = 'assets/images/icons/apps/warehouse/83.png';
 
+  /// Duyệt / duyệt trả sản phẩm.
+  static const warehouse_approval = 'assets/images/icons/apps/warehouse/85.png';
+
+  /// Kho demo.
+  static const warehouse_demo = 'assets/images/icons/apps/warehouse/86.png';
+
+  /// Kiểm kê.
+  static const warehouse_inventory_check =
+      'assets/images/icons/apps/warehouse/87.png';
+
+  /// Lịch sử (lịch sử mượn, lịch sử nhập xuất).
+  static const warehouse_history = 'assets/images/icons/apps/warehouse/88.png';
+
+  /// Sơ đồ / tra cứu vị trí.
+  static const warehouse_location = 'assets/images/icons/apps/warehouse/89.png';
+
   static const week_plan_my_task = 'assets/images/icons/apps/week_plan/85.png';
   static const week_plan_assign = 'assets/images/icons/apps/week_plan/86.png';
   static const week_plan_related = 'assets/images/icons/apps/week_plan/87.png';
@@ -89,12 +105,15 @@ class AppImages {
   static const project = 'assets/images/icons/apps/92.png';
   static const test_table = 'assets/images/icons/apps/91.png';
 
-  static const chatbot_speechless = 'assets/images/icons/apps/chatbot/speechless.png';
+  static const chatbot_speechless =
+      'assets/images/icons/apps/chatbot/speechless.png';
   static const chatbot_smile = 'assets/images/icons/apps/chatbot/smile.png';
   static const chatbot_agree = 'assets/images/icons/apps/chatbot/agree.png';
   static const chatbot_happy = 'assets/images/icons/apps/chatbot/happy.png';
-  static const chatbot_exciting = 'assets/images/icons/apps/chatbot/exciting.png';
-  static const chatbot_questioning = 'assets/images/icons/apps/chatbot/questioning.png';
+  static const chatbot_exciting =
+      'assets/images/icons/apps/chatbot/exciting.png';
+  static const chatbot_questioning =
+      'assets/images/icons/apps/chatbot/questioning.png';
   static const chatbot_love = 'assets/images/icons/apps/chatbot/love.png';
   static const chatbot_angry = 'assets/images/icons/apps/chatbot/angry.png';
 

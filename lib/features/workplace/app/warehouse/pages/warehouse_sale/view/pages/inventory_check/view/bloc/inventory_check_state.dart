@@ -1,0 +1,825 @@
+part of 'inventory_check_bloc.dart';
+
+/// Giá trị lọc của nhóm "Chưa có vị trí" trong [InventoryCheckSaleState.locationFilter].
+///
+/// Dùng chuỗi hằng thay vì `null` vì `null` là "không lọc vị trí".
+const String kNoLocationFilter = '__no_location__';
+
+/// Giá trị lọc "mọi vị trí" trong [InventoryCheckSaleState.locationFilter].
+///
+/// Khác `null` ("không lọc, gồm cả sản phẩm chưa có vị trí"): chỉ lấy sản phẩm
+/// đã có ít nhất một ô trong `AddressBox`, đúng với số liệu ô "Có vị trí".
+const String kAnyLocationFilter = '__any_location__';
+
+/// Id giả của nhóm "Chưa phân nhóm" trong
+/// [InventoryCheckSaleState.sheetProductGroupId].
+///
+/// Các dòng API trả `ProductGroupID` null / 0 hoặc tên nhóm rỗng được gom vào
+/// nhóm này; dùng số âm để không trùng id nhóm thật (luôn dương).
+const int kUngroupedProductGroupId = -1;
+
+/// Một nhóm sản phẩm trong phiếu kiểm kê kho Sale, kèm số sản phẩm / số đã kiểm.
+///
+/// Nhóm lấy trực tiếp từ `ProductGroupID` / `ProductGroupName` của từng dòng
+/// sản phẩm trong API `get-inventory-sheet`, không gọi thêm API danh mục nhóm.
+class InventorySheetProductGroupSale extends Equatable {
+  const InventorySheetProductGroupSale({
+    required this.id,
+    required this.name,
+    required this.total,
+    required this.counted,
+  });
+
+  /// Id nhóm sản phẩm (`ProductGroupID`, null nếu API không trả).
+  final int? id;
+
+  /// Tên nhóm sản phẩm (`ProductGroupName`).
+  final String name;
+
+  /// Tổng số sản phẩm thuộc nhóm.
+  final int total;
+
+  /// Số sản phẩm đã kiểm.
+  final int counted;
+
+  @override
+  List<Object?> get props => [id, name, total, counted];
+}
+
+/// Một vị trí cụ thể trong phiếu kiểm kê kho Sale, kèm số sản phẩm / số đã kiểm.
+///
+/// Vị trí ở kho Sale là các ô lưu trữ trong chuỗi `AddressBox` của từng dòng
+/// sản phẩm (không có cây vị trí / Modula như kho Demo), nên danh sách được
+/// gom nhóm theo tiền tố mã vị trí (xem [InventorySheetLocationGroup]).
+class InventorySheetLocationSale extends Equatable {
+  const InventorySheetLocationSale({
+    required this.name,
+    required this.total,
+    required this.counted,
+  });
+
+  /// Tên vị trí đầy đủ (một ô tách từ `AddressBox`).
+  final String name;
+
+  /// Tổng số sản phẩm thuộc vị trí.
+  final int total;
+
+  /// Số sản phẩm đã kiểm.
+  final int counted;
+
+  @override
+  List<Object?> get props => [name, total, counted];
+}
+
+/// Nhóm vị trí cùng tiền tố mã (vd `G1` gồm `G1.2`, `G1.5`...).
+///
+/// Chạm vào nhóm sẽ expand ra danh sách vị trí con; nhóm cũng hiển thị tổng
+/// số sản phẩm / số đã kiểm của cả nhánh để người kiểm kê biết cần đi đâu.
+class InventorySheetLocationGroup extends Equatable {
+  const InventorySheetLocationGroup({
+    required this.key,
+    required this.title,
+    required this.locations,
+  });
+
+  /// Khoá nhóm (dùng cho trạng thái expand), vd `G1`.
+  final String key;
+
+  /// Nhãn hiển thị của nhóm, vd `G1`.
+  final String title;
+
+  /// Các vị trí con thuộc nhóm.
+  final List<InventorySheetLocationSale> locations;
+
+  /// Tổng số sản phẩm của cả nhóm.
+  int get total => locations.fold(0, (sum, e) => sum + e.total);
+
+  /// Số sản phẩm đã kiểm của cả nhóm.
+  int get counted => locations.fold(0, (sum, e) => sum + e.counted);
+
+  @override
+  List<Object?> get props => [key, title, locations];
+}
+
+/// So sánh 2 chuỗi theo thứ tự tự nhiên (số so sánh bằng giá trị).
+///
+/// Cần thiết để `Tầng 2` đứng trước `Tầng 10` thay vì ngược lại.
+int naturalCompare(String a, String b) {
+  final aParts = _splitDigits(a);
+  final bParts = _splitDigits(b);
+
+  final length = aParts.length < bParts.length ? aParts.length : bParts.length;
+  for (var i = 0; i < length; i++) {
+    final aPart = aParts[i];
+    final bPart = bParts[i];
+
+    if (aPart is int && bPart is int) {
+      if (aPart != bPart) return aPart.compareTo(bPart);
+      continue;
+    }
+
+    final compare = aPart.toString().compareTo(bPart.toString());
+    if (compare != 0) return compare;
+  }
+
+  return aParts.length.compareTo(bParts.length);
+}
+
+/// Tách chuỗi thành các đoạn: số thành `int`, chữ thành `String`.
+List<Object> _splitDigits(String value) {
+  final parts = <Object>[];
+  final buffer = StringBuffer();
+  final digits = StringBuffer();
+
+  void flush() {
+    if (buffer.isNotEmpty) {
+      parts.add(buffer.toString());
+      buffer.clear();
+    }
+    if (digits.isNotEmpty) {
+      parts.add(int.parse(digits.toString()));
+      digits.clear();
+    }
+  }
+
+  for (final rune in value.runes) {
+    if (rune >= 48 && rune <= 57) {
+      digits.writeCharCode(rune);
+      continue;
+    }
+    flush();
+    buffer.writeCharCode(rune);
+  }
+  flush();
+
+  return parts;
+}
+
+/// Một dòng kiểm kê đã nhập nhưng chưa lưu lên server.
+///
+/// Dùng làm "nháp" cho đến khi người dùng bấm "Xác nhận đã kiểm vị trí" thì
+/// mới gửi toàn bộ lên API `save-count-details`.
+class InventoryCountSaleStagedEdit {
+  const InventoryCountSaleStagedEdit({
+    required this.rowKey,
+    required this.itemId,
+    required this.productSaleId,
+    required this.quantityActual,
+    required this.note,
+  });
+
+  /// Khoá duy nhất của dòng sản phẩm (xem [InventoryCountSaleSheetItem.stagedKey]).
+  ///
+  /// Dùng làm key trong [InventoryCheckSaleState.stagedCountEdits] vì `ID` dòng
+  /// chi tiết có thể = 0 cho nhiều sản phẩm khác nhau.
+  final String rowKey;
+
+  /// Id dòng chi tiết trong phiếu (0 nếu sản phẩm chưa từng được lưu).
+  final int itemId;
+
+  /// Id sản phẩm bán (`ProductSaleID`).
+  final int productSaleId;
+
+  /// Số lượng thực tế đã kiểm.
+  final double quantityActual;
+
+  /// Ghi chú kèm theo.
+  final String note;
+
+  /// Payload gửi API `save-count-details`.
+  ///
+  /// Server Sale đọc `ProductSaleID` (không phải `ProductRTCID`) và
+  /// `QuantityActual` là số nguyên.
+  Map<String, dynamic> toJson() => {
+    'ID': itemId,
+    'ProductSaleID': productSaleId,
+    'QuantityActual': quantityActual.round(),
+    'Note': note,
+  };
+}
+
+/// Bộ lọc sắp xếp danh sách sản phẩm trong phiếu kiểm kê.
+enum InventoryCheckSaleSheetFilter {
+  /// Hiển thị tất cả sản phẩm.
+  all('Tất cả'),
+
+  /// Chỉ hiển thị sản phẩm đã kiểm kê.
+  counted('Đã kiểm'),
+
+  /// Chỉ hiển thị sản phẩm chưa kiểm kê.
+  notCounted('Chưa kiểm'),
+
+  /// Chỉ hiển thị sản phẩm có chênh lệch số lượng.
+  difference('Chênh lệch');
+
+  const InventoryCheckSaleSheetFilter(this.label);
+
+  /// Nhãn hiển thị trên tab lọc.
+  final String label;
+
+  /// Bộ lọc mặc định khi vào tab sản phẩm.
+  ///
+  /// Mặc định là "Chưa kiểm" vì người kiểm kê chỉ cần làm việc với những
+  /// sản phẩm còn lại, không phải xem lại toàn bộ danh sách.
+  static const InventoryCheckSaleSheetFilter defaultFilter =
+      InventoryCheckSaleSheetFilter.notCounted;
+}
+
+/// State của màn danh sách đợt kiểm kê kho.
+@CopyWith()
+class InventoryCheckSaleState extends BaseBlocState {
+  /// Danh sách đợt kiểm kê từ API.
+  final List<InventoryCountSaleItem> items;
+
+  /// Danh sách nhân viên được giao kiểm kê (để chọn trong sheet lọc).
+  final List<InventoryCheckSaleEmployee> employees;
+
+  /// Danh sách kho lấy từ API `get-warehouses` (để chọn trong sheet khi
+  /// tạo / sửa đợt kiểm kê).
+  final List<InventoryCheckSaleWarehouse> warehouses;
+
+  /// Từ khoá đang tìm kiếm (rỗng = không tìm).
+  final String searchKeyword;
+
+  /// Id nhân viên kiểm kê đang lọc (null = tất cả).
+  final int? employeeId;
+
+  /// Id kho đang lọc (null = tất cả).
+  final int? warehouseId;
+
+  /// Id nhóm sản phẩm đang lọc (null = tất cả).
+  ///
+  /// Nhóm sản phẩm gắn với từng kho nên khi đổi kho bộ lọc này được bỏ chọn.
+  final int? productGroupId;
+
+  /// Khoảng ngày đang lọc.
+  final DateTime? dateStart;
+  final DateTime? dateEnd;
+
+  /// Mã đợt kiểm kê sinh từ API `generate-code` (dùng ở màn tạo mới).
+  final String? generatedCode;
+
+  /// Đang sinh mã đợt kiểm kê.
+  final bool isGeneratingCode;
+
+  /// Đang lưu đợt kiểm kê.
+  final bool isSaving;
+
+  /// Lưu đợt kiểm kê thành công.
+  final bool saveSuccess;
+
+  /// Thông tin đợt kiểm kê vừa tạo.
+  final InventoryCountSaleSaveResult? savedResult;
+
+  /// Chi tiết đợt kiểm kê đang được xem / sửa.
+  final InventoryCountSaleDetail? detail;
+
+  /// Đang tải chi tiết đợt kiểm kê.
+  final bool isLoadingDetail;
+
+  /// Đang xoá đợt kiểm kê.
+  final bool isDeleting;
+
+  /// Xoá đợt kiểm kê thành công.
+  final bool deleteSuccess;
+
+  /// Thông báo lỗi khi xoá đợt kiểm kê thất bại.
+  final String? deleteError;
+
+  /// Phiếu kiểm kê kèm danh sách sản phẩm đã kiểm kê.
+  final InventoryCountSaleSheet? sheet;
+
+  /// Toàn bộ sản phẩm của đợt kiểm kê (không lọc theo vị trí).
+  ///
+  /// Dùng làm nguồn đếm cho card "Vị trí sản phẩm" — số hiển thị luôn
+  /// khớp với danh sách sản phẩm, không phụ thuộc bộ lọc vị trí đang áp dụng.
+  final List<InventoryCountSaleSheetItem> allSheetItems;
+
+  /// Id đợt kiểm kê đang xem — dùng để tải lại bảng sản phẩm theo vị trí.
+  final int? sheetCountId;
+
+  /// Tên vị trí đang chọn để lọc sản phẩm.
+  ///
+  /// `null` → không lọc theo vị trí; [kNoLocationFilter] → sản phẩm chưa có
+  /// vị trí; [kAnyLocationFilter] → mọi sản phẩm có vị trí; giá trị khác →
+  /// đúng vị trí đó.
+  final String? locationFilter;
+
+  /// Đang tải phiếu kiểm kê chi tiết.
+  final bool isLoadingSheet;
+
+  /// Từ khoá đang tìm trong danh sách sản phẩm của phiếu.
+  final String sheetKeyword;
+
+  /// Bộ lọc sắp xếp đang áp dụng cho danh sách sản phẩm của phiếu.
+  ///
+  /// `null` = không lọc (hiển thị tất cả).
+  final InventoryCheckSaleSheetFilter? sheetFilter;
+
+  /// Id nhóm sản phẩm đang chọn ở tab "Nhóm SP".
+  ///
+  /// `null` = chưa chọn nhóm. Đây cũng là phạm vi cho tab vị trí và tab sản
+  /// phẩm; [kUngroupedProductGroupId] là nhóm "Chưa phân nhóm".
+  final int? sheetProductGroupId;
+
+  /// Lưu kết quả kiểm kê thực tế thành công.
+  final bool saveCountDetailsSuccess;
+
+  /// Các dòng sản phẩm đã nhập kết quả kiểm kê nhưng chưa lưu lên server.
+  ///
+  /// Key là khoá duy nhất của dòng sản phẩm (xem
+  /// [InventoryCountSaleSheetItem.stagedKey]) — không dùng `ID` dòng chi tiết vì
+  /// API trả `ID = 0` cho mọi sản phẩm chưa từng được lưu kiểm kê.
+  ///
+  /// Giá trị ở đây được gửi lên API `save-count-details` khi người dùng bấm
+  /// "Xác nhận đã kiểm vị trí".
+  final Map<String, InventoryCountSaleStagedEdit> stagedCountEdits;
+
+  /// Khoá của các dòng sản phẩm đã được quét mã trong phiếu (chưa lưu lên
+  /// server).
+  ///
+  /// Dùng để hiển thị chip "Đã quét" trên card sản phẩm.
+  final Set<String> scannedItemKeys;
+
+  /// Đợt kiểm kê cần mở sau khi quét mã đợt (one-shot, UI điều hướng rồi
+  /// reset về null để tránh mở lại).
+  final InventoryCountSaleItem? openedCountFromScan;
+
+  /// Thông báo khi quét mã đợt không tìm thấy đợt kiểm kê tương ứng.
+  final String? scanCountMessage;
+
+  /// Xác nhận hoàn thành / mở lại đợt kiểm kê thành công.
+  final bool confirmCompleteSuccess;
+
+  /// Thông báo thành công khi xác nhận hoàn thành / mở lại đợt kiểm kê.
+  final String? confirmCompleteMessage;
+
+  /// Thông báo lỗi khi xác nhận hoàn thành / mở lại đợt kiểm kê thất bại.
+  final String? confirmCompleteError;
+
+  const InventoryCheckSaleState({
+    required super.status,
+    super.message,
+    this.items = const [],
+    this.employees = const [],
+    this.warehouses = const [],
+    this.searchKeyword = '',
+    this.employeeId,
+    this.warehouseId,
+    this.productGroupId,
+    this.dateStart,
+    this.dateEnd,
+    this.generatedCode,
+    this.isGeneratingCode = false,
+    this.isSaving = false,
+    this.saveSuccess = false,
+    this.savedResult,
+    this.detail,
+    this.isLoadingDetail = false,
+    this.isDeleting = false,
+    this.deleteSuccess = false,
+    this.deleteError,
+    this.sheet,
+    this.allSheetItems = const [],
+    this.sheetCountId,
+    this.locationFilter,
+    this.isLoadingSheet = false,
+    this.sheetKeyword = '',
+    this.sheetFilter,
+    this.sheetProductGroupId,
+    this.saveCountDetailsSuccess = false,
+    this.stagedCountEdits = const {},
+    this.scannedItemKeys = const {},
+    this.openedCountFromScan,
+    this.scanCountMessage,
+    this.confirmCompleteSuccess = false,
+    this.confirmCompleteMessage,
+    this.confirmCompleteError,
+  });
+
+  /// Mặc định lọc trong tháng hiện tại.
+  factory InventoryCheckSaleState.init() {
+    final now = DateTime.now();
+    return InventoryCheckSaleState(
+      status: BaseStateStatus.init,
+      dateStart: DateTime(now.year, now.month, 1),
+      dateEnd: now,
+    );
+  }
+
+  /// Nhân viên đang được chọn để lọc (null nếu không chọn).
+  InventoryCheckSaleEmployee? get selectedEmployee {
+    if (employeeId == null) return null;
+    for (final employee in employees) {
+      if (employee.id == employeeId) return employee;
+    }
+    return null;
+  }
+
+  /// Danh sách đợt kiểm kê sau khi áp dụng toàn bộ bộ lọc cục bộ
+  /// (từ khoá, nhân viên kiểm kê, kho, nhóm sản phẩm).
+  List<InventoryCountSaleItem> get visibleItems {
+    final keyword = searchKeyword.toLowerCase();
+    return items.where((item) {
+      if (employeeId != null && item.employeeId != employeeId) return false;
+      if (warehouseId != null && item.warehouseId != warehouseId) return false;
+      // Đợt kiểm kê toàn kho ("Tất cả") có ProductGroupID null nên không khớp
+      // khi đang lọc theo một nhóm cụ thể.
+      if (productGroupId != null && item.productGroupId != productGroupId) {
+        return false;
+      }
+      if (keyword.isEmpty) return true;
+      return (item.code ?? '').toLowerCase().contains(keyword) ||
+          (item.name ?? '').toLowerCase().contains(keyword) ||
+          (item.employeeName ?? '').toLowerCase().contains(keyword) ||
+          (item.employeeCode ?? '').toLowerCase().contains(keyword) ||
+          (item.warehouseName ?? '').toLowerCase().contains(keyword) ||
+          (item.note ?? '').toLowerCase().contains(keyword);
+    }).toList();
+  }
+
+  /// Các vị trí đang có sản phẩm trong phiếu, gom theo tiền tố mã vị trí.
+  ///
+  /// Tổng hợp từ `AddressBox` của từng dòng sản phẩm (kho Sale không có API cây
+  /// vị trí) vì đây mới là ô lưu trữ thực tế của sản phẩm; `LocationName` có
+  /// thể rỗng dù sản phẩm đã nằm trong ô. Một dòng có thể nằm ở nhiều ô
+  /// (`B2.1, F5.3`) nên được tính cho từng ô. Ví dụ `G1.2`, `G1.5` cùng vào
+  /// nhóm `G1`; chạm vào nhóm mới expand ra từng vị trí con. Sản phẩm chưa có
+  /// vị trí không nằm trong danh sách này (đã có ô riêng "Chưa có vị trí").
+  List<InventorySheetLocationGroup> get sheetLocationGroups {
+    final buckets = <String, List<InventoryCountSaleSheetItem>>{};
+    for (final item in _productGroupScopedItems) {
+      for (final name in locationBoxesOf(item)) {
+        buckets.putIfAbsent(name, () => []).add(item);
+      }
+    }
+
+    final groups = <String, List<InventorySheetLocationSale>>{};
+    for (final entry in buckets.entries) {
+      final key = _locationGroupKey(entry.key);
+      groups
+          .putIfAbsent(key, () => [])
+          .add(
+            InventorySheetLocationSale(
+              name: entry.key,
+              total: entry.value.length,
+              counted: entry.value.where(isCounted).length,
+            ),
+          );
+    }
+
+    final result = groups.entries.map((entry) {
+      final locations = entry.value.toList()
+        ..sort((a, b) => naturalCompare(a.name, b.name));
+      return InventorySheetLocationGroup(
+        key: entry.key,
+        title: entry.key,
+        locations: locations,
+      );
+    }).toList()..sort((a, b) => naturalCompare(a.title, b.title));
+
+    return result;
+  }
+
+  /// Các nhóm sản phẩm trong phiếu, lấy từ `ProductGroupID` /
+  /// `ProductGroupName` của từng dòng sản phẩm.
+  ///
+  /// Dùng cho tab đầu tiên của màn chi tiết: người kiểm kê chọn nhóm trước,
+  /// sau đó mới thấy vị trí của nhóm đó. Sắp xếp theo tên tự nhiên; dòng không
+  /// có nhóm (id 0 / tên rỗng) được gom vào 1 nhóm "Chưa phân nhóm" ở cuối với
+  /// id giả [kUngroupedProductGroupId].
+  List<InventorySheetProductGroupSale> get sheetProductGroups {
+    final buckets = <int, List<InventoryCountSaleSheetItem>>{};
+    final names = <int, String>{};
+
+    for (final item in allSheetItems) {
+      final rawId = item.productGroupRtcId;
+      final name = (item.productGroupName ?? '').trim();
+      final isUngrouped = rawId == null || rawId == 0 || name.isEmpty;
+      final id = isUngrouped ? kUngroupedProductGroupId : rawId;
+
+      names[id] = isUngrouped ? 'Chưa phân nhóm' : name;
+      buckets.putIfAbsent(id, () => []).add(item);
+    }
+
+    return buckets.entries
+        .map(
+          (entry) => InventorySheetProductGroupSale(
+            id: entry.key,
+            name: names[entry.key]!,
+            total: entry.value.length,
+            counted: entry.value.where(isCounted).length,
+          ),
+        )
+        .toList()
+      ..sort((a, b) {
+        // Nhóm "Chưa phân nhóm" luôn nằm cuối.
+        if (a.id == kUngroupedProductGroupId ||
+            b.id == kUngroupedProductGroupId) {
+          if (a.id == b.id) return naturalCompare(a.name, b.name);
+          return a.id == kUngroupedProductGroupId ? 1 : -1;
+        }
+        return naturalCompare(a.name, b.name);
+      });
+  }
+
+  /// Nhóm sản phẩm đang chọn trên tab đầu tiên (null = chưa chọn).
+  InventorySheetProductGroupSale? get selectedProductGroup {
+    final id = sheetProductGroupId;
+    if (id == null) return null;
+    for (final group in sheetProductGroups) {
+      if (group.id == id) return group;
+    }
+    return null;
+  }
+
+  /// Sản phẩm thuộc nhóm sản phẩm đang chọn.
+  ///
+  /// Không chọn nhóm → giữ nguyên toàn bộ sản phẩm (dùng cho các số liệu tổng
+  /// của phiếu); đã chọn → chỉ lấy dòng của nhóm đó, làm phạm vi cho cả cây vị
+  /// trí lẫn danh sách sản phẩm.
+  List<InventoryCountSaleSheetItem> get _productGroupScopedItems {
+    final items = allSheetItems;
+    final groupId = sheetProductGroupId;
+    if (groupId == null) return items;
+    if (groupId == kUngroupedProductGroupId) {
+      return items
+          .where(
+            (item) =>
+                item.productGroupRtcId == null ||
+                item.productGroupRtcId == 0 ||
+                (item.productGroupName ?? '').trim().isEmpty,
+          )
+          .toList();
+    }
+    return items.where((item) => item.productGroupRtcId == groupId).toList();
+  }
+
+  /// Tiền tố nhóm của một tên vị trí: phần chữ + số đầu tiên (`G1.5` → `G1`,
+  /// `P3.1` → `P3`, `CỬA 7` → `CỬA 7`). Tên không có số thì lấy cụm chữ đầu.
+  static String _locationGroupKey(String name) {
+    final match = RegExp(r'^([A-Za-zÀ-ỹ]+)\s*(\d+)?').firstMatch(name.trim());
+    if (match == null) return name.trim();
+    return match.group(0)!.trim();
+  }
+
+  /// Số sản phẩm thuộc phạm vi đang xem (nhóm sản phẩm đang chọn).
+  int get scopedTotalItems => _productGroupScopedItems.length;
+
+  /// Số sản phẩm đã kiểm trong phạm vi đang xem.
+  ///
+  /// Gộp cả kết quả đã lưu trên server lẫn nháp trong phiếu (xem
+  /// [stagedCountEdits]) nên số liệu cập nhật ngay khi người dùng đếm.
+  int get scopedCountedItems =>
+      _productGroupScopedItems.where(isCounted).length;
+
+  /// Tổng tồn kho của các sản phẩm trong phạm vi đang xem.
+  ///
+  /// Dùng cho dòng "Tổng SP - Tổng tồn" ở tab nhóm sản phẩm.
+  int get sheetStockTotal =>
+      allSheetItems.fold(0, (sum, item) => sum + item.numberInStore);
+
+  /// Tổng số sản phẩm của cả phiếu (không phụ thuộc nhóm đang chọn).
+  int get sheetTotalItems => allSheetItems.length;
+
+  /// Số sản phẩm chưa có vị trí (`AddressBox` rỗng) trong phạm vi đang xem.
+  int get scopedNoLocationItems =>
+      _productGroupScopedItems.where((item) => !_hasLocation(item)).length;
+
+  /// Số sản phẩm chưa có vị trí đã kiểm trong phạm vi đang xem.
+  int get scopedNoLocationCountedItems => _productGroupScopedItems
+      .where((item) => !_hasLocation(item) && isCounted(item))
+      .length;
+
+  /// Sản phẩm trong phạm vi đang xem (lọc theo từ khoá, nhóm sản phẩm, vị trí)
+  /// — chưa áp dụng bộ lọc trạng thái kiểm kê.
+  ///
+  /// Giữ nguyên thứ tự API trả về — không sắp xếp lại.
+  List<InventoryCountSaleSheetItem> get _scopedSheetItems {
+    final items = _productGroupScopedItems;
+    final keyword = sheetKeyword.toLowerCase().trim();
+    final location = locationFilter;
+
+    return items.where((item) {
+      if (location == kNoLocationFilter) {
+        if (_hasLocation(item)) return false;
+      } else if (location == kAnyLocationFilter) {
+        if (!_hasLocation(item)) return false;
+      } else if (location != null) {
+        // Vị trí trên cây là 1 ô trong `AddressBox` → dòng thuộc ô đó là khớp.
+        if (!locationBoxesOf(item).contains(location)) return false;
+      }
+      if (keyword.isEmpty) return true;
+      return _matchesSheetKeyword(item, keyword);
+    }).toList();
+  }
+
+  /// Sản phẩm trong phiếu sau khi lọc theo từ khoá (mã sản phẩm, mã nội bộ,
+  /// tên sản phẩm, vị trí kho, nhóm sản phẩm) và bộ lọc trạng thái đang chọn.
+  ///
+  /// Sản phẩm vừa quét được đưa lên đầu danh sách (theo thứ tự quét mới nhất
+  /// trước) để người dùng thấy ngay kết quả vừa đếm; phần còn lại giữ nguyên
+  /// thứ tự API trả về.
+  List<InventoryCountSaleSheetItem> get visibleSheetItems {
+    final items = _scopedSheetItems.where(_matchSheetFilter).toList();
+    if (!items.any((item) => isScanned(item))) return items;
+
+    // Giữ thứ tự quét: quét sau nằm trước. `scannedItemKeys` là Set nên
+    // thứ tự chèn được bảo toàn, đảo lại để mới nhất lên đầu.
+    final scanOrder = scannedItemKeys.toList().reversed.toList();
+    final rank = <String, int>{
+      for (var i = 0; i < scanOrder.length; i++) scanOrder[i]: i,
+    };
+
+    final sorted = List<InventoryCountSaleSheetItem>.of(items);
+    sorted.sort((a, b) {
+      final rankA = rank[a.stagedKey];
+      final rankB = rank[b.stagedKey];
+      if (rankA == null && rankB == null) return 0;
+      if (rankA == null) return 1;
+      if (rankB == null) return -1;
+      return rankA.compareTo(rankB);
+    });
+    return sorted;
+  }
+
+  /// Tổng số sản phẩm trong phạm vi đang xem (bỏ qua bộ lọc trạng thái).
+  int get scopedItemCount => _scopedSheetItems.length;
+
+  /// Tổng lượng chênh lệch (cộng dồn giá trị tuyệt đối) trong phạm vi đang xem.
+  ///
+  /// Dùng làm mẫu số khi hiển thị số liệu cho bộ lọc "Chênh lệch".
+  double get scopedDifferenceQuantity => _scopedSheetItems.fold(0, (sum, item) {
+    final difference = differenceOf(item);
+    if (difference == null || difference == 0) return sum;
+    return sum + difference.abs();
+  });
+
+  /// Số sản phẩm đã xử lý trong danh sách đang lọc theo trạng thái.
+  ///
+  /// Tính cả dòng đã quét (còn trong nháp) để tiêu đề như "(0/10)" cập nhật
+  /// ngay khi quét, dù server chưa lưu kết quả.
+  int get filteredCountedCount => visibleSheetItems
+      .where((item) => isCounted(item) || isScanned(item))
+      .length;
+
+  /// Số dòng chênh lệch đã được đối chiếu trong danh sách đang lọc.
+  ///
+  /// Dùng làm tử số cho bộ lọc "Chênh lệch".
+  int get filteredCountedDifferenceCount =>
+      visibleSheetItems.where(isCounted).length;
+
+  /// Số lượng sản phẩm ứng với từng trạng thái kiểm kê trong phạm vi đang xem.
+  ///
+  /// Dùng để hiển thị số lượng cạnh nhãn trong sheet bộ lọc — người dùng thấy
+  /// được ngay mỗi trạng thái có bao nhiêu sản phẩm.
+  Map<InventoryCheckSaleSheetFilter, int> get scopedFilterCounts {
+    final items = _scopedSheetItems;
+    return {
+      InventoryCheckSaleSheetFilter.all: items.length,
+      InventoryCheckSaleSheetFilter.counted: items.where(isCounted).length,
+      InventoryCheckSaleSheetFilter.notCounted: items
+          .where((item) => !isCounted(item))
+          .length,
+      InventoryCheckSaleSheetFilter.difference: items.where((item) {
+        final difference = differenceOf(item);
+        return difference != null && difference != 0;
+      }).length,
+    };
+  }
+
+  /// Dòng sản phẩm đã được quét mã hay chưa.
+  bool isScanned(InventoryCountSaleSheetItem item) {
+    return scannedItemKeys.contains(item.stagedKey);
+  }
+
+  /// Dòng sản phẩm đã được kiểm hay chưa.
+  ///
+  /// Chỉ lấy theo kết quả server trả về ([InventoryCountSaleSheetItem.hasCounted]).
+  /// Sản phẩm vừa quét mã (đang nằm trong nháp) không tính là đã kiểm — nháp
+  /// chỉ thành "đã kiểm" sau khi bấm "Xác nhận đã kiểm vị trí" và server lưu.
+  bool isCounted(InventoryCountSaleSheetItem item) => item.hasCounted;
+
+  /// Dòng sản phẩm có vị trí kho hay không.
+  ///
+  /// Dựa trên ô lưu trữ thực tế (xem [locationBoxesOf]): ưu tiên `AddressBox`,
+  /// dự phòng `LocationName` khi `AddressBox` rỗng.
+  static bool _hasLocation(InventoryCountSaleSheetItem item) {
+    return locationBoxesOf(item).isNotEmpty;
+  }
+
+  /// Các ô lưu trữ của một dòng sản phẩm, lấy nguyên chuỗi `AddressBox`.
+  ///
+  /// Không cắt chuỗi: `AddressBox` chứa cả mã ô lẫn mô tả (`G1.0\n\nKE GÓC`)
+  /// và dấu phẩy không nhất quán (khi là nhiều ô `B2.1, F5.3`, khi là mô tả
+  /// `G2.1\n\nSENSOR, RƠ LE`), nên tách theo dấu phẩy sẽ làm mất phần mô tả và
+  /// sinh nhiều dòng trùng mã (`G1.0` xuất hiện 2 lần).
+  ///
+  /// Chỉ chuẩn hoá khoảng trắng (gộp `\n`, tab, khoảng trắng thừa thành 1 dấu
+  /// cách) để `G1.0\n\nKE GÓC` và `G1.0\nKE GÓC` là cùng một vị trí. Chuỗi
+  /// rỗng / chỉ có dấu chấm thì coi như chưa có vị trí.
+  ///
+  /// `AddressBox` rỗng thì mới dùng `LocationName` làm nguồn dự phòng: có sản
+  /// phẩm đã nằm trong ô (`T2.1\n\nBƠM MỠ, LÒ XO`) nhưng API chỉ trả vị trí ở
+  /// `LocationName`, nếu bỏ qua thì sản phẩm đó bị xếp nhầm vào "Chưa có vị trí".
+  static List<String> locationBoxesOf(InventoryCountSaleSheetItem item) {
+    final name = normalizeLocationName(item.addressBox);
+    if (name.isNotEmpty) return [name];
+    final fallback = normalizeLocationName(item.locationName);
+    if (fallback.isEmpty) return const [];
+    return [fallback];
+  }
+
+  /// Chuẩn hoá 1 chuỗi vị trí: gộp mọi khoảng trắng về 1 dấu cách và bỏ khoảng
+  /// trắng đầu / cuối. Trả về chuỗi rỗng với giá trị rỗng hoặc `.`.
+  static String normalizeLocationName(String? raw) {
+    final text = (raw ?? '').replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (text.isEmpty || text == '.') return '';
+    return text;
+  }
+
+  /// So khớp từ khoá với một dòng sản phẩm.
+  ///
+  /// Dùng đúng bộ trường mà API `get-inventory-sheet` hỗ trợ lọc:
+  /// `ProductCode`, `ProductName`, `ProductNewCode`, `Maker`, `AddressBox`,
+  /// `LocationName`, `ProductGroupName`.
+  static bool _matchesSheetKeyword(
+    InventoryCountSaleSheetItem item,
+    String keyword,
+  ) {
+    return (item.productCode ?? '').toLowerCase().contains(keyword) ||
+        (item.productCodeRtc ?? '').toLowerCase().contains(keyword) ||
+        (item.productName ?? '').toLowerCase().contains(keyword) ||
+        (item.maker ?? '').toLowerCase().contains(keyword) ||
+        (item.addressBox ?? '').toLowerCase().contains(keyword) ||
+        (item.locationName ?? '').toLowerCase().contains(keyword) ||
+        (item.productGroupName ?? '').toLowerCase().contains(keyword);
+  }
+
+  /// Kiểm tra một dòng sản phẩm có khớp bộ lọc sắp xếp đang chọn hay không.
+  bool _matchSheetFilter(InventoryCountSaleSheetItem item) {
+    switch (sheetFilter) {
+      case null:
+      case InventoryCheckSaleSheetFilter.all:
+        return true;
+      case InventoryCheckSaleSheetFilter.counted:
+        return isCounted(item);
+      case InventoryCheckSaleSheetFilter.notCounted:
+        return !isCounted(item);
+      case InventoryCheckSaleSheetFilter.difference:
+        final difference = differenceOf(item);
+        return difference != null && difference != 0;
+    }
+  }
+
+  /// Chênh lệch hiển thị của một dòng sản phẩm.
+  ///
+  /// Nếu dòng đã nhập số lượng thực tế trong nháp thì tính chênh lệch theo số
+  /// lượng vừa nhập, ngược lại lấy chênh lệch do server trả về.
+  double? differenceOf(InventoryCountSaleSheetItem item) {
+    final staged = stagedCountEdits[item.stagedKey];
+    if (staged == null) return item.difference;
+    return staged.quantityActual - item.expectedQuantity;
+  }
+
+  @override
+  List get props => [
+    status,
+    message,
+    items,
+    employees,
+    warehouses,
+    searchKeyword,
+    employeeId,
+    warehouseId,
+    productGroupId,
+    dateStart,
+    dateEnd,
+    generatedCode,
+    isGeneratingCode,
+    isSaving,
+    saveSuccess,
+    savedResult,
+    detail,
+    isLoadingDetail,
+    isDeleting,
+    deleteSuccess,
+    deleteError,
+    sheet,
+    allSheetItems,
+    sheetCountId,
+    locationFilter,
+    isLoadingSheet,
+    sheetKeyword,
+    sheetFilter,
+    sheetProductGroupId,
+    saveCountDetailsSuccess,
+    stagedCountEdits,
+    scannedItemKeys,
+    openedCountFromScan,
+    scanCountMessage,
+    confirmCompleteSuccess,
+    confirmCompleteMessage,
+    confirmCompleteError,
+  ];
+}

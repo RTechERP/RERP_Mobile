@@ -64,6 +64,8 @@ import '../features/workplace/app/personal_approve/view/pages/personal_approve_m
 import '../features/workplace/app/personal_approve/view/pages/personal_approve_timesheet_menu_screen.dart';
 import '../features/more/view/pages/avatar_viewer_screen.dart';
 import '../features/workplace/app/general_form/view/bloc/general_form_bloc.dart';
+import '../features/workplace/app/borrow_history/view/pages/borrow_history_screen.dart';
+import '../features/workplace/app/borrow_history/view/pages/borrow_return_qr_screen.dart';
 import '../features/workplace/app/reg_general/view/pages/booking_guest_house/view/pages/booking_guest_house_add_screen.dart';
 import '../features/workplace/app/reg_general/view/pages/booking_guest_house/view/pages/booking_guest_house_advance_request_screen.dart';
 import '../features/workplace/app/reg_general/view/pages/booking_guest_house/view/pages/booking_guest_house_settlement_screen.dart';
@@ -230,7 +232,22 @@ import '../features/workplace/app/crm/view/pages/crm_menu_screen.dart';
 import '../features/workplace/app/warehouse/enums/warehouse_type.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_area_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/warehouse_demo_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_add_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_edit_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_sheet_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_add_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_edit_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_sheet_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/view/pages/product_return_approval_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/pages/location_transfer_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/pages/product_lookup_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/history_import_export/view/pages/history_import_export_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/pages/product_lookup_assign_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/pages/product_lookup_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/datasource/models/sale_gdn_model.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/pages/sale_gdn_detail_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/bloc/sale_gdn_bloc.dart';
@@ -1221,6 +1238,21 @@ class AppRouter {
         ],
       ),
 
+      //---(Borrow History - Cá nhân)---//
+      GoRoute(
+        path: RouteNames.borrowHistory,
+        builder: (context, state) => const BorrowHistoryScreen(),
+      ),
+
+      //---(Đăng ký trả có quét QR)---//
+      GoRoute(
+        path: RouteNames.borrowReturnQr,
+        builder: (context, state) {
+          final extra = state.extra as List<int>?;
+          return BorrowReturnQrScreen(historyIds: extra ?? const []);
+        },
+      ),
+
       //---(Stationery)---//
       ShellRoute(
         builder: (context, state, child) {
@@ -1937,6 +1969,31 @@ class AppRouter {
         },
       ),
 
+      // Warehouse Sale - Tra cứu theo sơ đồ vị trí (bloc singleton)
+      ShellRoute(
+        builder: (context, state, child) {
+          return BlocProvider.value(
+            value: getIt<ProductLookupSaleBloc>(),
+            child: child,
+          );
+        },
+        routes: [
+          GoRoute(
+            path: RouteNames.warehouseSaleProductLookup,
+            builder: (context, state) {
+              final extra = state.extra as Map<String, dynamic>?;
+              return ProductLookupSaleScreen(
+                areaId: extra?['areaId'] as String?,
+              );
+            },
+          ),
+          GoRoute(
+            path: RouteNames.warehouseSaleProductAssign,
+            builder: (context, state) => const ProductLookupSaleAssignScreen(),
+          ),
+        ],
+      ),
+
       // Warehouse Demo
       GoRoute(
         path: RouteNames.warehouseDemo,
@@ -1947,6 +2004,109 @@ class AppRouter {
             areaName: extra?['areaName'] as String? ?? '',
           );
         },
+      ),
+
+      // Warehouse Demo - Kiểm kê
+      GoRoute(
+        path: RouteNames.warehouseDemoInventoryCheck,
+        builder: (context, state) => const InventoryCheckScreen(),
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseDemoInventoryCheckAdd,
+        builder: (context, state) => const InventoryCheckAddScreen(),
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseDemoInventoryCheckEdit,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! int) {
+            return const Scaffold(
+              body: Center(child: Text('Thiếu id đợt kiểm kê')),
+            );
+          }
+          return InventoryCheckEditScreen(id: extra);
+        },
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseDemoInventoryCheckSheet,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! int) {
+            return const Scaffold(
+              body: Center(child: Text('Thiếu id đợt kiểm kê')),
+            );
+          }
+          return InventoryCheckSheetScreen(countId: extra);
+        },
+      ),
+
+      // Warehouse Sale - Kiểm kê (copy từ kho Demo)
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheck,
+        builder: (context, state) => const InventoryCheckSaleScreen(),
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheckAdd,
+        builder: (context, state) => const InventoryCheckSaleAddScreen(),
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheckEdit,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! int) {
+            return const Scaffold(
+              body: Center(child: Text('Thiếu id đợt kiểm kê')),
+            );
+          }
+          return InventoryCheckSaleEditScreen(id: extra);
+        },
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheckSheet,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! InventoryCheckSaleSheetArgs) {
+            return const Scaffold(
+              body: Center(child: Text('Thiếu id đợt kiểm kê')),
+            );
+          }
+          return InventoryCheckSaleSheetScreen(
+            countId: extra.countId,
+            productGroupId: extra.productGroupId,
+          );
+        },
+      ),
+
+      // Warehouse Demo - Duyệt trả sản phẩm
+      GoRoute(
+        path: RouteNames.warehouseDemoProductReturnApproval,
+        builder: (context, state) => const ProductReturnApprovalScreen(),
+      ),
+
+      // Warehouse Demo - Tra cứu + Chuyển vị trí (dùng chung bloc singleton)
+      ShellRoute(
+        builder: (context, state, child) {
+          return BlocProvider.value(
+            value: getIt<ProductLookupBloc>(),
+            child: child,
+          );
+        },
+        routes: [
+          GoRoute(
+            path: RouteNames.warehouseDemoProductLookup,
+            builder: (context, state) => const ProductLookupScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.warehouseDemoProductLocationTransfer,
+            builder: (context, state) => const LocationTransferScreen(),
+          ),
+        ],
       ),
 
       // Warehouse AGV

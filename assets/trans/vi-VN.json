@@ -163,10 +163,17 @@
     "bac_ninh": "Bắc Ninh",
     "dan_phuong": "Đan Phượng"
   },
+  "warehouse_demo": {
+    "inventory_check": "Kiểm kê",
+    "product_return_approval": "Duyệt trả SP",
+    "product_lookup": "Vị trí"
+  },
   "warehouse_sale": {
     "grn": "Phiếu nhập",
     "gdn": "Phiếu xuất",
-    "history_import_export": "Ls nhập xuất"
+    "history_import_export": "Ls nhập xuất",
+    "product_lookup": "Vị trí",
+    "inventory_check": "Kiểm kê"
   },
   "project": {
     "menu": "Menu dự án",
