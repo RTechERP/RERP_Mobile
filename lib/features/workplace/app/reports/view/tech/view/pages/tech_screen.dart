@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rtc_erp/base/widgets/base_scaffold.dart';
+import 'package:rtc_erp/features/workplace/app/reg_general/view/pages/rental_vehicle/view/widgets/list_header.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
@@ -194,47 +195,6 @@ class _TechScreenState
     return unique.isEmpty ? '- Không có' : unique.join('\n');
   }
 
-  Widget _buildDateHeader(TechState state) {
-    String text;
-
-    final hasFilter = state.dateStart != null && state.dateEnd != null;
-
-    if (hasFilter) {
-      final start = state.dateStart!;
-      final end = state.dateEnd!;
-
-      final isSameDay =
-          start.year == end.year &&
-          start.month == end.month &&
-          start.day == end.day;
-
-      if (isSameDay) {
-        text = 'Hiện tại: ${_formatDate(start)}';
-      } else {
-        text = 'Từ: ${_formatDate(start)} - Đến: ${_formatDate(end)}';
-      }
-    } else {
-      final now = DateTime.now();
-      text = 'Hiện tại: ${_formatDate(now)}';
-    }
-
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-      alignment: Alignment.center,
-      decoration: const BoxDecoration(color: Colors.white),
-      child: Text(
-        text,
-        style: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: Colors.black,
-        ),
-      ),
-    );
-  }
-
   String _formatDate(DateTime d) {
     return '${d.day.toString().padLeft(2, '0')}/'
         '${d.month.toString().padLeft(2, '0')}/'
@@ -386,9 +346,11 @@ class _TechScreenState
                 : _sortByDateDesc(state.reports);
             return Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: _buildDateHeader(state),
+                ListHeader(
+                  total: displayList.length,
+                  dateStart: state.dateStart,
+                  dateEnd: state.dateEnd,
+                  isSearching: _isSearching,
                 ),
                 Expanded(
                   child: RefreshIndicator(
