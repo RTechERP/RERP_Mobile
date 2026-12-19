@@ -104,66 +104,94 @@ class _TechScreenState
     super.dispose();
   }
 
+  /// Ghép nội dung copy báo cáo theo format chuẩn.
+  ///
+  /// API trả về mỗi hạng mục công việc là một phần tử (kèm lại mã/tên dự án),
+  /// nên phải gom theo dự án trước khi in: mỗi dự án chỉ in một lần các phân mục
+  /// "Mã dự án - Tên dự án", "Nội dung công việc", "Kết quả công việc";
+  /// các phân mục còn lại (tồn đọng, ghi chú, ...) chỉ in một lần duy nhất.
   String _buildCopyContent(List<CopyNullResponse> reports) {
     if (reports.isEmpty) return '';
 
     final buffer = StringBuffer();
     final date = DateTime.tryParse(reports.first.dateReport ?? '');
-    final formattedDate = date != null
-        ? '${date.day.toString().padLeft(2, '0')}/'
-              '${date.month.toString().padLeft(2, '0')}/'
-              '${date.year}'
-        : '';
+    final formattedDate = date != null ? _formatDate(date) : '';
 
     buffer.writeln('Báo cáo công việc ngày $formattedDate');
 
+    // Gom hạng mục theo dự án để tránh lặp lại header của từng phân mục.
+    final grouped = <String, List<CopyNullResponse>>{};
     for (final r in reports) {
-      final projectLine = '${r.projectCode} - ${r.projectName}'.trim();
+      final key = '${r.projectCode ?? ''} - ${r.projectName ?? ''}'.trim();
+      grouped.putIfAbsent(key, () => []).add(r);
+    }
 
+    for (final project in grouped.entries) {
       buffer.writeln('* Mã dự án - Tên dự án:');
-      buffer.writeln(projectLine);
+      buffer.writeln(project.key);
       buffer.writeln('');
 
       buffer.writeln('* Nội dung công việc:');
-      buffer.writeln(_clean(r.mission));
+      buffer.writeln(_joinLines(project.value.map((r) => r.mission)));
       buffer.writeln('');
 
       buffer.writeln('* Kết quả công việc:');
-      buffer.writeln(_clean(r.results));
-      buffer.writeln('');
-
-      buffer.writeln('* Tồn đọng:');
-      buffer.writeln(_cleanOrDefault(r.backlog));
-      buffer.writeln('');
-
-      buffer.writeln('* Ghi chú:');
-      buffer.writeln(_cleanOrDefault(r.note));
-      buffer.writeln('');
-
-      buffer.writeln('* Vấn đề phát sinh:');
-      buffer.writeln(_cleanOrDefault(r.problem));
-      buffer.writeln('');
-
-      buffer.writeln('* Giải pháp cho vấn đề phát sinh:');
-      buffer.writeln(_cleanOrDefault(r.problemSolve));
-      buffer.writeln('');
-
-      buffer.writeln('* Kế hoạch ngày tiếp theo:');
-      buffer.writeln(_clean(r.planNextDay));
+      buffer.writeln(_joinLines(project.value.map((r) => r.results)));
       buffer.writeln('');
     }
+
+    buffer.writeln('* Tồn đọng:');
+    buffer.writeln(_joinLines(reports.map((r) => r.backlog)));
+    buffer.writeln('');
+
+    buffer.writeln('* Ghi chú:');
+    buffer.writeln(_joinLines(reports.map((r) => r.note)));
+    buffer.writeln('');
+
+    buffer.writeln('* Vấn đề phát sinh:');
+    buffer.writeln(_joinLines(reports.map((r) => r.problem)));
+    buffer.writeln('');
+
+    buffer.writeln('* Giải pháp cho vấn đề phát sinh:');
+    buffer.writeln(_joinLines(reports.map((r) => r.problemSolve)));
+    buffer.writeln('');
+
+    buffer.writeln('* Kế hoạch ngày tiếp theo:');
+    buffer.writeln(_joinPlanLines(reports));
 
     return buffer.toString().trim();
   }
 
-  String _clean(String? value) {
-    if (value == null || value.trim().isEmpty) return '- Không có';
-    return value.trim();
+  /// Gộp nội dung của nhiều hạng mục: bỏ dòng trống và giá trị trùng lặp
+  /// (các hạng mục trong cùng ngày thường trả về tồn đọng/ghi chú giống nhau).
+  String _joinLines(Iterable<String?> values) {
+    final unique = <String>[];
+    for (final value in values) {
+      final text = (value ?? '').trim();
+      if (text.isNotEmpty && !unique.contains(text)) unique.add(text);
+    }
+    return unique.isEmpty ? '- Không có' : unique.join('\n');
   }
 
-  String _cleanOrDefault(String? value) {
-    if (value == null || value.trim().isEmpty) return '- Không có';
-    return value.trim();
+  /// Gộp kế hoạch ngày tiếp theo.
+  ///
+  /// API trả về `planNextDay` kèm tiền tố mã hạng mục ("RTC1.26.002_64:") cho
+  /// từng hạng mục, nên bỏ các dòng tiền tố đó rồi mới gộp và loại trùng để
+  /// mỗi nội dung kế hoạch chỉ hiện một lần.
+  String _joinPlanLines(List<CopyNullResponse> reports) {
+    final codeLine = RegExp(r'^[A-Za-z0-9._\-]+:\s*$');
+    final codePrefix = RegExp(r'^[A-Za-z0-9._\-]*\d[A-Za-z0-9._\-]*:\s+');
+
+    final unique = <String>[];
+    for (final r in reports) {
+      for (final raw in r.planNextDay.split('\n')) {
+        var line = raw.trim();
+        if (line.isEmpty || codeLine.hasMatch(line)) continue;
+        line = line.replaceFirst(codePrefix, '').trim();
+        if (line.isNotEmpty && !unique.contains(line)) unique.add(line);
+      }
+    }
+    return unique.isEmpty ? '- Không có' : unique.join('\n');
   }
 
   Widget _buildDateHeader(TechState state) {
