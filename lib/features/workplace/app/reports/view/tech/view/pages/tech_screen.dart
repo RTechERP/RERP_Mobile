@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/features/workplace/app/reg_general/view/pages/rental_vehicle/view/widgets/list_header.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../../../../../base/bloc/index.dart';
 import '../../../../../../../../base/widgets/base_widget.dart';
@@ -16,6 +15,7 @@ import '../../../../../../../../common/constants/index.dart';
 import '../../../../../../../../common/utils/dialog/index.dart';
 import '../../../../../../../../common/utils/navigation/navigation_utils.dart';
 import '../../../../../../../../common/utils/snack_bar_helper.dart';
+import '../../../../../../../../common/widgets/date_range_picker.dart';
 import '../../../../../../../../routes/route_names.dart';
 import '../../../../data/datasource/models/report_model.dart';
 import '../bloc/tech_bloc.dart';
@@ -546,91 +546,18 @@ class _TechScreenState
 }
 
 class TechDateRangePicker {
-  static DateTime _safeAddMonth(DateTime d, int offset) {
-    final target = DateTime(d.year, d.month + offset, 1);
-    final lastDay = DateTime(target.year, target.month + 1, 0).day;
-    final day = d.day.clamp(1, lastDay);
-    return DateTime(target.year, target.month, day);
-  }
-
+  /// Mở bottom sheet chọn khoảng ngày dùng chung [DateRangePicker].
   static void open(BuildContext context, TechBloc bloc) {
-    final now = DateTime.now();
-    final minDate = _safeAddMonth(now, -1);
-    final maxDate = _safeAddMonth(now, 1);
-
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (_) {
-        DateTime? start;
-        DateTime? end;
-
-        return SafeArea(
-          child: SizedBox(
-            height: 420,
-            child: Column(
-              children: [
-                const SizedBox(height: 12),
-                const Text(
-                  'Chọn ngày / khoảng ngày',
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
-                Expanded(
-                  child: SfDateRangePicker(
-                    selectionMode: DateRangePickerSelectionMode.range,
-                    minDate: minDate,
-                    maxDate: maxDate,
-                    initialSelectedRange:
-                        (bloc.state.dateStart != null &&
-                            bloc.state.dateEnd != null)
-                        ? PickerDateRange(
-                            bloc.state.dateStart,
-                            bloc.state.dateEnd,
-                          )
-                        : null,
-                    onSelectionChanged: (args) {
-                      final range = args.value as PickerDateRange?;
-                      start = range?.startDate;
-                      end = range?.endDate ?? range?.startDate;
-                    },
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () => onBack(context),
-                          child: const Text('Huỷ'),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: () {
-                            if (start != null && end != null) {
-                              onBack(context);
-
-                              bloc.add(
-                                TechEvent.changeDateRange(
-                                  dateStart: start!,
-                                  dateEnd: end!,
-                                ),
-                              );
-                            }
-                          },
-                          child: const Text('Áp dụng'),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+      builder: (_) => DateRangePicker(
+        initialStart: bloc.state.dateStart,
+        initialEnd: bloc.state.dateEnd,
+        onApply: (start, end) {
+          bloc.add(TechEvent.changeDateRange(dateStart: start, dateEnd: end));
+        },
+      ),
     );
   }
 }
