@@ -4046,9 +4046,9 @@ mixin _$InventoryCountSaleSheetItem {
   @JsonKey(name: 'ProductName')
   String? get productName => throw _privateConstructorUsedError;
 
-  /// Mã nội bộ sản phẩm (mã mới).
+  /// Mã sản phẩm mới (`ProductNewCode`) — mã dùng để hiển thị và quét.
   @JsonKey(name: 'ProductNewCode')
-  String? get productCodeRtc => throw _privateConstructorUsedError;
+  String? get productNewCode => throw _privateConstructorUsedError;
 
   /// Mã QR của sản phẩm.
   @JsonKey(name: 'QCode')
@@ -4122,7 +4122,7 @@ abstract class $InventoryCountSaleSheetItemCopyWith<$Res> {
       @JsonKey(name: 'ProductSaleID') int? productSaleId,
       @JsonKey(name: 'ProductCode') String? productCode,
       @JsonKey(name: 'ProductName') String? productName,
-      @JsonKey(name: 'ProductNewCode') String? productCodeRtc,
+      @JsonKey(name: 'ProductNewCode') String? productNewCode,
       @JsonKey(name: 'QCode') String? qCode,
       @JsonKey(name: 'Maker') String? maker,
       @JsonKey(name: 'Unit') String? unitName,
@@ -4156,7 +4156,7 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
     Object? productSaleId = freezed,
     Object? productCode = freezed,
     Object? productName = freezed,
-    Object? productCodeRtc = freezed,
+    Object? productNewCode = freezed,
     Object? qCode = freezed,
     Object? maker = freezed,
     Object? unitName = freezed,
@@ -4191,9 +4191,9 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
           ? _value.productName
           : productName // ignore: cast_nullable_to_non_nullable
               as String?,
-      productCodeRtc: freezed == productCodeRtc
-          ? _value.productCodeRtc
-          : productCodeRtc // ignore: cast_nullable_to_non_nullable
+      productNewCode: freezed == productNewCode
+          ? _value.productNewCode
+          : productNewCode // ignore: cast_nullable_to_non_nullable
               as String?,
       qCode: freezed == qCode
           ? _value.qCode
@@ -4263,7 +4263,7 @@ abstract class _$$InventoryCountSaleSheetItemImplCopyWith<$Res>
       @JsonKey(name: 'ProductSaleID') int? productSaleId,
       @JsonKey(name: 'ProductCode') String? productCode,
       @JsonKey(name: 'ProductName') String? productName,
-      @JsonKey(name: 'ProductNewCode') String? productCodeRtc,
+      @JsonKey(name: 'ProductNewCode') String? productNewCode,
       @JsonKey(name: 'QCode') String? qCode,
       @JsonKey(name: 'Maker') String? maker,
       @JsonKey(name: 'Unit') String? unitName,
@@ -4296,7 +4296,7 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
     Object? productSaleId = freezed,
     Object? productCode = freezed,
     Object? productName = freezed,
-    Object? productCodeRtc = freezed,
+    Object? productNewCode = freezed,
     Object? qCode = freezed,
     Object? maker = freezed,
     Object? unitName = freezed,
@@ -4331,9 +4331,9 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
           ? _value.productName
           : productName // ignore: cast_nullable_to_non_nullable
               as String?,
-      productCodeRtc: freezed == productCodeRtc
-          ? _value.productCodeRtc
-          : productCodeRtc // ignore: cast_nullable_to_non_nullable
+      productNewCode: freezed == productNewCode
+          ? _value.productNewCode
+          : productNewCode // ignore: cast_nullable_to_non_nullable
               as String?,
       qCode: freezed == qCode
           ? _value.qCode
@@ -4398,7 +4398,7 @@ class _$InventoryCountSaleSheetItemImpl
       @JsonKey(name: 'ProductSaleID') this.productSaleId,
       @JsonKey(name: 'ProductCode') this.productCode,
       @JsonKey(name: 'ProductName') this.productName,
-      @JsonKey(name: 'ProductNewCode') this.productCodeRtc,
+      @JsonKey(name: 'ProductNewCode') this.productNewCode,
       @JsonKey(name: 'QCode') this.qCode,
       @JsonKey(name: 'Maker') this.maker,
       @JsonKey(name: 'Unit') this.unitName,
@@ -4440,10 +4440,10 @@ class _$InventoryCountSaleSheetItemImpl
   @JsonKey(name: 'ProductName')
   final String? productName;
 
-  /// Mã nội bộ sản phẩm (mã mới).
+  /// Mã sản phẩm mới (`ProductNewCode`) — mã dùng để hiển thị và quét.
   @override
   @JsonKey(name: 'ProductNewCode')
-  final String? productCodeRtc;
+  final String? productNewCode;
 
   /// Mã QR của sản phẩm.
   @override
@@ -4510,7 +4510,7 @@ class _$InventoryCountSaleSheetItemImpl
 
   @override
   String toString() {
-    return 'InventoryCountSaleSheetItem(id: $id, warehouseInventoryCountSaleId: $warehouseInventoryCountSaleId, productSaleId: $productSaleId, productCode: $productCode, productName: $productName, productCodeRtc: $productCodeRtc, qCode: $qCode, maker: $maker, unitName: $unitName, addressBox: $addressBox, locationName: $locationName, productGroupRtcId: $productGroupRtcId, productGroupName: $productGroupName, numberInStore: $numberInStore, quantityActual: $quantityActual, difference: $difference, note: $note, hasCounted: $hasCounted)';
+    return 'InventoryCountSaleSheetItem(id: $id, warehouseInventoryCountSaleId: $warehouseInventoryCountSaleId, productSaleId: $productSaleId, productCode: $productCode, productName: $productName, productNewCode: $productNewCode, qCode: $qCode, maker: $maker, unitName: $unitName, addressBox: $addressBox, locationName: $locationName, productGroupRtcId: $productGroupRtcId, productGroupName: $productGroupName, numberInStore: $numberInStore, quantityActual: $quantityActual, difference: $difference, note: $note, hasCounted: $hasCounted)';
   }
 
   @override
@@ -4529,8 +4529,8 @@ class _$InventoryCountSaleSheetItemImpl
                 other.productCode == productCode) &&
             (identical(other.productName, productName) ||
                 other.productName == productName) &&
-            (identical(other.productCodeRtc, productCodeRtc) ||
-                other.productCodeRtc == productCodeRtc) &&
+            (identical(other.productNewCode, productNewCode) ||
+                other.productNewCode == productNewCode) &&
             (identical(other.qCode, qCode) || other.qCode == qCode) &&
             (identical(other.maker, maker) || other.maker == maker) &&
             (identical(other.unitName, unitName) ||
@@ -4563,7 +4563,7 @@ class _$InventoryCountSaleSheetItemImpl
       productSaleId,
       productCode,
       productName,
-      productCodeRtc,
+      productNewCode,
       qCode,
       maker,
       unitName,
@@ -4601,7 +4601,7 @@ abstract class _InventoryCountSaleSheetItem
           @JsonKey(name: 'ProductSaleID') final int? productSaleId,
           @JsonKey(name: 'ProductCode') final String? productCode,
           @JsonKey(name: 'ProductName') final String? productName,
-          @JsonKey(name: 'ProductNewCode') final String? productCodeRtc,
+          @JsonKey(name: 'ProductNewCode') final String? productNewCode,
           @JsonKey(name: 'QCode') final String? qCode,
           @JsonKey(name: 'Maker') final String? maker,
           @JsonKey(name: 'Unit') final String? unitName,
@@ -4644,9 +4644,9 @@ abstract class _InventoryCountSaleSheetItem
   String? get productName;
   @override
 
-  /// Mã nội bộ sản phẩm (mã mới).
+  /// Mã sản phẩm mới (`ProductNewCode`) — mã dùng để hiển thị và quét.
   @JsonKey(name: 'ProductNewCode')
-  String? get productCodeRtc;
+  String? get productNewCode;
   @override
 
   /// Mã QR của sản phẩm.

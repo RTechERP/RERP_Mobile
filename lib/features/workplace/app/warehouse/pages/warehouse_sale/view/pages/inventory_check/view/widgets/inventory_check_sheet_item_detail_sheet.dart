@@ -50,8 +50,7 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                   title: 'Thông tin sản phẩm',
                   children: [
                     _gridRow(
-                      _gridCell('Mã sản phẩm', _orDash(item.productCode)),
-                      _gridCell('Mã nội bộ', _orDash(item.productCodeRtc)),
+                      _gridCell('Mã sản phẩm', _orDash(item.productNewCode)),
                     ),
                     _gridRow(
                       _gridCell('Nhà sản xuất', _orDash(item.maker)),
@@ -166,7 +165,7 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      '${_orDash(item.productCode)}  •  ${_orDash(item.productCodeRtc)}',
+                      _orDash(item.productNewCode),
                       style: const TextStyle(
                         fontSize: 12,
                         color: AppColors.gray,

@@ -82,6 +82,8 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
               const SizedBox(height: 8),
 
               /// ===== HEADER: STT + MÃ SẢN PHẨM + TÊN SẢN PHẨM =====
+              /// Mã hiển thị là `ProductNewCode` (mã nội bộ mới), không dùng
+              /// `ProductCode` cũ.
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -120,7 +122,7 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          _text(item.productCode),
+                          _text(item.productNewCode),
                           style: const TextStyle(
                             fontSize: 11.5,
                             color: AppColors.gray,

@@ -856,6 +856,36 @@ class _InventoryCheckSaleSheetScreenState
           ),
         ),
 
+        /// ===== THANH TIÊU ĐỀ DANH SÁCH SẢN PHẨM =====
+        /// Đặt ngay dưới thanh vị trí: đây là thông tin phạm vi danh sách đang
+        /// xem, nên thuộc cùng cụm với vị trí thay vì chen giữa ô quét / nút
+        /// xác nhận và danh sách card.
+        ///
+        /// Chip trạng thái lọc nằm bên trái, icon + số liệu (vd "0/26") nằm
+        /// bên phải. Cả thanh nằm trong một khối nền nhạt bo góc để tách khỏi
+        /// danh sách card bên dưới; chip co giãn được nên nhãn dài
+        /// ("Chưa kiểm - không tồn") tự ellipsis, không làm tràn Row.
+        SliverToBoxAdapter(
+          child: Container(
+            margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+            padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+            decoration: BoxDecoration(
+              color: AppColors.backgroundLight,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.borderColor),
+            ),
+            child: Row(
+              children: [
+                /// ===== CHIP TRẠNG THÁI LỌC =====
+                Expanded(child: _buildFilterChip(state)),
+
+                /// ===== SỐ LIỆU DANH SÁCH =====
+                _buildCountBadge(state),
+              ],
+            ),
+          ),
+        ),
+
         /// ===== Ô SẢN PHẨM VỪA QUÉT (mã / tên) =====
         SliverToBoxAdapter(
           child: _ScanField(
@@ -871,76 +901,6 @@ class _InventoryCheckSaleSheetScreenState
           child: _ConfirmLocationButton(
             stagedCount: state.stagedCountEdits.length,
             onPressed: () => _handleConfirmLocation(),
-          ),
-        ),
-
-        /// ===== TIÊU ĐỀ DANH SÁCH SẢN PHẨM =====
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.inventory_2_outlined,
-                  size: 16,
-                  color: AppColors.secondaryERP,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  _sheetTitle(state),
-                  style: const TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.enableText,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  _sheetCountLabel(state),
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.gray,
-                  ),
-                ),
-                const Spacer(),
-                if (_sheetFilterLabel(state) != null) ...[
-                  const SizedBox(width: 6),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: _sheetFilterColor(state).withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: _sheetFilterColor(state).withValues(alpha: 0.4),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.filter_alt,
-                          size: 11,
-                          color: _sheetFilterColor(state),
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          _sheetFilterLabel(state)!,
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                            color: _sheetFilterColor(state),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ],
-            ),
           ),
         ),
 
@@ -1135,8 +1095,9 @@ class _InventoryCheckSaleSheetScreenState
     }
 
     // Fill đúng 2 chỗ: mã sản phẩm (dòng trên) và tên sản phẩm (dòng dưới),
-    // lấy theo dữ liệu danh mục của sản phẩm khớp mã QR vừa quét.
-    final productCode = (target.productCode ?? code).trim();
+    // lấy theo dữ liệu danh mục của sản phẩm khớp mã QR vừa quét. Mã hiển thị
+    // là `ProductNewCode` (mã nội bộ mới) thay cho `ProductCode` cũ.
+    final productCode = (target.productNewCode ?? code).trim();
     setState(() {
       _scanProductName = target.productName;
       _scanMatched = true;
@@ -1193,15 +1154,12 @@ class _InventoryCheckSaleSheetScreenState
 
   /// Mã vừa quét có khớp sản phẩm hay không.
   ///
-  /// So khớp chính xác với các mã nhận diện của sản phẩm: mã sản phẩm,
-  /// mã nội bộ và mã QR.
+  /// So khớp chính xác với `ProductNewCode` (mã nội bộ mới) của sản phẩm.
   bool _matchesItemCode(InventoryCountSaleSheetItem item, String code) {
     final target = code.trim().toLowerCase();
     if (target.isEmpty) return false;
 
-    return _equalsCode(item.productCode, target) ||
-        _equalsCode(item.productCodeRtc, target) ||
-        _equalsCode(item.qCode, target);
+    return _equalsCode(item.productNewCode, target);
   }
 
   /// So khớp chính xác một mã trong sản phẩm với mã vừa quét.
@@ -1234,16 +1192,94 @@ class _InventoryCheckSaleSheetScreenState
   /// Tên vị trí đang được chọn để lọc (null = không lọc theo vị trí).
   String? _selectedLocationName() => _locationFilterLabel;
 
+  /// Chip trạng thái lọc ở header danh sách sản phẩm.
+  ///
+  /// Không có bộ lọc trạng thái (hoặc lọc "Tất cả") thì hiển thị chip trung
+  /// tính "Tất cả sản phẩm" để header luôn cân đối, không bị trống một bên.
+  Widget _buildFilterChip(InventoryCheckSaleState state) {
+    final label = _sheetFilterLabel(state);
+    final color = _sheetFilterColor(state);
+
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: color.withValues(alpha: 0.35)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.filter_alt, size: 12, color: color),
+            const SizedBox(width: 5),
+            Flexible(
+              child: Text(
+                label ?? 'Tất cả sản phẩm',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: color,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Badge số liệu danh sách sản phẩm (vd "0/26") ở cuối header.
+  ///
+  /// Số liệu ý nghĩa theo bộ lọc đang chọn (xem [_sheetCountLabel]); badge
+  /// dùng màu trung tính để không tranh màu với chip trạng thái.
+  Widget _buildCountBadge(InventoryCheckSaleState state) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.borderColor),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.inventory_2_outlined,
+            size: 12,
+            color: AppColors.secondaryERP,
+          ),
+          const SizedBox(width: 5),
+          Text(
+            _sheetCountLabel(state),
+            maxLines: 1,
+            style: const TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w800,
+              color: AppColors.heading,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   /// Nhãn bộ lọc trạng thái kiểm kê đang áp dụng (null = không lọc trạng thái).
   ///
-  /// Hiển thị trên tiêu đề danh sách sản phẩm để người dùng biết đang xem
-  /// phần nào — ví dụ sau khi bấm ô "Chưa có" thì lọc "Chưa kiểm".
+  /// Hiển thị trong chip ở header danh sách sản phẩm để người dùng biết đang
+  /// xem phần nào, vd "Chưa kiểm - có tồn".
   String? _sheetFilterLabel(InventoryCheckSaleState state) {
     return switch (state.sheetFilter) {
       null => null,
       InventoryCheckSaleSheetFilter.all => 'Tất cả',
       InventoryCheckSaleSheetFilter.counted => 'Đã kiểm',
       InventoryCheckSaleSheetFilter.notCounted => 'Chưa kiểm',
+      InventoryCheckSaleSheetFilter.notCountedInStock => 'Chưa kiểm - có tồn',
+      InventoryCheckSaleSheetFilter.notCountedOutStock =>
+        'Chưa kiểm - không tồn',
       InventoryCheckSaleSheetFilter.difference => 'Chênh lệch',
     };
   }
@@ -1254,26 +1290,16 @@ class _InventoryCheckSaleSheetScreenState
     return switch (state.sheetFilter) {
       InventoryCheckSaleSheetFilter.counted => AppColors.stateSuccessColor,
       InventoryCheckSaleSheetFilter.notCounted => AppColors.stateWarningColor,
+      InventoryCheckSaleSheetFilter.notCountedInStock =>
+        AppColors.stateWarningColor,
+      InventoryCheckSaleSheetFilter.notCountedOutStock =>
+        AppColors.stateWarningColor,
       InventoryCheckSaleSheetFilter.difference => AppColors.stateErrorColor,
       _ => AppColors.gray,
     };
   }
 
-  /// Tiêu đề danh sách sản phẩm theo bộ lọc trạng thái đang áp dụng.
-  ///
-  /// `null` (không lọc trạng thái) và "Tất cả" đều hiển thị "Sản phẩm" — trạng
-  /// thái đang áp dụng đã hiện ở chip bộ lọc cạnh bên.
-  String _sheetTitle(InventoryCheckSaleState state) {
-    return switch (state.sheetFilter) {
-      null => 'Sản phẩm',
-      InventoryCheckSaleSheetFilter.all => 'Sản phẩm',
-      InventoryCheckSaleSheetFilter.counted => 'Sản phẩm đã kiểm',
-      InventoryCheckSaleSheetFilter.notCounted => 'Sản phẩm chưa kiểm',
-      InventoryCheckSaleSheetFilter.difference => 'Sản phẩm chênh lệch',
-    };
-  }
-
-  /// Số liệu hiển thị cạnh tiêu đề danh sách sản phẩm.
+  /// Số liệu hiển thị cạnh icon danh sách sản phẩm.
   ///
   /// - "Tất cả" → tổng số sản phẩm trong phạm vi (vd "26").
   /// - "Đã kiểm" / "Chưa kiểm" → số đã kiểm / tổng của nhóm đang lọc
@@ -1284,13 +1310,15 @@ class _InventoryCheckSaleSheetScreenState
     switch (state.sheetFilter) {
       case null:
       case InventoryCheckSaleSheetFilter.all:
-        return '(${state.scopedItemCount})';
+        return '${state.scopedItemCount}';
       case InventoryCheckSaleSheetFilter.counted:
       case InventoryCheckSaleSheetFilter.notCounted:
-        return '(${state.filteredCountedCount}/${state.visibleSheetItems.length})';
+      case InventoryCheckSaleSheetFilter.notCountedInStock:
+      case InventoryCheckSaleSheetFilter.notCountedOutStock:
+        return '${state.filteredCountedCount}/${state.visibleSheetItems.length}';
       case InventoryCheckSaleSheetFilter.difference:
         final total = _formatQty(state.scopedDifferenceQuantity);
-        return '(${state.filteredCountedDifferenceCount}/$total)';
+        return '${state.filteredCountedDifferenceCount}/$total';
     }
   }
 

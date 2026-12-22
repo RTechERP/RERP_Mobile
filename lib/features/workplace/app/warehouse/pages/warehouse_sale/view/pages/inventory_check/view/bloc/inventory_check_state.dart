@@ -209,6 +209,12 @@ enum InventoryCheckSaleSheetFilter {
   /// Chỉ hiển thị sản phẩm chưa kiểm kê.
   notCounted('Chưa kiểm'),
 
+  /// Sản phẩm chưa kiểm kê và còn tồn trong kho (mã có tồn).
+  notCountedInStock('Chưa kiểm - có tồn'),
+
+  /// Sản phẩm chưa kiểm kê và không còn tồn trong kho (mã không có tồn).
+  notCountedOutStock('Chưa kiểm - không tồn'),
+
   /// Chỉ hiển thị sản phẩm có chênh lệch số lượng.
   difference('Chênh lệch');
 
@@ -672,14 +678,20 @@ class InventoryCheckSaleState extends BaseBlocState {
   /// Số lượng sản phẩm ứng với từng trạng thái kiểm kê trong phạm vi đang xem.
   ///
   /// Dùng để hiển thị số lượng cạnh nhãn trong sheet bộ lọc — người dùng thấy
-  /// được ngay mỗi trạng thái có bao nhiêu sản phẩm.
+  /// được ngay mỗi trạng thái có bao nhiêu sản phẩm. Nhóm "Chưa kiểm" được tách
+  /// thêm theo tồn kho: mã có tồn và mã không có tồn.
   Map<InventoryCheckSaleSheetFilter, int> get scopedFilterCounts {
     final items = _scopedSheetItems;
+    final notCountedItems = items.where((item) => !isCounted(item)).toList();
     return {
       InventoryCheckSaleSheetFilter.all: items.length,
       InventoryCheckSaleSheetFilter.counted: items.where(isCounted).length,
-      InventoryCheckSaleSheetFilter.notCounted: items
-          .where((item) => !isCounted(item))
+      InventoryCheckSaleSheetFilter.notCounted: notCountedItems.length,
+      InventoryCheckSaleSheetFilter.notCountedInStock: notCountedItems
+          .where(hasStock)
+          .length,
+      InventoryCheckSaleSheetFilter.notCountedOutStock: notCountedItems
+          .where((item) => !hasStock(item))
           .length,
       InventoryCheckSaleSheetFilter.difference: items.where((item) {
         final difference = differenceOf(item);
@@ -687,6 +699,13 @@ class InventoryCheckSaleState extends BaseBlocState {
       }).length,
     };
   }
+
+  /// Dòng sản phẩm còn tồn trong kho hay không (`InventoryQuantity > 0`).
+  ///
+  /// Dùng tách nhóm "Chưa kiểm" thành mã có tồn (cần đếm) và mã không có tồn
+  /// (chỉ cần xác nhận).
+  static bool hasStock(InventoryCountSaleSheetItem item) =>
+      item.numberInStore > 0;
 
   /// Dòng sản phẩm đã được quét mã hay chưa.
   bool isScanned(InventoryCountSaleSheetItem item) {
@@ -747,8 +766,7 @@ class InventoryCheckSaleState extends BaseBlocState {
     InventoryCountSaleSheetItem item,
     String keyword,
   ) {
-    return (item.productCode ?? '').toLowerCase().contains(keyword) ||
-        (item.productCodeRtc ?? '').toLowerCase().contains(keyword) ||
+    return (item.productNewCode ?? '').toLowerCase().contains(keyword) ||
         (item.productName ?? '').toLowerCase().contains(keyword) ||
         (item.maker ?? '').toLowerCase().contains(keyword) ||
         (item.addressBox ?? '').toLowerCase().contains(keyword) ||
@@ -766,6 +784,10 @@ class InventoryCheckSaleState extends BaseBlocState {
         return isCounted(item);
       case InventoryCheckSaleSheetFilter.notCounted:
         return !isCounted(item);
+      case InventoryCheckSaleSheetFilter.notCountedInStock:
+        return !isCounted(item) && hasStock(item);
+      case InventoryCheckSaleSheetFilter.notCountedOutStock:
+        return !isCounted(item) && !hasStock(item);
       case InventoryCheckSaleSheetFilter.difference:
         final difference = differenceOf(item);
         return difference != null && difference != 0;

@@ -7,9 +7,10 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 
 /// Bottom sheet bộ lọc danh sách sản phẩm của phiếu kiểm kê.
 ///
-/// Chỉ còn choice group chọn trạng thái kiểm kê (Tất cả / Đã kiểm / Chưa kiểm /
-/// Chênh lệch). Nhóm sản phẩm đã tách thành tab riêng ("Nhóm SP") và tìm kiếm
-/// nằm trên icon AppBar nên không có ở đây.
+/// Choice group chọn trạng thái kiểm kê (Tất cả / Đã kiểm / Chưa kiểm / Chưa
+/// kiểm - có tồn / Chưa kiểm - không tồn / Chênh lệch). Nhóm sản phẩm đã tách
+/// thành tab riêng ("Nhóm SP") và tìm kiếm nằm trên icon AppBar nên không có ở
+/// đây.
 class InventoryCheckSaleSheetFilterSheet extends StatefulWidget {
   const InventoryCheckSaleSheetFilterSheet({
     super.key,
@@ -151,6 +152,24 @@ class _InventoryCheckSaleSheetFilterSheetState
                           label: _countLabel(
                             InventoryCheckSaleSheetFilter.notCounted,
                             'Chưa kiểm',
+                          ),
+                          selectedColor: AppColors.primaryERP,
+                        ),
+                        FormChoiceOption(
+                          value:
+                              InventoryCheckSaleSheetFilter.notCountedInStock,
+                          label: _countLabel(
+                            InventoryCheckSaleSheetFilter.notCountedInStock,
+                            'Chưa kiểm - có tồn',
+                          ),
+                          selectedColor: AppColors.primaryERP,
+                        ),
+                        FormChoiceOption(
+                          value:
+                              InventoryCheckSaleSheetFilter.notCountedOutStock,
+                          label: _countLabel(
+                            InventoryCheckSaleSheetFilter.notCountedOutStock,
+                            'Chưa kiểm - không tồn',
                           ),
                           selectedColor: AppColors.primaryERP,
                         ),

@@ -351,8 +351,8 @@ class InventoryCountSaleSheetItem with _$InventoryCountSaleSheetItem {
     /// Tên sản phẩm.
     @JsonKey(name: 'ProductName') String? productName,
 
-    /// Mã nội bộ sản phẩm (mã mới).
-    @JsonKey(name: 'ProductNewCode') String? productCodeRtc,
+    /// Mã sản phẩm mới (`ProductNewCode`) — mã dùng để hiển thị và quét.
+    @JsonKey(name: 'ProductNewCode') String? productNewCode,
 
     /// Mã QR của sản phẩm.
     @JsonKey(name: 'QCode') String? qCode,

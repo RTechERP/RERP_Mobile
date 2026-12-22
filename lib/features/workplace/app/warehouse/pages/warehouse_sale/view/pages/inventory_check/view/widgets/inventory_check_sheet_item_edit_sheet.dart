@@ -202,7 +202,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  _orDash(item.productCode),
+                  _orDash(item.productNewCode),
                   style: const TextStyle(fontSize: 12, color: AppColors.gray),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
