@@ -28,7 +28,12 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 /// Màn "Kiểm kê kho": danh sách đợt kiểm kê theo khoảng ngày, kho và nhân viên
 /// kiểm kê.
 class InventoryCheckSaleScreen extends StatefulWidget {
-  const InventoryCheckSaleScreen({super.key});
+  const InventoryCheckSaleScreen({super.key, this.areaId});
+
+  /// `areaId` của khu vực đang chọn (vd. `warehouse_area:ha_noi`).
+  ///
+  /// Truyền xuống màn tạo đợt để kho kiểm kê tự map theo khu vực.
+  final String? areaId;
 
   @override
   State<InventoryCheckSaleScreen> createState() =>
@@ -210,6 +215,9 @@ class _InventoryCheckSaleScreenState
         onPressed: () async {
           final created = await context.push<bool>(
             RouteNames.warehouseSaleInventoryCheckAdd,
+            // Truyền khu vực xuống để màn tạo tự map kho kiểm kê (vd. HN →
+            // kho HN) và tải sẵn nhóm sản phẩm của kho đó.
+            extra: {'areaId': widget.areaId},
           );
           if (!mounted) return;
           if (created == true) {
@@ -444,8 +452,8 @@ class _InventoryCheckSaleScreenState
       initialProductGroupId: state.productGroupId,
       initialDateStart: state.dateStart,
       initialDateEnd: state.dateEnd,
-      onLoadProductGroups: (warehouseId) =>
-          bloc.loadProductGroups(warehouseId),      onApply:
+      onLoadProductGroups: (warehouseId) => bloc.loadProductGroups(warehouseId),
+      onApply:
           ({
             required String keyword,
             required int? employeeId,

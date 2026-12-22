@@ -2010,12 +2010,20 @@ class AppRouter {
       // Warehouse Sale - Kiểm kê (copy từ kho Demo)
       GoRoute(
         path: RouteNames.warehouseSaleInventoryCheck,
-        builder: (context, state) => const InventoryCheckSaleScreen(),
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          return InventoryCheckSaleScreen(areaId: extra?['areaId'] as String?);
+        },
       ),
 
       GoRoute(
         path: RouteNames.warehouseSaleInventoryCheckAdd,
-        builder: (context, state) => const InventoryCheckSaleAddScreen(),
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          return InventoryCheckSaleAddScreen(
+            areaId: extra?['areaId'] as String?,
+          );
+        },
       ),
 
       GoRoute(
