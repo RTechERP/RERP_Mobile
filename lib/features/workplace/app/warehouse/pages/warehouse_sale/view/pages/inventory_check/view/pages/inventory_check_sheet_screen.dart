@@ -140,7 +140,10 @@ class _InventoryCheckSaleSheetScreenState
   StreamSubscription<Map<String, dynamic>>? _scanSub;
 
   /// Ô nhập mã sản phẩm (người dùng gõ tay hoặc quét PDA điền vào).
-  final TextEditingController _scanController = TextEditingController();
+  ///
+  /// Controller tự tô màu để phân biệt mã sản phẩm (màu nhấn) với mã nội bộ
+  /// (xám) khi cả hai cùng nằm trên một dòng.
+  final _ScanCodeController _scanController = _ScanCodeController();
 
   /// Tên sản phẩm khớp với mã đang nhập — hiển thị dưới ô nhập (chỉ đọc).
   String? _scanProductName;
@@ -408,6 +411,16 @@ class _InventoryCheckSaleSheetScreenState
     );
   }
 
+  /// Kết thúc lượt tìm kiếm: đóng ô nhập nhưng giữ nguyên từ khoá đang áp dụng.
+  ///
+  /// Dùng khi người dùng bấm "search" trên bàn phím. Nút đóng (X) mới là thao
+  /// tác xoá từ khoá (xem [_toggleSearch]).
+  void _completeSearch() {
+    _searchFocusNode.unfocus();
+    if (!_isSearching) return;
+    setState(() => _isSearching = false);
+  }
+
   /// Bật/tắt chế độ tìm kiếm (tiêu đề AppBar ↔ ô nhập).
   void _toggleSearch() {
     if (_isSearching) {
@@ -441,16 +454,17 @@ class _InventoryCheckSaleSheetScreenState
       textInputAction: TextInputAction.search,
       onChanged: _onSearchChanged,
 
-      /// Bấm "search" trên bàn phím chỉ thu bàn phím lại: từ khoá vẫn giữ
-      /// nguyên để danh sách đang lọc khớp với nội dung ô nhập.
-      onSubmitted: (_) => _searchFocusNode.unfocus(),
+      /// Bấm "search" trên bàn phím: kết thúc lượt tìm kiếm — thu ô nhập lại
+      /// nhưng GIỮ từ khoá để danh sách vẫn đang lọc (icon bộ lọc chuyển màu
+      /// nhấn báo đang có từ khoá áp dụng). Khác nút đóng: nút đóng xoá từ khoá.
+      onSubmitted: (_) => _completeSearch(),
       style: const TextStyle(fontSize: 15),
       decoration: InputDecoration(
         isDense: true,
         hintText: switch (_tab) {
           _SheetTab.productGroups => 'Tìm nhóm sản phẩm',
           _SheetTab.locations => 'Tìm vị trí theo tên / mã',
-          _SheetTab.products => 'Tìm sản phẩm theo mã / tên',
+          _SheetTab.products => 'Tìm theo mã sản phẩm / mã nội bộ / tên',
         },
         hintStyle: const TextStyle(fontSize: 14, color: AppColors.gray),
         prefixIcon: const Icon(Icons.search, size: 18, color: AppColors.gray),
@@ -837,8 +851,10 @@ class _InventoryCheckSaleSheetScreenState
       return;
     }
 
-    // Đang tìm kiếm thì xoá từ khoá vì mỗi tab lọc theo tiêu chí khác nhau.
+    // Đang tìm kiếm thì đóng ô tìm kiếm và xoá từ khoá vì mỗi tab lọc theo
+    // tiêu chí khác nhau.
     if (_isSearching) {
+      _searchFocusNode.unfocus();
       _searchController.clear();
       if (_tab == _SheetTab.productGroups) {
         setState(() => _productGroupKeyword = '');
@@ -849,7 +865,10 @@ class _InventoryCheckSaleSheetScreenState
       }
     }
 
-    setState(() => _tab = tab);
+    setState(() {
+      _tab = tab;
+      _isSearching = false;
+    });
 
     // Vào tab sản phẩm: bắt đầu nghe mã quét từ phần cứng PDA. Bộ lọc
     // trạng thái mặc định là "Chưa kiểm" (đặt sẵn khi tải phiếu) và giữ
@@ -993,6 +1012,7 @@ class _InventoryCheckSaleSheetScreenState
                   stagedQuantity:
                       state.stagedCountEdits[item.stagedKey]?.quantityActual,
                   locationLabel: state.displayLocationOf(item),
+                  note: state.displayNoteOf(item),
                   isScanned: state.isScanned(item),
                   onTap: () => _handleItemTap(item),
                 );
@@ -1174,16 +1194,18 @@ class _InventoryCheckSaleSheetScreenState
     }
 
     // Fill đúng 2 chỗ: mã sản phẩm (dòng trên) và tên sản phẩm (dòng dưới),
-    // lấy theo dữ liệu danh mục của sản phẩm khớp mã QR vừa quét. Mã hiển thị
-    // là `ProductNewCode` (mã nội bộ mới) thay cho `ProductCode` cũ.
-    final productCode = (target.productNewCode ?? code).trim();
+    // lấy theo dữ liệu danh mục của sản phẩm khớp mã QR vừa quét. Ô nhập chỉ
+    // chứa mã vừa quét; mã sản phẩm gốc và mã nội bộ được hiển thị riêng có
+    // nhãn ở dòng thông tin bên dưới (xem [_ScanField]).
+    final productCode = (target.productCode ?? '').trim();
+    final newCode = (target.productNewCode ?? '').trim();
     setState(() {
       _scanProductName = target.productName;
       _scanMatched = true;
     });
-    _scanController.value = TextEditingValue(
-      text: productCode,
-      selection: TextSelection.collapsed(offset: productCode.length),
+    _scanController.setCodes(
+      productCode: productCode.isEmpty ? null : productCode,
+      newCode: newCode.isEmpty ? null : newCode,
     );
 
     bloc.add(InventoryCheckSaleEvent.countScannedItem(target));
@@ -1233,12 +1255,15 @@ class _InventoryCheckSaleSheetScreenState
 
   /// Mã vừa quét có khớp sản phẩm hay không.
   ///
-  /// So khớp chính xác với `ProductNewCode` (mã nội bộ mới) của sản phẩm.
+  /// So khớp chính xác với `ProductNewCode` (mã nội bộ mới) hoặc
+  /// `ProductCode` (mã sản phẩm gốc) vì tem hàng thực tế có thể in một trong
+  /// hai mã.
   bool _matchesItemCode(InventoryCountSaleSheetItem item, String code) {
     final target = code.trim().toLowerCase();
     if (target.isEmpty) return false;
 
-    return _equalsCode(item.productNewCode, target);
+    return _equalsCode(item.productNewCode, target) ||
+        _equalsCode(item.productCode, target);
   }
 
   /// So khớp chính xác một mã trong sản phẩm với mã vừa quét.
@@ -1545,7 +1570,7 @@ class _ScanField extends StatelessWidget {
             style: const TextStyle(fontSize: 13, color: AppColors.enableText),
             decoration: InputDecoration(
               isDense: true,
-              hintText: 'Mã sản phẩm',
+              hintText: 'Mã sản phẩm / mã nội bộ',
               hintStyle: const TextStyle(fontSize: 12.5, color: AppColors.gray),
               prefixIcon: Icon(
                 isMatched ? Icons.check_circle : Icons.qr_code_scanner,
@@ -1600,8 +1625,6 @@ class _ScanField extends StatelessWidget {
                           ? AppColors.gray
                           : AppColors.enableText,
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
@@ -1609,6 +1632,60 @@ class _ScanField extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Controller của ô quét: giữ 2 mã và tô màu khác nhau cho từng mã.
+///
+/// Mã sản phẩm (mã gốc in trên tem hàng) tô màu nhấn, mã nội bộ (mã mới dùng
+/// để quét) tô xám để người dùng phân biệt ngay trên cùng một dòng.
+class _ScanCodeController extends TextEditingController {
+  /// Mã sản phẩm gốc (null = chưa có).
+  String? _productCode;
+
+  /// Mã nội bộ / mã mới (null = chưa có).
+  String? _newCode;
+
+  /// Gán 2 mã và hiển thị dạng `mã sản phẩm - mã nội bộ`.
+  void setCodes({String? productCode, String? newCode}) {
+    _productCode = productCode;
+    _newCode = newCode;
+    text = [
+      if ((productCode ?? '').isNotEmpty) productCode,
+      if ((newCode ?? '').isNotEmpty) newCode,
+    ].join(' - ');
+    selection = TextSelection.collapsed(offset: text.length);
+  }
+
+  @override
+  TextSpan buildTextSpan({
+    required BuildContext context,
+    TextStyle? style,
+    required bool withComposing,
+  }) {
+    final old = (_productCode ?? '').trim();
+    final inner = (_newCode ?? '').trim();
+
+    // Người dùng gõ tay / chưa quét: hiển thị nguyên văn, không tô màu riêng.
+    if (old.isEmpty || inner.isEmpty) {
+      return TextSpan(text: text, style: style);
+    }
+
+    final separator = text.substring(old.length, text.length - inner.length);
+    return TextSpan(
+      style: style,
+      children: [
+        TextSpan(
+          text: old,
+          style: const TextStyle(color: AppColors.secondaryERP),
+        ),
+        TextSpan(text: separator, style: style),
+        TextSpan(
+          text: inner,
+          style: const TextStyle(color: AppColors.gray),
+        ),
+      ],
     );
   }
 }

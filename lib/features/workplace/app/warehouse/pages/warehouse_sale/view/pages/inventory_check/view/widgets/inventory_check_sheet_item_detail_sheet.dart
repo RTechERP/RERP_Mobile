@@ -50,7 +50,8 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                   title: 'Thông tin sản phẩm',
                   children: [
                     _gridRow(
-                      _gridCell('Mã sản phẩm', _orDash(item.productNewCode)),
+                      _gridCell('Mã sản phẩm', _orDash(item.productCode)),
+                      _gridCell('Mã nội bộ', _orDash(item.productNewCode)),
                     ),
                     _gridRow(
                       _gridCell('Nhà sản xuất', _orDash(item.maker)),
@@ -152,6 +153,7 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    /// Tên sản phẩm — hiển thị đầy đủ, tự giãn nhiều dòng.
                     Text(
                       _orDash(item.productName),
                       style: const TextStyle(
@@ -160,12 +162,15 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                         color: AppColors.enableText,
                         height: 1.3,
                       ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 3),
+                    /// Mã sản phẩm gốc + mã nội bộ (mã mới).
                     Text(
-                      _orDash(item.productNewCode),
+                      [
+                        _orDash(item.productCode),
+                        if ((item.productNewCode ?? '').trim().isNotEmpty)
+                          item.productNewCode!.trim(),
+                      ].join(' · '),
                       style: const TextStyle(
                         fontSize: 12,
                         color: AppColors.gray,

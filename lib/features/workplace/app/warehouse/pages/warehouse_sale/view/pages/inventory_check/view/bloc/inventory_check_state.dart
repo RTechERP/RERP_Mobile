@@ -776,6 +776,18 @@ class InventoryCheckSaleState extends BaseBlocState {
     return null;
   }
 
+  /// Ghi chú hiển thị của một dòng sản phẩm (null = không có ghi chú).
+  ///
+  /// Ưu tiên ghi chú vừa nhập trong nháp (bottom sheet), sau đó tới ghi chú
+  /// server trả về trong phiếu. Nháp đứng trước vì đó là nội dung người dùng
+  /// vừa sửa nhưng phiếu chưa tải lại.
+  String? displayNoteOf(InventoryCountSaleSheetItem item) {
+    final staged = (stagedCountEdits[item.stagedKey]?.note ?? '').trim();
+    if (staged.isNotEmpty) return staged;
+    final server = (item.note ?? '').trim();
+    return server.isEmpty ? null : server;
+  }
+
   /// Chuẩn hoá 1 chuỗi vị trí: gộp mọi khoảng trắng về 1 dấu cách và bỏ khoảng
   /// trắng đầu / cuối. Trả về chuỗi rỗng với giá trị rỗng hoặc `.`.
   static String normalizeLocationName(String? raw) {
@@ -789,11 +801,17 @@ class InventoryCheckSaleState extends BaseBlocState {
   /// Dùng đúng bộ trường mà API `get-inventory-sheet` hỗ trợ lọc:
   /// `ProductCode`, `ProductName`, `ProductNewCode`, `Maker`, `AddressBox`,
   /// `LocationName`, `ProductGroupName`.
+  /// So khớp từ khoá với một dòng sản phẩm.
+  ///
+  /// Ưu tiên đúng 3 trường người dùng hay tìm: mã sản phẩm gốc (`ProductCode`),
+  /// mã nội bộ / mã mới (`ProductNewCode`) và tên sản phẩm. Các trường còn lại
+  /// (hãng, vị trí, nhóm) vẫn được so khớp để không mất khả năng lọc cũ.
   static bool _matchesSheetKeyword(
     InventoryCountSaleSheetItem item,
     String keyword,
   ) {
-    return (item.productNewCode ?? '').toLowerCase().contains(keyword) ||
+    return (item.productCode ?? '').toLowerCase().contains(keyword) ||
+        (item.productNewCode ?? '').toLowerCase().contains(keyword) ||
         (item.productName ?? '').toLowerCase().contains(keyword) ||
         (item.maker ?? '').toLowerCase().contains(keyword) ||
         (item.addressBox ?? '').toLowerCase().contains(keyword) ||

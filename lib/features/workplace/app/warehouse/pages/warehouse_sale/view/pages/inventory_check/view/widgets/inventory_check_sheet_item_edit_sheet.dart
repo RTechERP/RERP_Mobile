@@ -244,6 +244,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                /// Tên sản phẩm — hiển thị đầy đủ, tự giãn nhiều dòng.
                 Text(
                   _orDash(item.productName),
                   style: const TextStyle(
@@ -254,8 +255,13 @@ class _InventoryCheckSaleSheetItemEditSheetState
                   ),
                 ),
                 const SizedBox(height: 3),
+                /// Mã sản phẩm gốc + mã nội bộ (mã mới).
                 Text(
-                  _orDash(item.productNewCode),
+                  [
+                    _orDash(item.productCode),
+                    if ((item.productNewCode ?? '').trim().isNotEmpty)
+                      item.productNewCode!.trim(),
+                  ].join(' · '),
                   style: const TextStyle(fontSize: 12, color: AppColors.gray),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

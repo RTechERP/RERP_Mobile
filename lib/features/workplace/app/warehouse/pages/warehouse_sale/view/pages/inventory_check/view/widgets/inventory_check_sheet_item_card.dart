@@ -21,6 +21,7 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
     required this.index,
     this.stagedQuantity,
     this.locationLabel,
+    this.note,
     this.isScanned = false,
     this.onTap,
   });
@@ -38,6 +39,10 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
   /// Có giá trị khi người dùng vừa chọn vị trí mới ở bottom sheet nhập số
   /// lượng nhưng phiếu chưa tải lại.
   final String? locationLabel;
+
+  /// Ghi chú của dòng: ghi chú nháp vừa nhập ở bottom sheet, hoặc ghi chú
+  /// server trả về trong phiếu (null/rỗng = không hiển thị).
+  final String? note;
 
   /// Dòng này đã được quét mã (chưa lưu kết quả lên server).
   final bool isScanned;
@@ -88,9 +93,10 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
 
-              /// ===== HEADER: STT + MÃ SẢN PHẨM + TÊN SẢN PHẨM =====
-              /// Mã hiển thị là `ProductNewCode` (mã nội bộ mới), không dùng
-              /// `ProductCode` cũ.
+              /// ===== HEADER: STT + MÃ SẢN PHẨM + TÊN + MÃ NỘI BỘ =====
+              /// Thứ tự cố định: mã sản phẩm (mã gốc) → tên sản phẩm → mã nội
+              /// bộ (mã mới). Tên sản phẩm không giới hạn số dòng để không bị
+              /// cắt mất thông tin.
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -116,6 +122,20 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        /// Mã sản phẩm gốc (đối chiếu với hàng thực tế).
+                        Text(
+                          _text(item.productCode),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.secondaryERP,
+                            height: 1.25,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 2),
+                        /// Tên sản phẩm — hiển thị đầy đủ, tự giãn nhiều dòng.
                         Text(
                           _text(item.productName),
                           style: const TextStyle(
@@ -124,10 +144,9 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                             color: AppColors.enableText,
                             height: 1.25,
                           ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: 3),
+                        const SizedBox(height: 2),
+                        /// Mã nội bộ (mã mới) dùng để quét.
                         Text(
                           _text(item.productNewCode),
                           style: const TextStyle(
@@ -168,6 +187,52 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 8),
+              ],
+
+              /// ===== GHI CHÚ =====
+              /// Ghi chú từ phiếu (API) hoặc vừa nhập ở bottom sheet nhập
+              /// số lượng. Chỉ hiển thị khi có nội dung.
+              if ((note ?? '').trim().isNotEmpty) ...[
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.stateWarningColor.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: AppColors.stateWarningColor.withValues(alpha: 0.3),
+                    ),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.only(top: 1),
+                        child: Icon(
+                          Icons.notes_outlined,
+                          size: 13,
+                          color: AppColors.stateWarningColor,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          note!.trim(),
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            color: AppColors.enableText,
+                            height: 1.3,
+                          ),
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 8),
               ],
