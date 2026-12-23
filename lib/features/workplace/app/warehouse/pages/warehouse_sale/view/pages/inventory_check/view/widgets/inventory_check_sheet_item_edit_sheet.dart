@@ -4,12 +4,14 @@ import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/common/widgets/form/index.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_difference_chip.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_location_picker_sheet.dart';
 
 /// Kết quả nhập từ bottom sheet cập nhật kết quả kiểm kê.
 class InventoryCountSaleItemEditResult {
   const InventoryCountSaleItemEditResult({
     required this.quantityActual,
     required this.note,
+    this.locationName,
   });
 
   /// Số lượng thực tế đã kiểm kê.
@@ -17,6 +19,9 @@ class InventoryCountSaleItemEditResult {
 
   /// Ghi chú kèm theo.
   final String note;
+
+  /// Vị trí kho đã chọn trong sheet (null = không đổi vị trí).
+  final String? locationName;
 }
 
 /// Bottom sheet nhập số lượng thực tế và ghi chú cho một dòng sản phẩm trong
@@ -31,12 +36,17 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
   const InventoryCheckSaleSheetItemEditSheet({
     super.key,
     required this.item,
+    this.warehouseId,
     this.stagedQuantity,
     this.stagedNote,
+    this.stagedLocation,
   });
 
   /// Dòng sản phẩm cần cập nhật kết quả kiểm kê.
   final InventoryCountSaleSheetItem item;
+
+  /// Id kho của đợt kiểm kê — dùng để lấy sơ đồ vị trí kho khi chọn vị trí.
+  final int? warehouseId;
 
   /// Số lượng đã nhập trong nháp (chưa lưu lên server) — hiển thị sẵn.
   final double? stagedQuantity;
@@ -44,12 +54,17 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
   /// Ghi chú đã nhập trong nháp (chưa lưu lên server) — hiển thị sẵn.
   final String? stagedNote;
 
+  /// Vị trí đã chọn trong nháp (chưa lưu lên server) — hiển thị sẵn.
+  final String? stagedLocation;
+
   /// Mở bottom sheet. Trả về kết quả nhập hoặc null nếu người dùng huỷ.
   static Future<InventoryCountSaleItemEditResult?> show(
     BuildContext context,
     InventoryCountSaleSheetItem item, {
+    int? warehouseId,
     double? stagedQuantity,
     String? stagedNote,
+    String? stagedLocation,
   }) {
     return showModalBottomSheet<InventoryCountSaleItemEditResult>(
       context: context,
@@ -57,8 +72,10 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
       backgroundColor: Colors.transparent,
       builder: (_) => InventoryCheckSaleSheetItemEditSheet(
         item: item,
+        warehouseId: warehouseId,
         stagedQuantity: stagedQuantity,
         stagedNote: stagedNote,
+        stagedLocation: stagedLocation,
       ),
     );
   }
@@ -87,6 +104,12 @@ class _InventoryCheckSaleSheetItemEditSheetState
   /// không mất dữ liệu.
   double? _quantity;
 
+  /// Vị trí kho đang chọn cho dòng sản phẩm.
+  ///
+  /// Khởi tạo từ nháp trong phiếu, nếu chưa có thì lấy vị trí hiện tại của
+  /// sản phẩm (`AddressBox`, dự phòng `LocationName`).
+  String? _location;
+
   /// Chênh lệch giữa số lượng thực tế đang nhập và số lượng kỳ vọng.
   ///
   /// `null` = chưa nhập số lượng → chưa hiển thị chênh lệch.
@@ -113,6 +136,20 @@ class _InventoryCheckSaleSheetItemEditSheetState
       text: widget.stagedNote ?? item.note ?? '',
     );
     _quantity = staged;
+
+    /// Vị trí khởi tạo: nháp trong phiếu → vị trí hiện tại của sản phẩm.
+    /// `AddressBox` là ô lưu trữ đầy đủ, `LocationName` chỉ là dự phòng khi
+    /// `AddressBox` rỗng.
+    _location = widget.stagedLocation ?? _initialLocation(item);
+  }
+
+  /// Vị trí hiện tại của dòng sản phẩm (rỗng = chưa có vị trí).
+  static String? _initialLocation(InventoryCountSaleSheetItem item) {
+    final address = (item.addressBox ?? '').trim();
+    if (address.isNotEmpty) return address;
+
+    final name = (item.locationName ?? '').trim();
+    return name.isEmpty ? null : name;
   }
 
   @override
@@ -150,6 +187,8 @@ class _InventoryCheckSaleSheetItemEditSheetState
                     _buildInfoRow(item),
                     const SizedBox(height: 14),
                     _buildQuantityField(),
+                    const SizedBox(height: 12),
+                    _buildLocationField(),
                     const SizedBox(height: 12),
                     _buildNoteField(),
                   ],
@@ -336,6 +375,98 @@ class _InventoryCheckSaleSheetItemEditSheetState
     );
   }
 
+  /// Ô chọn vị trí kho của dòng sản phẩm.
+  ///
+  /// Bấm vào mở [InventoryCheckSaleLocationPickerSheet] lấy sơ đồ vị trí từ
+  /// module tra cứu sản phẩm (`product_lookup`) của kho đang kiểm kê.
+  Widget _buildLocationField() {
+    final location = _location;
+    final hasLocation = (location ?? '').trim().isNotEmpty;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Vị trí',
+          style: TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w600,
+            color: AppColors.gray,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: _openLocationPicker,
+            borderRadius: BorderRadius.circular(14),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppColors.hintText, width: 1.4),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.place_outlined,
+                    size: 18,
+                    color: hasLocation
+                        ? AppColors.secondaryERP
+                        : AppColors.gray,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      hasLocation ? location! : 'Chọn vị trí',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: hasLocation
+                            ? FontWeight.w600
+                            : FontWeight.w500,
+                        color: hasLocation
+                            ? AppColors.enableText
+                            : AppColors.gray,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_right,
+                    size: 18,
+                    color: AppColors.gray,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Mở sheet chọn vị trí và cập nhật vị trí đang chọn.
+  Future<void> _openLocationPicker() async {
+    final warehouseId = widget.warehouseId;
+    if (warehouseId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Chưa xác định được kho của đợt kiểm kê')),
+      );
+      return;
+    }
+
+    final selected = await InventoryCheckSaleLocationPickerSheet.show(
+      context,
+      warehouseId: warehouseId,
+      initialLocationName: _location,
+    );
+    if (!mounted || selected == null) return;
+
+    setState(() => _location = selected);
+  }
+
   /// Tăng / giảm số lượng thực tế theo [delta] đơn vị.
   ///
   /// Ô đang trống (hiển thị `-`) được coi là mốc `-1`: bấm `+` ra `0`, bấm `-`
@@ -446,6 +577,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
       InventoryCountSaleItemEditResult(
         quantityActual: quantity,
         note: _noteController.text.trim(),
+        locationName: _location,
       ),
     );
   }

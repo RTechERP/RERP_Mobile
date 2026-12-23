@@ -1007,8 +1007,11 @@ class _InventoryCheckSaleSheetScreenState
       return await InventoryCheckSaleSheetItemEditSheet.show(
         context,
         item,
+        warehouseId:
+            bloc.state.sheet?.master?.warehouseId ?? bloc.state.warehouseId,
         stagedQuantity: staged?.quantityActual,
         stagedNote: staged?.note,
+        stagedLocation: staged?.locationName,
       );
     } finally {
       _isItemSheetOpen = false;
@@ -1033,6 +1036,7 @@ class _InventoryCheckSaleSheetScreenState
           productSaleId: productSaleId,
           quantityActual: result.quantityActual,
           note: result.note,
+          locationName: result.locationName,
         ),
       ),
     );

@@ -166,6 +166,7 @@ class InventoryCountSaleStagedEdit {
     required this.productSaleId,
     required this.quantityActual,
     required this.note,
+    this.locationName,
   });
 
   /// Khoá duy nhất của dòng sản phẩm (xem [InventoryCountSaleSheetItem.stagedKey]).
@@ -185,6 +186,12 @@ class InventoryCountSaleStagedEdit {
 
   /// Ghi chú kèm theo.
   final String note;
+
+  /// Vị trí kho đã chọn khi kiểm kê (null = giữ vị trí hiện tại).
+  ///
+  /// Chỉ lưu trong phiên làm việc: API `save-count-details` chưa có trường
+  /// nhận vị trí nên giá trị này không gửi lên server.
+  final String? locationName;
 
   /// Payload gửi API `save-count-details`.
   ///
