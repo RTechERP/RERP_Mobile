@@ -1011,6 +1011,7 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
   getIt.registerFactory<InventoryCheckSaleBloc>(
     () => InventoryCheckSaleBloc(
       getIt<InventoryCheckSaleRepo>(),
+      getIt<ProductLookupSaleRepo>(),
       getIt<LogUtils>(),
     ),
   );

@@ -167,6 +167,7 @@ class InventoryCountSaleStagedEdit {
     required this.quantityActual,
     required this.note,
     this.locationName,
+    this.locationId,
   });
 
   /// Khoá duy nhất của dòng sản phẩm (xem [InventoryCountSaleSheetItem.stagedKey]).
@@ -189,9 +190,15 @@ class InventoryCountSaleStagedEdit {
 
   /// Vị trí kho đã chọn khi kiểm kê (null = giữ vị trí hiện tại).
   ///
-  /// Chỉ lưu trong phiên làm việc: API `save-count-details` chưa có trường
-  /// nhận vị trí nên giá trị này không gửi lên server.
+  /// Người dùng chọn vị trí trong bottom sheet nhập số lượng → BLoC gọi API
+  /// gán vị trí ngay (`assign-product-locations`, thay vị trí cũ) nhưng **không
+  /// tải lại phiếu**: tải lại sẽ đổi `AddressBox`, đổi khoá nháp và làm dòng
+  /// biến mất khỏi bộ lọc vị trí đang xem. Vì vậy vị trí mới chỉ nằm trong nháp
+  /// của phiên làm việc và được dùng để hiển thị cho tới lần tải phiếu kế tiếp.
   final String? locationName;
+
+  /// Id vị trí đã chọn trên sơ đồ kho (null = không đổi vị trí).
+  final int? locationId;
 
   /// Payload gửi API `save-count-details`.
   ///
@@ -754,6 +761,19 @@ class InventoryCheckSaleState extends BaseBlocState {
     final fallback = normalizeLocationName(item.locationName);
     if (fallback.isEmpty) return const [];
     return [fallback];
+  }
+
+  /// Vị trí mới đã chọn trong nháp của một dòng sản phẩm (null = không đổi).
+  ///
+  /// Dùng để hiển thị trên card ngay sau khi người dùng chọn vị trí khác, vì
+  /// phiếu chưa tải lại nên dữ liệu gốc vẫn là vị trí cũ. Việc gom nhóm / lọc
+  /// vẫn theo dữ liệu server để dòng không nhảy khỏi danh sách đang xem.
+  String? displayLocationOf(InventoryCountSaleSheetItem item) {
+    final staged = normalizeLocationName(
+      stagedCountEdits[item.stagedKey]?.locationName,
+    );
+    if (staged.isNotEmpty) return staged;
+    return null;
   }
 
   /// Chuẩn hoá 1 chuỗi vị trí: gộp mọi khoảng trắng về 1 dấu cách và bỏ khoảng

@@ -12,6 +12,7 @@ class InventoryCountSaleItemEditResult {
     required this.quantityActual,
     required this.note,
     this.locationName,
+    this.locationId,
   });
 
   /// Số lượng thực tế đã kiểm kê.
@@ -22,6 +23,9 @@ class InventoryCountSaleItemEditResult {
 
   /// Vị trí kho đã chọn trong sheet (null = không đổi vị trí).
   final String? locationName;
+
+  /// Id vị trí đã chọn trên sơ đồ kho (null = không đổi vị trí).
+  final int? locationId;
 }
 
 /// Bottom sheet nhập số lượng thực tế và ghi chú cho một dòng sản phẩm trong
@@ -40,6 +44,7 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
     this.stagedQuantity,
     this.stagedNote,
     this.stagedLocation,
+    this.stagedLocationId,
   });
 
   /// Dòng sản phẩm cần cập nhật kết quả kiểm kê.
@@ -57,6 +62,9 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
   /// Vị trí đã chọn trong nháp (chưa lưu lên server) — hiển thị sẵn.
   final String? stagedLocation;
 
+  /// Id vị trí đã chọn trong nháp (chưa lưu lên server) — hiển thị sẵn.
+  final int? stagedLocationId;
+
   /// Mở bottom sheet. Trả về kết quả nhập hoặc null nếu người dùng huỷ.
   static Future<InventoryCountSaleItemEditResult?> show(
     BuildContext context,
@@ -65,6 +73,7 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
     double? stagedQuantity,
     String? stagedNote,
     String? stagedLocation,
+    int? stagedLocationId,
   }) {
     return showModalBottomSheet<InventoryCountSaleItemEditResult>(
       context: context,
@@ -76,6 +85,7 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
         stagedQuantity: stagedQuantity,
         stagedNote: stagedNote,
         stagedLocation: stagedLocation,
+        stagedLocationId: stagedLocationId,
       ),
     );
   }
@@ -110,6 +120,9 @@ class _InventoryCheckSaleSheetItemEditSheetState
   /// sản phẩm (`AddressBox`, dự phòng `LocationName`).
   String? _location;
 
+  /// Id vị trí đang chọn trên sơ đồ kho (null = không đổi vị trí).
+  int? _locationId;
+
   /// Chênh lệch giữa số lượng thực tế đang nhập và số lượng kỳ vọng.
   ///
   /// `null` = chưa nhập số lượng → chưa hiển thị chênh lệch.
@@ -141,6 +154,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
     /// `AddressBox` là ô lưu trữ đầy đủ, `LocationName` chỉ là dự phòng khi
     /// `AddressBox` rỗng.
     _location = widget.stagedLocation ?? _initialLocation(item);
+    _locationId = widget.stagedLocationId;
   }
 
   /// Vị trí hiện tại của dòng sản phẩm (rỗng = chưa có vị trí).
@@ -464,7 +478,10 @@ class _InventoryCheckSaleSheetItemEditSheetState
     );
     if (!mounted || selected == null) return;
 
-    setState(() => _location = selected);
+    setState(() {
+      _location = selected.label;
+      _locationId = selected.id;
+    });
   }
 
   /// Tăng / giảm số lượng thực tế theo [delta] đơn vị.
@@ -578,6 +595,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
         quantityActual: quantity,
         note: _noteController.text.trim(),
         locationName: _location,
+        locationId: _locationId,
       ),
     );
   }

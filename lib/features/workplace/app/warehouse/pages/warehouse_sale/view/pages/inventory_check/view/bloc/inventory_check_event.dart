@@ -52,6 +52,13 @@ class InventoryCheckSaleEvent with _$InventoryCheckSaleEvent {
   /// Lấy phiếu kiểm kê kèm danh sách sản phẩm đã kiểm kê.
   const factory InventoryCheckSaleEvent.fetchSheet(int countId) = _FetchSheet;
 
+  /// Tải lại dữ liệu phiếu kiểm kê nhưng **giữ nguyên** trạng thái đang xem
+  /// (nhóm sản phẩm, vị trí đang lọc, từ khoá, bộ lọc, nháp đã nhập).
+  ///
+  /// Dùng cho nút tải lại cây danh sách vị trí: chỉ đồng bộ lại số liệu từ
+  /// server, không đưa người dùng về đầu flow.
+  const factory InventoryCheckSaleEvent.reloadSheet() = _ReloadSheet;
+
   /// Chọn một vị trí cụ thể để lọc danh sách sản phẩm.
   ///
   /// [name] = `null` → bỏ lọc; [kNoLocationFilter] → sản phẩm chưa có vị trí;

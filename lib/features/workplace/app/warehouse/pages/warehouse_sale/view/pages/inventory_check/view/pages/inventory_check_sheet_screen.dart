@@ -232,11 +232,13 @@ class _InventoryCheckSaleSheetScreenState
         'Cập nhật kết quả kiểm kê thành công',
         type: SnackBarType.success,
       );
-      // Quay lại tab vị trí, vị trí đang chọn vẫn được giữ nguyên.
+      // Quay lại tab vị trí và init lại màn như vừa mở: bỏ vị trí đang lọc,
+      // từ khoá, ô quét để cây vị trí hiển thị lại từ đầu với số liệu mới.
       _scanController.clear();
       _scanProductName = null;
       _scanMatched = false;
       _switchTab(_SheetTab.locations);
+      _resetLocalViewState();
       return;
     }
 
@@ -298,6 +300,27 @@ class _InventoryCheckSaleSheetScreenState
                 ),
               ),
 
+            /// Tải lại danh sách vị trí: gọi lại API phiếu kiểm kê để cây vị
+            /// trí + số sản phẩm mỗi vị trí khớp với server (dữ liệu có thể đã
+            /// thay đổi do người khác kiểm kê cùng lúc).
+            if (_tab == _SheetTab.locations)
+              BlocBuilder<InventoryCheckSaleBloc, InventoryCheckSaleState>(
+                bloc: bloc,
+                buildWhen: (prev, curr) =>
+                    prev.isLoadingSheet != curr.isLoadingSheet,
+                builder: (context, state) => IconButton(
+                  icon: state.isLoadingSheet
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.refresh),
+                  tooltip: 'Tải lại danh sách vị trí',
+                  onPressed: state.isLoadingSheet ? null : _reloadLocations,
+                ),
+              ),
+
             /// Quét QR chỉ hiện ở tab sản phẩm trên máy thường (Android / iOS):
             /// PDA đã có nút trigger phần cứng để quét.
             if (_tab == _SheetTab.products && _isPda == false)
@@ -348,6 +371,12 @@ class _InventoryCheckSaleSheetScreenState
           if (_tab == _SheetTab.locations) {
             if (!_hasPickedProductGroup) {
               return _buildNoProductGroupSelected(context);
+            }
+
+            /// Đang tải phiếu (lần đầu hoặc bấm tải lại) → hiện loading thay vì
+            /// danh sách rỗng, vì lúc này `sheet` đã bị xoá để dựng lại từ đầu.
+            if (state.isLoadingSheet) {
+              return const Center(child: CircularProgressIndicator());
             }
             return _buildLocationsTab(context, state);
           }
@@ -475,6 +504,49 @@ class _InventoryCheckSaleSheetScreenState
     final keyword = value.trim();
     if (keyword == _locationKeyword) return;
     setState(() => _locationKeyword = keyword);
+  }
+
+  /// Tải lại cây danh sách vị trí của đợt kiểm kê đang xem.
+  ///
+  /// Coi như mở lại màn: gửi [InventoryCheckSaleEvent.reloadSheet] (giữ phiếu cũ
+  /// trong lúc tải nên không nháy màn) và đặt lại toàn bộ trạng thái UI cục bộ
+  /// (ô tìm kiếm, từ khoá, vị trí đang chọn) về mặc định.
+  ///
+  /// Reload huỷ nháp chưa lưu (xem `_onReloadSheet`) nên phải hỏi trước khi mất
+  /// số liệu người dùng vừa đếm.
+  Future<void> _reloadLocations() async {
+    final stagedCount = bloc.state.stagedCountEdits.length;
+    if (stagedCount > 0) {
+      final confirmed = await DialogService.showConfirmDialog(
+        context: context,
+        title: 'Tải lại danh sách vị trí',
+        message:
+            '$stagedCount sản phẩm đã nhập số lượng nhưng chưa lưu. '
+            'Tải lại sẽ huỷ các kết quả này — bạn có chắc chắn?',
+      );
+      if (!mounted || !confirmed) return;
+    }
+
+    _resetLocalViewState();
+    bloc.add(const InventoryCheckSaleEvent.reloadSheet());
+  }
+
+  /// Đặt lại trạng thái UI cục bộ về như lần đầu vào màn.
+  ///
+  /// Giữ nguyên nhóm sản phẩm đang xem ([_hasPickedProductGroup]) vì nhóm đó
+  /// thuộc phạm vi màn hình, chỉ bỏ phần điều hướng và lọc của phiên làm việc:
+  /// thoát tìm kiếm, xoá từ khoá, bỏ vị trí đang chọn và quay về tab vị trí.
+  void _resetLocalViewState() {
+    _searchController.clear();
+    _searchFocusNode.unfocus();
+    setState(() {
+      _isSearching = false;
+      _productGroupKeyword = '';
+      _locationKeyword = '';
+      _hasPickedLocation = false;
+      _locationFilterLabel = null;
+      if (_hasPickedProductGroup) _tab = _SheetTab.locations;
+    });
   }
 
   /// Thanh chuyển tab: Nhóm SP / Vị trí / Sản phẩm.
@@ -920,6 +992,7 @@ class _InventoryCheckSaleSheetScreenState
                   index: index + 1,
                   stagedQuantity:
                       state.stagedCountEdits[item.stagedKey]?.quantityActual,
+                  locationLabel: state.displayLocationOf(item),
                   isScanned: state.isScanned(item),
                   onTap: () => _handleItemTap(item),
                 );
@@ -1012,6 +1085,7 @@ class _InventoryCheckSaleSheetScreenState
         stagedQuantity: staged?.quantityActual,
         stagedNote: staged?.note,
         stagedLocation: staged?.locationName,
+        stagedLocationId: staged?.locationId,
       );
     } finally {
       _isItemSheetOpen = false;
@@ -1037,6 +1111,7 @@ class _InventoryCheckSaleSheetScreenState
           quantityActual: result.quantityActual,
           note: result.note,
           locationName: result.locationName,
+          locationId: result.locationId,
         ),
       ),
     );

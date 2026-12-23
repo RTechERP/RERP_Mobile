@@ -20,6 +20,7 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
     required this.item,
     required this.index,
     this.stagedQuantity,
+    this.locationLabel,
     this.isScanned = false,
     this.onTap,
   });
@@ -31,6 +32,12 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
 
   /// Số lượng thực tế đã nhập nhưng chưa lưu lên server (null = chưa nhập).
   final double? stagedQuantity;
+
+  /// Vị trí hiển thị của dòng (null = không hiển thị thêm).
+  ///
+  /// Có giá trị khi người dùng vừa chọn vị trí mới ở bottom sheet nhập số
+  /// lượng nhưng phiếu chưa tải lại.
+  final String? locationLabel;
 
   /// Dòng này đã được quét mã (chưa lưu kết quả lên server).
   final bool isScanned;
@@ -136,6 +143,34 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 10),
+
+              /// ===== VỊ TRÍ KHO =====
+              /// Hiển thị vị trí mới vừa chọn (nếu có) — phiếu chưa tải lại
+              /// nên dữ liệu gốc vẫn là vị trí cũ.
+              if ((locationLabel ?? '').trim().isNotEmpty) ...[
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.place_outlined,
+                      size: 13,
+                      color: AppColors.gray,
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        locationLabel!.trim(),
+                        style: const TextStyle(
+                          fontSize: 11.5,
+                          color: AppColors.gray,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+              ],
 
               /// ===== DẢI SỐ LIỆU =====
               Container(

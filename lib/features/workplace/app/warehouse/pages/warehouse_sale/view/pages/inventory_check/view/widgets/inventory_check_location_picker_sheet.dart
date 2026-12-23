@@ -6,6 +6,23 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/repository/product_lookup_repo.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/widgets/product_lookup_location_tree.dart';
 
+/// Vị trí người dùng chọn từ sơ đồ vị trí kho.
+///
+/// [id] là id node vị trí (dùng để gọi API gán vị trí), [label] là đường dẫn
+/// đầy đủ để hiển thị (`DỰ ÁN › Dãy 1 › Tầng 1 › Kệ A1`).
+class InventoryCheckSalePickedLocation {
+  const InventoryCheckSalePickedLocation({
+    required this.id,
+    required this.label,
+  });
+
+  /// Id vị trí trên sơ đồ kho.
+  final int id;
+
+  /// Đường dẫn vị trí để hiển thị.
+  final String label;
+}
+
 /// Bottom sheet chọn vị trí kho cho một dòng sản phẩm khi kiểm kê.
 ///
 /// Dữ liệu lấy từ sơ đồ vị trí kho Sale của module tra cứu sản phẩm
@@ -27,13 +44,13 @@ class InventoryCheckSaleLocationPickerSheet extends StatefulWidget {
   /// Vị trí hiện tại của dòng sản phẩm (để highlight sẵn trên cây).
   final String? initialLocationName;
 
-  /// Mở sheet. Trả về đường dẫn vị trí được chọn hoặc null nếu huỷ.
-  static Future<String?> show(
+  /// Mở sheet. Trả về vị trí được chọn hoặc null nếu huỷ.
+  static Future<InventoryCheckSalePickedLocation?> show(
     BuildContext context, {
     required int warehouseId,
     String? initialLocationName,
   }) {
-    return showModalBottomSheet<String>(
+    return showModalBottomSheet<InventoryCheckSalePickedLocation>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
@@ -378,7 +395,15 @@ class _InventoryCheckSaleLocationPickerSheetState
           });
           return;
         }
-        if (isLeaf) Navigator.pop(context, node.pathLabel);
+        if (isLeaf) {
+          Navigator.pop(
+            context,
+            InventoryCheckSalePickedLocation(
+              id: node.locationId!,
+              label: node.pathLabel,
+            ),
+          );
+        }
       },
     );
   }
