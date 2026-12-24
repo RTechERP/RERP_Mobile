@@ -558,22 +558,20 @@ class InventoryCheckSaleState extends BaseBlocState {
   /// Không chọn nhóm → giữ nguyên toàn bộ sản phẩm (dùng cho các số liệu tổng
   /// của phiếu); đã chọn → chỉ lấy dòng của nhóm đó, làm phạm vi cho cả cây vị
   /// trí lẫn danh sách sản phẩm.
-  List<InventoryCountSaleSheetItem> get _productGroupScopedItems {
-    final items = allSheetItems;
+  /// Kiểm tra một dòng sản phẩm có thuộc nhóm sản phẩm đang chọn hay không.
+  bool isInSelectedProductGroup(InventoryCountSaleSheetItem item) {
     final groupId = sheetProductGroupId;
-    if (groupId == null) return items;
+    if (groupId == null) return true;
     if (groupId == kUngroupedProductGroupId) {
-      return items
-          .where(
-            (item) =>
-                item.productGroupRtcId == null ||
-                item.productGroupRtcId == 0 ||
-                (item.productGroupName ?? '').trim().isEmpty,
-          )
-          .toList();
+      return item.productGroupRtcId == null ||
+          item.productGroupRtcId == 0 ||
+          (item.productGroupName ?? '').trim().isEmpty;
     }
-    return items.where((item) => item.productGroupRtcId == groupId).toList();
+    return item.productGroupRtcId == groupId;
   }
+
+  List<InventoryCountSaleSheetItem> get _productGroupScopedItems =>
+      allSheetItems.where(isInSelectedProductGroup).toList();
 
   /// Tiền tố nhóm của một tên vị trí: phần chữ + số đầu tiên (`G1.5` → `G1`,
   /// `P3.1` → `P3`, `CỬA 7` → `CỬA 7`). Tên không có số thì lấy cụm chữ đầu.

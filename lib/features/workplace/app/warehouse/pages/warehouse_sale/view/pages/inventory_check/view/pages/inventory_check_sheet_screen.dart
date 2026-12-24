@@ -10,7 +10,9 @@ import 'package:rtc_erp/base/widgets/base_widget.dart';
 import 'package:rtc_erp/base/widgets/qr_barcode_scanner_page.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/common/services/device/pda_helper.dart';
+import 'package:rtc_erp/common/utils/dialog/base_dialog/base_dialog.dart';
 import 'package:rtc_erp/common/utils/dialog/dialog_service.dart';
+import 'package:rtc_erp/common/utils/navigation/navigation_utils.dart';
 import 'package:rtc_erp/common/utils/snack_bar_helper.dart' show SnackBarType;
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
@@ -878,10 +880,14 @@ class _InventoryCheckSaleSheetScreenState
       return;
     }
 
-    // Rời khỏi tab sản phẩm → ngừng nghe quét và đóng bottom sheet đang mở
+    // Rời khỏi tab sản phẩm → ngừng nghe quét, xoá nội dung mã + tên vừa quét
+    // để lần vào lại không hiển thị kết quả cũ, và đóng bottom sheet đang mở
     // (lưu nháp trước). Số liệu tiến độ theo vị trí không cần gọi lại API vì
     // đã được cập nhật từ dữ liệu server + nháp trong phiếu.
     _stopScanListening();
+    _scanController.clear();
+    _scanProductName = null;
+    _scanMatched = false;
   }
 
   /// Đồng bộ chế độ tab theo nhóm sản phẩm của đợt kiểm kê.
@@ -1162,7 +1168,7 @@ class _InventoryCheckSaleSheetScreenState
 
   /// Nhận sự kiện quét từ phần cứng PDA.
   void _handleScanEvent(Map<String, dynamic> event) {
-    if (!mounted) return;
+    if (!mounted || _isSwitchDialogOpen || _isItemSheetOpen) return;
 
     // Sự kiện bấm nút quét native — mã quét sẽ đến ở event tiếp theo.
     if (event.containsKey('keyEvent')) return;
@@ -1172,6 +1178,9 @@ class _InventoryCheckSaleSheetScreenState
 
     _handleScannedCode(code);
   }
+
+  /// Đang mở dialog xác nhận chuyển vị trí hay không (chặn quét chồng).
+  bool _isSwitchDialogOpen = false;
 
   /// Đang mở bottom sheet cập nhật số lượng hay không (chặn mở chồng khi quét
   /// liên tiếp lúc sheet đang hiển thị).
@@ -1183,8 +1192,12 @@ class _InventoryCheckSaleSheetScreenState
   /// sản phẩm tương ứng, đồng thời:
   /// - đánh dấu card là đã quét và đưa lên đầu danh sách,
   /// - mở bottom sheet để người dùng tự nhập số lượng thực tế (không tự cộng).
+  ///
+  /// Nếu sản phẩm đang ở vị trí khác vị trí đang kiểm (kể cả khi đang ở
+  /// "Chưa có vị trí"), hỏi xác nhận chuyển vị trí đang kiểm sang vị trí của
+  /// sản phẩm đó (xem [_confirmSwitchLocation]).
   Future<void> _handleScannedCode(String code) async {
-    final target = _findItemByCode(code);
+    final target = _findItemByCode(code) ?? _findItemInSheetByCode(code);
     if (target == null) {
       context.showMessage(
         'Mã "$code" không khớp sản phẩm nào trong danh sách',
@@ -1193,10 +1206,39 @@ class _InventoryCheckSaleSheetScreenState
       return;
     }
 
-    // Fill đúng 2 chỗ: mã sản phẩm (dòng trên) và tên sản phẩm (dòng dưới),
-    // lấy theo dữ liệu danh mục của sản phẩm khớp mã QR vừa quét. Ô nhập chỉ
-    // chứa mã vừa quét; mã sản phẩm gốc và mã nội bộ được hiển thị riêng có
-    // nhãn ở dòng thông tin bên dưới (xem [_ScanField]).
+    final location = bloc.state.locationFilter;
+    final currentBoxes = InventoryCheckSaleState.locationBoxesOf(target);
+    final needsSwitch = location == kNoLocationFilter
+        ? currentBoxes.isNotEmpty
+        : location != null &&
+            location != kAnyLocationFilter &&
+            !currentBoxes.contains(location);
+
+    if (needsSwitch) {
+      _isSwitchDialogOpen = true;
+      final confirmed = await _confirmSwitchLocation(target, currentBoxes);
+      _isSwitchDialogOpen = false;
+      if (!confirmed) {
+        // Người dùng không muốn chuyển → giữ nguyên màn, xoá sạch ô quét để
+        // lần quét sau không bị nối vào mã cũ đã fill.
+        if (mounted) {
+          setState(() {
+            _scanProductName = null;
+            _scanMatched = false;
+          });
+          _scanController.clear();
+        }
+        return;
+      }
+    }
+
+    // Chuyển vị trí đang kiểm sang đúng vị trí của sản phẩm vừa quét → danh
+    // sách phiếu sản phẩm được lọc lại để hiện đúng sản phẩm đó.
+    if (needsSwitch) {
+      _handleLocationSelected(_resolveSwitchLocation(currentBoxes));
+    }
+
+    // Fill mã sản phẩm / mã nội bộ và tên sản phẩm theo dữ liệu danh mục.
     final productCode = (target.productCode ?? '').trim();
     final newCode = (target.productNewCode ?? '').trim();
     setState(() {
@@ -1212,6 +1254,110 @@ class _InventoryCheckSaleSheetScreenState
 
     // Mở sheet để nhập số lượng thực tế cho sản phẩm vừa quét.
     await _openEditItemSheet(target);
+  }
+
+  /// Tìm dòng sản phẩm trong toàn bộ phiếu (cùng nhóm đang chọn) khớp mã quét.
+  ///
+  /// Dùng khi sản phẩm không nằm trong phạm vi vị trí đang lọc → cần hỏi
+  /// người dùng có muốn chuyển sang vị trí của sản phẩm hay không.
+  InventoryCountSaleSheetItem? _findItemInSheetByCode(String code) {
+    final target = code.trim().toLowerCase();
+    if (target.isEmpty) return null;
+
+    final state = bloc.state;
+    for (final item in state.allSheetItems) {
+      if (!state.isInSelectedProductGroup(item)) continue;
+      if (_matchesItemCode(item, target)) return item;
+    }
+    return null;
+  }
+
+  /// Hỏi xác nhận chuyển vị trí đang kiểm sang vị trí của sản phẩm vừa quét.
+  ///
+  /// Dialog nổi bật thông tin sản phẩm + vị trí hiện tại và vị trí đang kiểm
+  /// để người dùng đối chiếu trước khi bấm Có / Không. Trả `true` nếu đồng ý;
+  /// `false` (hoặc đóng dialog) thì giữ nguyên trạng thái màn hiện tại.
+  Future<bool> _confirmSwitchLocation(
+    InventoryCountSaleSheetItem item,
+    List<String> currentBoxes,
+  ) async {
+    final currentLocation = currentBoxes.isEmpty
+        ? 'Chưa có vị trí'
+        : currentBoxes.join(', ');
+    final code = (item.productCode ?? '').trim().isNotEmpty
+        ? item.productCode!.trim()
+        : (item.productNewCode ?? '').trim();
+    final checkingLocation = _locationFilterLabel ?? 'Chưa có vị trí';
+
+    bool confirmed = false;
+    await BaseDialog.twoOptionVerticalDialog(
+      context: context,
+      image: const Icon(
+        Icons.place_outlined,
+        size: 52,
+        color: AppColors.secondaryERP,
+      ),
+      title: 'Sản phẩm đã có vị trí',
+      descriptionWidget: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _DialogInfoBox(
+            label: 'Sản phẩm vừa quét',
+            value: code,
+            subtitle: (item.productName ?? '').trim().isEmpty
+                ? null
+                : item.productName!.trim(),
+          ),
+          const SizedBox(height: 8),
+          _DialogLocationRow(
+            label: 'Vị trí hiện tại',
+            location: currentLocation,
+            color: AppColors.stateWarningColor,
+          ),
+          const SizedBox(height: 8),
+          _DialogLocationRow(
+            label: 'Vị trí đang kiểm',
+            location: checkingLocation,
+            color: AppColors.secondaryERP,
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'Bạn có muốn chuyển vị trí để tiếp tục kiểm kê không?',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 13, color: AppColors.enableText),
+          ),
+        ],
+      ),
+      contentTopButton: 'Có, chuyển vị trí',
+      topButtonFunc: () {
+        confirmed = true;
+        onBack(context);
+      },
+      contentBottomButton: 'Không, giữ nguyên',
+      bottomButtonFunc: () {
+        confirmed = false;
+        onBack(context);
+      },
+    );
+    return confirmed;
+  }
+
+  /// Chọn tên vị trí để gán vào `locationFilter` sau khi xác nhận chuyển.
+  ///
+  /// Ưu tiên tên ô có trong cây vị trí đang hiển thị (để card vị trí được
+  /// highlight đúng); nếu không có thì dùng nguyên `AddressBox` của sản phẩm.
+  String? _resolveSwitchLocation(List<String> currentBoxes) {
+    if (currentBoxes.isEmpty) return kNoLocationFilter;
+    final names = {
+      for (final group in bloc.state.sheetLocationGroups)
+        for (final location in group.locations)
+          location.name,
+    };
+    for (final box in currentBoxes) {
+      if (names.contains(box)) return box;
+    }
+    return currentBoxes.first;
   }
 
   /// Mở trang quét QR bằng camera để lấy mã sản phẩm (máy Android / iOS).
@@ -1649,13 +1795,21 @@ class _ScanCodeController extends TextEditingController {
 
   /// Gán 2 mã và hiển thị dạng `mã sản phẩm - mã nội bộ`.
   void setCodes({String? productCode, String? newCode}) {
-    _productCode = productCode;
-    _newCode = newCode;
+    _productCode = (productCode ?? '').trim();
+    _newCode = (newCode ?? '').trim();
     text = [
-      if ((productCode ?? '').isNotEmpty) productCode,
-      if ((newCode ?? '').isNotEmpty) newCode,
+      if (_productCode!.isNotEmpty) _productCode,
+      if (_newCode!.isNotEmpty) _newCode,
     ].join(' - ');
     selection = TextSelection.collapsed(offset: text.length);
+  }
+
+  /// Xoá nội dung và bỏ màu phân biệt của lượt quét trước.
+  @override
+  void clear() {
+    _productCode = null;
+    _newCode = null;
+    super.clear();
   }
 
   @override
@@ -1667,8 +1821,13 @@ class _ScanCodeController extends TextEditingController {
     final old = (_productCode ?? '').trim();
     final inner = (_newCode ?? '').trim();
 
-    // Người dùng gõ tay / chưa quét: hiển thị nguyên văn, không tô màu riêng.
-    if (old.isEmpty || inner.isEmpty) {
+    // Chỉ tô màu khi nội dung hiện tại đúng chuỗi vừa set (gõ tay / xoá /
+    // đổi mã thì hiển thị nguyên văn, không bao giờ cắt chuỗi ngoài độ dài).
+    final expected = [
+      if (old.isNotEmpty) old,
+      if (inner.isNotEmpty) inner,
+    ].join(' - ');
+    if (old.isEmpty || inner.isEmpty || text != expected) {
       return TextSpan(text: text, style: style);
     }
 
@@ -1840,6 +1999,111 @@ class _ConfirmLocationButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Ô thông tin nổi bật trong dialog xác nhận chuyển vị trí.
+class _DialogInfoBox extends StatelessWidget {
+  const _DialogInfoBox({
+    required this.label,
+    required this.value,
+    this.subtitle,
+  });
+
+  final String label;
+  final String value;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.backgroundLight,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.borderColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(fontSize: 11, color: AppColors.gray),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: AppColors.secondaryERP,
+            ),
+          ),
+          if ((subtitle ?? '').isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(
+              subtitle!,
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.enableText,
+                height: 1.25,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Dòng vị trí nổi bật bằng màu trong dialog xác nhận chuyển vị trí.
+class _DialogLocationRow extends StatelessWidget {
+  const _DialogLocationRow({
+    required this.label,
+    required this.location,
+    required this.color,
+  });
+
+  final String label;
+  final String location;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.place_outlined, size: 16, color: color),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: const TextStyle(fontSize: 10.5, color: AppColors.gray),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  location,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: color,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
