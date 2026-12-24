@@ -45,6 +45,7 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
     this.stagedNote,
     this.stagedLocation,
     this.stagedLocationId,
+    this.productGroups = const [],
   });
 
   /// Dòng sản phẩm cần cập nhật kết quả kiểm kê.
@@ -65,6 +66,9 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
   /// Id vị trí đã chọn trong nháp (chưa lưu lên server) — hiển thị sẵn.
   final int? stagedLocationId;
 
+  /// Danh mục nhóm sản phẩm để giải mã mã tem vị trí khi chọn trong sơ đồ.
+  final List<InventoryCheckSaleProductGroup> productGroups;
+
   /// Mở bottom sheet. Trả về kết quả nhập hoặc null nếu người dùng huỷ.
   static Future<InventoryCountSaleItemEditResult?> show(
     BuildContext context,
@@ -74,6 +78,7 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
     String? stagedNote,
     String? stagedLocation,
     int? stagedLocationId,
+    List<InventoryCheckSaleProductGroup> productGroups = const [],
   }) {
     return showModalBottomSheet<InventoryCountSaleItemEditResult>(
       context: context,
@@ -86,6 +91,7 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
         stagedNote: stagedNote,
         stagedLocation: stagedLocation,
         stagedLocationId: stagedLocationId,
+        productGroups: productGroups,
       ),
     );
   }
@@ -481,6 +487,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
       context,
       warehouseId: warehouseId,
       initialLocationName: _location,
+      productGroups: widget.productGroups,
     );
     if (!mounted || selected == null) return;
 

@@ -1,7 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:rtc_erp/base/network/errors/extension.dart';
+import 'package:rtc_erp/base/widgets/qr_barcode_scanner_page.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/common/services/device/pda_helper.dart';
+import 'package:rtc_erp/common/utils/snack_bar_helper.dart';
 import 'package:rtc_erp/di/injection.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_location_code_resolver.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/datasource/models/product_lookup_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/repository/product_lookup_repo.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/widgets/product_lookup_location_tree.dart';
@@ -36,6 +43,7 @@ class InventoryCheckSaleLocationPickerSheet extends StatefulWidget {
     super.key,
     required this.warehouseId,
     this.initialLocationName,
+    this.productGroups = const [],
   });
 
   /// Id kho đang kiểm kê (bắt buộc để lấy đúng sơ đồ vị trí của kho đó).
@@ -44,11 +52,16 @@ class InventoryCheckSaleLocationPickerSheet extends StatefulWidget {
   /// Vị trí hiện tại của dòng sản phẩm (để highlight sẵn trên cây).
   final String? initialLocationName;
 
+  /// Danh mục nhóm sản phẩm (`GET /ProductGroup/product-group-new`) để giải
+  /// mã `ProductGroupCode` trên tem vị trí (`HN.D.D2.T4.E4.3`).
+  final List<InventoryCheckSaleProductGroup> productGroups;
+
   /// Mở sheet. Trả về vị trí được chọn hoặc null nếu huỷ.
   static Future<InventoryCheckSalePickedLocation?> show(
     BuildContext context, {
     required int warehouseId,
     String? initialLocationName,
+    List<InventoryCheckSaleProductGroup> productGroups = const [],
   }) {
     return showModalBottomSheet<InventoryCheckSalePickedLocation>(
       context: context,
@@ -57,6 +70,7 @@ class InventoryCheckSaleLocationPickerSheet extends StatefulWidget {
       builder: (_) => InventoryCheckSaleLocationPickerSheet(
         warehouseId: warehouseId,
         initialLocationName: initialLocationName,
+        productGroups: productGroups,
       ),
     );
   }
@@ -86,16 +100,55 @@ class _InventoryCheckSaleLocationPickerSheetState
   /// Controller ô tìm kiếm.
   final TextEditingController _searchController = TextEditingController();
 
+  /// Danh sách node phẳng từ API để khớp mã quét với sơ đồ.
+  List<SaleLocationNode> _locations = const [];
+
+  /// Node lá đang được quét tới (highlight trên cây, chưa chọn ngay).
+  _PickerNode? _scannedNode;
+
+  /// Có phải thiết bị PDA hay không (PDA ẩn nút QR, dùng trigger phần cứng).
+  bool? _isPda;
+
+  /// Đăng ký trigger phần cứng PDA.
+  StreamSubscription<Map<String, dynamic>>? _scanSub;
+
+  /// Scroll tới dòng node vừa quét.
+  final ScrollController _scrollController = ScrollController();
+
+  /// Mã quét nhận được trước khi sơ đồ vị trí tải xong (xử lý sau khi load).
+  String? _pendingScanCode;
+
   @override
   void initState() {
     super.initState();
+    _initPda();
     _loadLocations();
   }
 
   @override
   void dispose() {
+    _scanSub?.cancel();
+    _scrollController.dispose();
     _searchController.dispose();
     super.dispose();
+  }
+
+  /// Xác định PDA để quyết định hiện nút QR hay nghe trigger phần cứng.
+  Future<void> _initPda() async {
+    final isPda = await PdaHelper.isPdaDevice();
+    if (!mounted) return;
+    setState(() => _isPda = isPda);
+    if (isPda) _startScanListening();
+  }
+
+  void _startScanListening() {
+    if (_scanSub != null || _isPda != true) return;
+    _scanSub = PdaHelper.scanStream.listen((event) {
+      if (event.containsKey('keyEvent')) return;
+      final code = event['code']?.toString().trim();
+      if (code == null || code.isEmpty) return;
+      _handleScannedLocationCode(code);
+    });
   }
 
   /// Gọi API sơ đồ vị trí của kho rồi dựng cây hiển thị.
@@ -117,8 +170,14 @@ class _InventoryCheckSaleLocationPickerSheetState
         setState(() {
           _isLoading = false;
           _errorMessage = null;
+          _locations = locations;
           _roots = _buildTree(locations);
         });
+        final pending = _pendingScanCode;
+        if (pending != null) {
+          _pendingScanCode = null;
+          _handleScannedLocationCode(pending);
+        }
       },
     );
   }
@@ -229,7 +288,7 @@ class _InventoryCheckSaleLocationPickerSheetState
         children: [
           _buildHeader(),
           _buildSearchField(),
-          Flexible(child: _buildBody()),
+          Expanded(child: _buildBody()),
         ],
       ),
     );
@@ -284,20 +343,44 @@ class _InventoryCheckSaleLocationPickerSheetState
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
       child: TextField(
         controller: _searchController,
-        onChanged: (value) => setState(() => _keyword = value),
+        onChanged: (value) {
+          // Trên mobile (Android / iOS), mã quét từ camera hệ thống hoặc máy
+          // quét ngoài được nhập thẳng vào ô tìm kiếm như một lần gõ nhanh.
+          // Nhận diện định dạng mã tem (`HN.D.D2.T4.E4.3`, `HN.6.D2.T4.E4.3`)
+          // để xử lý y như quét qua nút QR / trigger PDA.
+          final normalized = value.replaceAll(RegExp(r'\s+'), '').toUpperCase();
+          if (RegExp(r'^[A-Z0-9]+(\.[A-Z0-9]+){3,}$').hasMatch(normalized)) {
+            _searchController.clear();
+            setState(() => _keyword = '');
+            _handleScannedLocationCode(value.trim());
+            return;
+          }
+          setState(() => _keyword = value);
+        },
         decoration: InputDecoration(
           isDense: true,
           hintText: 'Tìm vị trí...',
           prefixIcon: const Icon(Icons.search, size: 20),
-          suffixIcon: _keyword.isEmpty
-              ? null
-              : IconButton(
+          suffixIcon: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (_keyword.isNotEmpty)
+                IconButton(
                   onPressed: () {
                     _searchController.clear();
                     setState(() => _keyword = '');
                   },
                   icon: const Icon(Icons.clear, size: 18),
                 ),
+              if (_isPda == false)
+                IconButton(
+                  onPressed: _openQrScanner,
+                  icon: const Icon(Icons.qr_code_scanner,
+                      size: 20, color: AppColors.secondaryERP),
+                  tooltip: 'Quét mã vị trí',
+                ),
+            ],
+          ),
           filled: true,
           fillColor: AppColors.backgroundLight,
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
@@ -358,6 +441,7 @@ class _InventoryCheckSaleLocationPickerSheetState
     }
 
     return ListView.builder(
+      controller: _scrollController,
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
       itemCount: rows.length,
       itemBuilder: (context, index) => _buildRow(rows[index]),
@@ -377,7 +461,9 @@ class _InventoryCheckSaleLocationPickerSheetState
   Widget _buildRow(_PickerRow row) {
     final node = row.node;
     final isLeaf = node.locationId != null;
-    final isSelected = isLeaf && node.pathLabel == widget.initialLocationName;
+    final isSelected = isLeaf &&
+        (_scannedNode?.key == node.key ||
+            node.pathLabel == widget.initialLocationName);
 
     return ProductLocationTreeRow(
       label: node.label,
@@ -395,16 +481,134 @@ class _InventoryCheckSaleLocationPickerSheetState
           });
           return;
         }
-        if (isLeaf) {
-          Navigator.pop(
-            context,
-            InventoryCheckSalePickedLocation(
-              id: node.locationId!,
-              label: node.pathLabel,
-            ),
-          );
-        }
+        if (isLeaf) _confirmLocation(node);
       },
+    );
+  }
+
+  /// Mở camera quét mã vị trí (chỉ dùng trên Android / iOS).
+  Future<void> _openQrScanner() async {
+    final code = await QrBarcodeScannerPage.open(
+      context,
+      scanMode: ScanMode.all,
+      title: 'Quét mã vị trí',
+    );
+    if (!mounted || code == null || code.trim().isEmpty) return;
+    _handleScannedLocationCode(code.trim());
+  }
+
+  /// Xử lý mã vị trí từ trigger PDA hoặc camera QR: khớp đúng node trong sơ đồ
+  /// (phân biệt các zone có cùng tên ô), tự expand cây tới ô đó và highlight.
+  void _handleScannedLocationCode(String code) {
+    if (_isLoading) {
+      _pendingScanCode = code;
+      return;
+    }
+    final scanned = code.replaceAll(RegExp(r'\s+'), ' ').trim().toUpperCase();
+    if (scanned.isEmpty) return;
+
+    final result = _findLocationNodes(scanned);
+    debugPrint(
+      '📍 picker scan "$code" → locations=${_locations.length}, '
+      'groups=${widget.productGroups.length}, hits=${result.length}',
+    );
+    if (result.isEmpty) {
+      final tail = scanned.split('.').last;
+      final nearby = _locations
+          .where((n) =>
+              (n.binName ?? '').toUpperCase() == tail ||
+              (n.locationCode ?? '').toUpperCase().endsWith('.$tail'))
+          .take(8)
+          .map((n) =>
+              '${n.locationCode}|${n.zoneName}|${n.levelType}|${n.binName}')
+          .join(' ; ');
+      debugPrint('📍 picker nearby for "$tail": $nearby');
+    }
+    if (result.isEmpty) {
+      context.showMessage(
+        'Mã "$code" không khớp vị trí nào trong sơ đồ',
+        type: SnackBarType.error,
+      );
+      return;
+    }
+    if (result.length > 1) {
+      context.showMessage(
+        'Mã "$code" trùng ở nhiều khu vực, vui lòng chọn đúng vị trí trong cây',
+        type: SnackBarType.info,
+      );
+      return;
+    }
+
+    final node = result.first;
+    setState(() {
+      _searchController.clear();
+      _keyword = '';
+      _scannedNode = node;
+      // Mở tất cả cấp dẫn tới node lá vừa quét.
+      for (var i = 1; i <= node.pathParts.length; i++) {
+        _expandedKeys.add(node.pathParts.sublist(0, i).join(' > '));
+      }
+    });
+    _scrollToNode(node);
+  }
+
+  /// Tìm các node lá khớp [scanned].
+  ///
+  /// Mã tem `HN.<ProductGroupCode>.<đường dẫn ô>` (vd `HN.D.D2.T4.E4.3`) được
+  /// giải mã qua danh mục nhóm sản phẩm để xác định đúng khu vực, rồi khớp
+  /// đường dẫn với `LocationCode`. Nếu chỉ quét tên ô (`E4.3`, `A1.1`) và tên
+  /// đó trùng ở nhiều zone thì trả tất cả để tránh nhảy nhầm khu vực.
+  List<_PickerNode> _findLocationNodes(String scanned) {
+    final resolver = InventoryCheckLocationCodeResolver(
+      locations: _locations,
+      groups: widget.productGroups,
+    );
+    return [
+      for (final location in resolver.match(scanned))
+        if (_nodeOf(location) case final node?) node,
+    ];
+  }
+
+  /// Tìm node lá trong cây tương ứng với [location].
+  _PickerNode? _nodeOf(SaleLocationNode location) {
+    _PickerNode? current;
+    Map<String, _PickerNode> siblings = {
+      for (final root in _roots)
+        root.key.toLowerCase().replaceAll(RegExp(r'\s+'), ' '): root,
+    };
+    for (final segment in location.pathParts) {
+      final key = segment.toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+      current = siblings[key];
+      if (current == null) return null;
+      siblings = current.children;
+    }
+    return current?.locationId != null ? current : null;
+  }
+
+  /// Cuộn tới dòng của [node] sau khi khung cây đã render.
+  void _scrollToNode(_PickerNode node) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scrollController.hasClients) return;
+      final targetIndex = _rows.indexWhere((r) => r.node.key == node.key);
+      if (targetIndex < 0) return;
+      const rowHeight = 52.0;
+      final offset = targetIndex * rowHeight - 120;
+      _scrollController.animateTo(
+        offset < 0 ? 0 : offset,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  /// Xác nhận trả về vị trí đã chọn.
+  void _confirmLocation(_PickerNode node) {
+    Navigator.pop(
+      context,
+      InventoryCheckSalePickedLocation(
+        id: node.locationId!,
+        label: node.pathLabel,
+      ),
     );
   }
 
