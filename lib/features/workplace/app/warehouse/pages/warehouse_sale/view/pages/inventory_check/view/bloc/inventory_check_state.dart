@@ -315,6 +315,10 @@ class InventoryCheckSaleState extends BaseBlocState {
   /// khớp với danh sách sản phẩm, không phụ thuộc bộ lọc vị trí đang áp dụng.
   final List<InventoryCountSaleSheetItem> allSheetItems;
 
+  /// Sơ đồ vị trí kho (`SaleWarehouseLocation/get-all`) dùng để khớp mã tem
+  /// quét chứa dãy/tầng/kệ (`HN.D.D2.T4.E4.3`) với ô `AddressBox` trong phiếu.
+  final List<SaleLocationNode> warehouseLocations;
+
   /// Id đợt kiểm kê đang xem — dùng để tải lại bảng sản phẩm theo vị trí.
   final int? sheetCountId;
 
@@ -401,6 +405,7 @@ class InventoryCheckSaleState extends BaseBlocState {
     this.deleteError,
     this.sheet,
     this.allSheetItems = const [],
+    this.warehouseLocations = const [],
     this.sheetCountId,
     this.locationFilter,
     this.isLoadingSheet = false,
@@ -872,6 +877,7 @@ class InventoryCheckSaleState extends BaseBlocState {
     deleteError,
     sheet,
     allSheetItems,
+    warehouseLocations,
     sheetCountId,
     locationFilter,
     isLoadingSheet,

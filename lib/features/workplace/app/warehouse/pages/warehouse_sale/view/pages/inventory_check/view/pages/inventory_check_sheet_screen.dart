@@ -17,6 +17,7 @@ import 'package:rtc_erp/common/utils/snack_bar_helper.dart' show SnackBarType;
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_location_list.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/datasource/models/product_lookup_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_location_progress_card.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_product_group_list.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_sheet_filter_sheet.dart';
@@ -195,7 +196,10 @@ class _InventoryCheckSaleSheetScreenState
 
     /// Người dùng có thể đã vào tab sản phẩm trước khi kiểm tra xong → bắt đầu
     /// nghe trigger PDA ngay sau khi biết đúng loại thiết bị.
-    if (isPda && _tab == _SheetTab.products) _startScanListening();
+    if (isPda &&
+        (_tab == _SheetTab.products || _tab == _SheetTab.locations)) {
+      _startScanListening();
+    }
   }
 
   @override
@@ -324,6 +328,15 @@ class _InventoryCheckSaleSheetScreenState
                   tooltip: 'Tải lại danh sách vị trí',
                   onPressed: state.isLoadingSheet ? null : _reloadLocations,
                 ),
+              ),
+
+            /// Quét mã vị trí trên máy thường (Android / iOS); PDA đã có nút
+            /// trigger phần cứng nên không hiện nút này.
+            if (_tab == _SheetTab.locations && _isPda == false)
+              IconButton(
+                icon: const Icon(Icons.qr_code_scanner),
+                tooltip: 'Quét mã vị trí',
+                onPressed: _openLocationQrScanner,
               ),
 
             /// Quét QR chỉ hiện ở tab sản phẩm trên máy thường (Android / iOS):
@@ -872,22 +885,22 @@ class _InventoryCheckSaleSheetScreenState
       _isSearching = false;
     });
 
-    // Vào tab sản phẩm: bắt đầu nghe mã quét từ phần cứng PDA. Bộ lọc
-    // trạng thái mặc định là "Chưa kiểm" (đặt sẵn khi tải phiếu) và giữ
-    // nguyên lựa chọn của người dùng nếu đã đổi.
-    if (tab == _SheetTab.products) {
+    // Vào tab sản phẩm hoặc tab vị trí: bắt đầu nghe mã quét từ phần cứng
+    // PDA. Bộ lọc trạng thái mặc định là "Chưa kiểm" (đặt sẵn khi tải phiếu)
+    // và giữ nguyên lựa chọn của người dùng nếu đã đổi.
+    if (tab == _SheetTab.products || tab == _SheetTab.locations) {
       _startScanListening();
-      return;
+      if (tab == _SheetTab.products) return;
     }
 
-    // Rời khỏi tab sản phẩm → ngừng nghe quét, xoá nội dung mã + tên vừa quét
-    // để lần vào lại không hiển thị kết quả cũ, và đóng bottom sheet đang mở
-    // (lưu nháp trước). Số liệu tiến độ theo vị trí không cần gọi lại API vì
-    // đã được cập nhật từ dữ liệu server + nháp trong phiếu.
-    _stopScanListening();
-    _scanController.clear();
-    _scanProductName = null;
-    _scanMatched = false;
+    // Rời khỏi tab sản phẩm → xoá nội dung mã + tên vừa quét để lần vào lại
+    // không hiển thị kết quả cũ. Chỉ dừng nghe quét khi rời cả 2 tab có quét.
+    if (tab != _SheetTab.locations) {
+      _stopScanListening();
+      _scanController.clear();
+      _scanProductName = null;
+      _scanMatched = false;
+    }
   }
 
   /// Đồng bộ chế độ tab theo nhóm sản phẩm của đợt kiểm kê.
@@ -1160,7 +1173,7 @@ class _InventoryCheckSaleSheetScreenState
     _scanSub = PdaHelper.scanStream.listen(_handleScanEvent);
   }
 
-  /// Ngừng nghe mã quét khi rời tab sản phẩm.
+  /// Ngừng nghe mã quét khi rời các tab có quét.
   void _stopScanListening() {
     _scanSub?.cancel();
     _scanSub = null;
@@ -1176,7 +1189,11 @@ class _InventoryCheckSaleSheetScreenState
     final code = event['code']?.toString().trim();
     if (code == null || code.isEmpty) return;
 
-    _handleScannedCode(code);
+    if (_tab == _SheetTab.locations) {
+      _handleScannedLocationCode(code);
+    } else if (_tab == _SheetTab.products) {
+      _handleScannedCode(code);
+    }
   }
 
   /// Đang mở dialog xác nhận chuyển vị trí hay không (chặn quét chồng).
@@ -1372,6 +1389,99 @@ class _InventoryCheckSaleSheetScreenState
     );
     if (!mounted || code == null || code.trim().isEmpty) return;
     _handleScannedCode(code);
+  }
+
+  /// Mở trang quét QR bằng camera để lấy mã vị trí (máy Android / iOS).
+  ///
+  /// Mã quét được xử lý y như mã từ trigger PDA ở tab vị trí.
+  Future<void> _openLocationQrScanner() async {
+    final code = await QrBarcodeScannerPage.open(
+      context,
+      scanMode: ScanMode.all,
+      title: 'Quét mã vị trí',
+    );
+    if (!mounted || code == null || code.trim().isEmpty) return;
+    _handleScannedLocationCode(code);
+  }
+
+  /// Xử lý mã vị trí vừa quét ở tab vị trí.
+  ///
+  /// - Mã theo sơ đồ (`HN.D.D2.T4.E4.3`, `HN.6.D2.T4.E4.3`, `E4.3`): đối chiếu
+  ///   sơ đồ kho để xác định đúng ô, rồi ánh xạ về `AddressBox` tương ứng trong
+  ///   phiếu (nếu ô chưa có hàng thì vẫn vào vị trí đó).
+  /// - Mã vị trí cũ (`Kho AGV`, `HÀNG LẺ CẢC DỰ ÁN`, `T3.0`...): giữ nguyên
+  ///   cách khớp trực tiếp với danh sách `AddressBox` của phiếu.
+  void _handleScannedLocationCode(String code) {
+    final scanned = InventoryCheckSaleState.normalizeLocationName(code)
+        .toUpperCase();
+    if (scanned.isEmpty) return;
+
+    final names = <String, String>{};
+    for (final group in bloc.state.sheetLocationGroups) {
+      for (final location in group.locations) {
+        final normalized =
+            InventoryCheckSaleState.normalizeLocationName(location.name)
+                .toUpperCase();
+        names.putIfAbsent(normalized, () => location.name);
+        // `AddressBox` thường kèm mô tả (`G1.1 ỐC`) → thêm mã ô đầu chuỗi.
+        final cellCode = normalized.split(RegExp(r'\s')).first;
+        if (cellCode.isNotEmpty) {
+          names.putIfAbsent(cellCode, () => location.name);
+        }
+      }
+    }
+
+    // 1) Mã thuộc sơ đồ kho → vào thẳng ô tương ứng.
+    final treeBin = _matchLocationFromTree(scanned);
+    if (treeBin != null) {
+      final sheetName = names[treeBin] ??
+          names.entries
+              .where((e) =>
+                  e.key.startsWith('$treeBin ') ||
+                  e.key.startsWith('$treeBin,'))
+              .map((e) => e.value)
+              .firstOrNull ??
+          treeBin;
+      _handleLocationSelected(sheetName);
+      return;
+    }
+
+    // 2) Vị trí cũ → khớp nguyên chuỗi / mã ô trong phiếu như trước.
+    final matched = names[scanned];
+    if (matched == null) {
+      context.showMessage(
+        'Mã "$code" không khớp vị trí nào trong danh sách',
+        type: SnackBarType.error,
+      );
+      return;
+    }
+    _handleLocationSelected(matched);
+  }
+
+  /// Trả về tên ô (`BinName`) nếu [scanned] khớp một node BIN trong sơ đồ kho.
+  ///
+  /// Hỗ trợ `LocationCode` đầy đủ (`HN.6.D2.T4.E4.3`), mã rút gọn in trên tem
+  /// (`HN.D.D2.T4.E4.3`, bỏ chỉ số khu vực) và tên ô (`E4.3`). So khớp đuôi
+  /// từ phải sang trái nên không phụ thuộc phần mã kho / khu vực ở đầu.
+  String? _matchLocationFromTree(String scanned) {
+    final scannedParts = scanned.split('.');
+    for (final node in bloc.state.warehouseLocations) {
+      if (node.deleted || node.levelType?.toUpperCase() != 'BIN') continue;
+      final binName = (node.binName ?? '').trim().toUpperCase();
+      if (binName.isEmpty) continue;
+
+      final code = (node.locationCode ?? '').toUpperCase().split('.');
+      final normalizedCode = code.length > 3
+          ? [code.first, ...code.skip(2)]
+          : code;
+      if (scannedParts.last == binName) return binName;
+      for (var i = 2; i <= scannedParts.length && i <= normalizedCode.length; i++) {
+        final scannedTail = scannedParts.sublist(scannedParts.length - i).join('.');
+        final nodeTail = normalizedCode.sublist(normalizedCode.length - i).join('.');
+        if (scannedTail == nodeTail) return binName;
+      }
+    }
+    return null;
   }
 
   /// Xử lý khi mã sản phẩm trong ô nhập thay đổi.

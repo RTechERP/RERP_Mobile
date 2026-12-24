@@ -554,24 +554,42 @@ class InventoryCheckSaleBloc
     // không ghi đè danh sách đúng bằng dữ liệu cũ.
     if (requestId != _sheetRequestId) return;
 
-    res.fold(
-      (err) {
+    await res.fold(
+      (err) async {
         _log.logE('❌ getInventoryCountSaleSheet failed: $err');
+        if (emit.isDone) return;
         emit(state.copyWith(isLoadingSheet: false));
       },
-      (sheet) {
+      (sheet) async {
         _log.logI(
           '✅ getInventoryCountSaleSheet success - items: ${sheet.items.length}',
         );
+        final warehouseId = sheet.master?.warehouseId ?? state.warehouseId;
+        final locations = warehouseId == null
+            ? state.warehouseLocations
+            : await _loadWarehouseLocations(warehouseId);
+        if (requestId != _sheetRequestId || emit.isDone) return;
         emit(
           state.copyWith(
             isLoadingSheet: false,
             sheet: sheet,
             allSheetItems: sheet.items,
+            warehouseLocations: locations,
           ),
         );
       },
     );
+  }
+
+  /// Tải sơ đồ vị trí kho để khớp mã tem quét (dãy/tầng/kệ/ô) với ô trong phiếu.
+  Future<List<SaleLocationNode>> _loadWarehouseLocations(int warehouseId) async {
+    final res = await _productLookupRepo.getLocations(
+      warehouseId: warehouseId,
+    );
+    return res.fold((err) {
+      _log.logE('❌ getLocations failed: $err');
+      return state.warehouseLocations;
+    }, (locations) => locations);
   }
 
   /// Tìm kiếm trong danh sách sản phẩm của phiếu (lọc cục bộ).
