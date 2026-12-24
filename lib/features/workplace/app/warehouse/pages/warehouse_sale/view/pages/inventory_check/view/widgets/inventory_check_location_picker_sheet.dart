@@ -30,46 +30,47 @@ class InventoryCheckSalePickedLocation {
   final String label;
 }
 
-/// Bottom sheet chọn vị trí kho cho một dòng sản phẩm khi kiểm kê.
+/// Bottom sheet chọn nhiều vị trí kho cho một dòng sản phẩm khi kiểm kê.
 ///
 /// Dữ liệu lấy từ sơ đồ vị trí kho Sale của module tra cứu sản phẩm
 /// (`GET /SaleWarehouseLocation/get-all` qua [ProductLookupSaleRepo.getLocations])
 /// rồi dựng thành cây theo đường dẫn vị trí (`DỰ ÁN > Dãy 1 > Tầng 1 > Kệ A1`).
 ///
-/// Chỉ các cấp lá (có id vị trí) mới chọn được; trả về đường dẫn đầy đủ của
-/// vị trí đã chọn (`null` = người dùng đóng sheet).
+/// Chỉ các cấp lá (có id vị trí) mới chọn được; trả về danh sách vị trí đã chọn
+/// (`null` = người dùng huỷ).
 class InventoryCheckSaleLocationPickerSheet extends StatefulWidget {
   const InventoryCheckSaleLocationPickerSheet({
     super.key,
     required this.warehouseId,
-    this.initialLocationName,
+    this.initialLocationNames = const [],
     this.productGroups = const [],
   });
 
   /// Id kho đang kiểm kê (bắt buộc để lấy đúng sơ đồ vị trí của kho đó).
   final int warehouseId;
 
-  /// Vị trí hiện tại của dòng sản phẩm (để highlight sẵn trên cây).
-  final String? initialLocationName;
+  /// Các ô vị trí hiện tại của dòng sản phẩm (`AddressBox` / `LocationName`)
+  /// để chọn sẵn trên cây khi mở sheet.
+  final List<String> initialLocationNames;
 
   /// Danh mục nhóm sản phẩm (`GET /ProductGroup/product-group-new`) để giải
   /// mã `ProductGroupCode` trên tem vị trí (`HN.D.D2.T4.E4.3`).
   final List<InventoryCheckSaleProductGroup> productGroups;
 
-  /// Mở sheet. Trả về vị trí được chọn hoặc null nếu huỷ.
-  static Future<InventoryCheckSalePickedLocation?> show(
+  /// Mở sheet. Trả về các vị trí đã chọn hoặc null nếu huỷ.
+  static Future<List<InventoryCheckSalePickedLocation>?> show(
     BuildContext context, {
     required int warehouseId,
-    String? initialLocationName,
+    List<String> initialLocationNames = const [],
     List<InventoryCheckSaleProductGroup> productGroups = const [],
   }) {
-    return showModalBottomSheet<InventoryCheckSalePickedLocation>(
+    return showModalBottomSheet<List<InventoryCheckSalePickedLocation>>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => InventoryCheckSaleLocationPickerSheet(
         warehouseId: warehouseId,
-        initialLocationName: initialLocationName,
+        initialLocationNames: initialLocationNames,
         productGroups: productGroups,
       ),
     );
@@ -103,9 +104,6 @@ class _InventoryCheckSaleLocationPickerSheetState
   /// Danh sách node phẳng từ API để khớp mã quét với sơ đồ.
   List<SaleLocationNode> _locations = const [];
 
-  /// Node lá đang được quét tới (highlight trên cây, chưa chọn ngay).
-  _PickerNode? _scannedNode;
-
   /// Có phải thiết bị PDA hay không (PDA ẩn nút QR, dùng trigger phần cứng).
   bool? _isPda;
 
@@ -114,6 +112,12 @@ class _InventoryCheckSaleLocationPickerSheetState
 
   /// Scroll tới dòng node vừa quét.
   final ScrollController _scrollController = ScrollController();
+
+  /// Các node lá đang được chọn (nhiều vị trí).
+  final Map<String, _PickerNode> _selectedLocations = {};
+
+  /// GlobalKey của từng dòng để cuộn chính xác tới vị trí cần nhảy.
+  final Map<String, GlobalKey> _rowKeys = {};
 
   /// Mã quét nhận được trước khi sơ đồ vị trí tải xong (xử lý sau khi load).
   String? _pendingScanCode;
@@ -173,6 +177,7 @@ class _InventoryCheckSaleLocationPickerSheetState
           _locations = locations;
           _roots = _buildTree(locations);
         });
+        _preselectInitialLocations(locations);
         final pending = _pendingScanCode;
         if (pending != null) {
           _pendingScanCode = null;
@@ -180,6 +185,86 @@ class _InventoryCheckSaleLocationPickerSheetState
         }
       },
     );
+  }
+
+  /// Chọn sẵn các ô vị trí hiện tại của sản phẩm trên cây.
+  ///
+  /// `AddressBox` chỉ lưu mã ô (vd `E4.3`, `G1.1 ỐC`, `B2.1, F5.3`) không lưu
+  /// khu vực, nên khớp theo `BinName` / đoạn cuối `LocationCode`; nếu mã ô
+  /// trùng ở nhiều khu vực thì chọn sẵn tất cả để không bỏ sót ô cũ.
+  void _preselectInitialLocations(List<SaleLocationNode> locations) {
+    final cellCodes = <String>{};
+    for (final raw in widget.initialLocationNames) {
+      for (final chunk in raw.split(RegExp(r'[,;]+'))) {
+        for (final match in RegExp(
+          r'[A-Za-z]+\d+(?:\.[A-Za-z0-9]+)*',
+        ).allMatches(chunk)) {
+          cellCodes.add(match.group(0)!.toUpperCase());
+        }
+      }
+    }
+    if (cellCodes.isEmpty) return;
+
+    /// Khớp trực tiếp theo tên ô trên cây (`node.label` là cấp cuối của
+    /// `pathParts`) thay vì lọc `LevelType == 'BIN'` — API có thể trả cấp lá
+    /// với `LevelType` khác, làm bỏ sót ô và mất cả tự động cuộn.
+    final binsById = <int, SaleLocationNode>{
+      for (final location in locations)
+        if (!location.deleted && location.id != null) location.id!: location,
+    };
+    final expanded = <String>{..._expandedKeys};
+    final selected = <String, _PickerNode>{..._selectedLocations};
+    _PickerNode? firstInitialNode;
+    for (final node in _allNodes()) {
+      final location = binsById[node.locationId!];
+      final searchText = (location?.searchText ?? '')
+          .toUpperCase()
+          .replaceAll(RegExp(r'[,;]+'), ' ');
+      final nodeLabel = node.label.trim().toUpperCase();
+      final matchedCode = cellCodes.firstWhere(
+        (code) =>
+            nodeLabel == code ||
+            nodeLabel.startsWith('$code ') ||
+            nodeLabel.endsWith(' $code') ||
+            RegExp(r'(^|[^A-Z0-9])${RegExp.escape(code)}([^A-Z0-9]|$)')
+                .hasMatch(searchText),
+        orElse: () => '',
+      );
+      if (matchedCode.isEmpty) continue;
+      firstInitialNode ??= node;
+      selected[node.key] = node;
+      for (var i = 1; i <= node.pathParts.length; i++) {
+        expanded.add(node.pathParts.sublist(0, i).join(' > '));
+      }
+    }
+    if (selected.length == _selectedLocations.length &&
+        expanded.length == _expandedKeys.length) {
+      return;
+    }
+    setState(() {
+      _selectedLocations
+        ..clear()
+        ..addAll(selected);
+      _expandedKeys
+        ..clear()
+        ..addAll(expanded);
+    });
+    final initial = firstInitialNode;
+    if (initial != null) _scrollToNode(initial);
+  }
+
+  /// Tất cả node lá trong cây.
+  Iterable<_PickerNode> _allNodes() sync* {
+    for (final root in _roots) {
+      yield* _walk(root);
+    }
+  }
+
+  Iterable<_PickerNode> _walk(_PickerNode node) sync* {
+    if (node.locationId != null) yield node;
+    for (final child in node.children.values) {
+      yield* _walk(child);
+    }
   }
 
   /// Dựng cây vị trí từ danh sách node phẳng của API.
@@ -440,11 +525,115 @@ class _InventoryCheckSaleLocationPickerSheetState
       );
     }
 
-    return ListView.builder(
-      controller: _scrollController,
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
-      itemCount: rows.length,
-      itemBuilder: (context, index) => _buildRow(rows[index]),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Expanded(
+          /// Dựng đủ mọi dòng đang mở (không lazy) để dòng đích luôn có
+          /// `BuildContext`, nhờ đó tự cuộn tới vị trí cần nhảy chính xác.
+          child: ListView(
+            controller: _scrollController,
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
+            children: [for (final row in rows) _buildRow(row)],
+          ),
+        ),
+        _buildFooter(),
+      ],
+    );
+  }
+
+  /// Chân sheet: danh sách vị trí đã chọn + nút xác nhận.
+  Widget _buildFooter() {
+    final selected = _selectedLocations.values.toList();
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+      decoration: const BoxDecoration(
+        color: AppColors.backgroundLight,
+        border: Border(top: BorderSide(color: AppColors.borderColor)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (selected.isNotEmpty) ...[
+              Text(
+                'Đã chọn ${selected.length} vị trí',
+                style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.gray,
+                ),
+              ),
+              const SizedBox(height: 6),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 72),
+                child: SingleChildScrollView(
+                  child: Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final node in selected)
+                        InkWell(
+                          onTap: () => _toggleLocation(node),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.secondaryERP.withValues(
+                                alpha: 0.1,
+                              ),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  node.label,
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    color: AppColors.secondaryERP,
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                const Icon(Icons.close, size: 12),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
+            ElevatedButton(
+              onPressed:
+                  selected.isEmpty ? null : () => _confirmLocations(selected),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primaryERP,
+                disabledBackgroundColor: AppColors.borderColor,
+                minimumSize: const Size.fromHeight(44),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: Text(
+                selected.isEmpty
+                    ? 'Chọn vị trí'
+                    : 'Xác nhận (${selected.length})',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -461,28 +650,30 @@ class _InventoryCheckSaleLocationPickerSheetState
   Widget _buildRow(_PickerRow row) {
     final node = row.node;
     final isLeaf = node.locationId != null;
-    final isSelected = isLeaf &&
-        (_scannedNode?.key == node.key ||
-            node.pathLabel == widget.initialLocationName);
+    final isSelected = isLeaf && _selectedLocations.containsKey(node.key);
 
-    return ProductLocationTreeRow(
-      label: node.label,
-      depth: node.depth,
-      icon: _iconOf(node),
-      hasChildren: row.hasChildren,
-      isExpanded: row.isExpanded,
-      isBold: node.depth == 0,
-      count: node.productCount > 0 ? node.productCount : null,
-      isSelected: isSelected,
-      onTap: () {
-        if (row.hasChildren) {
-          setState(() {
-            if (!_expandedKeys.remove(node.key)) _expandedKeys.add(node.key);
-          });
-          return;
-        }
-        if (isLeaf) _confirmLocation(node);
-      },
+    return KeyedSubtree(
+      key: _rowKeys.putIfAbsent(node.key, () => GlobalKey()),
+      child: ProductLocationTreeRow(
+        label: node.label,
+        depth: node.depth,
+        icon: _iconOf(node),
+        hasChildren: row.hasChildren,
+        isExpanded: row.isExpanded,
+        isBold: node.depth == 0,
+        count: node.productCount > 0 ? node.productCount : null,
+        isSelected: isSelected,
+        showCheckbox: isLeaf,
+        onTap: () {
+          if (row.hasChildren) {
+            setState(() {
+              if (!_expandedKeys.remove(node.key)) _expandedKeys.add(node.key);
+            });
+            return;
+          }
+          if (isLeaf) _toggleLocation(node);
+        },
+      ),
     );
   }
 
@@ -543,7 +734,7 @@ class _InventoryCheckSaleLocationPickerSheetState
     setState(() {
       _searchController.clear();
       _keyword = '';
-      _scannedNode = node;
+      _selectedLocations[node.key] = node;
       // Mở tất cả cấp dẫn tới node lá vừa quét.
       for (var i = 1; i <= node.pathParts.length; i++) {
         _expandedKeys.add(node.pathParts.sublist(0, i).join(' > '));
@@ -588,11 +779,21 @@ class _InventoryCheckSaleLocationPickerSheetState
   /// Cuộn tới dòng của [node] sau khi khung cây đã render.
   void _scrollToNode(_PickerNode node) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_scrollController.hasClients) return;
+      if (!mounted) return;
+      final rowContext = _rowKeys[node.key]?.currentContext;
+      if (rowContext != null) {
+        Scrollable.ensureVisible(
+          rowContext,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+          alignment: 0.3,
+        );
+        return;
+      }
+      if (!_scrollController.hasClients) return;
       final targetIndex = _rows.indexWhere((r) => r.node.key == node.key);
       if (targetIndex < 0) return;
-      const rowHeight = 52.0;
-      final offset = targetIndex * rowHeight - 120;
+      final offset = targetIndex * 52.0 - 120;
       _scrollController.animateTo(
         offset < 0 ? 0 : offset,
         duration: const Duration(milliseconds: 250),
@@ -601,14 +802,28 @@ class _InventoryCheckSaleLocationPickerSheetState
     });
   }
 
-  /// Xác nhận trả về vị trí đã chọn.
-  void _confirmLocation(_PickerNode node) {
+  /// Bật / tắt chọn một vị trí lá.
+  void _toggleLocation(_PickerNode node) {
+    setState(() {
+      if (_selectedLocations.containsKey(node.key)) {
+        _selectedLocations.remove(node.key);
+      } else {
+        _selectedLocations[node.key] = node;
+      }
+    });
+  }
+
+  /// Xác nhận trả về danh sách vị trí đã chọn.
+  void _confirmLocations(List<_PickerNode> nodes) {
     Navigator.pop(
       context,
-      InventoryCheckSalePickedLocation(
-        id: node.locationId!,
-        label: node.pathLabel,
-      ),
+      [
+        for (final node in nodes)
+          InventoryCheckSalePickedLocation(
+            id: node.locationId!,
+            label: node.pathLabel,
+          ),
+      ],
     );
   }
 

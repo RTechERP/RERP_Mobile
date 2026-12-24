@@ -90,10 +90,13 @@ class InventoryCheckSaleEvent with _$InventoryCheckSaleEvent {
   /// Lưu kết quả kiểm kê thực tế cho các dòng sản phẩm trong phiếu.
   ///
   /// [changedItems] là danh sách dòng chi tiết cần cập nhật, mỗi dòng gồm
-  /// `ID`, `ProductRTCID`, `QuantityActual`, `Note`.
+  /// `ID`, `ProductSaleID`, `QuantityActual`, `Note`. [submittedRowKeys] là
+  /// khoá các dòng nháp đã gửi (chỉ xoá đúng những dòng này khi lưu thành
+  /// công, giữ lại nháp của vị trí khác).
   const factory InventoryCheckSaleEvent.saveCountDetails({
     required int countId,
     required List<Map<String, dynamic>> changedItems,
+    @Default(<String>[]) List<String> submittedRowKeys,
   }) = _SaveCountDetails;
 
   /// Cập nhật nháp kết quả kiểm kê của 1 dòng sản phẩm (chưa gửi lên server).

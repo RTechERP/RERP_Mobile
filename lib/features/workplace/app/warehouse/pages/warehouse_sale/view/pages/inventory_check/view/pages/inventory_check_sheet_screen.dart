@@ -17,6 +17,7 @@ import 'package:rtc_erp/common/utils/snack_bar_helper.dart' show SnackBarType;
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_location_list.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_location_picker_sheet.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_location_code_resolver.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_location_progress_card.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_product_group_list.dart';
@@ -368,6 +369,7 @@ class _InventoryCheckSaleSheetScreenState
         buildWhen: (prev, curr) =>
             prev.sheet != curr.sheet ||
             prev.isLoadingSheet != curr.isLoadingSheet ||
+            prev.isSilentReloadingSheet != curr.isSilentReloadingSheet ||
             prev.locationFilter != curr.locationFilter ||
             prev.sheetKeyword != curr.sheetKeyword ||
             prev.sheetFilter != curr.sheetFilter ||
@@ -404,7 +406,9 @@ class _InventoryCheckSaleSheetScreenState
             return _buildNoLocationSelected(context);
           }
 
-          if (state.isLoadingSheet) {
+          // Tab Sản phẩm hiện indicator cả khi reload thường lẫn silent-reload
+          // (vd. sau khi lưu vị trí); tab Vị trí ở trên chỉ hiện khi reload thường.
+          if (state.isLoadingSheet || state.isSilentReloadingSheet) {
             return const Center(child: CircularProgressIndicator());
           }
 
@@ -544,7 +548,9 @@ class _InventoryCheckSaleSheetScreenState
   /// Reload huỷ nháp chưa lưu (xem `_onReloadSheet`) nên phải hỏi trước khi mất
   /// số liệu người dùng vừa đếm.
   Future<void> _reloadLocations() async {
-    final stagedCount = bloc.state.stagedCountEdits.length;
+    final stagedCount = bloc.state.stagedCountEdits.values
+        .where((edit) => edit.hasQuantity)
+        .length;
     if (stagedCount > 0) {
       final confirmed = await DialogService.showConfirmDialog(
         context: context,
@@ -1009,7 +1015,7 @@ class _InventoryCheckSaleSheetScreenState
         /// ===== NÚT XÁC NHẬN ĐÃ KIỂM VỊ TRÍ =====
         SliverToBoxAdapter(
           child: _ConfirmLocationButton(
-            stagedCount: state.stagedCountEdits.length,
+            stagedCount: state.scopedStagedCountEdits.length,
             onPressed: () => _handleConfirmLocation(),
           ),
         ),
@@ -1028,9 +1034,11 @@ class _InventoryCheckSaleSheetScreenState
                 return InventoryCountSaleSheetItemCard(
                   item: item,
                   index: index + 1,
-                  stagedQuantity:
-                      state.stagedCountEdits[item.stagedKey]?.quantityActual,
+                  stagedQuantity: state.stagedCountEdits[item.stagedKey]?.hasQuantity == true
+                      ? state.stagedCountEdits[item.stagedKey]?.quantityActual
+                      : null,
                   locationLabel: state.displayLocationOf(item),
+                  otherLocationLabels: state.displayOtherLocationsOf(item),
                   note: state.displayNoteOf(item),
                   isScanned: state.isScanned(item),
                   onTap: () => _handleItemTap(item),
@@ -1042,12 +1050,13 @@ class _InventoryCheckSaleSheetScreenState
     );
   }
 
-  /// Xác nhận đã kiểm vị trí → gửi toàn bộ kết quả đã nhập lên server.
+  /// Xác nhận đã kiểm vị trí → gửi kết quả đã nhập của **vị trí đang kiểm** lên server.
   ///
-  /// Gửi tất cả các dòng đang chờ lưu trong phiếu (nháp), không phụ thuộc
-  /// đang xem vị trí / bộ lọc nào.
+  /// Chỉ gửi các dòng thuộc phạm vi vị trí đang lọc (xem
+  /// [InventoryCheckSaleState.scopedStagedCountEdits]) để xác nhận ở vị trí này
+  /// không kéo theo nháp của vị trí khác.
   Future<void> _handleConfirmLocation() async {
-    final staged = bloc.state.stagedCountEdits.values.toList();
+    final staged = bloc.state.scopedStagedCountEdits;
     if (staged.isEmpty) {
       context.showMessage(
         'Chưa có sản phẩm nào được cập nhật',
@@ -1067,6 +1076,7 @@ class _InventoryCheckSaleSheetScreenState
       InventoryCheckSaleEvent.saveCountDetails(
         countId: widget.countId,
         changedItems: staged.map((edit) => edit.toJson()).toList(),
+        submittedRowKeys: [for (final edit in staged) edit.rowKey],
       ),
     );
   }
@@ -1085,28 +1095,69 @@ class _InventoryCheckSaleSheetScreenState
     _openEditItemSheet(item);
   }
 
-  /// Mở bottom sheet nhập số lượng thực tế + ghi chú rồi lưu vào nháp.
+  /// Mở bottom sheet chỉnh sửa một dòng sản phẩm và lưu kết quả vào nháp.
   ///
-  /// Nháp chỉ được gửi lên server khi người dùng bấm nút
-  /// "Xác nhận đã kiểm vị trí".
+  /// Nút "Lưu vị trí" chỉ cập nhật vị trí (`assign-product-locations`), nút
+  /// "Lưu số lượng" chỉ cập nhật số lượng + ghi chú trong nháp (gửi lên server
+  /// khi bấm "Xác nhận đã kiểm vị trí"). Hai thao tác độc lập nên không bắt
+  /// người dùng phải nhập số lượng trước khi đổi vị trí.
   Future<void> _openEditItemSheet(InventoryCountSaleSheetItem item) async {
     final result = await _openItemSheet(item);
     if (!mounted || result == null) return;
 
-    _stageCountEdit(item, result);
+    if (result is InventoryCountSaleLocationSaveResult) {
+      final previous = bloc.state.stagedCountEdits[item.stagedKey];
+      _stageCountEdit(
+        item,
+        InventoryCountSaleItemEditResult(
+          quantityActual: previous?.quantityActual ?? 0,
+          note: previous?.note ?? '',
+        ),
+        pickedLocations: result.pickedLocations,
+        hasPickedLocations: true,
+        hasQuantity: previous?.hasQuantity ?? false,
+      );
+      context.showMessage(
+        'Đã cập nhật vị trí sản phẩm',
+        type: SnackBarType.success,
+      );
+      return;
+    }
 
-    context.showMessage(
-      'Đã cập nhật số lượng thực tế — bấm "Xác nhận đã kiểm vị trí" để lưu',
-      type: SnackBarType.success,
-    );
+    if (result is InventoryCountSaleItemEditResult) {
+      final previous = bloc.state.stagedCountEdits[item.stagedKey];
+      final picked = previous?.hasPickedLocations == true ? previous! : null;
+      _stageCountEdit(
+        item,
+        result,
+        pickedLocations: picked == null
+            ? const []
+            : [
+                for (var i = 0;
+                    i < picked.pickedLocationIds.length &&
+                        i < picked.pickedLocationLabels.length;
+                    i++)
+                  InventoryCheckSalePickedLocation(
+                    id: picked.pickedLocationIds[i],
+                    label: picked.pickedLocationLabels[i],
+                  )
+              ],
+        hasPickedLocations: picked != null,
+        hasQuantity: true,
+      );
+      context.showMessage(
+        'Đã cập nhật số lượng thực tế — bấm "Xác nhận đã kiểm vị trí" để lưu',
+        type: SnackBarType.success,
+      );
+    }
   }
 
-  /// Mở bottom sheet nhập số lượng cho một sản phẩm.
+  /// Mở bottom sheet nhập số lượng / chọn vị trí cho một sản phẩm.
   ///
   /// Dùng cho cả 2 luồng: bấm vào card để chỉnh sửa tay và quét mã xong (để
   /// người dùng tự nhập số lượng, không tự cộng). Trả về kết quả nhập của
   /// bottom sheet (null = người dùng huỷ).
-  Future<InventoryCountSaleItemEditResult?> _openItemSheet(
+  Future<Object?> _openItemSheet(
     InventoryCountSaleSheetItem item,
   ) async {
     /// Quét liên tiếp khi sheet đang mở → bỏ qua lượt mới thay vì mở chồng.
@@ -1114,6 +1165,18 @@ class _InventoryCheckSaleSheetScreenState
     _isItemSheetOpen = true;
 
     final staged = bloc.state.stagedCountEdits[item.stagedKey];
+    final picked = staged?.hasPickedLocations == true ? staged! : null;
+    final stagedLocations = <InventoryCheckSalePickedLocation>[
+      if (picked != null)
+        for (var i = 0;
+            i < picked.pickedLocationIds.length &&
+                i < picked.pickedLocationLabels.length;
+            i++)
+          InventoryCheckSalePickedLocation(
+            id: picked.pickedLocationIds[i],
+            label: picked.pickedLocationLabels[i],
+          ),
+    ];
     final warehouseId =
         bloc.state.sheet?.master?.warehouseId ?? bloc.state.warehouseId;
     final productGroups = await bloc.loadProductGroups(warehouseId);
@@ -1126,8 +1189,8 @@ class _InventoryCheckSaleSheetScreenState
         warehouseId: warehouseId,
         stagedQuantity: staged?.quantityActual,
         stagedNote: staged?.note,
-        stagedLocation: staged?.locationName,
-        stagedLocationId: staged?.locationId,
+        stagedLocations: stagedLocations,
+        stagedHasPickedLocations: staged?.hasPickedLocations ?? false,
         productGroups: productGroups,
       );
     } finally {
@@ -1137,11 +1200,15 @@ class _InventoryCheckSaleSheetScreenState
 
   /// Lưu kết quả kiểm kê của 1 sản phẩm vào nháp trong phiếu.
   ///
-  /// Nháp chỉ được gửi lên server khi người dùng bấm "Xác nhận đã kiểm vị trí".
+  /// [hasQuantity] = `false` khi người dùng chỉ bấm "Lưu vị trí": lưu vị trí
+  /// đã chọn vào nháp nhưng không đánh dấu dòng đã nhập số lượng.
   void _stageCountEdit(
     InventoryCountSaleSheetItem item,
-    InventoryCountSaleItemEditResult result,
-  ) {
+    InventoryCountSaleItemEditResult result, {
+    List<InventoryCheckSalePickedLocation> pickedLocations = const [],
+    bool hasPickedLocations = false,
+    bool hasQuantity = true,
+  }) {
     final productSaleId = item.productSaleId;
     if (productSaleId == null) return;
 
@@ -1152,9 +1219,15 @@ class _InventoryCheckSaleSheetScreenState
           itemId: item.id ?? 0,
           productSaleId: productSaleId,
           quantityActual: result.quantityActual,
+          hasQuantity: hasQuantity,
           note: result.note,
-          locationName: result.locationName,
-          locationId: result.locationId,
+          pickedLocationIds: [
+            for (final picked in pickedLocations) picked.id,
+          ],
+          pickedLocationLabels: [
+            for (final picked in pickedLocations) picked.label,
+          ],
+          hasPickedLocations: hasPickedLocations,
         ),
       ),
     );

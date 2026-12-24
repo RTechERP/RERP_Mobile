@@ -65,6 +65,8 @@ abstract class _$InventoryCheckSaleStateCWProxy {
 
   InventoryCheckSaleState isLoadingSheet(bool isLoadingSheet);
 
+  InventoryCheckSaleState isSilentReloadingSheet(bool isSilentReloadingSheet);
+
   InventoryCheckSaleState sheetKeyword(String sheetKeyword);
 
   InventoryCheckSaleState sheetFilter(
@@ -125,6 +127,7 @@ abstract class _$InventoryCheckSaleStateCWProxy {
     int? sheetCountId,
     String? locationFilter,
     bool? isLoadingSheet,
+    bool? isSilentReloadingSheet,
     String? sheetKeyword,
     InventoryCheckSaleSheetFilter? sheetFilter,
     int? sheetProductGroupId,
@@ -257,6 +260,10 @@ class _$InventoryCheckSaleStateCWProxyImpl
       this(isLoadingSheet: isLoadingSheet);
 
   @override
+  InventoryCheckSaleState isSilentReloadingSheet(bool isSilentReloadingSheet) =>
+      this(isSilentReloadingSheet: isSilentReloadingSheet);
+
+  @override
   InventoryCheckSaleState sheetKeyword(String sheetKeyword) =>
       this(sheetKeyword: sheetKeyword);
 
@@ -341,6 +348,7 @@ class _$InventoryCheckSaleStateCWProxyImpl
     Object? sheetCountId = const $CopyWithPlaceholder(),
     Object? locationFilter = const $CopyWithPlaceholder(),
     Object? isLoadingSheet = const $CopyWithPlaceholder(),
+    Object? isSilentReloadingSheet = const $CopyWithPlaceholder(),
     Object? sheetKeyword = const $CopyWithPlaceholder(),
     Object? sheetFilter = const $CopyWithPlaceholder(),
     Object? sheetProductGroupId = const $CopyWithPlaceholder(),
@@ -472,6 +480,12 @@ class _$InventoryCheckSaleStateCWProxyImpl
           ? _value.isLoadingSheet
           // ignore: cast_nullable_to_non_nullable
           : isLoadingSheet as bool,
+      isSilentReloadingSheet:
+          isSilentReloadingSheet == const $CopyWithPlaceholder() ||
+                  isSilentReloadingSheet == null
+              ? _value.isSilentReloadingSheet
+              // ignore: cast_nullable_to_non_nullable
+              : isSilentReloadingSheet as bool,
       sheetKeyword:
           sheetKeyword == const $CopyWithPlaceholder() || sheetKeyword == null
               ? _value.sheetKeyword

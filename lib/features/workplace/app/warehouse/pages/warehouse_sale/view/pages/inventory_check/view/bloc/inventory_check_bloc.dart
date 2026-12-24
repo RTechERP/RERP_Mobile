@@ -101,11 +101,13 @@ class InventoryCheckSaleBloc
         filterSheet: (filter) async => _onFilterSheet(emit, filter: filter),
         filterSheetProductGroup: (groupId) async =>
             _onFilterSheetProductGroup(emit, groupId: groupId),
-        saveCountDetails: (countId, changedItems) => _onSaveCountDetails(
-          emit,
-          countId: countId,
-          changedItems: changedItems,
-        ),
+        saveCountDetails: (countId, changedItems, submittedRowKeys) =>
+            _onSaveCountDetails(
+              emit,
+              countId: countId,
+              changedItems: changedItems,
+              submittedRowKeys: submittedRowKeys,
+            ),
         stageCountDetail: (edit) async => _onStageCountDetail(emit, edit: edit),
         unstageCountDetail: (rowKey) async =>
             _onUnstageCountDetail(emit, rowKey: rowKey),
@@ -538,6 +540,7 @@ class InventoryCheckSaleBloc
   Future<void> _fetchSheet(
     Emitter<InventoryCheckSaleState> emit, {
     int? countId,
+    bool silent = false,
   }) async {
     final targetCountId =
         countId ?? state.sheetCountId ?? state.sheet?.master?.id;
@@ -546,7 +549,16 @@ class InventoryCheckSaleBloc
     // Đánh dấu lần tải này → bỏ qua kết quả nếu đã có request mới hơn.
     final requestId = ++_sheetRequestId;
 
-    emit(state.copyWith(isLoadingSheet: true));
+    // Silent reload (vd. sau khi lưu vị trí) giữ nguyên danh sách, chỉ đánh
+    // dấu cờ riêng để tab Sản phẩm hiện indicator; tab Vị trí bỏ qua cờ này.
+    emit(
+      state.copyWith(
+        isLoadingSheet: !silent && state.isLoadingSheet == false
+            ? true
+            : state.isLoadingSheet,
+        isSilentReloadingSheet: silent,
+      ),
+    );
 
     final res = await _repo.getInventoryCountSaleSheet(countId: targetCountId);
 
@@ -558,20 +570,25 @@ class InventoryCheckSaleBloc
       (err) async {
         _log.logE('❌ getInventoryCountSaleSheet failed: $err');
         if (emit.isDone) return;
-        emit(state.copyWith(isLoadingSheet: false));
+        emit(
+          state.copyWith(isLoadingSheet: false, isSilentReloadingSheet: false),
+        );
       },
       (sheet) async {
         _log.logI(
           '✅ getInventoryCountSaleSheet success - items: ${sheet.items.length}',
         );
         final warehouseId = sheet.master?.warehouseId ?? state.warehouseId;
-        final locations = warehouseId == null
+        // Silent-reload sau khi lưu vị trí chỉ cần phiếu mới; cây vị trí
+        // không đổi nên giữ nguyên bản đã tải thay vì gọi lại API.
+        final locations = silent || warehouseId == null
             ? state.warehouseLocations
             : await _loadWarehouseLocations(warehouseId);
         if (requestId != _sheetRequestId || emit.isDone) return;
         emit(
           state.copyWith(
             isLoadingSheet: false,
+            isSilentReloadingSheet: false,
             sheet: sheet,
             allSheetItems: sheet.items,
             warehouseLocations: locations,
@@ -628,6 +645,7 @@ class InventoryCheckSaleBloc
     Emitter<InventoryCheckSaleState> emit, {
     required int countId,
     required List<Map<String, dynamic>> changedItems,
+    List<String> submittedRowKeys = const [],
   }) async {
     // Reset trạng thái lần trước để listener luôn nhận thông báo mới.
     emit(
@@ -663,8 +681,27 @@ class InventoryCheckSaleBloc
 
     if (!succeeded) return;
 
-    // Đã lưu lên server → xoá nháp để không gửi trùng.
-    emit(state.copyWith(stagedCountEdits: const {}, scannedItemKeys: const {}));
+    // Đã lưu lên server → xoá đúng các dòng nháp vừa gửi để không gửi trùng,
+    // giữ lại nháp của vị trí khác chưa xác nhận.
+    final remainingEdits = Map<String, InventoryCountSaleStagedEdit>.from(
+      state.stagedCountEdits,
+    );
+    if (submittedRowKeys.isNotEmpty) {
+      remainingEdits.removeWhere((key, _) => submittedRowKeys.contains(key));
+    } else {
+      remainingEdits.clear();
+    }
+    final remainingScans = submittedRowKeys.isEmpty
+        ? const <String>{}
+        : state.scannedItemKeys
+              .where((key) => !submittedRowKeys.contains(key))
+              .toSet();
+    emit(
+      state.copyWith(
+        stagedCountEdits: remainingEdits,
+        scannedItemKeys: remainingScans,
+      ),
+    );
 
     // Báo thành công trước để UI thoát về tab "Vị trí" (xem `_switchTab`),
     // rồi mới tải lại phiếu: cây danh sách vị trí vì thế được reload ngay khi
@@ -699,19 +736,20 @@ class InventoryCheckSaleBloc
   /// Chỉ lưu trong state, chưa gửi lên server — server chỉ nhận dữ liệu khi
   /// người dùng bấm "Xác nhận đã kiểm vị trí".
   ///
-  /// Nếu nháp có vị trí mới ([InventoryCountSaleStagedEdit.locationId]) thì gán
-  /// vị trí đó cho sản phẩm ngay: API `assign-product-locations` với
-  /// `replaceExisting: true` (thay vị trí cũ) và chỉ chuyển sản phẩm, không
-  /// quan tâm số lượng. Nháp được emit trước khi gọi API để danh sách hiển thị
-  /// vị trí mới ngay, và phiếu **không** được tải lại sau khi gán — tải lại sẽ
-  /// làm `AddressBox` đổi, khoá nháp đổi theo và dòng biến mất khỏi bộ lọc vị
-  /// trí đang xem.
+  /// Nếu người dùng đã xác nhận picker ([InventoryCountSaleStagedEdit.hasPickedLocations])
+  /// thì gán đúng danh sách vị trí đã tick cho sản phẩm ngay: API
+  /// `assign-product-locations` với `replaceExisting: true` và `locationIds`
+  /// chính là danh sách đó (cộng thêm các ô cũ nằm ngoài sơ đồ không tick được),
+  /// nên bỏ tick ô nào là ô đó được loại bỏ. Nháp được emit trước khi gọi API
+  /// để danh sách hiển thị vị trí mới ngay, và phiếu **không** được tải lại sau
+  /// khi gán — tải lại sẽ làm `AddressBox` đổi, khoá nháp đổi theo và dòng biến
+  /// mất khỏi bộ lọc vị trí đang xem.
   Future<void> _onStageCountDetail(
     Emitter<InventoryCheckSaleState> emit, {
     required InventoryCountSaleStagedEdit edit,
   }) async {
-    /// Vị trí đã gán thành công ở lần lưu trước → không gọi lại API.
-    final previousLocationId = state.stagedCountEdits[edit.rowKey]?.locationId;
+    /// Lần xác nhận trước → không gọi lại API nếu không đổi.
+    final previous = state.stagedCountEdits[edit.rowKey];
 
     emit(
       state.copyWith(
@@ -719,12 +757,20 @@ class InventoryCheckSaleBloc
       ),
     );
 
-    final locationId = edit.locationId;
-    if (locationId == null || locationId == previousLocationId) return;
+    if (!edit.hasPickedLocations ||
+        _sameIds(previous?.hasPickedLocations == true
+            ? previous!.pickedLocationIds
+            : null, edit.pickedLocationIds)) {
+      return;
+    }
 
-    /// Lưu lại future để handler lưu kết quả kiểm kê chờ gán xong rồi mới tải
-    /// lại phiếu (xem [_pendingAssignLocation]).
-    final assign = _assignLocation(emit, edit: edit, locationId: locationId);
+    // Bật indicator ngay khi bắt đầu lưu vị trí: tab Sản phẩm hiện loading
+    // trong lúc chờ API gán vị trí + reload phiếu, thay vì đứng yên tới khi
+    // reload bắt đầu mới thấy indicator. Tab Vị trí bỏ qua cờ này (silent).
+    emit(state.copyWith(isSilentReloadingSheet: true));
+
+    final pickedIds = edit.pickedLocationIds;
+    final assign = _assignLocation(emit, edit: edit, pickedIds: pickedIds);
     _pendingAssignLocation = assign;
     try {
       await assign;
@@ -735,16 +781,22 @@ class InventoryCheckSaleBloc
     }
   }
 
-  /// Gán vị trí [locationId] cho sản phẩm của dòng nháp [edit].
+  static bool _sameIds(List<int>? a, List<int>? b) {
+    if (a == null || b == null) return false;
+    return a.length == b.length && a.every(b.contains);
+  }
+
+  /// Gán danh sách vị trí (cũ + mới) cho sản phẩm của dòng nháp [edit].
   ///
   /// API cần `inventoryIDs` nên phải tra bản ghi tồn tương ứng `ProductSaleID`
-  /// từ danh sách tồn của kho. Lỗi ở bước này chỉ báo cho người dùng và bỏ vị
-  /// trí vừa chọn khỏi nháp (giữ số lượng / ghi chú) để không hiển thị vị trí
-  /// chưa thực sự được gán.
+  /// từ danh sách tồn của kho; `LocationIDs` trên bản ghi tồn chính là các vị
+  /// trí cũ cần giữ lại. Lỗi ở bước này chỉ báo cho người dùng và bỏ vị trí vừa
+  /// chọn khỏi nháp (giữ số lượng / ghi chú) để không hiển thị vị trí chưa
+  /// thực sự được gán.
   Future<void> _assignLocation(
     Emitter<InventoryCheckSaleState> emit, {
     required InventoryCountSaleStagedEdit edit,
-    required int locationId,
+    required List<int> pickedIds,
   }) async {
     final warehouseId = state.sheet?.master?.warehouseId ?? state.warehouseId;
     if (warehouseId == null) {
@@ -766,12 +818,22 @@ class InventoryCheckSaleBloc
     }, (data) => data);
 
     /// Một sản phẩm có thể có nhiều bản ghi tồn → lấy tất cả bản ghi khớp.
-    final inventoryIds = [
-      for (final inventory in inventories)
-        if (inventory.productSaleId == edit.productSaleId &&
-            (inventory.inventoryId ?? 0) > 0)
-          inventory.inventoryId!,
-    ];
+    /// Các vị trí cũ có node trên sơ đồ đã được tick sẵn trong [pickedIds]
+    /// (nên bỏ tick = loại bỏ); chỉ giữ thêm những `LocationIDs` cũ không có
+    /// trên sơ đồ vì người dùng không thể bỏ tick chúng.
+    final treeLocationIds = {
+      for (final node in state.warehouseLocations) node.id,
+    };
+    final inventoryIds = <int>[];
+    final oldOffTreeLocationIds = <int>[];
+    for (final inventory in inventories) {
+      if (inventory.productSaleId != edit.productSaleId) continue;
+      final inventoryId = inventory.inventoryId;
+      if (inventoryId != null && inventoryId > 0) inventoryIds.add(inventoryId);
+      for (final id in inventory.locationIds ?? const <int>[]) {
+        if (!treeLocationIds.contains(id)) oldOffTreeLocationIds.add(id);
+      }
+    }
 
     if (inventoryIds.isEmpty) {
       _log.logW(
@@ -785,35 +847,79 @@ class InventoryCheckSaleBloc
       return;
     }
 
+    /// Payload là đúng danh sách người dùng xác nhận + các ô cũ ngoài sơ đồ,
+    /// vẫn giữ `replaceExisting: true` nên bỏ tick ô nào là ô đó bị gỡ bỏ.
+    final locationIds = {...oldOffTreeLocationIds, ...pickedIds}.toList();
+
     final res = await _productLookupRepo.assignProductLocations(
       warehouseId: warehouseId,
       inventoryIds: inventoryIds,
       productSaleIds: [edit.productSaleId],
-      locationIds: [locationId],
+      locationIds: locationIds,
 
-      /// Luôn thay thế vị trí cũ bằng vị trí mới.
+      /// Thay thế toàn bộ vị trí bằng đúng danh sách cũ + mới đã gộp.
       replaceExisting: true,
     );
 
+    var succeeded = false;
     res.fold(
       (err) {
         _log.logE('❌ assign-product-locations failed: $err');
         _failAssignLocation(emit, edit: edit, message: err.getErrorMessage);
       },
       (_) {
+        succeeded = true;
         _log.logI(
           '✅ assign-product-locations success - productSaleId: '
-          '${edit.productSaleId}, locationId: $locationId',
+          '${edit.productSaleId}, locationIds: $locationIds',
         );
       },
     );
+
+    if (!succeeded || emit.isDone) return;
+
+    // Gán vị trí xong → silent-reload phiếu (không hiện loading) để tab sản
+    // phẩm và tab vị trí đều đồng bộ vị trí mới từ server. Vẫn giữ nguyên bộ
+    // lọc đang xem (`locationFilter`, nhóm sản phẩm, từ khoá).
+    await _fetchSheet(emit, silent: true);
+
+    // `AddressBox` đổi trên server → khoá nháp cũ (`rowKey`) không còn khớp
+    // dòng mới. Bỏ nháp cũ của dòng vừa đổi vị trí; nếu nháp đó có nhập số
+    // lượng thì ánh xạ sang khoá mới để không mất số lượng chưa lưu.
+    final current = state.stagedCountEdits[edit.rowKey];
+    if (current == null) return;
+
+    final remaining = Map<String, InventoryCountSaleStagedEdit>.from(
+      state.stagedCountEdits,
+    )..remove(edit.rowKey);
+
+    InventoryCountSaleSheetItem? movedItem;
+    for (final item in state.allSheetItems) {
+      if (item.productSaleId == edit.productSaleId) {
+        movedItem = item;
+        break;
+      }
+    }
+
+    if (movedItem != null && current.hasQuantity) {
+      final newKey = movedItem.stagedKey;
+      remaining[newKey] = InventoryCountSaleStagedEdit(
+        rowKey: newKey,
+        itemId: movedItem.id ?? current.itemId,
+        productSaleId: current.productSaleId,
+        quantityActual: current.quantityActual,
+        hasQuantity: current.hasQuantity,
+        note: current.note,
+        pickedLocationIds: current.pickedLocationIds,
+        pickedLocationLabels: current.pickedLocationLabels,
+        hasPickedLocations: current.hasPickedLocations,
+      );
+    }
+
+    emit(state.copyWith(stagedCountEdits: remaining));
   }
 
-  /// Báo lỗi gán vị trí và bỏ vị trí vừa chọn khỏi nháp của dòng.
-  ///
-  /// Giữ lại số lượng và ghi chú đã nhập vì chỉ phần vị trí là không lưu được;
-  /// nếu để nguyên vị trí trong nháp thì UI hiển thị một vị trí chưa thực sự
-  /// được gán.
+  /// Báo lỗi gán vị trí cho người dùng, giữ nguyên nháp để có thể thử lại.
   void _failAssignLocation(
     Emitter<InventoryCheckSaleState> emit, {
     required InventoryCountSaleStagedEdit edit,
@@ -823,15 +929,10 @@ class InventoryCheckSaleBloc
       state.copyWith(
         status: BaseStateStatus.failed,
         message: message,
+        isSilentReloadingSheet: false,
         stagedCountEdits: {
           ...state.stagedCountEdits,
-          edit.rowKey: InventoryCountSaleStagedEdit(
-            rowKey: edit.rowKey,
-            itemId: edit.itemId,
-            productSaleId: edit.productSaleId,
-            quantityActual: edit.quantityActual,
-            note: edit.note,
-          ),
+          edit.rowKey: edit,
         },
       ),
     );

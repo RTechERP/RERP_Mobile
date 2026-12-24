@@ -3,16 +3,20 @@ import 'package:flutter/services.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/common/widgets/form/index.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_difference_chip.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_location_picker_sheet.dart';
 
 /// Kết quả nhập từ bottom sheet cập nhật kết quả kiểm kê.
+///
+/// Mỗi hành động trả về một kết quả riêng: [InventoryCountSaleItemSaveResult]
+/// cho nút "Lưu số lượng", [InventoryCountSaleLocationSaveResult] cho nút
+/// "Lưu vị trí". Hai thao tác độc lập nên người dùng có thể đổi vị trí mà
+/// không cần nhập số lượng trước.
 class InventoryCountSaleItemEditResult {
   const InventoryCountSaleItemEditResult({
     required this.quantityActual,
     required this.note,
-    this.locationName,
-    this.locationId,
   });
 
   /// Số lượng thực tế đã kiểm kê.
@@ -20,22 +24,28 @@ class InventoryCountSaleItemEditResult {
 
   /// Ghi chú kèm theo.
   final String note;
-
-  /// Vị trí kho đã chọn trong sheet (null = không đổi vị trí).
-  final String? locationName;
-
-  /// Id vị trí đã chọn trên sơ đồ kho (null = không đổi vị trí).
-  final int? locationId;
 }
 
-/// Bottom sheet nhập số lượng thực tế và ghi chú cho một dòng sản phẩm trong
-/// phiếu kiểm kê.
+/// Kết quả xác nhận vị trí từ nút "Lưu vị trí".
+class InventoryCountSaleLocationSaveResult {
+  const InventoryCountSaleLocationSaveResult({
+    required this.pickedLocations,
+  });
+
+  /// Toàn bộ vị trí người dùng xác nhận lần cuối trong picker.
+  final List<InventoryCheckSalePickedLocation> pickedLocations;
+}
+
+/// Bottom sheet nhập số lượng thực tế, ghi chú và chọn vị trí cho một dòng
+/// sản phẩm trong phiếu kiểm kê.
 ///
 /// Quét mã không mở sheet này: mỗi lượt quét được màn ngoài cộng thẳng vào
 /// nháp. Sheet chỉ mở khi người dùng bấm vào card để chỉnh sửa tay.
 ///
-/// Bấm "Lưu" sẽ trả về [InventoryCountSaleItemEditResult] để màn nhập vào nháp
-/// (chưa gửi lên server — server chỉ nhận khi bấm "Xác nhận đã kiểm vị trí").
+/// Có nút "Huỷ" và "Lưu số lượng" (chỉ cập nhật số lượng + ghi chú). Nút
+/// "Lưu vị trí" chỉ hiện sau khi người dùng đã chọn và xác nhận vị trí trong
+/// picker, tránh bấm nhầm khi chỉ mở sheet để nhập số lượng. Các nút lưu chỉ
+/// ghi vào nháp — server chỉ nhận khi bấm "Xác nhận đã kiểm vị trí".
 class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
   const InventoryCheckSaleSheetItemEditSheet({
     super.key,
@@ -43,8 +53,8 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
     this.warehouseId,
     this.stagedQuantity,
     this.stagedNote,
-    this.stagedLocation,
-    this.stagedLocationId,
+    this.stagedLocations = const [],
+    this.stagedHasPickedLocations = false,
     this.productGroups = const [],
   });
 
@@ -60,27 +70,28 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
   /// Ghi chú đã nhập trong nháp (chưa lưu lên server) — hiển thị sẵn.
   final String? stagedNote;
 
-  /// Vị trí đã chọn trong nháp (chưa lưu lên server) — hiển thị sẵn.
-  final String? stagedLocation;
+  /// Các vị trí mới đã chọn trong nháp (chưa lưu lên server) — hiển thị sẵn.
+  final List<InventoryCheckSalePickedLocation> stagedLocations;
 
-  /// Id vị trí đã chọn trong nháp (chưa lưu lên server) — hiển thị sẵn.
-  final int? stagedLocationId;
+  /// Đã xác nhận picker vị trí trong nháp hay chưa.
+  final bool stagedHasPickedLocations;
 
   /// Danh mục nhóm sản phẩm để giải mã mã tem vị trí khi chọn trong sơ đồ.
   final List<InventoryCheckSaleProductGroup> productGroups;
 
-  /// Mở bottom sheet. Trả về kết quả nhập hoặc null nếu người dùng huỷ.
-  static Future<InventoryCountSaleItemEditResult?> show(
+  /// Mở bottom sheet. Trả về kết quả lưu vị trí / lưu số lượng, hoặc null nếu
+  /// người dùng huỷ.
+  static Future<Object?> show(
     BuildContext context,
     InventoryCountSaleSheetItem item, {
     int? warehouseId,
     double? stagedQuantity,
     String? stagedNote,
-    String? stagedLocation,
-    int? stagedLocationId,
+    List<InventoryCheckSalePickedLocation> stagedLocations = const [],
+    bool stagedHasPickedLocations = false,
     List<InventoryCheckSaleProductGroup> productGroups = const [],
   }) {
-    return showModalBottomSheet<InventoryCountSaleItemEditResult>(
+    return showModalBottomSheet<Object>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
@@ -89,8 +100,8 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
         warehouseId: warehouseId,
         stagedQuantity: stagedQuantity,
         stagedNote: stagedNote,
-        stagedLocation: stagedLocation,
-        stagedLocationId: stagedLocationId,
+        stagedLocations: stagedLocations,
+        stagedHasPickedLocations: stagedHasPickedLocations,
         productGroups: productGroups,
       ),
     );
@@ -120,14 +131,44 @@ class _InventoryCheckSaleSheetItemEditSheetState
   /// không mất dữ liệu.
   double? _quantity;
 
-  /// Vị trí kho đang chọn cho dòng sản phẩm.
+  /// Toàn bộ vị trí người dùng xác nhận lần cuối (cả vị trí cũ lẫn mới).
   ///
-  /// Khởi tạo từ nháp trong phiếu, nếu chưa có thì lấy vị trí hiện tại của
-  /// sản phẩm (`AddressBox`, dự phòng `LocationName`).
-  String? _location;
+  /// Rỗng = chưa từng mở picker; payload sẽ giữ nguyên `LocationIDs` từ tồn
+  /// kho. Khi đã xác nhận picker, danh sách này là nguồn duy nhất để gán
+  /// (`replaceExisting: true`), nên bỏ tick ô nào là ô đó được loại bỏ.
+  List<InventoryCheckSalePickedLocation>? _selectedLocations;
 
-  /// Id vị trí đang chọn trên sơ đồ kho (null = không đổi vị trí).
-  int? _locationId;
+  /// Đã xác nhận picker vị trí hay chưa.
+  bool _hasPickedLocations = false;
+
+  /// Vị trí có thay đổi so với vị trí ban đầu của sản phẩm hay không.
+  ///
+  /// Chỉ khi danh sách ô đã xác nhận trong picker khác tập ô gốc trong
+  /// `AddressBox` (bỏ tick ô cũ hoặc tick thêm ô mới) thì nút "Lưu vị trí"
+  /// mới hiện — xác nhận picker mà không đổi gì thì không có nút để tránh
+  /// bấm nhầm.
+  bool get _locationChanged {
+    if (!_hasPickedLocations) return false;
+
+    String codeOf(String raw) {
+      final match = RegExp(
+        r'[A-Za-z]+\d+(?:\.[A-Za-z0-9]+)*',
+      ).firstMatch(raw.trim());
+      return (match?.group(0) ?? raw.trim()).toUpperCase();
+    }
+
+    final original = {
+      for (final raw in _initialLocationNames(widget.item)) codeOf(raw),
+    }..remove('');
+    final selected = {
+      for (final picked
+          in _selectedLocations ?? const <InventoryCheckSalePickedLocation>[])
+        codeOf(picked.label.split('›').last),
+    }..remove('');
+
+    return selected.length != original.length ||
+        !selected.every(original.contains);
+  }
 
   /// Chênh lệch giữa số lượng thực tế đang nhập và số lượng kỳ vọng.
   ///
@@ -156,20 +197,31 @@ class _InventoryCheckSaleSheetItemEditSheetState
     );
     _quantity = staged;
 
-    /// Vị trí khởi tạo: nháp trong phiếu → vị trí hiện tại của sản phẩm.
-    /// `AddressBox` là ô lưu trữ đầy đủ, `LocationName` chỉ là dự phòng khi
-    /// `AddressBox` rỗng.
-    _location = widget.stagedLocation ?? _initialLocation(item);
-    _locationId = widget.stagedLocationId;
+    /// Vị trí khởi tạo: nếu đã xác nhận picker lần trước thì dùng đúng danh
+    /// sách đó (kể cả rỗng); chưa từng xác nhận thì `null` để lấy vị trí hiện
+    /// tại từ `AddressBox` / `LocationName` của sản phẩm.
+    _selectedLocations = widget.stagedHasPickedLocations
+        ? widget.stagedLocations
+        : null;
+    _hasPickedLocations = widget.stagedHasPickedLocations;
   }
 
-  /// Vị trí hiện tại của dòng sản phẩm (rỗng = chưa có vị trí).
-  static String? _initialLocation(InventoryCountSaleSheetItem item) {
-    final address = (item.addressBox ?? '').trim();
-    if (address.isNotEmpty) return address;
+  /// Các ô vị trí hiện tại để chọn sẵn trong sơ đồ (tách từ `AddressBox`).
+  static List<String> _initialLocationNames(
+    InventoryCountSaleSheetItem item,
+  ) => InventoryCheckSaleState.locationBoxesOf(item);
 
-    final name = (item.locationName ?? '').trim();
-    return name.isEmpty ? null : name;
+  /// Các ô cần tick sẵn khi mở picker: ưu tiên lựa chọn đã xác nhận lần trước,
+  /// lần đầu thì lấy vị trí cũ từ `AddressBox` / `LocationName`.
+  List<String> _currentLocationNames() {
+    if (_hasPickedLocations) {
+      return [
+        for (final picked
+            in _selectedLocations ?? const <InventoryCheckSalePickedLocation>[])
+          picked.label.split('›').last.trim(),
+      ];
+    }
+    return _initialLocationNames(widget.item);
   }
 
   @override
@@ -406,8 +458,8 @@ class _InventoryCheckSaleSheetItemEditSheetState
   /// Bấm vào mở [InventoryCheckSaleLocationPickerSheet] lấy sơ đồ vị trí từ
   /// module tra cứu sản phẩm (`product_lookup`) của kho đang kiểm kê.
   Widget _buildLocationField() {
-    final location = _location;
-    final hasLocation = (location ?? '').trim().isNotEmpty;
+    final location = _displayLocations();
+    final hasLocation = location.isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -445,7 +497,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      hasLocation ? location! : 'Chọn vị trí',
+                      hasLocation ? location : 'Chọn vị trí',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: hasLocation
@@ -455,8 +507,6 @@ class _InventoryCheckSaleSheetItemEditSheetState
                             ? AppColors.enableText
                             : AppColors.gray,
                       ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const Icon(
@@ -473,7 +523,23 @@ class _InventoryCheckSaleSheetItemEditSheetState
     );
   }
 
-  /// Mở sheet chọn vị trí và cập nhật vị trí đang chọn.
+  /// Vị trí hiển thị trên field: đã xác nhận picker thì hiện đúng danh sách
+  /// cuối cùng (bỏ tick là mất); chưa xác nhận thì hiện vị trí hiện tại của
+  /// sản phẩm + các ô mới chọn.
+  String _displayLocations() {
+    final selected = _selectedLocations;
+    if (_hasPickedLocations && selected != null) {
+      return selected.map((e) => e.label.split('›').last.trim()).join(', ');
+    }
+    final labels = <String>[];
+    for (final raw in _initialLocationNames(widget.item)) {
+      final text = raw.trim();
+      if (text.isNotEmpty && !labels.contains(text)) labels.add(text);
+    }
+    return labels.join(', ');
+  }
+
+  /// Mở sheet chọn vị trí và cập nhật danh sách vị trí mới chọn.
   Future<void> _openLocationPicker() async {
     final warehouseId = widget.warehouseId;
     if (warehouseId == null) {
@@ -486,14 +552,16 @@ class _InventoryCheckSaleSheetItemEditSheetState
     final selected = await InventoryCheckSaleLocationPickerSheet.show(
       context,
       warehouseId: warehouseId,
-      initialLocationName: _location,
+      initialLocationNames: _currentLocationNames(),
       productGroups: widget.productGroups,
     );
     if (!mounted || selected == null) return;
 
+    /// Lưu nguyên danh sách xác nhận: bỏ tick ô nào thì ô đó không còn được
+    /// gửi lên API gán vị trí nữa.
     setState(() {
-      _location = selected.label;
-      _locationId = selected.id;
+      _selectedLocations = selected;
+      _hasPickedLocations = true;
     });
   }
 
@@ -535,7 +603,13 @@ class _InventoryCheckSaleSheetItemEditSheetState
     );
   }
 
-  /// Hành động: huỷ / lưu kết quả kiểm kê.
+  /// Hành động: huỷ / lưu vị trí (chỉ hiện khi vị trí thật sự thay đổi) /
+  /// lưu số lượng.
+  ///
+  /// "Lưu vị trí" không validate số lượng nên người dùng có thể đổi vị trí mà
+  /// chưa nhập số lượng kiểm kê; chỉ hiện khi [_locationChanged] (bỏ tick ô cũ
+  /// hoặc chọn ô mới) để tránh bấm nhầm lúc chỉ mở sheet để nhập số lượng hay
+  /// xác nhận picker mà không đổi gì.
   Widget _buildActions() {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
@@ -561,7 +635,28 @@ class _InventoryCheckSaleSheetItemEditSheetState
                 child: const Text('Huỷ'),
               ),
             ),
-            const SizedBox(width: 12),
+            if (_locationChanged) ...[
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: _handleSaveLocation,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.primaryERP,
+                    side: const BorderSide(color: AppColors.primaryERP),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    minimumSize: const Size.fromHeight(48),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: const Text(
+                    'Lưu vị trí',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+            ],
+            const SizedBox(width: 8),
             Expanded(
               child: ElevatedButton(
                 onPressed: _handleSave,
@@ -574,7 +669,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
                   ),
                 ),
                 child: const Text(
-                  'Lưu',
+                  'Lưu số lượng',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w600,
@@ -584,6 +679,22 @@ class _InventoryCheckSaleSheetItemEditSheetState
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// Lưu riêng vị trí: chỉ trả về danh sách ô đã xác nhận trong picker.
+  ///
+  /// Nếu chưa từng mở picker thì không có gì để lưu, đóng sheet như huỷ.
+  void _handleSaveLocation() {
+    if (!_hasPickedLocations) {
+      Navigator.pop(context);
+      return;
+    }
+    Navigator.pop(
+      context,
+      InventoryCountSaleLocationSaveResult(
+        pickedLocations: _selectedLocations ?? const [],
       ),
     );
   }
@@ -607,8 +718,6 @@ class _InventoryCheckSaleSheetItemEditSheetState
       InventoryCountSaleItemEditResult(
         quantityActual: quantity,
         note: _noteController.text.trim(),
-        locationName: _location,
-        locationId: _locationId,
       ),
     );
   }

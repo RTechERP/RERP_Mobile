@@ -165,9 +165,11 @@ class InventoryCountSaleStagedEdit {
     required this.itemId,
     required this.productSaleId,
     required this.quantityActual,
+    this.hasQuantity = true,
     required this.note,
-    this.locationName,
-    this.locationId,
+    this.pickedLocationIds = const [],
+    this.pickedLocationLabels = const [],
+    this.hasPickedLocations = false,
   });
 
   /// Khoá duy nhất của dòng sản phẩm (xem [InventoryCountSaleSheetItem.stagedKey]).
@@ -182,23 +184,30 @@ class InventoryCountSaleStagedEdit {
   /// Id sản phẩm bán (`ProductSaleID`).
   final int productSaleId;
 
-  /// Số lượng thực tế đã kiểm.
+  /// Số lượng thực tế đã kiểm (có nghĩa khi [hasQuantity] là `true`).
   final double quantityActual;
 
-  /// Ghi chú kèm theo.
+  /// Đã nhập số lượng thực tế hay chỉ lưu vị trí (chưa nhập số lượng).
+  ///
+  /// Nháp chỉ lưu vị trí không được gửi lên `save-count-details` khi bấm
+  /// "Xác nhận đã kiểm vị trí", tránh lưu nhầm số lượng 0 cho sản phẩm chưa đếm.
+  final bool hasQuantity;
+
+  /// Ghi chú kèm theo (chỉ có nghĩa khi [hasQuantity] là `true`).
   final String note;
 
-  /// Vị trí kho đã chọn khi kiểm kê (null = giữ vị trí hiện tại).
+  /// Toàn bộ id vị trí người dùng xác nhận lần cuối trong picker (cả cũ + mới).
   ///
-  /// Người dùng chọn vị trí trong bottom sheet nhập số lượng → BLoC gọi API
-  /// gán vị trí ngay (`assign-product-locations`, thay vị trí cũ) nhưng **không
-  /// tải lại phiếu**: tải lại sẽ đổi `AddressBox`, đổi khoá nháp và làm dòng
-  /// biến mất khỏi bộ lọc vị trí đang xem. Vì vậy vị trí mới chỉ nằm trong nháp
-  /// của phiên làm việc và được dùng để hiển thị cho tới lần tải phiếu kế tiếp.
-  final String? locationName;
+  /// BLoC gửi danh sách này trực tiếp cho `assign-product-locations` với
+  /// `replaceExisting: true` → bỏ tick ô nào là ô đó bị loại bỏ, giữ tick ô
+  /// nào thì ô đó được giữ. Chỉ dùng khi [hasPickedLocations] là `true`.
+  final List<int> pickedLocationIds;
 
-  /// Id vị trí đã chọn trên sơ đồ kho (null = không đổi vị trí).
-  final int? locationId;
+  /// Đường dẫn các vị trí mới để hiển thị trên UI (không gửi lên server).
+  final List<String> pickedLocationLabels;
+
+  /// Người dùng đã xác nhận picker vị trí hay chưa (kể cả khi bỏ hết tick).
+  final bool hasPickedLocations;
 
   /// Payload gửi API `save-count-details`.
   ///
@@ -332,6 +341,12 @@ class InventoryCheckSaleState extends BaseBlocState {
   /// Đang tải phiếu kiểm kê chi tiết.
   final bool isLoadingSheet;
 
+  /// Đang tải lại phiếu kiểu silent (vd. sau khi lưu vị trí).
+  ///
+  /// Tab Sản phẩm vẫn hiện indicator khi cờ này bật; tab Vị trí thì không —
+  /// giữ nguyên danh sách cũ tới khi dữ liệu mới về để đồng bộ.
+  final bool isSilentReloadingSheet;
+
   /// Từ khoá đang tìm trong danh sách sản phẩm của phiếu.
   final String sheetKeyword;
 
@@ -409,6 +424,7 @@ class InventoryCheckSaleState extends BaseBlocState {
     this.sheetCountId,
     this.locationFilter,
     this.isLoadingSheet = false,
+    this.isSilentReloadingSheet = false,
     this.sheetKeyword = '',
     this.sheetFilter,
     this.sheetProductGroupId,
@@ -729,6 +745,36 @@ class InventoryCheckSaleState extends BaseBlocState {
     return scannedItemKeys.contains(item.stagedKey);
   }
 
+  /// Nháp kiểm kê thuộc phạm vi vị trí đang xem.
+  ///
+  /// Chỉ gồm nháp của các dòng nằm trong nhóm sản phẩm đang chọn và khớp
+  /// [locationFilter] (vị trí cụ thể / "Chưa có vị trí" / "Tất cả vị trí").
+  /// Dùng cho nút "Xác nhận đã kiểm vị trí" để xác nhận ở vị trí nào chỉ gửi
+  /// kết quả của vị trí đó, không gửi kèm nháp của vị trí khác.
+  List<InventoryCountSaleStagedEdit> get scopedStagedCountEdits {
+    if (stagedCountEdits.isEmpty) return const [];
+
+    final location = locationFilter;
+    bool inScope(InventoryCountSaleSheetItem item) {
+      if (!isInSelectedProductGroup(item)) return false;
+      if (location == kNoLocationFilter) return !_hasLocation(item);
+      if (location == kAnyLocationFilter) return _hasLocation(item);
+      if (location == null) return true;
+      return locationBoxesOf(item).contains(location);
+    }
+
+    final scopedKeys = <String>{
+      for (final item in allSheetItems)
+        if (inScope(item) &&
+            stagedCountEdits[item.stagedKey]?.hasQuantity != false)
+          item.stagedKey,
+    };
+
+    return stagedCountEdits.values
+        .where((edit) => scopedKeys.contains(edit.rowKey))
+        .toList();
+  }
+
   /// Dòng sản phẩm đã được kiểm hay chưa.
   ///
   /// Chỉ lấy theo kết quả server trả về ([InventoryCountSaleSheetItem.hasCounted]).
@@ -758,25 +804,82 @@ class InventoryCheckSaleState extends BaseBlocState {
   /// `AddressBox` rỗng thì mới dùng `LocationName` làm nguồn dự phòng: có sản
   /// phẩm đã nằm trong ô (`T2.1\n\nBƠM MỠ, LÒ XO`) nhưng API chỉ trả vị trí ở
   /// `LocationName`, nếu bỏ qua thì sản phẩm đó bị xếp nhầm vào "Chưa có vị trí".
+  /// Tách `AddressBox` / `LocationName` thành các ô vị trí riêng.
+  ///
+  /// Một dòng có thể nằm ở nhiều ô (`E4.4, E4.3, E4.2`, `E4.4 E4.3 E4.2`,
+  /// xuống dòng hoặc `;`). Mỗi ô trả về là 1 mục độc lập để tab vị trí,
+  /// bộ lọc và sơ đồ không gộp cả chuỗi thành 1 "vị trí đang kiểm".
+  /// Mô tả đi kèm mã ô (vd `G1.1 ỐC`) được giữ nguyên trong ô đó.
   static List<String> locationBoxesOf(InventoryCountSaleSheetItem item) {
-    final name = normalizeLocationName(item.addressBox);
-    if (name.isNotEmpty) return [name];
-    final fallback = normalizeLocationName(item.locationName);
-    if (fallback.isEmpty) return const [];
-    return [fallback];
+    final raw = normalizeLocationName(item.addressBox).isNotEmpty
+        ? item.addressBox
+        : item.locationName;
+    final text = normalizeLocationName(raw);
+    if (text.isEmpty) return const [];
+
+    final parts = <String>[];
+    for (final chunk in text.split(RegExp(r'[,;\n]+'))) {
+      final trimmed = chunk.trim();
+      if (trimmed.isEmpty) continue;
+      // Tách trường hợp nhiều mã ô consecutive cách nhau bằng dấu cách,
+      // vd "E4.4 E4.3 E4.2" (mã ô dạng chữ + số + ".", "ỐC" không khớp nên
+      // vẫn nằm lại với ô trước đó).
+      final matches = RegExp(
+        r'[A-Za-z]+\d+(?:\.[A-Za-z0-9]+)*(?=\s|$)',
+      ).allMatches(trimmed).toList();
+      final codeStarts = {
+        for (final m in matches)
+          if (m.start > 0 && trimmed[m.start - 1] == ' ') m.start,
+      };
+      if (codeStarts.isEmpty) {
+        parts.add(trimmed);
+        continue;
+      }
+      final bounds = [0, ...codeStarts, trimmed.length];
+      for (var i = 0; i < bounds.length - 1; i++) {
+        final segment = trimmed.substring(bounds[i], bounds[i + 1]).trim();
+        if (segment.isNotEmpty) parts.add(segment);
+      }
+    }
+    return parts.isEmpty ? [text] : parts;
   }
 
-  /// Vị trí mới đã chọn trong nháp của một dòng sản phẩm (null = không đổi).
-  ///
-  /// Dùng để hiển thị trên card ngay sau khi người dùng chọn vị trí khác, vì
-  /// phiếu chưa tải lại nên dữ liệu gốc vẫn là vị trí cũ. Việc gom nhóm / lọc
-  /// vẫn theo dữ liệu server để dòng không nhảy khỏi danh sách đang xem.
+  /// Vị trí hiện tại của một dòng sản phẩm trên phiếu (ô đầu tiên của
+  /// `AddressBox`, dự phòng `LocationName`).
   String? displayLocationOf(InventoryCountSaleSheetItem item) {
-    final staged = normalizeLocationName(
-      stagedCountEdits[item.stagedKey]?.locationName,
-    );
-    if (staged.isNotEmpty) return staged;
-    return null;
+    final boxes = locationBoxesOf(item);
+    return boxes.isEmpty ? null : boxes.first;
+  }
+
+  /// Các vị trí khác đang có của sản phẩm: những ô còn lại từ `AddressBox`
+  /// cộng thêm ô vừa chọn trong nháp (phiếu chưa tải lại nên chưa có trong
+  /// `item`), loại trùng và loại ô hiện tại.
+  List<String> displayOtherLocationsOf(InventoryCountSaleSheetItem item) {
+    final current = displayLocationOf(item);
+    final others = <String>[];
+    void add(String raw) {
+      final text = normalizeLocationName(raw);
+      if (text.isNotEmpty && text != current && !others.contains(text)) {
+        others.add(text);
+      }
+    }
+
+    final stagedEdit = stagedCountEdits[item.stagedKey];
+    final confirmedEdit = stagedEdit?.hasPickedLocations == true
+        ? stagedEdit!
+        : null;
+    if (confirmedEdit != null) {
+      // Đã xác nhận picker → danh sách ô cuối cùng là nguồn duy nhất,
+      // ô đã bỏ tick không được hiển thị lại dù phiếu chưa tải lại.
+      for (final label in confirmedEdit.pickedLocationLabels) {
+        add(label.split('›').last.trim());
+      }
+    } else {
+      for (final box in locationBoxesOf(item).skip(1)) {
+        add(box);
+      }
+    }
+    return others;
   }
 
   /// Ghi chú hiển thị của một dòng sản phẩm (null = không có ghi chú).
@@ -848,7 +951,7 @@ class InventoryCheckSaleState extends BaseBlocState {
   /// lượng vừa nhập, ngược lại lấy chênh lệch do server trả về.
   double? differenceOf(InventoryCountSaleSheetItem item) {
     final staged = stagedCountEdits[item.stagedKey];
-    if (staged == null) return item.difference;
+    if (staged == null || !staged.hasQuantity) return item.difference;
     return staged.quantityActual - item.expectedQuantity;
   }
 
@@ -881,6 +984,7 @@ class InventoryCheckSaleState extends BaseBlocState {
     sheetCountId,
     locationFilter,
     isLoadingSheet,
+    isSilentReloadingSheet,
     sheetKeyword,
     sheetFilter,
     sheetProductGroupId,

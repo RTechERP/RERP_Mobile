@@ -21,6 +21,7 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
     required this.index,
     this.stagedQuantity,
     this.locationLabel,
+    this.otherLocationLabels = const [],
     this.note,
     this.isScanned = false,
     this.onTap,
@@ -34,11 +35,11 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
   /// Số lượng thực tế đã nhập nhưng chưa lưu lên server (null = chưa nhập).
   final double? stagedQuantity;
 
-  /// Vị trí hiển thị của dòng (null = không hiển thị thêm).
-  ///
-  /// Có giá trị khi người dùng vừa chọn vị trí mới ở bottom sheet nhập số
-  /// lượng nhưng phiếu chưa tải lại.
+  /// Vị trí hiện tại của dòng (ô đầu tiên của `AddressBox`).
   final String? locationLabel;
+
+  /// Các vị trí khác đang có của sản phẩm (ô còn lại + ô vừa chọn trong nháp).
+  final List<String> otherLocationLabels;
 
   /// Ghi chú của dòng: ghi chú nháp vừa nhập ở bottom sheet, hoặc ghi chú
   /// server trả về trong phiếu (null/rỗng = không hiển thị).
@@ -164,10 +165,12 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
               const SizedBox(height: 10),
 
               /// ===== VỊ TRÍ KHO =====
-              /// Hiển thị vị trí mới vừa chọn (nếu có) — phiếu chưa tải lại
-              /// nên dữ liệu gốc vẫn là vị trí cũ.
-              if ((locationLabel ?? '').trim().isNotEmpty) ...[
+              /// Hiển thị vị trí hiện tại và các vị trí khác đang có của sản
+              /// phẩm (gồm cả ô vừa chọn trong nháp dù phiếu chưa tải lại).
+              if ((locationLabel ?? '').trim().isNotEmpty ||
+                  otherLocationLabels.isNotEmpty) ...[
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Icon(
                       Icons.place_outlined,
@@ -176,14 +179,26 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Expanded(
-                      child: Text(
-                        locationLabel!.trim(),
-                        style: const TextStyle(
-                          fontSize: 11.5,
-                          color: AppColors.gray,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if ((locationLabel ?? '').trim().isNotEmpty)
+                            Text(
+                              'Vị trí hiện tại: ${locationLabel!.trim()}',
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                color: AppColors.gray,
+                              ),
+                            ),
+                          if (otherLocationLabels.isNotEmpty)
+                            Text(
+                              'Vị trí khác: ${otherLocationLabels.join(', ')}',
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                color: AppColors.gray,
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                   ],

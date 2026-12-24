@@ -40,7 +40,9 @@ mixin _$InventoryCheckSaleEvent {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -74,7 +76,8 @@ mixin _$InventoryCheckSaleEvent {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -106,7 +109,8 @@ mixin _$InventoryCheckSaleEvent {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -298,7 +302,9 @@ class _$FetchImpl implements _Fetch {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -335,7 +341,8 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -370,7 +377,8 @@ class _$FetchImpl implements _Fetch {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -563,7 +571,9 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -600,7 +610,8 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -635,7 +646,8 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -828,7 +840,9 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -865,7 +879,8 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -900,7 +915,8 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -1119,7 +1135,9 @@ class _$SearchImpl implements _Search {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -1156,7 +1174,8 @@ class _$SearchImpl implements _Search {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -1191,7 +1210,8 @@ class _$SearchImpl implements _Search {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -1417,7 +1437,9 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -1454,7 +1476,8 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -1489,7 +1512,8 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -1717,7 +1741,9 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -1754,7 +1780,8 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -1789,7 +1816,8 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -2019,7 +2047,9 @@ class _$ChangeProductGroupFilterImpl implements _ChangeProductGroupFilter {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -2056,7 +2086,8 @@ class _$ChangeProductGroupFilterImpl implements _ChangeProductGroupFilter {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -2091,7 +2122,8 @@ class _$ChangeProductGroupFilterImpl implements _ChangeProductGroupFilter {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -2326,7 +2358,9 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -2363,7 +2397,8 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -2398,7 +2433,8 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -2625,7 +2661,9 @@ class _$GenerateCodeImpl implements _GenerateCode {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -2662,7 +2700,8 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -2697,7 +2736,8 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -2931,7 +2971,9 @@ class _$SaveImpl implements _Save {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -2968,7 +3010,8 @@ class _$SaveImpl implements _Save {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -3003,7 +3046,8 @@ class _$SaveImpl implements _Save {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -3227,7 +3271,9 @@ class _$GetByIdImpl implements _GetById {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -3264,7 +3310,8 @@ class _$GetByIdImpl implements _GetById {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -3299,7 +3346,8 @@ class _$GetByIdImpl implements _GetById {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -3523,7 +3571,9 @@ class _$DeleteImpl implements _Delete {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -3560,7 +3610,8 @@ class _$DeleteImpl implements _Delete {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -3595,7 +3646,8 @@ class _$DeleteImpl implements _Delete {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -3819,7 +3871,9 @@ class _$FetchSheetImpl implements _FetchSheet {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -3856,7 +3910,8 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -3891,7 +3946,8 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -4089,7 +4145,9 @@ class _$ReloadSheetImpl implements _ReloadSheet {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -4126,7 +4184,8 @@ class _$ReloadSheetImpl implements _ReloadSheet {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -4161,7 +4220,8 @@ class _$ReloadSheetImpl implements _ReloadSheet {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -4381,7 +4441,9 @@ class _$SelectLocationImpl implements _SelectLocation {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -4418,7 +4480,8 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -4453,7 +4516,8 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -4653,7 +4717,9 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -4690,7 +4756,8 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -4725,7 +4792,8 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -4944,7 +5012,9 @@ class _$SearchSheetImpl implements _SearchSheet {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -4981,7 +5051,8 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -5016,7 +5087,8 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -5240,7 +5312,9 @@ class _$FilterSheetImpl implements _FilterSheet {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -5277,7 +5351,8 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -5312,7 +5387,8 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -5541,7 +5617,9 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -5578,7 +5656,8 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -5613,7 +5692,8 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -5758,7 +5838,10 @@ abstract class _$$SaveCountDetailsImplCopyWith<$Res> {
           $Res Function(_$SaveCountDetailsImpl) then) =
       __$$SaveCountDetailsImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({int countId, List<Map<String, dynamic>> changedItems});
+  $Res call(
+      {int countId,
+      List<Map<String, dynamic>> changedItems,
+      List<String> submittedRowKeys});
 }
 
 /// @nodoc
@@ -5774,6 +5857,7 @@ class __$$SaveCountDetailsImplCopyWithImpl<$Res>
   $Res call({
     Object? countId = null,
     Object? changedItems = null,
+    Object? submittedRowKeys = null,
   }) {
     return _then(_$SaveCountDetailsImpl(
       countId: null == countId
@@ -5784,6 +5868,10 @@ class __$$SaveCountDetailsImplCopyWithImpl<$Res>
           ? _value._changedItems
           : changedItems // ignore: cast_nullable_to_non_nullable
               as List<Map<String, dynamic>>,
+      submittedRowKeys: null == submittedRowKeys
+          ? _value._submittedRowKeys
+          : submittedRowKeys // ignore: cast_nullable_to_non_nullable
+              as List<String>,
     ));
   }
 }
@@ -5793,8 +5881,10 @@ class __$$SaveCountDetailsImplCopyWithImpl<$Res>
 class _$SaveCountDetailsImpl implements _SaveCountDetails {
   const _$SaveCountDetailsImpl(
       {required this.countId,
-      required final List<Map<String, dynamic>> changedItems})
-      : _changedItems = changedItems;
+      required final List<Map<String, dynamic>> changedItems,
+      final List<String> submittedRowKeys = const <String>[]})
+      : _changedItems = changedItems,
+        _submittedRowKeys = submittedRowKeys;
 
   @override
   final int countId;
@@ -5806,9 +5896,19 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     return EqualUnmodifiableListView(_changedItems);
   }
 
+  final List<String> _submittedRowKeys;
+  @override
+  @JsonKey()
+  List<String> get submittedRowKeys {
+    if (_submittedRowKeys is EqualUnmodifiableListView)
+      return _submittedRowKeys;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_submittedRowKeys);
+  }
+
   @override
   String toString() {
-    return 'InventoryCheckSaleEvent.saveCountDetails(countId: $countId, changedItems: $changedItems)';
+    return 'InventoryCheckSaleEvent.saveCountDetails(countId: $countId, changedItems: $changedItems, submittedRowKeys: $submittedRowKeys)';
   }
 
   @override
@@ -5818,12 +5918,17 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
             other is _$SaveCountDetailsImpl &&
             (identical(other.countId, countId) || other.countId == countId) &&
             const DeepCollectionEquality()
-                .equals(other._changedItems, _changedItems));
+                .equals(other._changedItems, _changedItems) &&
+            const DeepCollectionEquality()
+                .equals(other._submittedRowKeys, _submittedRowKeys));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, countId, const DeepCollectionEquality().hash(_changedItems));
+      runtimeType,
+      countId,
+      const DeepCollectionEquality().hash(_changedItems),
+      const DeepCollectionEquality().hash(_submittedRowKeys));
 
   @JsonKey(ignore: true)
   @override
@@ -5857,7 +5962,9 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -5869,7 +5976,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
   }) {
-    return saveCountDetails(countId, changedItems);
+    return saveCountDetails(countId, changedItems, submittedRowKeys);
   }
 
   @override
@@ -5894,7 +6001,8 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -5904,7 +6012,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
   }) {
-    return saveCountDetails?.call(countId, changedItems);
+    return saveCountDetails?.call(countId, changedItems, submittedRowKeys);
   }
 
   @override
@@ -5929,7 +6037,8 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -5941,7 +6050,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     required TResult orElse(),
   }) {
     if (saveCountDetails != null) {
-      return saveCountDetails(countId, changedItems);
+      return saveCountDetails(countId, changedItems, submittedRowKeys);
     }
     return orElse();
   }
@@ -6060,12 +6169,13 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
 
 abstract class _SaveCountDetails implements InventoryCheckSaleEvent {
   const factory _SaveCountDetails(
-          {required final int countId,
-          required final List<Map<String, dynamic>> changedItems}) =
-      _$SaveCountDetailsImpl;
+      {required final int countId,
+      required final List<Map<String, dynamic>> changedItems,
+      final List<String> submittedRowKeys}) = _$SaveCountDetailsImpl;
 
   int get countId;
   List<Map<String, dynamic>> get changedItems;
+  List<String> get submittedRowKeys;
   @JsonKey(ignore: true)
   _$$SaveCountDetailsImplCopyWith<_$SaveCountDetailsImpl> get copyWith =>
       throw _privateConstructorUsedError;
@@ -6158,7 +6268,9 @@ class _$StageCountDetailImpl implements _StageCountDetail {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -6195,7 +6307,8 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -6230,7 +6343,8 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -6457,7 +6571,9 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -6494,7 +6610,8 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -6529,7 +6646,8 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -6732,7 +6850,9 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -6769,7 +6889,8 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -6804,7 +6925,8 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -7034,7 +7156,9 @@ class _$CountScannedItemImpl implements _CountScannedItem {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -7071,7 +7195,8 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -7106,7 +7231,8 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -7332,7 +7458,9 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -7369,7 +7497,8 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -7404,7 +7533,8 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -7604,7 +7734,9 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -7641,7 +7773,8 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -7676,7 +7809,8 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -7905,7 +8039,9 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -7942,7 +8078,8 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -7977,7 +8114,8 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
