@@ -61,9 +61,14 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
     final hasCounted = item.hasCounted;
     // Chênh lệch vẫn tính live theo số lượng trong nháp để người dùng thấy
     // ngay kết quả vừa quét.
+    // Chưa kiểm ở ô hiện tại và không có nháp: SL kiểm/chênh lệch phải rỗng,
+    // không lấy số server (chỉ lưu theo ProductSaleID) của ô đã kiểm khác.
     final difference = hasStaged
         ? staged - item.expectedQuantity
-        : item.difference;
+        : (hasCounted ? item.difference : null);
+    final effectiveQuantityActual = hasStaged
+        ? staged
+        : (hasCounted ? item.quantityActual : null);
 
     return Material(
       color: AppColors.white,
@@ -271,12 +276,10 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                     Expanded(
                       child: _MetricCell(
                         label: 'SL kiểm',
-                        value: hasStaged
-                            ? _formatQty(staged)
-                            : _formatQty(item.quantityActual),
+                        value: _formatQty(effectiveQuantityActual),
                         color: hasStaged
                             ? AppColors.primaryERP
-                            : item.hasCounted
+                            : hasCounted
                             ? AppColors.secondaryERP
                             : null,
                       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/common/services/permissions/permission_service.dart';
 import 'package:rtc_erp/common/widgets/form/index.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
@@ -635,7 +636,8 @@ class _InventoryCheckSaleSheetItemEditSheetState
                 child: const Text('Huỷ'),
               ),
             ),
-            if (_locationChanged) ...[
+            // MD mục 2.1: thiếu N1/N144 thì không hiện nút ghi vị trí.
+            if (_locationChanged && PermissionService.canAssignSaleLocation) ...[
               const SizedBox(width: 8),
               Expanded(
                 child: OutlinedButton(

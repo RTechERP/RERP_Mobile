@@ -727,6 +727,17 @@ class ApiEndPoint {
   static const String saleWarehouseLocationAssignProductLocations =
       '/SaleWarehouseLocation/assign-product-locations';
 
+  /// Kho sale — danh sách vị trí hiện tại của 1 sản phẩm (kèm LocationQty).
+  /// API: GET /SaleWarehouseLocation/get-product-locations
+  /// ?productSaleID=&warehouseID=&inventoryID=
+  static const String saleWarehouseLocationGetProductLocations =
+      '/SaleWarehouseLocation/get-product-locations';
+
+  /// Kho sale — gỡ 1 vị trí khỏi sản phẩm.
+  /// API: POST /SaleWarehouseLocation/remove-product-location
+  static const String saleWarehouseLocationRemoveProductLocation =
+      '/SaleWarehouseLocation/remove-product-location';
+
   // Material Category
   static const String getMaterialCategories =
       '/MaterialCategory/get-material-categories';

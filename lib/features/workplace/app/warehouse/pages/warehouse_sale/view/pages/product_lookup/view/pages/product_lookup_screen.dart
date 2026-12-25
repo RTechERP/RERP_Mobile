@@ -5,6 +5,7 @@ import 'package:rtc_erp/base/bloc/bloc_status.dart';
 import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/common/services/permissions/permission_service.dart';
 import 'package:rtc_erp/common/utils/navigation/navigation_utils.dart';
 import 'package:rtc_erp/features/workplace/app/reg_general/view/pages/rental_vehicle/view/widgets/list_header.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
@@ -171,6 +172,11 @@ class _ProductLookupSaleScreenState
                 prev.status != curr.status ||
                 prev.visibleItems != curr.visibleItems,
             builder: (context, state) {
+              // MD mục 2.1: không có N1/N144 thì ẩn hẳn nút ghi vị trí,
+              // vẫn tra cứu/xem được toàn bộ API GET.
+              if (!PermissionService.canAssignSaleLocation) {
+                return const SizedBox.shrink();
+              }
               final isReady =
                   state.status == BaseStateStatus.success &&
                   state.visibleItems.isNotEmpty;

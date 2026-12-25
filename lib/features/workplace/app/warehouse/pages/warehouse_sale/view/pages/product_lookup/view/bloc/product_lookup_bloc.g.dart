@@ -48,6 +48,11 @@ abstract class _$ProductLookupSaleStateCWProxy {
 
   ProductLookupSaleState assignProductGroupId(int? assignProductGroupId);
 
+  ProductLookupSaleState assignStockFilter(
+      SaleAssignStockFilter assignStockFilter);
+
+  ProductLookupSaleState assignQuantities(Map<String, double> assignQuantities);
+
   ProductLookupSaleState assignProductGroupOptions(
       Map<int, String> assignProductGroupOptions);
 
@@ -97,6 +102,8 @@ abstract class _$ProductLookupSaleStateCWProxy {
     List<String>? assignSearchIndex,
     String? assignKeyword,
     int? assignProductGroupId,
+    SaleAssignStockFilter? assignStockFilter,
+    Map<String, double>? assignQuantities,
     Map<int, String>? assignProductGroupOptions,
     int? assignVisibleSelectedCount,
     bool? isAssignInventoriesLoading,
@@ -193,6 +200,16 @@ class _$ProductLookupSaleStateCWProxyImpl
       this(assignProductGroupId: assignProductGroupId);
 
   @override
+  ProductLookupSaleState assignStockFilter(
+          SaleAssignStockFilter assignStockFilter) =>
+      this(assignStockFilter: assignStockFilter);
+
+  @override
+  ProductLookupSaleState assignQuantities(
+          Map<String, double> assignQuantities) =>
+      this(assignQuantities: assignQuantities);
+
+  @override
   ProductLookupSaleState assignProductGroupOptions(
           Map<int, String> assignProductGroupOptions) =>
       this(assignProductGroupOptions: assignProductGroupOptions);
@@ -261,6 +278,8 @@ class _$ProductLookupSaleStateCWProxyImpl
     Object? assignSearchIndex = const $CopyWithPlaceholder(),
     Object? assignKeyword = const $CopyWithPlaceholder(),
     Object? assignProductGroupId = const $CopyWithPlaceholder(),
+    Object? assignStockFilter = const $CopyWithPlaceholder(),
+    Object? assignQuantities = const $CopyWithPlaceholder(),
     Object? assignProductGroupOptions = const $CopyWithPlaceholder(),
     Object? assignVisibleSelectedCount = const $CopyWithPlaceholder(),
     Object? isAssignInventoriesLoading = const $CopyWithPlaceholder(),
@@ -360,6 +379,16 @@ class _$ProductLookupSaleStateCWProxyImpl
           ? _value.assignProductGroupId
           // ignore: cast_nullable_to_non_nullable
           : assignProductGroupId as int?,
+      assignStockFilter: assignStockFilter == const $CopyWithPlaceholder() ||
+              assignStockFilter == null
+          ? _value.assignStockFilter
+          // ignore: cast_nullable_to_non_nullable
+          : assignStockFilter as SaleAssignStockFilter,
+      assignQuantities: assignQuantities == const $CopyWithPlaceholder() ||
+              assignQuantities == null
+          ? _value.assignQuantities
+          // ignore: cast_nullable_to_non_nullable
+          : assignQuantities as Map<String, double>,
       assignProductGroupOptions:
           assignProductGroupOptions == const $CopyWithPlaceholder() ||
                   assignProductGroupOptions == null

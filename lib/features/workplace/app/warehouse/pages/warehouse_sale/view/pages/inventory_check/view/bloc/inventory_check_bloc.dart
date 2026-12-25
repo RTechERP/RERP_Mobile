@@ -851,6 +851,41 @@ class InventoryCheckSaleBloc
     /// vẫn giữ `replaceExisting: true` nên bỏ tick ô nào là ô đó bị gỡ bỏ.
     final locationIds = {...oldOffTreeLocationIds, ...pickedIds}.toList();
 
+    // MD mục 4.5/4.6: lấy LocationQty các ô cũ để prefill phân bổ; lỗi ở
+    // bước này không chặn gán vị trí (chỉ không gửi locationQuantities).
+    final existingQuantities = <int, double>{};
+    final firstInventoryId = inventoryIds.isEmpty ? null : inventoryIds.first;
+    final linksRes = await _productLookupRepo.getProductLocations(
+      warehouseId: warehouseId,
+      productSaleId: edit.productSaleId,
+      inventoryId: firstInventoryId,
+    );
+    linksRes.fold((_) {}, (links) {
+      for (final link in links) {
+        final id = link.locationId;
+        final qty = link.locationQty;
+        if (id != null && id > 0 && qty != null) existingQuantities[id] = qty;
+      }
+    });
+
+    // Tổng tồn của sản phẩm tại kho này (cộng các dòng tồn khớp).
+    var totalQuantity = 0.0;
+    for (final inventory in inventories) {
+      if (inventory.productSaleId == edit.productSaleId) {
+        totalQuantity += inventory.totalQuantityLast ?? 0;
+      }
+    }
+    final locationQuantities = [
+      for (final inventoryId in inventoryIds)
+        ...buildSaleAssignLocationQuantities(
+          inventoryId: inventoryId,
+          productSaleId: edit.productSaleId,
+          totalQuantity: totalQuantity,
+          effectiveLocationIds: locationIds,
+          existingQuantities: existingQuantities,
+        ),
+    ];
+
     final res = await _productLookupRepo.assignProductLocations(
       warehouseId: warehouseId,
       inventoryIds: inventoryIds,
@@ -859,6 +894,10 @@ class InventoryCheckSaleBloc
 
       /// Thay thế toàn bộ vị trí bằng đúng danh sách cũ + mới đã gộp.
       replaceExisting: true,
+
+      /// Phân bổ tồn đầu kỳ theo từng vị trí (MD mục 4.6).
+      locationQuantities:
+          locationQuantities.isEmpty ? null : locationQuantities,
     );
 
     var succeeded = false;

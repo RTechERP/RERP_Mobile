@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:rtc_erp/base/network/dio/dio_base_api_service.dart';
 import 'package:rtc_erp/base/network/models/base_data.dart';
@@ -113,9 +114,14 @@ class ProductLookupSaleService extends DioBaseApiService {
   Future<BaseData<List<SaleAssignInventory>>> getInventoriesForAssign({
     required int warehouseId,
   }) async {
+    // API trả toàn bộ tồn của kho nên nới timeout riêng cho request này.
     return get<BaseData<List<SaleAssignInventory>>>(
       ApiEndPoint.saleWarehouseLocationGetInventoriesForAssign,
       query: {'warehouseID': warehouseId},
+      options: Options(
+        receiveTimeout: const Duration(seconds: 120),
+        sendTimeout: const Duration(seconds: 120),
+      ),
       parser: (json) => BaseData<List<SaleAssignInventory>>()
         ..data = _extractList(json)
             .whereType<Map<String, dynamic>>()
@@ -141,6 +147,7 @@ class ProductLookupSaleService extends DioBaseApiService {
     required List<int> locationIds,
     List<int> productSaleIds = const [],
     bool replaceExisting = true,
+    List<SaleAssignLocationQuantity>? locationQuantities,
   }) async {
     final body = SaleAssignProductLocationsRequest(
       warehouseId: warehouseId,
@@ -148,6 +155,11 @@ class ProductLookupSaleService extends DioBaseApiService {
       productSaleIds: productSaleIds,
       locationIds: locationIds,
       replaceExisting: replaceExisting,
+      // Chỉ gửi khi có phân bổ (MD mục 4.6) để tương thích ngược server cũ.
+      locationQuantities:
+          (locationQuantities != null && locationQuantities.isNotEmpty)
+              ? locationQuantities
+              : null,
     );
 
     return post<BaseData<SaleAssignResult>>(
@@ -162,6 +174,57 @@ class ProductLookupSaleService extends DioBaseApiService {
         }
         if (data is Map<String, dynamic>) {
           result.data = SaleAssignResult.fromJson(data);
+        }
+        return result;
+      },
+    );
+  }
+
+  /// Danh sách vị trí hiện tại của 1 sản phẩm (kèm `LocationQty`).
+  ///
+  /// API: `GET /SaleWarehouseLocation/get-product-locations` (MD mục 4.5).
+  ///
+  /// Ưu tiên [inventoryId] nếu đã có; chưa có thì truyền
+  /// [productSaleId] + [warehouseId] (cả hai đều được gửi khi có giá trị).
+  Future<BaseData<List<SaleProductLocation>>> getProductLocations({
+    required int warehouseId,
+    int? productSaleId,
+    int? inventoryId,
+  }) async {
+    return get<BaseData<List<SaleProductLocation>>>(
+      ApiEndPoint.saleWarehouseLocationGetProductLocations,
+      query: {
+        'warehouseID': warehouseId,
+        if (productSaleId != null && productSaleId > 0)
+          'productSaleID': productSaleId,
+        if (inventoryId != null && inventoryId > 0) 'inventoryID': inventoryId,
+      },
+      parser: (json) => BaseData<List<SaleProductLocation>>()
+        ..data = _extractList(json)
+            .whereType<Map<String, dynamic>>()
+            .map(SaleProductLocation.fromJson)
+            .toList()
+        ..status = _extractStatus(json),
+    );
+  }
+
+  /// Gỡ 1 vị trí khỏi sản phẩm (MD mục 4.7).
+  ///
+  /// API: `POST /SaleWarehouseLocation/remove-product-location`.
+  /// Có `linkID > 0` thì gỡ trực tiếp theo link, không thì theo
+  /// `inventoryID`/`productSaleID` + `locationID`.
+  Future<BaseData<bool>> removeProductLocation(
+    SaleRemoveProductLocationRequest request,
+  ) async {
+    return post<BaseData<bool>>(
+      ApiEndPoint.saleWarehouseLocationRemoveProductLocation,
+      body: request.toJson(),
+      parser: (json) {
+        final result = BaseData<bool>()..status = _extractStatus(json);
+        if (json is Map<String, dynamic>) {
+          result.message = (json['message'] ?? json['msg']) as String?;
+          // `status == 1` = thành công; một số bản cũ trả `data: true`.
+          result.data = result.status == 1 || json['data'] == true;
         }
         return result;
       },

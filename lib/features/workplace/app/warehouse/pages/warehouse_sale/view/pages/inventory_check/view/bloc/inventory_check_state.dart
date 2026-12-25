@@ -966,8 +966,14 @@ class InventoryCheckSaleState extends BaseBlocState {
   /// lượng vừa nhập, ngược lại lấy chênh lệch do server trả về.
   double? differenceOf(InventoryCountSaleSheetItem item) {
     final staged = stagedCountEdits[item.stagedKey];
-    if (staged == null || !staged.hasQuantity) return item.difference;
-    return staged.quantityActual - item.expectedQuantity;
+    if (staged != null && staged.hasQuantity) {
+      return staged.quantityActual - item.expectedQuantity;
+    }
+    // Chưa kiểm và không có nháp thì không lấy chênh lệch server trả về:
+    // server chỉ lưu một kết quả theo ProductSaleID nên số của ô đã kiểm
+    // sẽ rò sang ô chưa kiểm (hiện "Khớp"/0 dù ô này chưa kiểm gì).
+    if (!isCounted(item)) return null;
+    return item.difference;
   }
 
   @override

@@ -97,6 +97,22 @@ class SaleLocationNode with _$SaleLocationNode {
 /// Loại cấp vị trí kho sale tương ứng tham số lọc của API `search-products`.
 enum SaleLocationLevelKind { zone, rack, aisle, floor, row, bin }
 
+/// Bộ lọc tồn kho cho màn chuyển đổi vị trí (lọc cục bộ trên danh sách đã tải).
+enum SaleAssignStockFilter {
+  /// Mọi sản phẩm (có tồn và không tồn).
+  all,
+
+  /// Chỉ sản phẩm có tồn (`TotalQuantityLast > 0`).
+  inStock,
+
+  /// Chỉ sản phẩm không tồn (`TotalQuantityLast <= 0`).
+  outOfStock,
+}
+
+/// Tổng phân bổ có khớp số tồn hay không (chịu sai số số thực).
+bool saleAssignAllocationMatches(double allocated, double total) =>
+    (allocated - total).abs() < 0.000001;
+
 /// Một cấp của vị trí kho sale kèm loại tham số lọc tương ứng.
 class SaleLocationLevel {
   const SaleLocationLevel({required this.kind, required this.value});
@@ -481,6 +497,9 @@ extension SaleAssignInventoryX on SaleAssignInventory {
   /// Đã biết sản phẩm nằm ở vị trí nào chưa.
   bool get hasLocation => validLocationIds.isNotEmpty;
 
+  /// Sản phẩm còn tồn hay không (`TotalQuantityLast > 0`).
+  bool get hasStock => (totalQuantityLast ?? 0) > 0;
+
   /// Chuỗi tìm kiếm gộp các trường định danh của sản phẩm tồn.
   String get searchText =>
       [
@@ -517,11 +536,181 @@ class SaleAssignProductLocationsRequest
 
     /// Thay thế các vị trí hiện tại của sản phẩm hay không.
     @JsonKey(name: 'replaceExisting') required bool replaceExisting,
+
+    /// Tồn đầu kỳ phân bổ theo từng cặp (sản phẩm, vị trí) — MD mục 4.6.
+    ///
+    /// Chỉ gửi khi có dữ liệu (1 vị trí: toàn bộ tồn; nhiều vị trí: phân bổ
+    /// chi tiết) để tương thích ngược khi server bản cũ chưa hỗ trợ.
+    @JsonKey(name: 'locationQuantities', includeIfNull: false)
+    List<SaleAssignLocationQuantity>? locationQuantities,
   }) = _SaleAssignProductLocationsRequest;
 
   factory SaleAssignProductLocationsRequest.fromJson(
     Map<String, dynamic> json,
   ) => _$SaleAssignProductLocationsRequestFromJson(json);
+}
+
+/// Tồn đầu kỳ (`BillType = 0`) phân bổ cho một cặp (sản phẩm, vị trí).
+///
+/// Gửi trong `locationQuantities` của
+/// `POST /SaleWarehouseLocation/assign-product-locations` (MD mục 4.6).
+/// `quantity = 0` nghĩa là xoá dòng đầu kỳ cũ nhưng vẫn giữ liên kết vị trí.
+@freezed
+class SaleAssignLocationQuantity with _$SaleAssignLocationQuantity {
+  const factory SaleAssignLocationQuantity({
+    /// Id bản ghi tồn kho (`Inventory.ID`).
+    @JsonKey(name: 'inventoryID') int? inventoryId,
+
+    /// Id sản phẩm (`ProductSale.ID`).
+    @JsonKey(name: 'productSaleID') int? productSaleId,
+
+    /// Id vị trí (`SaleWarehouseLocation.ID`).
+    @JsonKey(name: 'locationID') required int locationId,
+
+    /// Số lượng đầu kỳ tại vị trí (`>= 0`).
+    @JsonKey(name: 'quantity') required double quantity,
+  }) = _SaleAssignLocationQuantity;
+
+  factory SaleAssignLocationQuantity.fromJson(Map<String, dynamic> json) =>
+      _$SaleAssignLocationQuantityFromJson(json);
+}
+
+/// Một liên kết vị trí hiện tại của sản phẩm kho Sale.
+///
+/// Trả về từ API
+/// `GET /SaleWarehouseLocation/get-product-locations` (MD mục 4.5):
+/// kèm `locationQty` (tồn hiện tại tại vị trí đó) để prefill phân bổ
+/// khi gắn thêm vị trí mới.
+@freezed
+class SaleProductLocation with _$SaleProductLocation {
+  const factory SaleProductLocation({
+    /// Id liên kết sản phẩm ↔ vị trí.
+    @JsonKey(name: 'LinkID') int? linkId,
+
+    /// Id vị trí.
+    @JsonKey(name: 'LocationID') int? locationId,
+
+    /// Mã vị trí đầy đủ (vd. `HN.D.D1.K1.T1.K1-T1.1`).
+    @JsonKey(name: 'LocationCode') String? locationCode,
+
+    /// Tên vị trí ngắn gọn.
+    @JsonKey(name: 'LocationName') String? locationName,
+
+    /// Đường dẫn đầy đủ.
+    @JsonKey(name: 'FullPathText') String? fullPathText,
+
+    /// Id kho.
+    @JsonKey(name: 'WarehouseID') int? warehouseId,
+
+    /// Id bản ghi tồn (nếu server trả).
+    @JsonKey(name: 'InventoryID') int? inventoryId,
+
+    /// Id sản phẩm (nếu server trả).
+    @JsonKey(name: 'ProductSaleID') int? productSaleId,
+
+    /// Vị trí chính của sản phẩm.
+    @JsonKey(name: 'IsPrimary') bool? isPrimary,
+
+    /// Tồn hiện tại tại vị trí này (sổ cái theo vị trí).
+    @JsonKey(name: 'LocationQty') double? locationQty,
+  }) = _SaleProductLocation;
+
+  factory SaleProductLocation.fromJson(Map<String, dynamic> json) =>
+      _$SaleProductLocationFromJson(json);
+}
+
+/// Payload gỡ 1 vị trí khỏi sản phẩm — MD mục 4.7.
+///
+/// Có `linkID > 0` thì gỡ theo link; không thì gỡ theo
+/// `inventoryID`/`productSaleID` + `locationID`.
+@freezed
+class SaleRemoveProductLocationRequest with _$SaleRemoveProductLocationRequest {
+  const factory SaleRemoveProductLocationRequest({
+    /// Id liên kết cần gỡ (0/null = gỡ theo cặp bên dưới).
+    @JsonKey(name: 'linkID') int? linkId,
+
+    /// Id bản ghi tồn kho.
+    @JsonKey(name: 'inventoryID') int? inventoryId,
+
+    /// Id sản phẩm kho sale.
+    @JsonKey(name: 'productSaleID') int? productSaleId,
+
+    /// Id vị trí cần gỡ khỏi sản phẩm.
+    @JsonKey(name: 'locationID') required int locationId,
+  }) = _SaleRemoveProductLocationRequest;
+
+  factory SaleRemoveProductLocationRequest.fromJson(
+    Map<String, dynamic> json,
+  ) => _$SaleRemoveProductLocationRequestFromJson(json);
+}
+
+/// Dựng `locationQuantities` cho một bản ghi tồn theo quy tắc MD mục 4.6:
+///
+/// - 1 vị trí hiệu lực: toàn bộ tồn (`max(0, TotalQuantityLast)`) vào ô đó.
+/// - Nhiều vị trí: các ô cũ giữ `LocationQty` hiện tại (từ
+///   `get-product-locations`, [existingQuantities]), phần còn lại
+///   `max(0, tồn − Σ ô cũ)` vào ô mới đầu tiên theo thứ tự
+///   [effectiveLocationIds], các ô mới còn lại nhận 0 (vẫn giữ liên kết).
+///
+/// Tổng phân bổ luôn `<= max(0, totalQuantity)`.
+List<SaleAssignLocationQuantity> buildSaleAssignLocationQuantities({
+  required int? inventoryId,
+  required int? productSaleId,
+  required double? totalQuantity,
+  required List<int> effectiveLocationIds,
+  Map<int, double> existingQuantities = const {},
+}) {
+  final total = totalQuantity != null && totalQuantity > 0
+      ? totalQuantity
+      : 0.0;
+  if (effectiveLocationIds.isEmpty) return const [];
+
+  if (effectiveLocationIds.length == 1) {
+    return [
+      SaleAssignLocationQuantity(
+        inventoryId: inventoryId,
+        productSaleId: productSaleId,
+        locationId: effectiveLocationIds.first,
+        quantity: total,
+      ),
+    ];
+  }
+
+  var existingSum = 0.0;
+  final quantities = <int, double>{};
+  for (final id in effectiveLocationIds) {
+    final qty = existingQuantities[id];
+    if (qty != null && qty > 0) {
+      // Không để tổng ô cũ vượt quá tồn của sản phẩm.
+      final remaining = total - existingSum;
+      final clamped = qty < remaining ? qty : remaining;
+      quantities[id] = clamped;
+      existingSum += clamped;
+    }
+  }
+
+  final remainder = total > existingSum ? total - existingSum : 0.0;
+  var remainderAssigned = false;
+  // Ô cũ giữ LocationQty; ô mới đầu tiên chưa có số nhận phần còn lại;
+  // các ô mới còn lại nhận 0 nhưng vẫn giữ liên kết vị trí (MD mục 4.6).
+  final result = <SaleAssignLocationQuantity>[];
+  for (final id in effectiveLocationIds) {
+    final existingQty = quantities[id];
+    var qty = existingQty ?? 0.0;
+    if (existingQty == null && !remainderAssigned && remainder > 0) {
+      qty = remainder;
+      remainderAssigned = true;
+    }
+    result.add(
+      SaleAssignLocationQuantity(
+        inventoryId: inventoryId,
+        productSaleId: productSaleId,
+        locationId: id,
+        quantity: qty,
+      ),
+    );
+  }
+  return result;
 }
 
 /// Kết quả trả về sau khi gán vị trí cho sản phẩm tồn.

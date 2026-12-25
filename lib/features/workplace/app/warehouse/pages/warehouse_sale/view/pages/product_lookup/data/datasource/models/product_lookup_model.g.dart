@@ -193,16 +193,97 @@ _$SaleAssignProductLocationsRequestImpl
               .map((e) => (e as num).toInt())
               .toList(),
           replaceExisting: json['replaceExisting'] as bool,
+          locationQuantities: (json['locationQuantities'] as List<dynamic>?)
+              ?.map((e) => SaleAssignLocationQuantity.fromJson(
+                  e as Map<String, dynamic>))
+              .toList(),
         );
 
 Map<String, dynamic> _$$SaleAssignProductLocationsRequestImplToJson(
-        _$SaleAssignProductLocationsRequestImpl instance) =>
+    _$SaleAssignProductLocationsRequestImpl instance) {
+  final val = <String, dynamic>{
+    'warehouseID': instance.warehouseId,
+    'inventoryIDs': instance.inventoryIds,
+    'productSaleIDs': instance.productSaleIds,
+    'locationIDs': instance.locationIds,
+    'replaceExisting': instance.replaceExisting,
+  };
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('locationQuantities', instance.locationQuantities);
+  return val;
+}
+
+_$SaleAssignLocationQuantityImpl _$$SaleAssignLocationQuantityImplFromJson(
+        Map<String, dynamic> json) =>
+    _$SaleAssignLocationQuantityImpl(
+      inventoryId: (json['inventoryID'] as num?)?.toInt(),
+      productSaleId: (json['productSaleID'] as num?)?.toInt(),
+      locationId: (json['locationID'] as num).toInt(),
+      quantity: (json['quantity'] as num).toDouble(),
+    );
+
+Map<String, dynamic> _$$SaleAssignLocationQuantityImplToJson(
+        _$SaleAssignLocationQuantityImpl instance) =>
     <String, dynamic>{
-      'warehouseID': instance.warehouseId,
-      'inventoryIDs': instance.inventoryIds,
-      'productSaleIDs': instance.productSaleIds,
-      'locationIDs': instance.locationIds,
-      'replaceExisting': instance.replaceExisting,
+      'inventoryID': instance.inventoryId,
+      'productSaleID': instance.productSaleId,
+      'locationID': instance.locationId,
+      'quantity': instance.quantity,
+    };
+
+_$SaleProductLocationImpl _$$SaleProductLocationImplFromJson(
+        Map<String, dynamic> json) =>
+    _$SaleProductLocationImpl(
+      linkId: (json['LinkID'] as num?)?.toInt(),
+      locationId: (json['LocationID'] as num?)?.toInt(),
+      locationCode: json['LocationCode'] as String?,
+      locationName: json['LocationName'] as String?,
+      fullPathText: json['FullPathText'] as String?,
+      warehouseId: (json['WarehouseID'] as num?)?.toInt(),
+      inventoryId: (json['InventoryID'] as num?)?.toInt(),
+      productSaleId: (json['ProductSaleID'] as num?)?.toInt(),
+      isPrimary: json['IsPrimary'] as bool?,
+      locationQty: (json['LocationQty'] as num?)?.toDouble(),
+    );
+
+Map<String, dynamic> _$$SaleProductLocationImplToJson(
+        _$SaleProductLocationImpl instance) =>
+    <String, dynamic>{
+      'LinkID': instance.linkId,
+      'LocationID': instance.locationId,
+      'LocationCode': instance.locationCode,
+      'LocationName': instance.locationName,
+      'FullPathText': instance.fullPathText,
+      'WarehouseID': instance.warehouseId,
+      'InventoryID': instance.inventoryId,
+      'ProductSaleID': instance.productSaleId,
+      'IsPrimary': instance.isPrimary,
+      'LocationQty': instance.locationQty,
+    };
+
+_$SaleRemoveProductLocationRequestImpl
+    _$$SaleRemoveProductLocationRequestImplFromJson(
+            Map<String, dynamic> json) =>
+        _$SaleRemoveProductLocationRequestImpl(
+          linkId: (json['linkID'] as num?)?.toInt(),
+          inventoryId: (json['inventoryID'] as num?)?.toInt(),
+          productSaleId: (json['productSaleID'] as num?)?.toInt(),
+          locationId: (json['locationID'] as num).toInt(),
+        );
+
+Map<String, dynamic> _$$SaleRemoveProductLocationRequestImplToJson(
+        _$SaleRemoveProductLocationRequestImpl instance) =>
+    <String, dynamic>{
+      'linkID': instance.linkId,
+      'inventoryID': instance.inventoryId,
+      'productSaleID': instance.productSaleId,
+      'locationID': instance.locationId,
     };
 
 _$SaleAssignResultImpl _$$SaleAssignResultImplFromJson(

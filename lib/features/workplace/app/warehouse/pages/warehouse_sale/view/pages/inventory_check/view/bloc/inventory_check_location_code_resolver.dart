@@ -1,3 +1,4 @@
+import 'package:rtc_erp/common/helpers/location_code_helper.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/datasource/models/product_lookup_model.dart';
 
@@ -41,7 +42,10 @@ class InventoryCheckLocationCodeResolver {
   /// - `E4.3` (tên ô) → trả các node có cùng `BinName` để bên gọi quyết định
   ///   khi trùng ở nhiều khu vực.
   List<SaleLocationNode> match(String scanned) {
-    final code = scanned.replaceAll(RegExp(r'\s+'), ' ').trim().toUpperCase();
+    // MD mục 3: bỏ ký tự điều khiển (\r\n\t từ PDA wedge), cắt prefix
+    // `LOC:` nếu có, rồi mới đối chiếu LocationCode — không để `LOC:` lọt
+    // vào phần mã kho khiến khớp tuyệt đối trượt.
+    final code = LocationCodeHelper.normalize(scanned);
     if (code.isEmpty) return const [];
 
     final bins = [

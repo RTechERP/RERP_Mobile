@@ -67,6 +67,19 @@ class ProductLookupSaleEvent with _$ProductLookupSaleEvent {
   const factory ProductLookupSaleEvent.toggleAssignLocation(int locationId) =
       _ToggleAssignLocation;
 
+  /// Lọc danh sách tồn theo có/không có tồn (chỉ lọc cục bộ, không gọi API).
+  const factory ProductLookupSaleEvent.selectAssignStockFilter(
+    SaleAssignStockFilter filter,
+  ) = _SelectAssignStockFilter;
+
+  /// Lưu phân bổ số lượng thủ kho vừa nhập (key `<InventoryID>|<LocationID>`).
+  ///
+  /// Sheet nhập chỉ trả về khi mọi sản phẩm còn tồn đã phân bổ đủ và tổng
+  /// đúng bằng số tồn; bloc vẫn validate lại trước khi gửi API.
+  const factory ProductLookupSaleEvent.setAssignQuantities(
+    Map<String, double> quantities,
+  ) = _SetAssignQuantities;
+
   /// Xác nhận chuyển các sản phẩm tồn đã chọn sang vị trí đích đã chọn.
   const factory ProductLookupSaleEvent.confirmAssign() = _ConfirmAssign;
 

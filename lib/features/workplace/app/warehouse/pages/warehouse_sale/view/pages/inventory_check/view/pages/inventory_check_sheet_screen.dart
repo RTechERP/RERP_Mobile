@@ -9,6 +9,7 @@ import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
 import 'package:rtc_erp/base/widgets/qr_barcode_scanner_page.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/common/helpers/location_code_helper.dart';
 import 'package:rtc_erp/common/services/device/pda_helper.dart';
 import 'package:rtc_erp/common/utils/dialog/base_dialog/base_dialog.dart';
 import 'package:rtc_erp/common/utils/dialog/dialog_service.dart';
@@ -1490,7 +1491,7 @@ class _InventoryCheckSaleSheetScreenState
   /// - Mã vị trí cũ (`Kho AGV`, `HÀNG LẺ CẢC DỰ ÁN`, `T3.0`...): giữ nguyên
   ///   cách khớp trực tiếp với danh sách `AddressBox` của phiếu.
   Future<void> _handleScannedLocationCode(String code) async {
-    final scanned = code.replaceAll(RegExp(r'\s+'), ' ').trim().toUpperCase();
+    final scanned = LocationCodeHelper.normalize(code);
     if (scanned.isEmpty) return;
 
     final warehouseId =

@@ -58,6 +58,10 @@ class ProductLookupSaleBloc
             _onClearAllAssignInventories(emit),
         toggleAssignLocation: (locationId) async =>
             _onToggleAssignLocation(emit, locationId: locationId),
+        selectAssignStockFilter: (filter) async =>
+            _onSelectAssignStockFilter(emit, filter: filter),
+        setAssignQuantities: (quantities) async =>
+            _onSetAssignQuantities(emit, quantities: quantities),
         confirmAssign: () async => _onConfirmAssign(emit),
         clearAssignMessage: () async => _onClearAssignMessage(emit),
       );
@@ -325,6 +329,8 @@ class ProductLookupSaleBloc
         assignVisibleInventories: const [],
         assignKeyword: '',
         assignProductGroupId: null,
+        assignStockFilter: SaleAssignStockFilter.all,
+        assignQuantities: const {},
         selectedAssignInventoryIds: const {},
         selectedAssignLocationIds: const {},
         assignVisibleSelectedCount: 0,
@@ -410,6 +416,21 @@ class ProductLookupSaleBloc
       emit,
       keyword: keyword.trim().toLowerCase(),
       productGroupId: state.assignProductGroupId,
+      stockFilter: state.assignStockFilter,
+    );
+  }
+
+  /// Lọc theo có tồn / không tồn (lọc cục bộ, không tải lại API).
+  void _onSelectAssignStockFilter(
+    Emitter<ProductLookupSaleState> emit, {
+    required SaleAssignStockFilter filter,
+  }) {
+    if (state.assignStockFilter == filter) return;
+    _applyAssignFilter(
+      emit,
+      keyword: state.assignKeyword,
+      productGroupId: state.assignProductGroupId,
+      stockFilter: filter,
     );
   }
 
@@ -426,6 +447,7 @@ class ProductLookupSaleBloc
       emit,
       keyword: state.assignKeyword,
       productGroupId: productGroupId,
+      stockFilter: state.assignStockFilter,
     );
   }
 
@@ -437,11 +459,20 @@ class ProductLookupSaleBloc
     Emitter<ProductLookupSaleState> emit, {
     required String keyword,
     required int? productGroupId,
+    required SaleAssignStockFilter stockFilter,
   }) {
     final items = state.assignInventories;
 
+    bool matchesStock(SaleAssignInventory item) => switch (stockFilter) {
+      SaleAssignStockFilter.all => true,
+      SaleAssignStockFilter.inStock => item.hasStock,
+      SaleAssignStockFilter.outOfStock => !item.hasStock,
+    };
+
     final List<SaleAssignInventory> matched;
-    if (keyword.isEmpty && productGroupId == null) {
+    if (keyword.isEmpty &&
+        productGroupId == null &&
+        stockFilter == SaleAssignStockFilter.all) {
       matched = items;
     } else {
       final searchIndex = state.assignSearchIndex;
@@ -451,6 +482,7 @@ class ProductLookupSaleBloc
             items[i].productGroupId != productGroupId) {
           continue;
         }
+        if (!matchesStock(items[i])) continue;
         if (keyword.isNotEmpty &&
             (i >= searchIndex.length || !searchIndex[i].contains(keyword))) {
           continue;
@@ -463,6 +495,7 @@ class ProductLookupSaleBloc
       state.copyWith(
         assignKeyword: keyword,
         assignProductGroupId: productGroupId,
+        assignStockFilter: stockFilter,
         assignVisibleInventories: matched,
         assignVisibleSelectedCount: _visibleSelectedCount(
           matched,
@@ -493,6 +526,10 @@ class ProductLookupSaleBloc
     emit(
       state.copyWith(
         selectedAssignInventoryIds: selected,
+        assignQuantities: _pruneAssignQuantities(
+          inventoryIds: selected,
+          locationIds: state.selectedAssignLocationIds,
+        ),
         assignVisibleSelectedCount: _visibleSelectedCount(
           state.assignVisibleInventories,
           selected,
@@ -534,6 +571,7 @@ class ProductLookupSaleBloc
     emit(
       state.copyWith(
         selectedAssignInventoryIds: const {},
+        assignQuantities: const {},
         assignVisibleSelectedCount: 0,
         assignMessage: null,
       ),
@@ -549,8 +587,65 @@ class ProductLookupSaleBloc
     if (!selected.remove(locationId)) selected.add(locationId);
 
     emit(
-      state.copyWith(selectedAssignLocationIds: selected, assignMessage: null),
+      state.copyWith(
+        selectedAssignLocationIds: selected,
+        assignQuantities: _pruneAssignQuantities(
+          inventoryIds: state.selectedAssignInventoryIds,
+          locationIds: selected,
+        ),
+        assignMessage: null,
+      ),
     );
+  }
+
+  /// Lưu phân bổ số lượng thủ kho nhập từ sheet.
+  ///
+  /// Chỉ giữ các cặp còn thuộc sản phẩm đang chọn × vị trí đang chọn để
+  /// payload không mang số lượng của lựa chọn cũ.
+  void _onSetAssignQuantities(
+    Emitter<ProductLookupSaleState> emit, {
+    required Map<String, double> quantities,
+  }) {
+    emit(
+      state.copyWith(
+        assignQuantities: _pruneAssignQuantities(
+          inventoryIds: state.selectedAssignInventoryIds,
+          locationIds: state.selectedAssignLocationIds,
+          source: quantities,
+        ),
+        assignMessage: null,
+      ),
+    );
+  }
+
+  /// Lọc map phân bổ về đúng các cặp sản phẩm đang chọn × vị trí đang chọn.
+  Map<String, double> _pruneAssignQuantities({
+    required Set<int> inventoryIds,
+    required Set<int> locationIds,
+    Map<String, double>? source,
+  }) {
+    final quantities = source ?? state.assignQuantities;
+    if (quantities.isEmpty) return quantities;
+    return {
+      for (final entry in quantities.entries)
+        if (_isLiveAllocationKey(entry.key, inventoryIds, locationIds))
+          entry.key: entry.value,
+    };
+  }
+
+  static bool _isLiveAllocationKey(
+    String key,
+    Set<int> inventoryIds,
+    Set<int> locationIds,
+  ) {
+    final sep = key.indexOf('|');
+    if (sep <= 0) return false;
+    final inventoryId = int.tryParse(key.substring(0, sep));
+    final locationId = int.tryParse(key.substring(sep + 1));
+    return inventoryId != null &&
+        locationId != null &&
+        inventoryIds.contains(inventoryId) &&
+        locationIds.contains(locationId);
   }
 
   /// Xác nhận chuyển các sản phẩm tồn đã chọn sang vị trí đích đã chọn.
@@ -579,7 +674,31 @@ class ProductLookupSaleBloc
       return;
     }
 
+    if (state.hasIncompleteAllocations) {
+      final item = state.incompleteAllocationInventories.first;
+      emit(
+        state.copyWith(
+          assignMessage:
+              'Cần nhập phân bổ số lượng cho "${item.productName ?? item.productCode ?? ''}" '
+              'tại ${state.selectedAssignLocationIds.length} vị trí: '
+              'tổng phải đúng bằng số tồn ${item.totalQuantityLast ?? 0}',
+          isAssignSuccess: false,
+        ),
+      );
+      return;
+    }
+
     emit(state.copyWith(isAssignSubmitting: true, assignMessage: null));
+
+    // MD mục 4.5/4.6: lấy tồn hiện tại tại từng vị trí cũ để prefill phân bổ
+    // (ô cũ giữ LocationQty, phần còn lại vào ô mới). Lỗi ở bước này không
+    // chặn gán vị trí — khi đó chỉ không gửi locationQuantities.
+    final effectiveLocationIds = state.selectedAssignLocationIds.toList(
+      growable: false,
+    );
+    final locationQuantities = await _buildAssignLocationQuantities(
+      effectiveLocationIds,
+    );
 
     final res = await _repo.assignProductLocations(
       warehouseId: state.warehouseId,
@@ -588,10 +707,13 @@ class ProductLookupSaleBloc
       /// Id sản phẩm sale của đúng các dòng tồn đang chọn (bỏ null / trùng).
       productSaleIds: state.selectedAssignProductSaleIds,
 
-      locationIds: state.selectedAssignLocationIds.toList(growable: false),
+      locationIds: effectiveLocationIds,
 
       /// Luôn thay thế vị trí cũ bằng vị trí mới.
       replaceExisting: true,
+
+      /// Phân bổ tồn đầu kỳ theo từng vị trí (MD mục 4.6).
+      locationQuantities: locationQuantities,
     );
 
     final error = res.fold((err) => err, (_) => null);
@@ -620,6 +742,7 @@ class ProductLookupSaleBloc
         isAssignSubmitting: false,
         selectedAssignInventoryIds: const {},
         selectedAssignLocationIds: const {},
+        assignQuantities: const {},
         assignVisibleSelectedCount: 0,
         assignMessage:
             'Đã chuyển ${result.updatedProductCount ?? 0} sản phẩm tới '
@@ -629,6 +752,134 @@ class ProductLookupSaleBloc
     );
 
     await _onFetch(emit);
+  }
+
+  /// Dựng `locationQuantities` cho các dòng tồn đang chọn (MD mục 4.6).
+  ///
+  /// Mỗi dòng tồn gọi `get-product-locations` lấy `LocationQty` các ô cũ;
+  /// 1 ô hiệu lực thì toàn bộ tồn vào ô đó, nhiều ô thì ô cũ giữ số cũ và
+  /// phần còn lại vào ô mới đầu tiên chưa có số. Lỗi tải thì trả null để
+  /// vẫn gán được vị trí theo payload cũ.
+  Future<List<SaleAssignLocationQuantity>?> _buildAssignLocationQuantities(
+    List<int> effectiveLocationIds,
+  ) async {
+    try {
+      final quantities = <SaleAssignLocationQuantity>[];
+      for (final item in state.selectedAssignInventories) {
+        // Sản phẩm còn tồn với từ 2 vị trí: dùng số lượng thủ kho đã nhập.
+        // Bloc đã chặn confirm khi thiếu/lệch tổng nên mọi cặp đều có số.
+        if (state.requiresManualAllocation(item)) {
+          final inventoryId = item.inventoryId;
+          if (inventoryId == null) continue;
+          for (final locationId in effectiveLocationIds) {
+            quantities.add(
+              SaleAssignLocationQuantity(
+                inventoryId: item.inventoryId,
+                productSaleId: item.productSaleId,
+                locationId: locationId,
+                quantity:
+                    state
+                        .assignQuantities[ProductLookupSaleState.assignQuantityKey(
+                      inventoryId,
+                      locationId,
+                    )] ??
+                    0,
+              ),
+            );
+          }
+          continue;
+        }
+        final existing = <int, double>{};
+        final locationsRes = await _repo.getProductLocations(
+          warehouseId: state.warehouseId,
+          productSaleId: item.productSaleId,
+          inventoryId: item.inventoryId,
+        );
+        locationsRes.fold((_) {}, (links) {
+          for (final link in links) {
+            final id = link.locationId;
+            final qty = link.locationQty;
+            if (id != null && id > 0 && qty != null) existing[id] = qty;
+          }
+        });
+        quantities.addAll(
+          buildSaleAssignLocationQuantities(
+            inventoryId: item.inventoryId,
+            productSaleId: item.productSaleId,
+            totalQuantity: item.totalQuantityLast,
+            effectiveLocationIds: effectiveLocationIds,
+            existingQuantities: existing,
+          ),
+        );
+      }
+      return quantities.isEmpty ? null : quantities;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Số lượng gợi ý ban đầu cho sheet phân bổ (prefill).
+  ///
+  /// Ưu tiên số thủ kho đã nhập trước đó; cặp chưa nhập thì suy từ
+  /// `LocationQty` cũ bằng [buildSaleAssignLocationQuantities] (ô cũ giữ số
+  /// cũ, phần còn lại vào ô mới đầu tiên). Lỗi tải 1 dòng không chặn các
+  /// dòng còn lại — sheet vẫn cho nhập tay từ 0.
+  ///
+  /// [orderedLocationIds] là thứ tự vị trí trên UI để phần còn lại rơi vào
+  /// ô mới đầu tiên đúng như người dùng nhìn thấy.
+  Future<Map<String, double>> loadAssignQuantityPrefill(
+    List<int> orderedLocationIds,
+  ) async {
+    final result = <String, double>{...state.assignQuantities};
+    for (final item in state.selectedAssignInventories) {
+      if (!state.requiresManualAllocation(item)) continue;
+      final inventoryId = item.inventoryId;
+      if (inventoryId == null) continue;
+      final allEntered = orderedLocationIds.every(
+        (id) => result.containsKey(
+          ProductLookupSaleState.assignQuantityKey(inventoryId, id),
+        ),
+      );
+      if (allEntered) continue;
+
+      final existing = <int, double>{};
+      try {
+        final locationsRes = await _repo.getProductLocations(
+          warehouseId: state.warehouseId,
+          productSaleId: item.productSaleId,
+          inventoryId: item.inventoryId,
+        );
+        locationsRes.fold((_) {}, (links) {
+          for (final link in links) {
+            final id = link.locationId;
+            final qty = link.locationQty;
+            if (id != null && id > 0 && qty != null) existing[id] = qty;
+          }
+        });
+      } catch (_) {
+        // Không lấy được số cũ thì dưới đây vẫn dựng mặc định từ số tồn.
+      }
+
+      for (final q in buildSaleAssignLocationQuantities(
+        inventoryId: item.inventoryId,
+        productSaleId: item.productSaleId,
+        totalQuantity: item.totalQuantityLast,
+        effectiveLocationIds: orderedLocationIds,
+        existingQuantities: existing,
+      )) {
+        final key = ProductLookupSaleState.assignQuantityKey(
+          inventoryId,
+          q.locationId,
+        );
+        // Không ghi đè số thủ kho đã nhập; ô gợi ý bằng 0 khi chưa nhập
+        // trước đó thì bỏ qua để sheet hiện ô trống (hint '0' mờ) thay vì
+        // chữ '0' sẵn khiến gõ thêm '3' thành '03'.
+        if (result.containsKey(key)) continue;
+        if (q.quantity == 0) continue;
+        result[key] = q.quantity;
+      }
+    }
+    return result;
   }
 
   /// Xoá thông báo của bước chuyển đổi.

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:rtc_erp/base/network/errors/extension.dart';
 import 'package:rtc_erp/base/widgets/qr_barcode_scanner_page.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/common/helpers/location_code_helper.dart';
 import 'package:rtc_erp/common/services/device/pda_helper.dart';
 import 'package:rtc_erp/common/utils/snack_bar_helper.dart';
 import 'package:rtc_erp/di/injection.dart';
@@ -433,7 +434,7 @@ class _InventoryCheckSaleLocationPickerSheetState
           // quét ngoài được nhập thẳng vào ô tìm kiếm như một lần gõ nhanh.
           // Nhận diện định dạng mã tem (`HN.D.D2.T4.E4.3`, `HN.6.D2.T4.E4.3`)
           // để xử lý y như quét qua nút QR / trigger PDA.
-          final normalized = value.replaceAll(RegExp(r'\s+'), '').toUpperCase();
+          final normalized = LocationCodeHelper.normalize(value).replaceAll(RegExp(r'\s+'), '');
           if (RegExp(r'^[A-Z0-9]+(\.[A-Z0-9]+){3,}$').hasMatch(normalized)) {
             _searchController.clear();
             setState(() => _keyword = '');
@@ -695,7 +696,7 @@ class _InventoryCheckSaleLocationPickerSheetState
       _pendingScanCode = code;
       return;
     }
-    final scanned = code.replaceAll(RegExp(r'\s+'), ' ').trim().toUpperCase();
+    final scanned = LocationCodeHelper.normalize(code);
     if (scanned.isEmpty) return;
 
     final result = _findLocationNodes(scanned);

@@ -41,5 +41,23 @@ abstract class ProductLookupSaleRepo {
     required List<int> locationIds,
     required List<int> productSaleIds,
     bool replaceExisting = true,
+    List<SaleAssignLocationQuantity>? locationQuantities,
   });
+
+  /// Danh sách vị trí hiện tại của 1 sản phẩm kèm tồn tại từng vị trí
+  /// (`GET /SaleWarehouseLocation/get-product-locations` — MD mục 4.5).
+  ///
+  /// Ưu tiên truyền [inventoryId] nếu đã có; chưa có thì dùng
+  /// [productSaleId] + [warehouseId].
+  Future<Either<BaseError, List<SaleProductLocation>>> getProductLocations({
+    required int warehouseId,
+    int? productSaleId,
+    int? inventoryId,
+  });
+
+  /// Gỡ 1 vị trí khỏi sản phẩm
+  /// (`POST /SaleWarehouseLocation/remove-product-location` — MD mục 4.7).
+  Future<Either<BaseError, bool>> removeProductLocation(
+    SaleRemoveProductLocationRequest request,
+  );
 }

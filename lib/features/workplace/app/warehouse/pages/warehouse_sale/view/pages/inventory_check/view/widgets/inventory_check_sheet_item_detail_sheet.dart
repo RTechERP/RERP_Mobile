@@ -84,13 +84,20 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                   children: [
                     _gridRow(
                       _gridCell('Tồn thực tế', _formatQty(item.numberInStore)),
-                      _gridCell('SL kiểm', _formatQty(item.quantityActual)),
+                      // Chưa kiểm thì không hiện SL kiểm/chênh lệch của server
+                      // (chỉ lưu theo ProductSaleID, sẽ rò sang ô chưa kiểm).
+                      _gridCell(
+                        'SL kiểm',
+                        _formatQty(item.hasCounted ? item.quantityActual : null),
+                      ),
                     ),
                     _gridRow(
                       _gridCell(
                         'Chênh lệch',
-                        _formatQty(item.difference),
-                        valueColor: _differenceColor(item.difference),
+                        _formatQty(item.hasCounted ? item.difference : null),
+                        valueColor: _differenceColor(
+                          item.hasCounted ? item.difference : null,
+                        ),
                       ),
                     ),
                   ],
