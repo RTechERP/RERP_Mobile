@@ -198,8 +198,7 @@ class _InventoryCheckSaleSheetScreenState
 
     /// Người dùng có thể đã vào tab sản phẩm trước khi kiểm tra xong → bắt đầu
     /// nghe trigger PDA ngay sau khi biết đúng loại thiết bị.
-    if (isPda &&
-        (_tab == _SheetTab.products || _tab == _SheetTab.locations)) {
+    if (isPda && (_tab == _SheetTab.products || _tab == _SheetTab.locations)) {
       _startScanListening();
     }
   }
@@ -1035,7 +1034,9 @@ class _InventoryCheckSaleSheetScreenState
                 return InventoryCountSaleSheetItemCard(
                   item: item,
                   index: index + 1,
-                  stagedQuantity: state.stagedCountEdits[item.stagedKey]?.hasQuantity == true
+                  stagedQuantity:
+                      state.stagedCountEdits[item.stagedKey]?.hasQuantity ==
+                          true
                       ? state.stagedCountEdits[item.stagedKey]?.quantityActual
                       : null,
                   locationLabel: state.displayLocationOf(item),
@@ -1115,6 +1116,7 @@ class _InventoryCheckSaleSheetScreenState
           note: previous?.note ?? '',
         ),
         pickedLocations: result.pickedLocations,
+        pickedLocationQuantities: result.locationQuantities,
         hasPickedLocations: true,
         hasQuantity: previous?.hasQuantity ?? false,
       );
@@ -1134,15 +1136,18 @@ class _InventoryCheckSaleSheetScreenState
         pickedLocations: picked == null
             ? const []
             : [
-                for (var i = 0;
-                    i < picked.pickedLocationIds.length &&
-                        i < picked.pickedLocationLabels.length;
-                    i++)
+                for (
+                  var i = 0;
+                  i < picked.pickedLocationIds.length &&
+                      i < picked.pickedLocationLabels.length;
+                  i++
+                )
                   InventoryCheckSalePickedLocation(
                     id: picked.pickedLocationIds[i],
                     label: picked.pickedLocationLabels[i],
-                  )
+                  ),
               ],
+        pickedLocationQuantities: picked?.pickedLocationQuantities ?? const {},
         hasPickedLocations: picked != null,
         hasQuantity: true,
       );
@@ -1158,9 +1163,7 @@ class _InventoryCheckSaleSheetScreenState
   /// Dùng cho cả 2 luồng: bấm vào card để chỉnh sửa tay và quét mã xong (để
   /// người dùng tự nhập số lượng, không tự cộng). Trả về kết quả nhập của
   /// bottom sheet (null = người dùng huỷ).
-  Future<Object?> _openItemSheet(
-    InventoryCountSaleSheetItem item,
-  ) async {
+  Future<Object?> _openItemSheet(InventoryCountSaleSheetItem item) async {
     /// Quét liên tiếp khi sheet đang mở → bỏ qua lượt mới thay vì mở chồng.
     if (_isItemSheetOpen) return null;
     _isItemSheetOpen = true;
@@ -1169,10 +1172,12 @@ class _InventoryCheckSaleSheetScreenState
     final picked = staged?.hasPickedLocations == true ? staged! : null;
     final stagedLocations = <InventoryCheckSalePickedLocation>[
       if (picked != null)
-        for (var i = 0;
-            i < picked.pickedLocationIds.length &&
-                i < picked.pickedLocationLabels.length;
-            i++)
+        for (
+          var i = 0;
+          i < picked.pickedLocationIds.length &&
+              i < picked.pickedLocationLabels.length;
+          i++
+        )
           InventoryCheckSalePickedLocation(
             id: picked.pickedLocationIds[i],
             label: picked.pickedLocationLabels[i],
@@ -1192,6 +1197,7 @@ class _InventoryCheckSaleSheetScreenState
         stagedNote: staged?.note,
         stagedLocations: stagedLocations,
         stagedHasPickedLocations: staged?.hasPickedLocations ?? false,
+        stagedLocationQuantities: picked?.pickedLocationQuantities ?? const {},
         productGroups: productGroups,
       );
     } finally {
@@ -1207,6 +1213,7 @@ class _InventoryCheckSaleSheetScreenState
     InventoryCountSaleSheetItem item,
     InventoryCountSaleItemEditResult result, {
     List<InventoryCheckSalePickedLocation> pickedLocations = const [],
+    Map<int, double> pickedLocationQuantities = const {},
     bool hasPickedLocations = false,
     bool hasQuantity = true,
   }) {
@@ -1222,12 +1229,11 @@ class _InventoryCheckSaleSheetScreenState
           quantityActual: result.quantityActual,
           hasQuantity: hasQuantity,
           note: result.note,
-          pickedLocationIds: [
-            for (final picked in pickedLocations) picked.id,
-          ],
+          pickedLocationIds: [for (final picked in pickedLocations) picked.id],
           pickedLocationLabels: [
             for (final picked in pickedLocations) picked.label,
           ],
+          pickedLocationQuantities: pickedLocationQuantities,
           hasPickedLocations: hasPickedLocations,
         ),
       ),
@@ -1306,8 +1312,8 @@ class _InventoryCheckSaleSheetScreenState
     final needsSwitch = location == kNoLocationFilter
         ? currentBoxes.isNotEmpty
         : location != null &&
-            location != kAnyLocationFilter &&
-            !currentBoxes.contains(location);
+              location != kAnyLocationFilter &&
+              !currentBoxes.contains(location);
 
     if (needsSwitch) {
       _isSwitchDialogOpen = true;
@@ -1446,8 +1452,7 @@ class _InventoryCheckSaleSheetScreenState
     if (currentBoxes.isEmpty) return kNoLocationFilter;
     final names = {
       for (final group in bloc.state.sheetLocationGroups)
-        for (final location in group.locations)
-          location.name,
+        for (final location in group.locations) location.name,
     };
     for (final box in currentBoxes) {
       if (names.contains(box)) return box;
@@ -1504,9 +1509,9 @@ class _InventoryCheckSaleSheetScreenState
     final names = <String, String>{};
     for (final group in bloc.state.sheetLocationGroups) {
       for (final location in group.locations) {
-        final normalized =
-            InventoryCheckSaleState.normalizeLocationName(location.name)
-                .toUpperCase();
+        final normalized = InventoryCheckSaleState.normalizeLocationName(
+          location.name,
+        ).toUpperCase();
         names.putIfAbsent(normalized, () => location.name);
         // `AddressBox` thường kèm mô tả (`G1.1 ỐC`) → thêm mã ô đầu chuỗi.
         final cellCode = normalized.split(RegExp(r'\s')).first;
@@ -1524,11 +1529,14 @@ class _InventoryCheckSaleSheetScreenState
     final hits = resolver.match(scanned);
     if (hits.length == 1) {
       final binName = (hits.first.binName ?? '').trim().toUpperCase();
-      final sheetName = names[binName] ??
+      final sheetName =
+          names[binName] ??
           names.entries
-              .where((e) =>
-                  e.key.startsWith('$binName ') ||
-                  e.key.startsWith('$binName,'))
+              .where(
+                (e) =>
+                    e.key.startsWith('$binName ') ||
+                    e.key.startsWith('$binName,'),
+              )
               .map((e) => e.value)
               .firstOrNull ??
           binName;

@@ -169,6 +169,7 @@ class InventoryCountSaleStagedEdit {
     required this.note,
     this.pickedLocationIds = const [],
     this.pickedLocationLabels = const [],
+    this.pickedLocationQuantities = const {},
     this.hasPickedLocations = false,
   });
 
@@ -205,6 +206,13 @@ class InventoryCountSaleStagedEdit {
 
   /// Đường dẫn các vị trí mới để hiển thị trên UI (không gửi lên server).
   final List<String> pickedLocationLabels;
+
+  /// Số lượng thủ kho nhập để phân bổ theo từng vị trí đã chọn.
+  ///
+  /// Key là id vị trí. Chỉ có giá trị khi chọn từ 2 vị trí trở lên và sản
+  /// phẩm còn tồn: tổng các vị trí phải đúng bằng tồn của sản phẩm. Map
+  /// rỗng = chưa nhập thủ công, BLoC tự suy phân bổ từ `LocationQty` cũ.
+  final Map<int, double> pickedLocationQuantities;
 
   /// Người dùng đã xác nhận picker vị trí hay chưa (kể cả khi bỏ hết tick).
   final bool hasPickedLocations;
@@ -855,7 +863,9 @@ class InventoryCheckSaleState extends BaseBlocState {
     if (boxes.isEmpty) return null;
 
     final filter = locationFilter;
-    if (filter != null && filter != kAnyLocationFilter && filter != kNoLocationFilter) {
+    if (filter != null &&
+        filter != kAnyLocationFilter &&
+        filter != kNoLocationFilter) {
       for (final box in boxes) {
         if (box == filter) return box;
       }
