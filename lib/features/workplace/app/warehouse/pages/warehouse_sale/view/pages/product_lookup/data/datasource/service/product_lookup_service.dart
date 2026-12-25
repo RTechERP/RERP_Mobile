@@ -149,10 +149,18 @@ class ProductLookupSaleService extends DioBaseApiService {
     bool replaceExisting = true,
     List<SaleAssignLocationQuantity>? locationQuantities,
   }) async {
+    // Phòng thủ cuối: caller (đặc biệt luồng kiểm kê) có thể truyền
+    // productSaleIds rỗng trong khi locationQuantities vẫn mang
+    // productSaleID đúng. Server khớp dòng đầu kỳ theo cặp này nên
+    // productSaleIDs rỗng khiến LocationQty không lên dù phân bổ đúng.
+    // Suy từ locationQuantities khi danh sách truyền vào trống.
+    final effectiveProductSaleIds = productSaleIds.isNotEmpty
+        ? productSaleIds
+        : saleAssignProductSaleIdsFromQuantities(locationQuantities);
     final body = SaleAssignProductLocationsRequest(
       warehouseId: warehouseId,
       inventoryIds: inventoryIds,
-      productSaleIds: productSaleIds,
+      productSaleIds: effectiveProductSaleIds,
       locationIds: locationIds,
       replaceExisting: replaceExisting,
       // Chỉ gửi khi có phân bổ (MD mục 4.6) để tương thích ngược server cũ.

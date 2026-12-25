@@ -4078,12 +4078,65 @@ mixin _$InventoryCountSaleSheetItem {
   @JsonKey(name: 'ProductGroupName')
   String? get productGroupName => throw _privateConstructorUsedError;
 
-  /// Số lượng tồn trong kho tại thời điểm lấy phiếu.
+  /// Id vị trí của dòng phiếu (mỗi dòng thuộc đúng 1 vị trí).
+  @JsonKey(name: 'LocationID')
+  int? get locationId => throw _privateConstructorUsedError;
+
+  /// Mã vị trí của dòng phiếu (vd. `HN.6.D2.T4.G4.1`).
+  @JsonKey(name: 'LocationCode')
+  String? get locationCode => throw _privateConstructorUsedError;
+
+  /// Đường dẫn đầy đủ của vị trí (vd. `KHO DỰ ÁN > ... > G4.1`).
+  @JsonKey(name: 'FullPathText')
+  String? get fullPathText => throw _privateConstructorUsedError;
+
+  /// Đã có sổ cái tồn theo vị trí hay chưa (`HasLocationLedger`).
   ///
-  /// API Sale trả `InventoryQuantity` (tồn thực tế); `TotalQuantityLastActual`
-  /// là tồn đã chốt của lần kiểm trước nên không dùng làm số kỳ vọng.
+  /// Khi `true`, `InventoryQuantity` của dòng bằng `LocationQty`; khi
+  /// `false`, `InventoryQuantity` bằng tồn thực tế của cả sản phẩm.
+  @JsonKey(name: 'HasLocationLedger')
+  bool? get hasLocationLedger => throw _privateConstructorUsedError;
+
+  /// Đã xác nhận hoàn thành kiểm kê tại vị trí của dòng này hay chưa.
+  ///
+  /// Hoàn thành / mở lại quản lý độc lập theo từng cặp
+  /// `(ProductSaleID, LocationID)` — hoàn thành vị trí này không ảnh
+  /// hưởng trạng thái của sản phẩm ở vị trí khác.
+  @JsonKey(name: 'IsComplete')
+  bool get isComplete => throw _privateConstructorUsedError;
+
+  /// Serial của sản phẩm tại dòng này.
+  @JsonKey(name: 'Serial')
+  String? get serial => throw _privateConstructorUsedError;
+
+  /// Tồn thực tế của sản phẩm (`InventoryQuantity`).
+  ///
+  /// Đây là tổng tồn dùng để tính chênh lệch kiểm kê và là tổng phải
+  /// khớp khi phân bổ số lượng theo nhiều vị trí — xem
+  /// `totalStockQuantity`.
   @JsonKey(name: 'InventoryQuantity')
   int get numberInStore => throw _privateConstructorUsedError;
+
+  /// Tổng tồn đã chốt của lần kiểm trước (`TotalQuantityLastActual`).
+  ///
+  /// Chỉ để tham chiếu, không dùng làm số kỳ vọng hay tổng phân bổ.
+  @JsonKey(name: 'TotalQuantityLastActual')
+  double? get totalQuantityLastActual => throw _privateConstructorUsedError;
+
+  /// Tồn tại vị trí của dòng này theo sổ vị trí (`LocationQty`).
+  ///
+  /// Chỉ là số tồn nằm ở ô của dòng phiếu, không phải tổng tồn của sản
+  /// phẩm — xem `locationStockQuantity`.
+  @JsonKey(name: 'LocationQty')
+  double? get locationQty => throw _privateConstructorUsedError;
+
+  /// Số vị trí sản phẩm đang có (`LocationCount`).
+  @JsonKey(name: 'LocationCount')
+  int? get locationCount => throw _privateConstructorUsedError;
+
+  /// Tổng số lượng thực tế đã kiểm của sản phẩm (`TotalActualByProduct`).
+  @JsonKey(name: 'TotalActualByProduct')
+  double? get totalActualByProduct => throw _privateConstructorUsedError;
 
   /// Số lượng thực tế kiểm kê (null = chưa kiểm kê).
   @JsonKey(name: 'QuantityActual')
@@ -4130,7 +4183,17 @@ abstract class $InventoryCountSaleSheetItemCopyWith<$Res> {
       @JsonKey(name: 'LocationName') String? locationName,
       @JsonKey(name: 'ProductGroupID') int? productGroupRtcId,
       @JsonKey(name: 'ProductGroupName') String? productGroupName,
+      @JsonKey(name: 'LocationID') int? locationId,
+      @JsonKey(name: 'LocationCode') String? locationCode,
+      @JsonKey(name: 'FullPathText') String? fullPathText,
+      @JsonKey(name: 'HasLocationLedger') bool? hasLocationLedger,
+      @JsonKey(name: 'IsComplete') bool isComplete,
+      @JsonKey(name: 'Serial') String? serial,
       @JsonKey(name: 'InventoryQuantity') int numberInStore,
+      @JsonKey(name: 'TotalQuantityLastActual') double? totalQuantityLastActual,
+      @JsonKey(name: 'LocationQty') double? locationQty,
+      @JsonKey(name: 'LocationCount') int? locationCount,
+      @JsonKey(name: 'TotalActualByProduct') double? totalActualByProduct,
       @JsonKey(name: 'QuantityActual') double? quantityActual,
       @JsonKey(name: 'Difference') double? difference,
       @JsonKey(name: 'Note') String? note,
@@ -4164,7 +4227,17 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
     Object? locationName = freezed,
     Object? productGroupRtcId = freezed,
     Object? productGroupName = freezed,
+    Object? locationId = freezed,
+    Object? locationCode = freezed,
+    Object? fullPathText = freezed,
+    Object? hasLocationLedger = freezed,
+    Object? isComplete = null,
+    Object? serial = freezed,
     Object? numberInStore = null,
+    Object? totalQuantityLastActual = freezed,
+    Object? locationQty = freezed,
+    Object? locationCount = freezed,
+    Object? totalActualByProduct = freezed,
     Object? quantityActual = freezed,
     Object? difference = freezed,
     Object? note = freezed,
@@ -4223,10 +4296,50 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
           ? _value.productGroupName
           : productGroupName // ignore: cast_nullable_to_non_nullable
               as String?,
+      locationId: freezed == locationId
+          ? _value.locationId
+          : locationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationCode: freezed == locationCode
+          ? _value.locationCode
+          : locationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fullPathText: freezed == fullPathText
+          ? _value.fullPathText
+          : fullPathText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      hasLocationLedger: freezed == hasLocationLedger
+          ? _value.hasLocationLedger
+          : hasLocationLedger // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      isComplete: null == isComplete
+          ? _value.isComplete
+          : isComplete // ignore: cast_nullable_to_non_nullable
+              as bool,
+      serial: freezed == serial
+          ? _value.serial
+          : serial // ignore: cast_nullable_to_non_nullable
+              as String?,
       numberInStore: null == numberInStore
           ? _value.numberInStore
           : numberInStore // ignore: cast_nullable_to_non_nullable
               as int,
+      totalQuantityLastActual: freezed == totalQuantityLastActual
+          ? _value.totalQuantityLastActual
+          : totalQuantityLastActual // ignore: cast_nullable_to_non_nullable
+              as double?,
+      locationQty: freezed == locationQty
+          ? _value.locationQty
+          : locationQty // ignore: cast_nullable_to_non_nullable
+              as double?,
+      locationCount: freezed == locationCount
+          ? _value.locationCount
+          : locationCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      totalActualByProduct: freezed == totalActualByProduct
+          ? _value.totalActualByProduct
+          : totalActualByProduct // ignore: cast_nullable_to_non_nullable
+              as double?,
       quantityActual: freezed == quantityActual
           ? _value.quantityActual
           : quantityActual // ignore: cast_nullable_to_non_nullable
@@ -4271,7 +4384,17 @@ abstract class _$$InventoryCountSaleSheetItemImplCopyWith<$Res>
       @JsonKey(name: 'LocationName') String? locationName,
       @JsonKey(name: 'ProductGroupID') int? productGroupRtcId,
       @JsonKey(name: 'ProductGroupName') String? productGroupName,
+      @JsonKey(name: 'LocationID') int? locationId,
+      @JsonKey(name: 'LocationCode') String? locationCode,
+      @JsonKey(name: 'FullPathText') String? fullPathText,
+      @JsonKey(name: 'HasLocationLedger') bool? hasLocationLedger,
+      @JsonKey(name: 'IsComplete') bool isComplete,
+      @JsonKey(name: 'Serial') String? serial,
       @JsonKey(name: 'InventoryQuantity') int numberInStore,
+      @JsonKey(name: 'TotalQuantityLastActual') double? totalQuantityLastActual,
+      @JsonKey(name: 'LocationQty') double? locationQty,
+      @JsonKey(name: 'LocationCount') int? locationCount,
+      @JsonKey(name: 'TotalActualByProduct') double? totalActualByProduct,
       @JsonKey(name: 'QuantityActual') double? quantityActual,
       @JsonKey(name: 'Difference') double? difference,
       @JsonKey(name: 'Note') String? note,
@@ -4304,7 +4427,17 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
     Object? locationName = freezed,
     Object? productGroupRtcId = freezed,
     Object? productGroupName = freezed,
+    Object? locationId = freezed,
+    Object? locationCode = freezed,
+    Object? fullPathText = freezed,
+    Object? hasLocationLedger = freezed,
+    Object? isComplete = null,
+    Object? serial = freezed,
     Object? numberInStore = null,
+    Object? totalQuantityLastActual = freezed,
+    Object? locationQty = freezed,
+    Object? locationCount = freezed,
+    Object? totalActualByProduct = freezed,
     Object? quantityActual = freezed,
     Object? difference = freezed,
     Object? note = freezed,
@@ -4363,10 +4496,50 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
           ? _value.productGroupName
           : productGroupName // ignore: cast_nullable_to_non_nullable
               as String?,
+      locationId: freezed == locationId
+          ? _value.locationId
+          : locationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationCode: freezed == locationCode
+          ? _value.locationCode
+          : locationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fullPathText: freezed == fullPathText
+          ? _value.fullPathText
+          : fullPathText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      hasLocationLedger: freezed == hasLocationLedger
+          ? _value.hasLocationLedger
+          : hasLocationLedger // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      isComplete: null == isComplete
+          ? _value.isComplete
+          : isComplete // ignore: cast_nullable_to_non_nullable
+              as bool,
+      serial: freezed == serial
+          ? _value.serial
+          : serial // ignore: cast_nullable_to_non_nullable
+              as String?,
       numberInStore: null == numberInStore
           ? _value.numberInStore
           : numberInStore // ignore: cast_nullable_to_non_nullable
               as int,
+      totalQuantityLastActual: freezed == totalQuantityLastActual
+          ? _value.totalQuantityLastActual
+          : totalQuantityLastActual // ignore: cast_nullable_to_non_nullable
+              as double?,
+      locationQty: freezed == locationQty
+          ? _value.locationQty
+          : locationQty // ignore: cast_nullable_to_non_nullable
+              as double?,
+      locationCount: freezed == locationCount
+          ? _value.locationCount
+          : locationCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      totalActualByProduct: freezed == totalActualByProduct
+          ? _value.totalActualByProduct
+          : totalActualByProduct // ignore: cast_nullable_to_non_nullable
+              as double?,
       quantityActual: freezed == quantityActual
           ? _value.quantityActual
           : quantityActual // ignore: cast_nullable_to_non_nullable
@@ -4406,7 +4579,17 @@ class _$InventoryCountSaleSheetItemImpl
       @JsonKey(name: 'LocationName') this.locationName,
       @JsonKey(name: 'ProductGroupID') this.productGroupRtcId,
       @JsonKey(name: 'ProductGroupName') this.productGroupName,
+      @JsonKey(name: 'LocationID') this.locationId,
+      @JsonKey(name: 'LocationCode') this.locationCode,
+      @JsonKey(name: 'FullPathText') this.fullPathText,
+      @JsonKey(name: 'HasLocationLedger') this.hasLocationLedger,
+      @JsonKey(name: 'IsComplete') this.isComplete = false,
+      @JsonKey(name: 'Serial') this.serial,
       @JsonKey(name: 'InventoryQuantity') this.numberInStore = 0,
+      @JsonKey(name: 'TotalQuantityLastActual') this.totalQuantityLastActual,
+      @JsonKey(name: 'LocationQty') this.locationQty,
+      @JsonKey(name: 'LocationCount') this.locationCount,
+      @JsonKey(name: 'TotalActualByProduct') this.totalActualByProduct,
       @JsonKey(name: 'QuantityActual') this.quantityActual,
       @JsonKey(name: 'Difference') this.difference,
       @JsonKey(name: 'Note') this.note,
@@ -4480,13 +4663,76 @@ class _$InventoryCountSaleSheetItemImpl
   @JsonKey(name: 'ProductGroupName')
   final String? productGroupName;
 
-  /// Số lượng tồn trong kho tại thời điểm lấy phiếu.
+  /// Id vị trí của dòng phiếu (mỗi dòng thuộc đúng 1 vị trí).
+  @override
+  @JsonKey(name: 'LocationID')
+  final int? locationId;
+
+  /// Mã vị trí của dòng phiếu (vd. `HN.6.D2.T4.G4.1`).
+  @override
+  @JsonKey(name: 'LocationCode')
+  final String? locationCode;
+
+  /// Đường dẫn đầy đủ của vị trí (vd. `KHO DỰ ÁN > ... > G4.1`).
+  @override
+  @JsonKey(name: 'FullPathText')
+  final String? fullPathText;
+
+  /// Đã có sổ cái tồn theo vị trí hay chưa (`HasLocationLedger`).
   ///
-  /// API Sale trả `InventoryQuantity` (tồn thực tế); `TotalQuantityLastActual`
-  /// là tồn đã chốt của lần kiểm trước nên không dùng làm số kỳ vọng.
+  /// Khi `true`, `InventoryQuantity` của dòng bằng `LocationQty`; khi
+  /// `false`, `InventoryQuantity` bằng tồn thực tế của cả sản phẩm.
+  @override
+  @JsonKey(name: 'HasLocationLedger')
+  final bool? hasLocationLedger;
+
+  /// Đã xác nhận hoàn thành kiểm kê tại vị trí của dòng này hay chưa.
+  ///
+  /// Hoàn thành / mở lại quản lý độc lập theo từng cặp
+  /// `(ProductSaleID, LocationID)` — hoàn thành vị trí này không ảnh
+  /// hưởng trạng thái của sản phẩm ở vị trí khác.
+  @override
+  @JsonKey(name: 'IsComplete')
+  final bool isComplete;
+
+  /// Serial của sản phẩm tại dòng này.
+  @override
+  @JsonKey(name: 'Serial')
+  final String? serial;
+
+  /// Tồn thực tế của sản phẩm (`InventoryQuantity`).
+  ///
+  /// Đây là tổng tồn dùng để tính chênh lệch kiểm kê và là tổng phải
+  /// khớp khi phân bổ số lượng theo nhiều vị trí — xem
+  /// `totalStockQuantity`.
   @override
   @JsonKey(name: 'InventoryQuantity')
   final int numberInStore;
+
+  /// Tổng tồn đã chốt của lần kiểm trước (`TotalQuantityLastActual`).
+  ///
+  /// Chỉ để tham chiếu, không dùng làm số kỳ vọng hay tổng phân bổ.
+  @override
+  @JsonKey(name: 'TotalQuantityLastActual')
+  final double? totalQuantityLastActual;
+
+  /// Tồn tại vị trí của dòng này theo sổ vị trí (`LocationQty`).
+  ///
+  /// Chỉ là số tồn nằm ở ô của dòng phiếu, không phải tổng tồn của sản
+  /// phẩm — xem `locationStockQuantity`.
+  @override
+  @JsonKey(name: 'LocationQty')
+  final double? locationQty;
+
+  /// Số vị trí sản phẩm đang có (`LocationCount`).
+  @override
+  @JsonKey(name: 'LocationCount')
+  final int? locationCount;
+
+  /// Tổng số lượng thực tế đã kiểm của sản phẩm (`TotalActualByProduct`).
+  @override
+  @JsonKey(name: 'TotalActualByProduct')
+  final double? totalActualByProduct;
 
   /// Số lượng thực tế kiểm kê (null = chưa kiểm kê).
   @override
@@ -4510,7 +4756,7 @@ class _$InventoryCountSaleSheetItemImpl
 
   @override
   String toString() {
-    return 'InventoryCountSaleSheetItem(id: $id, warehouseInventoryCountSaleId: $warehouseInventoryCountSaleId, productSaleId: $productSaleId, productCode: $productCode, productName: $productName, productNewCode: $productNewCode, qCode: $qCode, maker: $maker, unitName: $unitName, addressBox: $addressBox, locationName: $locationName, productGroupRtcId: $productGroupRtcId, productGroupName: $productGroupName, numberInStore: $numberInStore, quantityActual: $quantityActual, difference: $difference, note: $note, hasCounted: $hasCounted)';
+    return 'InventoryCountSaleSheetItem(id: $id, warehouseInventoryCountSaleId: $warehouseInventoryCountSaleId, productSaleId: $productSaleId, productCode: $productCode, productName: $productName, productNewCode: $productNewCode, qCode: $qCode, maker: $maker, unitName: $unitName, addressBox: $addressBox, locationName: $locationName, productGroupRtcId: $productGroupRtcId, productGroupName: $productGroupName, locationId: $locationId, locationCode: $locationCode, fullPathText: $fullPathText, hasLocationLedger: $hasLocationLedger, isComplete: $isComplete, serial: $serial, numberInStore: $numberInStore, totalQuantityLastActual: $totalQuantityLastActual, locationQty: $locationQty, locationCount: $locationCount, totalActualByProduct: $totalActualByProduct, quantityActual: $quantityActual, difference: $difference, note: $note, hasCounted: $hasCounted)';
   }
 
   @override
@@ -4543,8 +4789,28 @@ class _$InventoryCountSaleSheetItemImpl
                 other.productGroupRtcId == productGroupRtcId) &&
             (identical(other.productGroupName, productGroupName) ||
                 other.productGroupName == productGroupName) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.locationCode, locationCode) ||
+                other.locationCode == locationCode) &&
+            (identical(other.fullPathText, fullPathText) ||
+                other.fullPathText == fullPathText) &&
+            (identical(other.hasLocationLedger, hasLocationLedger) ||
+                other.hasLocationLedger == hasLocationLedger) &&
+            (identical(other.isComplete, isComplete) ||
+                other.isComplete == isComplete) &&
+            (identical(other.serial, serial) || other.serial == serial) &&
             (identical(other.numberInStore, numberInStore) ||
                 other.numberInStore == numberInStore) &&
+            (identical(
+                    other.totalQuantityLastActual, totalQuantityLastActual) ||
+                other.totalQuantityLastActual == totalQuantityLastActual) &&
+            (identical(other.locationQty, locationQty) ||
+                other.locationQty == locationQty) &&
+            (identical(other.locationCount, locationCount) ||
+                other.locationCount == locationCount) &&
+            (identical(other.totalActualByProduct, totalActualByProduct) ||
+                other.totalActualByProduct == totalActualByProduct) &&
             (identical(other.quantityActual, quantityActual) ||
                 other.quantityActual == quantityActual) &&
             (identical(other.difference, difference) ||
@@ -4556,26 +4822,37 @@ class _$InventoryCountSaleSheetItemImpl
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      warehouseInventoryCountSaleId,
-      productSaleId,
-      productCode,
-      productName,
-      productNewCode,
-      qCode,
-      maker,
-      unitName,
-      addressBox,
-      locationName,
-      productGroupRtcId,
-      productGroupName,
-      numberInStore,
-      quantityActual,
-      difference,
-      note,
-      hasCounted);
+  int get hashCode => Object.hashAll([
+        runtimeType,
+        id,
+        warehouseInventoryCountSaleId,
+        productSaleId,
+        productCode,
+        productName,
+        productNewCode,
+        qCode,
+        maker,
+        unitName,
+        addressBox,
+        locationName,
+        productGroupRtcId,
+        productGroupName,
+        locationId,
+        locationCode,
+        fullPathText,
+        hasLocationLedger,
+        isComplete,
+        serial,
+        numberInStore,
+        totalQuantityLastActual,
+        locationQty,
+        locationCount,
+        totalActualByProduct,
+        quantityActual,
+        difference,
+        note,
+        hasCounted
+      ]);
 
   @JsonKey(ignore: true)
   @override
@@ -4595,26 +4872,37 @@ class _$InventoryCountSaleSheetItemImpl
 abstract class _InventoryCountSaleSheetItem
     implements InventoryCountSaleSheetItem {
   const factory _InventoryCountSaleSheetItem(
-          {@JsonKey(name: 'ID') final int? id,
-          @JsonKey(name: 'WarehouseInventoryCountSaleID')
-          final int? warehouseInventoryCountSaleId,
-          @JsonKey(name: 'ProductSaleID') final int? productSaleId,
-          @JsonKey(name: 'ProductCode') final String? productCode,
-          @JsonKey(name: 'ProductName') final String? productName,
-          @JsonKey(name: 'ProductNewCode') final String? productNewCode,
-          @JsonKey(name: 'QCode') final String? qCode,
-          @JsonKey(name: 'Maker') final String? maker,
-          @JsonKey(name: 'Unit') final String? unitName,
-          @JsonKey(name: 'AddressBox') final String? addressBox,
-          @JsonKey(name: 'LocationName') final String? locationName,
-          @JsonKey(name: 'ProductGroupID') final int? productGroupRtcId,
-          @JsonKey(name: 'ProductGroupName') final String? productGroupName,
-          @JsonKey(name: 'InventoryQuantity') final int numberInStore,
-          @JsonKey(name: 'QuantityActual') final double? quantityActual,
-          @JsonKey(name: 'Difference') final double? difference,
-          @JsonKey(name: 'Note') final String? note,
-          @JsonKey(name: 'HasCounted') final bool hasCounted}) =
-      _$InventoryCountSaleSheetItemImpl;
+      {@JsonKey(name: 'ID') final int? id,
+      @JsonKey(name: 'WarehouseInventoryCountSaleID')
+      final int? warehouseInventoryCountSaleId,
+      @JsonKey(name: 'ProductSaleID') final int? productSaleId,
+      @JsonKey(name: 'ProductCode') final String? productCode,
+      @JsonKey(name: 'ProductName') final String? productName,
+      @JsonKey(name: 'ProductNewCode') final String? productNewCode,
+      @JsonKey(name: 'QCode') final String? qCode,
+      @JsonKey(name: 'Maker') final String? maker,
+      @JsonKey(name: 'Unit') final String? unitName,
+      @JsonKey(name: 'AddressBox') final String? addressBox,
+      @JsonKey(name: 'LocationName') final String? locationName,
+      @JsonKey(name: 'ProductGroupID') final int? productGroupRtcId,
+      @JsonKey(name: 'ProductGroupName') final String? productGroupName,
+      @JsonKey(name: 'LocationID') final int? locationId,
+      @JsonKey(name: 'LocationCode') final String? locationCode,
+      @JsonKey(name: 'FullPathText') final String? fullPathText,
+      @JsonKey(name: 'HasLocationLedger') final bool? hasLocationLedger,
+      @JsonKey(name: 'IsComplete') final bool isComplete,
+      @JsonKey(name: 'Serial') final String? serial,
+      @JsonKey(name: 'InventoryQuantity') final int numberInStore,
+      @JsonKey(name: 'TotalQuantityLastActual')
+      final double? totalQuantityLastActual,
+      @JsonKey(name: 'LocationQty') final double? locationQty,
+      @JsonKey(name: 'LocationCount') final int? locationCount,
+      @JsonKey(name: 'TotalActualByProduct') final double? totalActualByProduct,
+      @JsonKey(name: 'QuantityActual') final double? quantityActual,
+      @JsonKey(name: 'Difference') final double? difference,
+      @JsonKey(name: 'Note') final String? note,
+      @JsonKey(name: 'HasCounted')
+      final bool hasCounted}) = _$InventoryCountSaleSheetItemImpl;
 
   factory _InventoryCountSaleSheetItem.fromJson(Map<String, dynamic> json) =
       _$InventoryCountSaleSheetItemImpl.fromJson;
@@ -4684,12 +4972,75 @@ abstract class _InventoryCountSaleSheetItem
   String? get productGroupName;
   @override
 
-  /// Số lượng tồn trong kho tại thời điểm lấy phiếu.
+  /// Id vị trí của dòng phiếu (mỗi dòng thuộc đúng 1 vị trí).
+  @JsonKey(name: 'LocationID')
+  int? get locationId;
+  @override
+
+  /// Mã vị trí của dòng phiếu (vd. `HN.6.D2.T4.G4.1`).
+  @JsonKey(name: 'LocationCode')
+  String? get locationCode;
+  @override
+
+  /// Đường dẫn đầy đủ của vị trí (vd. `KHO DỰ ÁN > ... > G4.1`).
+  @JsonKey(name: 'FullPathText')
+  String? get fullPathText;
+  @override
+
+  /// Đã có sổ cái tồn theo vị trí hay chưa (`HasLocationLedger`).
   ///
-  /// API Sale trả `InventoryQuantity` (tồn thực tế); `TotalQuantityLastActual`
-  /// là tồn đã chốt của lần kiểm trước nên không dùng làm số kỳ vọng.
+  /// Khi `true`, `InventoryQuantity` của dòng bằng `LocationQty`; khi
+  /// `false`, `InventoryQuantity` bằng tồn thực tế của cả sản phẩm.
+  @JsonKey(name: 'HasLocationLedger')
+  bool? get hasLocationLedger;
+  @override
+
+  /// Đã xác nhận hoàn thành kiểm kê tại vị trí của dòng này hay chưa.
+  ///
+  /// Hoàn thành / mở lại quản lý độc lập theo từng cặp
+  /// `(ProductSaleID, LocationID)` — hoàn thành vị trí này không ảnh
+  /// hưởng trạng thái của sản phẩm ở vị trí khác.
+  @JsonKey(name: 'IsComplete')
+  bool get isComplete;
+  @override
+
+  /// Serial của sản phẩm tại dòng này.
+  @JsonKey(name: 'Serial')
+  String? get serial;
+  @override
+
+  /// Tồn thực tế của sản phẩm (`InventoryQuantity`).
+  ///
+  /// Đây là tổng tồn dùng để tính chênh lệch kiểm kê và là tổng phải
+  /// khớp khi phân bổ số lượng theo nhiều vị trí — xem
+  /// `totalStockQuantity`.
   @JsonKey(name: 'InventoryQuantity')
   int get numberInStore;
+  @override
+
+  /// Tổng tồn đã chốt của lần kiểm trước (`TotalQuantityLastActual`).
+  ///
+  /// Chỉ để tham chiếu, không dùng làm số kỳ vọng hay tổng phân bổ.
+  @JsonKey(name: 'TotalQuantityLastActual')
+  double? get totalQuantityLastActual;
+  @override
+
+  /// Tồn tại vị trí của dòng này theo sổ vị trí (`LocationQty`).
+  ///
+  /// Chỉ là số tồn nằm ở ô của dòng phiếu, không phải tổng tồn của sản
+  /// phẩm — xem `locationStockQuantity`.
+  @JsonKey(name: 'LocationQty')
+  double? get locationQty;
+  @override
+
+  /// Số vị trí sản phẩm đang có (`LocationCount`).
+  @JsonKey(name: 'LocationCount')
+  int? get locationCount;
+  @override
+
+  /// Tổng số lượng thực tế đã kiểm của sản phẩm (`TotalActualByProduct`).
+  @JsonKey(name: 'TotalActualByProduct')
+  double? get totalActualByProduct;
   @override
 
   /// Số lượng thực tế kiểm kê (null = chưa kiểm kê).

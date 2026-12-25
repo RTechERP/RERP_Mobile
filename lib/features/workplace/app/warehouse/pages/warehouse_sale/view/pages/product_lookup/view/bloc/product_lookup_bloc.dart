@@ -941,9 +941,26 @@ class ProductLookupSaleBloc
     try {
       final quantities = <SaleAssignLocationQuantity>[];
       for (final item in state.selectedAssignInventories) {
-        // Sản phẩm còn tồn với từ 2 vị trí: dùng số lượng thủ kho đã nhập.
-        // Bloc đã chặn confirm khi thiếu/lệch tổng nên mọi cặp đều có số.
-        if (state.requiresManualAllocation(item)) {
+        // Đã nhập đủ phân bổ thủ kho cho mọi vị trí: gửi đúng số đã nhập,
+        // không phụ thuộc `TotalQuantityLast` (cùng nguyên nhân như kiểm
+        // kê — hai nguồn tồn lệch nhau mà vẫn dựa vào `hasStock` để quyết
+        // định đường đi thì số phân bổ bị bỏ qua, API nhận toàn
+        // `quantity = 0` và `LocationQty` trên server không lên).
+        // Ngoài ra, sản phẩm còn tồn với từ 2 vị trí cũng dùng số đã nhập —
+        // bloc đã chặn confirm khi thiếu/lệch tổng nên mọi cặp đều có số.
+        final manualInventoryId = item.inventoryId;
+        final hasManualQuantities =
+            manualInventoryId != null &&
+            effectiveLocationIds.isNotEmpty &&
+            effectiveLocationIds.every(
+              (locationId) => state.assignQuantities.containsKey(
+                ProductLookupSaleState.assignQuantityKey(
+                  manualInventoryId,
+                  locationId,
+                ),
+              ),
+            );
+        if (hasManualQuantities || state.requiresManualAllocation(item)) {
           final inventoryId = item.inventoryId;
           if (inventoryId == null) continue;
           for (final locationId in effectiveLocationIds) {

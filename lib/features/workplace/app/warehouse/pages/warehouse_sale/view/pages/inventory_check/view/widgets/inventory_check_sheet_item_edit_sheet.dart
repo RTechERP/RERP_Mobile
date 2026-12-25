@@ -20,6 +20,9 @@ class InventoryCountSaleItemEditResult {
   const InventoryCountSaleItemEditResult({
     required this.quantityActual,
     required this.note,
+    this.pickedLocations = const [],
+    this.locationQuantities = const {},
+    this.hasPickedLocations = false,
   });
 
   /// Số lượng thực tế đã kiểm kê.
@@ -27,6 +30,20 @@ class InventoryCountSaleItemEditResult {
 
   /// Ghi chú kèm theo.
   final String note;
+
+  /// Vị trí đã xác nhận trong picker tại thời điểm bấm "Lưu số lượng".
+  ///
+  /// Bắt buộc mang theo: sheet trước đây chỉ giữ lựa chọn này trong state
+  /// cục bộ và chỉ trả về khi bấm "Lưu vị trí". Người dùng chọn vị trí rồi
+  /// bấm "Lưu số lượng" sẽ mất lựa chọn, nháp gửi lên server với
+  /// `LocationID = 0` và bị lưu vào dòng chưa có vị trí.
+  final List<InventoryCheckSalePickedLocation> pickedLocations;
+
+  /// Số lượng phân bổ thủ công theo từng vị trí (key = id vị trí).
+  final Map<int, double> locationQuantities;
+
+  /// Đã xác nhận picker vị trí hay chưa (kể cả khi bỏ hết tick).
+  final bool hasPickedLocations;
 }
 
 /// Kết quả xác nhận vị trí từ nút "Lưu vị trí".
@@ -234,7 +251,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
     final locations = _hasPickedLocations
         ? (_selectedLocations ?? const [])
         : const [];
-    return widget.item.numberInStore > 0 && locations.length >= 2;
+    return widget.item.hasTotalStock && locations.length >= 2;
   }
 
   /// Danh sách vị trí đã xác nhận để mở/hiển thị phân bổ.
@@ -244,7 +261,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
   /// Đã nhập đủ mọi vị trí và tổng khớp tồn hay chưa.
   bool get _allocationComplete {
     if (!_requiresAllocation) return true;
-    final total = widget.item.numberInStore.toDouble();
+    final total = widget.item.totalStockQuantity;
     final pickedIds = {for (final p in _pickedForAllocation) p.id};
     if (!_draftQuantities.keys.every(pickedIds.contains) ||
         _draftQuantities.length != _pickedForAllocation.length) {
@@ -414,8 +431,8 @@ class _InventoryCheckSaleSheetItemEditSheetState
 
   /// Dải thông tin số lượng của sản phẩm.
   ///
-  /// Gồm tồn thực tế (số kỳ vọng) và chênh lệch so với số lượng thực tế
-  /// đang nhập.
+  /// Gồm tổng tồn thực tế (số kỳ vọng), tồn tại vị trí của dòng và chênh
+  /// lệch so với số lượng thực tế đang nhập.
   Widget _buildInfoRow(InventoryCountSaleSheetItem item) {
     final difference = _difference;
 
@@ -429,8 +446,15 @@ class _InventoryCheckSaleSheetItemEditSheetState
         children: [
           Expanded(
             child: _InfoCell(
-              label: 'Tồn thực tế',
-              value: _formatQty(item.numberInStore),
+              label: 'Tổng tồn',
+              value: _formatQty(item.displayTotalStockQuantity),
+              highlighted: true,
+            ),
+          ),
+          Expanded(
+            child: _InfoCell(
+              label: 'Tồn vị trí',
+              value: _formatQty(item.locationStockQuantity),
             ),
           ),
           Expanded(
@@ -672,7 +696,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
   /// Chỉ hiện khi [_requiresAllocation]. Đã phân bổ đủ thì hiện tổng đã nhập;
   /// chưa đủ thì nhắc chạm để nhập. Nút "Lưu vị trí" bị khóa đến khi đủ.
   Widget _buildAllocationEntry() {
-    final total = widget.item.numberInStore.toDouble();
+    final total = widget.item.totalStockQuantity;
     final allocated = _draftQuantities.values.fold<double>(0, (s, e) => s + e);
     final complete = _allocationComplete;
 
@@ -891,6 +915,16 @@ class _InventoryCheckSaleSheetItemEditSheetState
       InventoryCountSaleItemEditResult(
         quantityActual: quantity,
         note: _noteController.text.trim(),
+        // Mang theo lựa chọn vị trí trong picker: thiếu nó thì màn ngoài
+        // stage nháp với `LocationID = 0` và số lượng bị lưu vào dòng
+        // chưa có vị trí dù người dùng đã chọn ô mới.
+        pickedLocations: _hasPickedLocations
+            ? (_selectedLocations ?? const <InventoryCheckSalePickedLocation>[])
+            : const <InventoryCheckSalePickedLocation>[],
+        locationQuantities: _requiresAllocation
+            ? {..._draftQuantities}
+            : const <int, double>{},
+        hasPickedLocations: _hasPickedLocations,
       ),
     );
   }
@@ -918,7 +952,8 @@ class _InventoryCheckSaleSheetItemEditSheetState
 ///
 /// Tách riêng khỏi sheet sửa dòng (giống màn chuyển đổi vị trí): chỉ dùng
 /// khi chọn từ 2 vị trí trở lên và sản phẩm còn tồn. Phải nhập đủ số lượng
-/// cho mọi vị trí và tổng đúng bằng tồn (`numberInStore`) thì nút
+/// cho mọi vị trí và tổng đúng bằng tồn thực tế
+/// (`InventoryQuantity`) thì nút
 /// "Xác nhận" mới sáng; chưa đủ thì nút mờ, không bấm được.
 /// Trả về map phân bổ (`locationId` → số lượng), null khi huỷ.
 class InventoryCheckSaleAllocationSheet extends StatefulWidget {
@@ -1017,7 +1052,7 @@ class _InventoryCheckSaleAllocationSheetState
 
   /// Đã nhập đủ mọi vị trí và tổng đúng bằng tồn hay chưa.
   bool get _allComplete {
-    final total = widget.item.numberInStore.toDouble();
+    final total = widget.item.totalStockQuantity;
     final result = _result;
     if (result.length != widget.pickedLocations.length) return false;
     final sum = result.values.fold<double>(0, (s, e) => s + e);
@@ -1027,7 +1062,7 @@ class _InventoryCheckSaleAllocationSheetState
   @override
   Widget build(BuildContext context) {
     final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
-    final total = widget.item.numberInStore.toDouble();
+    final total = widget.item.totalStockQuantity;
     final result = _result;
     final allocated = result.values.fold<double>(0, (s, e) => s + e);
     final remaining = total - allocated;
@@ -1284,14 +1319,22 @@ class _StepButton extends StatelessWidget {
 }
 
 /// Một ô thông tin nhỏ trong dải tồn kho.
+///
+/// [highlighted] (Tổng tồn): chỉ đổi màu giá trị, nhãn giữ nguyên.
 class _InfoCell extends StatelessWidget {
-  const _InfoCell({required this.label, required this.value, this.valueColor});
+  const _InfoCell({
+    required this.label,
+    required this.value,
+    this.valueColor,
+    this.highlighted = false,
+  });
 
   final String label;
   final String value;
 
   /// Màu hiển thị giá trị (dùng cho ô chênh lệch).
   final Color? valueColor;
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
@@ -1309,7 +1352,9 @@ class _InfoCell extends StatelessWidget {
           style: TextStyle(
             fontSize: 13.5,
             fontWeight: FontWeight.w800,
-            color: valueColor ?? AppColors.enableText,
+            color: highlighted
+                ? AppColors.secondaryERP
+                : (valueColor ?? AppColors.enableText),
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,

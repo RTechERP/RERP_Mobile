@@ -22,6 +22,7 @@ class InventoryCheckSaleLocationList extends StatefulWidget {
     required this.onSelectLocation,
     this.noLocationTotal = 0,
     this.noLocationCounted = 0,
+    this.noLocationCompleted = 0,
   });
 
   /// Các nhóm vị trí kèm vị trí con đã gom sẵn.
@@ -41,6 +42,9 @@ class InventoryCheckSaleLocationList extends StatefulWidget {
 
   /// Số sản phẩm chưa có vị trí đã kiểm.
   final int noLocationCounted;
+
+  /// Số dòng chưa có vị trí đã hoàn thành (`IsComplete`).
+  final int noLocationCompleted;
 
   @override
   State<InventoryCheckSaleLocationList> createState() =>
@@ -106,6 +110,7 @@ class _InventoryCheckSaleLocationListState
             icon: Icons.help_outline,
             totalCount: widget.noLocationTotal,
             countedCount: widget.noLocationCounted,
+            completedCount: widget.noLocationCompleted,
             isSelected: widget.selectedLocation == kNoLocationFilter,
             onTap: () => widget.onSelectLocation(kNoLocationFilter),
           ),
@@ -128,6 +133,7 @@ class _InventoryCheckSaleLocationListState
         icon: Icons.place_outlined,
         totalCount: location.total,
         countedCount: location.counted,
+        completedCount: location.completed,
         isSelected: widget.selectedLocation == location.name,
         onTap: () => widget.onSelectLocation(location.name),
       );
@@ -146,6 +152,7 @@ class _InventoryCheckSaleLocationListState
           icon: Icons.warehouse_outlined,
           totalCount: group.total,
           countedCount: group.counted,
+          completedCount: group.completed,
           hasChildren: true,
           isExpanded: isExpanded,
           onTap: () => setState(() {
@@ -162,6 +169,7 @@ class _InventoryCheckSaleLocationListState
               indent: 16,
               totalCount: location.total,
               countedCount: location.counted,
+              completedCount: location.completed,
               isSelected: widget.selectedLocation == location.name,
               onTap: () => widget.onSelectLocation(location.name),
             ),
@@ -239,6 +247,7 @@ class _LocationCard extends StatelessWidget {
     required this.totalCount,
     required this.countedCount,
     required this.onTap,
+    this.completedCount = 0,
     this.subtitle,
     this.indent = 0,
     this.isSelected = false,
@@ -272,6 +281,9 @@ class _LocationCard extends StatelessWidget {
 
   /// Số sản phẩm đã kiểm.
   final int countedCount;
+
+  /// Số dòng đã hoàn thành tại vị trí (`IsComplete`).
+  final int completedCount;
 
   /// Callback bấm vào dòng.
   final VoidCallback onTap;
@@ -356,6 +368,7 @@ class _LocationCard extends StatelessWidget {
                 InventoryCheckSaleProgressChip(
                   counted: countedCount,
                   total: totalCount,
+                  completed: completedCount,
                 ),
 
                 /// ===== MŨI TÊN =====

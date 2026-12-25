@@ -94,7 +94,11 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                   if (difference != null)
                     InventoryCheckSaleDifferenceChip(difference: difference),
                   if (isScanned) const _ScannedChip(),
-                  _CountedChip(hasCounted: hasCounted, isScanned: isScanned),
+                  _CountedChip(
+                    hasCounted: hasCounted,
+                    isScanned: isScanned,
+                    isCompleted: item.isComplete,
+                  ),
                 ],
               ),
               const SizedBox(height: 8),
@@ -141,6 +145,7 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: 2),
+
                         /// Tên sản phẩm — hiển thị đầy đủ, tự giãn nhiều dòng.
                         Text(
                           _text(item.productName),
@@ -152,6 +157,7 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 2),
+
                         /// Mã nội bộ (mã mới) dùng để quét.
                         Text(
                           _text(item.productNewCode),
@@ -268,8 +274,16 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _MetricCell(
-                        label: 'Tồn thực tế',
-                        value: _formatQty(item.numberInStore),
+                        label: 'Tổng tồn',
+                        value: _formatQty(item.displayTotalStockQuantity),
+                        highlighted: true,
+                      ),
+                    ),
+                    const _MetricDivider(),
+                    Expanded(
+                      child: _MetricCell(
+                        label: 'Tồn vị trí',
+                        value: _formatQty(item.locationStockQuantity),
                       ),
                     ),
                     const _MetricDivider(),
@@ -363,7 +377,11 @@ class _ScannedChip extends StatelessWidget {
 /// - Chưa lưu → vàng, cùng nhóm "Chưa kiểm" trong bộ lọc; nếu đã quét thì nhãn
 ///   là "Chưa xác nhận" để phân biệt với dòng chưa quét gì.
 class _CountedChip extends StatelessWidget {
-  const _CountedChip({required this.hasCounted, required this.isScanned});
+  const _CountedChip({
+    required this.hasCounted,
+    required this.isScanned,
+    this.isCompleted = false,
+  });
 
   /// Server đã lưu kết quả kiểm kê cho dòng này.
   final bool hasCounted;
@@ -371,15 +389,21 @@ class _CountedChip extends StatelessWidget {
   /// Dòng này đã được quét mã (còn nằm trong nháp).
   final bool isScanned;
 
+  /// Dòng đã chốt hoàn thành tại vị trí này (`IsComplete`, MD mục 7.1).
+  final bool isCompleted;
+
   @override
   Widget build(BuildContext context) {
+    // Đã chốt hoàn thành → ưu tiên nhãn "Đã hoàn thành" hơn "Đã kiểm".
     // Chưa lưu kết quả → vẫn thuộc nhóm "Chưa kiểm" nên dùng màu vàng; chỉ
     // khác nhãn khi đã quét ("Chưa xác nhận").
-    final color = hasCounted
+    final color = isCompleted || hasCounted
         ? AppColors.stateSuccessColor
         : AppColors.stateWarningColor;
 
-    final label = hasCounted
+    final label = isCompleted
+        ? 'Đã hoàn thành'
+        : hasCounted
         ? 'Đã kiểm'
         : isScanned
         ? 'Chưa xác nhận'
@@ -396,7 +420,7 @@ class _CountedChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            hasCounted
+            isCompleted || hasCounted
                 ? Icons.check_circle
                 : isScanned
                 ? Icons.help_outline
@@ -420,12 +444,20 @@ class _CountedChip extends StatelessWidget {
 }
 
 /// Ô số liệu trong dải: nhãn nhỏ ở trên, giá trị đậm ở dưới.
+///
+/// [highlighted] (Tổng tồn): chỉ đổi màu giá trị, nhãn giữ nguyên.
 class _MetricCell extends StatelessWidget {
-  const _MetricCell({required this.label, required this.value, this.color});
+  const _MetricCell({
+    required this.label,
+    required this.value,
+    this.color,
+    this.highlighted = false,
+  });
 
   final String label;
   final String value;
   final Color? color;
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
@@ -447,7 +479,9 @@ class _MetricCell extends StatelessWidget {
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w800,
-            color: color ?? AppColors.enableText,
+            color: highlighted
+                ? AppColors.secondaryERP
+                : (color ?? AppColors.enableText),
             height: 1.15,
           ),
           maxLines: 1,

@@ -375,11 +375,54 @@ class InventoryCountSaleSheetItem with _$InventoryCountSaleSheetItem {
     /// Tên nhóm sản phẩm.
     @JsonKey(name: 'ProductGroupName') String? productGroupName,
 
-    /// Số lượng tồn trong kho tại thời điểm lấy phiếu.
+    /// Id vị trí của dòng phiếu (mỗi dòng thuộc đúng 1 vị trí).
+    @JsonKey(name: 'LocationID') int? locationId,
+
+    /// Mã vị trí của dòng phiếu (vd. `HN.6.D2.T4.G4.1`).
+    @JsonKey(name: 'LocationCode') String? locationCode,
+
+    /// Đường dẫn đầy đủ của vị trí (vd. `KHO DỰ ÁN > ... > G4.1`).
+    @JsonKey(name: 'FullPathText') String? fullPathText,
+
+    /// Đã có sổ cái tồn theo vị trí hay chưa (`HasLocationLedger`).
     ///
-    /// API Sale trả `InventoryQuantity` (tồn thực tế); `TotalQuantityLastActual`
-    /// là tồn đã chốt của lần kiểm trước nên không dùng làm số kỳ vọng.
+    /// Khi `true`, `InventoryQuantity` của dòng bằng `LocationQty`; khi
+    /// `false`, `InventoryQuantity` bằng tồn thực tế của cả sản phẩm.
+    @JsonKey(name: 'HasLocationLedger') bool? hasLocationLedger,
+
+    /// Đã xác nhận hoàn thành kiểm kê tại vị trí của dòng này hay chưa.
+    ///
+    /// Hoàn thành / mở lại quản lý độc lập theo từng cặp
+    /// `(ProductSaleID, LocationID)` — hoàn thành vị trí này không ảnh
+    /// hưởng trạng thái của sản phẩm ở vị trí khác.
+    @JsonKey(name: 'IsComplete') @Default(false) bool isComplete,
+
+    /// Serial của sản phẩm tại dòng này.
+    @JsonKey(name: 'Serial') String? serial,
+
+    /// Tồn thực tế của sản phẩm (`InventoryQuantity`).
+    ///
+    /// Đây là tổng tồn dùng để tính chênh lệch kiểm kê và là tổng phải
+    /// khớp khi phân bổ số lượng theo nhiều vị trí — xem
+    /// `totalStockQuantity`.
     @JsonKey(name: 'InventoryQuantity') @Default(0) int numberInStore,
+
+    /// Tổng tồn đã chốt của lần kiểm trước (`TotalQuantityLastActual`).
+    ///
+    /// Chỉ để tham chiếu, không dùng làm số kỳ vọng hay tổng phân bổ.
+    @JsonKey(name: 'TotalQuantityLastActual') double? totalQuantityLastActual,
+
+    /// Tồn tại vị trí của dòng này theo sổ vị trí (`LocationQty`).
+    ///
+    /// Chỉ là số tồn nằm ở ô của dòng phiếu, không phải tổng tồn của sản
+    /// phẩm — xem `locationStockQuantity`.
+    @JsonKey(name: 'LocationQty') double? locationQty,
+
+    /// Số vị trí sản phẩm đang có (`LocationCount`).
+    @JsonKey(name: 'LocationCount') int? locationCount,
+
+    /// Tổng số lượng thực tế đã kiểm của sản phẩm (`TotalActualByProduct`).
+    @JsonKey(name: 'TotalActualByProduct') double? totalActualByProduct,
 
     /// Số lượng thực tế kiểm kê (null = chưa kiểm kê).
     @JsonKey(name: 'QuantityActual') double? quantityActual,
@@ -405,14 +448,44 @@ class InventoryCountSaleSheetItem with _$InventoryCountSaleSheetItem {
 ///
 /// Kết hợp id sản phẩm + vị trí kho + địa chỉ ô để mỗi dòng có khoá riêng.
 extension InventoryCountSaleSheetItemKey on InventoryCountSaleSheetItem {
+  /// Khoá theo cặp (`ProductSaleID`, `LocationID`) — mỗi dòng phiếu là một
+  /// cặp riêng nên cùng một sản phẩm ở hai vị trí là hai dòng khác nhau.
+  /// Dòng chưa có `LocationID` (chưa gán vị trí mới) dùng `AddressBox` làm
+  /// phần phân biệt dự phòng để không đè nháp của các dòng khác.
   String get stagedKey =>
-      '${productSaleId ?? 0}|${locationName ?? ''}|${addressBox ?? ''}';
+      '${productSaleId ?? 0}|${locationId ?? 0}|${locationId == null || locationId == 0 ? (addressBox ?? '') : ''}';
 }
 
-/// Số lượng kỳ vọng của hệ thống dùng để tính chênh lệch kiểm kê.
+/// Phân biệt hai nguồn tồn của một dòng phiếu:
 ///
-/// Kho Sale chỉ có 1 nguồn tồn (`InventoryQuantity`) nên số kỳ vọng chính là
-/// tồn trong kho; chênh lệch = số lượng thực tế kiểm − tồn.
+/// - [numberInStore] (`InventoryQuantity`): tồn thực tế — số kỳ vọng để
+///   tính chênh lệch và tổng phải khớp khi phân bổ theo nhiều vị trí.
+/// - [locationQty] (`LocationQty`): tồn vị trí — số tồn tại riêng ô của
+///   dòng này theo sổ vị trí, chỉ để hiển thị.
 extension InventoryCountSaleSheetItemQuantity on InventoryCountSaleSheetItem {
-  double get expectedQuantity => numberInStore.toDouble();
+  /// Tổng tồn hiển thị trên UI (`TotalQuantityLastActual`).
+  ///
+  /// Đây là số dùng riêng cho ô nhãn "Tổng tồn" (card, chi tiết, sheet sửa
+  /// và dòng tổng của phiếu) — không dùng để tính chênh lệch hay chốt
+  /// tổng phân bổ (hai việc đó vẫn theo [totalStockQuantity]).
+  double? get displayTotalStockQuantity => totalQuantityLastActual;
+
+  /// Tồn thực tế của sản phẩm (`InventoryQuantity`).
+  ///
+  /// Chỉ dùng làm số kỳ vọng (tính chênh lệch) và tổng phải khớp khi phân
+  /// bổ theo nhiều vị trí — không hiển thị ở ô "Tổng tồn".
+  double get totalStockQuantity => numberInStore.toDouble();
+
+  /// Tồn vị trí của dòng này (`LocationQty`).
+  ///
+  /// Null khi phản hồi không có trường này để UI hiển thị `--`.
+  double? get locationStockQuantity => locationQty;
+
+  /// Sản phẩm còn tồn thực tế hay không.
+  bool get hasTotalStock => totalStockQuantity > 0;
+
+  /// Số lượng kỳ vọng: tồn thực tế của sản phẩm.
+  ///
+  /// Chênh lệch = số lượng thực tế kiểm − tồn thực tế.
+  double get expectedQuantity => totalStockQuantity;
 }

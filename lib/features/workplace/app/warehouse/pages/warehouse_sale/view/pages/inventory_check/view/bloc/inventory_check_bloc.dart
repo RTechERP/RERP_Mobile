@@ -101,8 +101,8 @@ class InventoryCheckSaleBloc
         filterSheet: (filter) async => _onFilterSheet(emit, filter: filter),
         filterSheetProductGroup: (groupId) async =>
             _onFilterSheetProductGroup(emit, groupId: groupId),
-        saveCountDetails: (countId, changedItems, submittedRowKeys) =>
-            _onSaveCountDetails(
+        saveCountDetails:
+            (countId, changedItems, submittedRowKeys) => _onSaveCountDetails(
               emit,
               countId: countId,
               changedItems: changedItems,
@@ -872,8 +872,14 @@ class InventoryCheckSaleBloc
 
     /// Dựng `locationQuantities` y hệt `_buildAssignLocationQuantities` bên
     /// chuyển đổi vị trí:
-    /// - còn tồn + từ 2 vị trí: lấy số thủ kho đã nhập trong sheet phân bổ
-    ///   (thiếu ô nào thì chặn, không gọi API — như `hasIncompleteAllocations`);
+    /// - đã nhập đủ phân bổ thủ kho cho mọi vị trí: gửi đúng số đã nhập,
+    ///   không phụ thuộc `TotalQuantityLast` của bản ghi tồn (sheet phân
+    ///   bổ chốt tổng theo `InventoryQuantity` của phiếu — hai nguồn tồn
+    ///   lệch nhau mà vẫn dùng `hasStock` để quyết định đường đi thì số
+    ///   phân bổ bị bỏ qua, API nhận toàn `quantity = 0` và vẫn báo thành
+    ///   công nên `LocationQty` trên server không lên);
+    /// - còn tồn + từ 2 vị trí mà chưa nhập đủ: chặn, không gọi API
+    ///   (như `hasIncompleteAllocations`);
     /// - còn lại: gọi `get-product-locations` cho từng bản ghi tồn để lấy
     ///   `LocationQty` ô cũ rồi suy phân bổ bằng
     ///   [buildSaleAssignLocationQuantities] với tồn của đúng bản ghi đó.
@@ -884,20 +890,10 @@ class InventoryCheckSaleBloc
       final quantities = <SaleAssignLocationQuantity>[];
       final manualQuantities = edit.pickedLocationQuantities;
       for (final item in matchedInventories) {
-        final requiresManualAllocation =
-            item.hasStock && locationIds.length >= 2;
-        if (requiresManualAllocation) {
-          final isComplete = locationIds.every(manualQuantities.containsKey);
-          if (!isComplete) {
-            _failAssignLocation(
-              emit,
-              edit: edit,
-              message:
-                  'Cần nhập phân bổ số lượng tại ${locationIds.length} vị trí: '
-                  'tổng phải đúng bằng số tồn ${item.totalQuantityLast ?? 0}',
-            );
-            return;
-          }
+        final hasManualQuantities =
+            locationIds.isNotEmpty &&
+            locationIds.every(manualQuantities.containsKey);
+        if (hasManualQuantities) {
           for (final locationId in locationIds) {
             quantities.add(
               SaleAssignLocationQuantity(
@@ -909,6 +905,21 @@ class InventoryCheckSaleBloc
             );
           }
           continue;
+        }
+
+        final requiresManualAllocation =
+            locationIds.length >= 2 &&
+            (item.hasStock || edit.inventoryQuantity > 0);
+        if (requiresManualAllocation) {
+          _failAssignLocation(
+            emit,
+            edit: edit,
+            message:
+                'Cần nhập phân bổ số lượng tại ${locationIds.length} vị trí: '
+                'tổng phải đúng bằng số tồn '
+                '${item.hasStock ? (item.totalQuantityLast ?? 0) : edit.inventoryQuantity}',
+          );
+          return;
         }
 
         final existingQuantities = <int, double>{};
@@ -930,7 +941,11 @@ class InventoryCheckSaleBloc
           buildSaleAssignLocationQuantities(
             inventoryId: item.inventoryId,
             productSaleId: item.productSaleId,
-            totalQuantity: item.totalQuantityLast,
+            // Fallback sang tồn phiếu khi bản ghi tồn không có TotalQuantityLast
+            // (vd. 1 vị trí đích) để không gửi quantity = 0 làm LocationQty đứng yên.
+            totalQuantity: (item.totalQuantityLast ?? 0) > 0
+                ? item.totalQuantityLast
+                : edit.inventoryQuantity.toDouble(),
             effectiveLocationIds: locationIds,
             existingQuantities: existingQuantities,
           ),
@@ -944,7 +959,22 @@ class InventoryCheckSaleBloc
     final res = await _productLookupRepo.assignProductLocations(
       warehouseId: warehouseId,
       inventoryIds: [for (final item in matchedInventories) item.inventoryId!],
-      productSaleIds: [edit.productSaleId],
+      // Giống màn chuyển đổi vị trí: suy từ chính các dòng tồn đã khớp
+      // (đã lọc ProductSaleID == edit.productSaleId) thay vì chỉ tin vào
+      // edit.productSaleId — payload chụp thực tế cho thấy danh sách này
+      // bị rỗng trong khi locationQuantities vẫn có productSaleID, khiến
+      // server không khớp được dòng đầu kỳ nên LocationQty không lên.
+      // Fallback sang locationQuantities rồi mới tới edit.productSaleId.
+      productSaleIds: () {
+        final ids = <int>{
+          for (final item in matchedInventories)
+            if (item.productSaleId != null && item.productSaleId! > 0)
+              item.productSaleId!,
+          ...saleAssignProductSaleIdsFromQuantities(locationQuantities),
+        };
+        if (ids.isEmpty && edit.productSaleId > 0) ids.add(edit.productSaleId);
+        return ids.toList(growable: false);
+      }(),
       locationIds: locationIds,
 
       /// Luôn thay thế vị trí cũ bằng danh sách đã xác nhận.
@@ -1003,6 +1033,9 @@ class InventoryCheckSaleBloc
         quantityActual: current.quantityActual,
         hasQuantity: current.hasQuantity,
         note: current.note,
+        locationId: movedItem.locationId ?? current.locationId,
+        inventoryQuantity: movedItem.numberInStore,
+        isComplete: current.isComplete,
         pickedLocationIds: current.pickedLocationIds,
         pickedLocationLabels: current.pickedLocationLabels,
         pickedLocationQuantities: current.pickedLocationQuantities,

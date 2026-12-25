@@ -656,6 +656,24 @@ class SaleRemoveProductLocationRequest with _$SaleRemoveProductLocationRequest {
   ) => _$SaleRemoveProductLocationRequestFromJson(json);
 }
 
+/// Suy `productSaleIDs` từ `locationQuantities` (bỏ null/<=0, khử trùng,
+/// giữ thứ tự xuất hiện).
+///
+/// Dùng làm fallback ở service khi caller truyền danh sách rỗng nhưng vẫn
+/// có phân bổ: server khớp dòng đầu kỳ theo cặp `(productSaleID,
+/// locationID)` nên `productSaleIDs` rỗng khiến `LocationQty` không lên dù
+/// `locationQuantities` đúng.
+List<int> saleAssignProductSaleIdsFromQuantities(
+  List<SaleAssignLocationQuantity>? quantities,
+) {
+  final result = <int>{};
+  for (final q in quantities ?? const <SaleAssignLocationQuantity>[]) {
+    final id = q.productSaleId;
+    if (id != null && id > 0) result.add(id);
+  }
+  return result.toList(growable: false);
+}
+
 /// Dựng `locationQuantities` cho một bản ghi tồn theo quy tắc MD mục 4.6:
 ///
 /// - 1 vị trí hiệu lực: toàn bộ tồn (`max(0, TotalQuantityLast)`) vào ô đó.

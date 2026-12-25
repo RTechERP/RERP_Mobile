@@ -273,6 +273,7 @@ class _InventoryCheckSaleSheetScreenState
       return;
     }
 
+
     final confirmCompleteError = state.confirmCompleteError;
     if (confirmCompleteError != null && confirmCompleteError.isNotEmpty) {
       context.showMessage(confirmCompleteError, type: SnackBarType.error);
@@ -805,6 +806,7 @@ class _InventoryCheckSaleSheetScreenState
           title: state.selectedProductGroup?.name,
           total: state.scopedTotalItems,
           counted: state.scopedCountedItems,
+          completed: state.scopedCompletedItems,
         ),
 
         /// ===== TỔNG QUAN (chỉ khi phiếu có 1 nhóm sản phẩm) =====
@@ -825,6 +827,7 @@ class _InventoryCheckSaleSheetScreenState
             keyword: _locationKeyword,
             noLocationTotal: state.scopedNoLocationItems,
             noLocationCounted: state.scopedNoLocationCountedItems,
+            noLocationCompleted: state.scopedNoLocationCompletedItems,
             onSelectLocation: _handleLocationSelected,
           ),
         ),
@@ -1054,6 +1057,9 @@ class _InventoryCheckSaleSheetScreenState
 
   /// Xác nhận đã kiểm vị trí → gửi kết quả đã nhập của **vị trí đang kiểm** lên server.
   ///
+  /// Theo MD mục 7.2, nút này gọi `save-count-details` với `IsComplete: true`
+  /// trên từng dòng để vừa lưu số lượng vừa chốt hoàn thành dòng vị trí đó
+  /// trong cùng một request — không còn nút/API `complete-location` riêng.
   /// Chỉ gửi các dòng thuộc phạm vi vị trí đang lọc (xem
   /// [InventoryCheckSaleState.scopedStagedCountEdits]) để xác nhận ở vị trí này
   /// không kéo theo nháp của vị trí khác.
@@ -1077,7 +1083,10 @@ class _InventoryCheckSaleSheetScreenState
     bloc.add(
       InventoryCheckSaleEvent.saveCountDetails(
         countId: widget.countId,
-        changedItems: staged.map((edit) => edit.toJson()).toList(),
+        // MD 7.2: IsComplete=true từng dòng để lưu SL + chốt hoàn thành luôn.
+        changedItems: [
+          for (final edit in staged) {...edit.toJson(), 'IsComplete': true},
+        ],
         submittedRowKeys: [for (final edit in staged) edit.rowKey],
       ),
     );
@@ -1129,11 +1138,18 @@ class _InventoryCheckSaleSheetScreenState
 
     if (result is InventoryCountSaleItemEditResult) {
       final previous = bloc.state.stagedCountEdits[item.stagedKey];
-      final picked = previous?.hasPickedLocations == true ? previous! : null;
+      // Ưu tiên vị trí sheet vừa trả về cùng "Lưu số lượng" (người dùng chọn
+      // vị trí rồi bấm luôn nút này); sheet chưa xác nhận picker lần nào
+      // (`hasPickedLocations = false`) mới quay về nháp đã stage trước đó.
+      final picked = result.hasPickedLocations
+          ? null
+          : (previous?.hasPickedLocations == true ? previous! : null);
       _stageCountEdit(
         item,
         result,
-        pickedLocations: picked == null
+        pickedLocations: result.hasPickedLocations
+            ? result.pickedLocations
+            : picked == null
             ? const []
             : [
                 for (
@@ -1147,8 +1163,10 @@ class _InventoryCheckSaleSheetScreenState
                     label: picked.pickedLocationLabels[i],
                   ),
               ],
-        pickedLocationQuantities: picked?.pickedLocationQuantities ?? const {},
-        hasPickedLocations: picked != null,
+        pickedLocationQuantities: result.hasPickedLocations
+            ? result.locationQuantities
+            : picked?.pickedLocationQuantities ?? const {},
+        hasPickedLocations: result.hasPickedLocations || picked != null,
         hasQuantity: true,
       );
       context.showMessage(
@@ -1229,6 +1247,9 @@ class _InventoryCheckSaleSheetScreenState
           quantityActual: result.quantityActual,
           hasQuantity: hasQuantity,
           note: result.note,
+          locationId: item.locationId ?? 0,
+          inventoryQuantity: item.numberInStore,
+          isComplete: item.isComplete,
           pickedLocationIds: [for (final picked in pickedLocations) picked.id],
           pickedLocationLabels: [
             for (final picked in pickedLocations) picked.label,
