@@ -108,6 +108,19 @@ class ProductLookupSaleState extends BaseBlocState {
   /// Bước chuyển đổi vừa thành công hay không.
   final bool isAssignSuccess;
 
+  /// Thông báo kết quả quét mã sản phẩm (`ProductNewCode`) ở bước chuyển đổi.
+  final String? assignScanMessage;
+
+  /// Thông báo quét là lỗi (false = thành công / info).
+  final bool assignScanMessageIsError;
+
+  /// Dòng sản phẩm tồn khớp mã vừa quét gần nhất (để cuộn tới trong danh sách).
+  final int? assignScannedInventoryId;
+
+  /// Số lần quét thành công (tăng mỗi lần) để UI cuộn lại kể cả khi quét
+  /// trùng cùng 1 sản phẩm 2 lần liên tiếp.
+  final int assignScanRequestId;
+
   /// Id kho đang tra cứu (theo khu vực đã chọn từ menu).
   final int warehouseId;
 
@@ -144,6 +157,10 @@ class ProductLookupSaleState extends BaseBlocState {
     this.isAssignSubmitting = false,
     this.assignMessage,
     this.isAssignSuccess = false,
+    this.assignScanMessage,
+    this.assignScanMessageIsError = false,
+    this.assignScannedInventoryId,
+    this.assignScanRequestId = 0,
     this.warehouseId = defaultWarehouseId,
   });
 
@@ -361,6 +378,10 @@ class ProductLookupSaleState extends BaseBlocState {
     isAssignSubmitting,
     assignMessage,
     isAssignSuccess,
+    assignScanMessage,
+    assignScanMessageIsError,
+    assignScannedInventoryId,
+    assignScanRequestId,
     warehouseId,
   ];
 }

@@ -62,6 +62,8 @@ class ProductLookupSaleBloc
             _onSelectAssignStockFilter(emit, filter: filter),
         setAssignQuantities: (quantities) async =>
             _onSetAssignQuantities(emit, quantities: quantities),
+        scanAssignProductCode: (code) async =>
+            _onScanAssignProductCode(emit, code: code),
         confirmAssign: () async => _onConfirmAssign(emit),
         clearAssignMessage: () async => _onClearAssignMessage(emit),
       );
@@ -336,6 +338,9 @@ class ProductLookupSaleBloc
         assignVisibleSelectedCount: 0,
         assignMessage: null,
         isAssignSuccess: false,
+        assignScanMessage: null,
+        assignScanMessageIsError: false,
+        assignScannedInventoryId: null,
       ),
     );
 
@@ -385,6 +390,41 @@ class ProductLookupSaleBloc
         isAssignInventoriesLoading: false,
       ),
     );
+  }
+
+  /// Đưa các dòng đã chọn lên đầu danh sách đang hiển thị.
+  ///
+  /// Giữ nguyên thứ tự tương đối trong từng nhóm đã chọn / chưa chọn (ổn
+  /// định): chưa có dòng nào được chọn, đã chọn hết, hoặc danh sách đã
+  /// đúng thứ tự chọn-trước thì trả nguyên danh sách cũ.
+  static List<SaleAssignInventory> _selectedFirst(
+    List<SaleAssignInventory> visible,
+    Set<int> selected,
+  ) {
+    if (selected.isEmpty || visible.isEmpty) return visible;
+
+    var seenUnselected = false;
+    var needsReorder = false;
+    for (final item in visible) {
+      final id = item.inventoryId;
+      final isSelected = id != null && selected.contains(id);
+      if (!isSelected) {
+        seenUnselected = true;
+      } else if (seenUnselected) {
+        needsReorder = true;
+        break;
+      }
+    }
+    if (!needsReorder) return visible;
+
+    return [
+      for (final item in visible)
+        if (item.inventoryId != null && selected.contains(item.inventoryId))
+          item,
+      for (final item in visible)
+        if (item.inventoryId == null || !selected.contains(item.inventoryId))
+          item,
+    ];
   }
 
   /// Đếm số dòng đã chọn trong danh sách đang hiển thị.
@@ -491,14 +531,17 @@ class ProductLookupSaleBloc
       }
     }
 
+    // Sản phẩm đã chọn luôn nằm đầu danh sách hiển thị, kể cả khi đổi bộ lọc.
+    final ordered = _selectedFirst(matched, state.selectedAssignInventoryIds);
+
     emit(
       state.copyWith(
         assignKeyword: keyword,
         assignProductGroupId: productGroupId,
         assignStockFilter: stockFilter,
-        assignVisibleInventories: matched,
+        assignVisibleInventories: ordered,
         assignVisibleSelectedCount: _visibleSelectedCount(
-          matched,
+          ordered,
           state.selectedAssignInventoryIds,
         ),
       ),
@@ -523,17 +566,18 @@ class ProductLookupSaleBloc
     final selected = Set<int>.from(state.selectedAssignInventoryIds);
     if (!selected.remove(inventoryId)) selected.add(inventoryId);
 
+    // Sản phẩm vừa chọn được đẩy lên đầu danh sách hiển thị.
+    final reordered = _selectedFirst(state.assignVisibleInventories, selected);
+
     emit(
       state.copyWith(
+        assignVisibleInventories: reordered,
         selectedAssignInventoryIds: selected,
         assignQuantities: _pruneAssignQuantities(
           inventoryIds: selected,
           locationIds: state.selectedAssignLocationIds,
         ),
-        assignVisibleSelectedCount: _visibleSelectedCount(
-          state.assignVisibleInventories,
-          selected,
-        ),
+        assignVisibleSelectedCount: _visibleSelectedCount(reordered, selected),
         assignMessage: null,
       ),
     );
@@ -594,6 +638,137 @@ class ProductLookupSaleBloc
           locationIds: selected,
         ),
         assignMessage: null,
+      ),
+    );
+  }
+
+  /// Quét mã sản phẩm (`ProductNewCode`) để chọn nhanh ở bước chuyển đổi.
+  ///
+  /// Mã từ camera (mobile) hay trigger PDA đều đi qua đây. Tìm khớp chính
+  /// xác trong toàn bộ danh sách tồn đã tải (không phụ thuộc bộ lọc hiện
+  /// tại) và chọn luôn các dòng khớp. Sản phẩm vừa quét được phân loại theo
+  /// tồn: còn tồn (`TotalQuantityLast > 0`) thì chuyển bộ lọc sang Có tồn,
+  /// hết tồn thì chuyển sang Không tồn (khớp nhiều dòng lẫn lộn thì giữ
+  /// Tất cả). Các dòng khớp được đẩy lên đầu danh sách, phần còn lại giữ
+  /// nguyên thứ tự theo từ khoá/nhóm đang lọc — không clear danh sách.
+  void _onScanAssignProductCode(
+    Emitter<ProductLookupSaleState> emit, {
+    required String code,
+  }) {
+    final scanned = code.replaceAll(RegExp(r'[\r\n\t]'), '').trim();
+    if (scanned.isEmpty) return;
+
+    if (state.isAssignInventoriesLoading || state.assignInventories.isEmpty) {
+      emit(
+        state.copyWith(
+          assignScanMessage: 'Dữ liệu sản phẩm đang tải, vui lòng thử lại sau',
+          assignScanMessageIsError: true,
+          assignScanRequestId: state.assignScanRequestId + 1,
+        ),
+      );
+      return;
+    }
+
+    final matched = [
+      for (final item in state.assignInventories)
+        if (saleAssignInventoryMatchesCode(item, scanned)) item,
+    ];
+
+    if (matched.isEmpty) {
+      emit(
+        state.copyWith(
+          assignScanMessage:
+              'Mã "$scanned" không khớp sản phẩm nào trong danh sách',
+          assignScanMessageIsError: true,
+          assignScanRequestId: state.assignScanRequestId + 1,
+        ),
+      );
+      return;
+    }
+
+    final selected = Set<int>.from(state.selectedAssignInventoryIds);
+    for (final item in matched) {
+      final id = item.inventoryId;
+      if (id != null) selected.add(id);
+    }
+
+    // Phân chia có tồn / không tồn cho sản phẩm vừa quét: toàn bộ dòng
+    // khớp còn tồn -> lọc Có tồn, toàn bộ hết tồn -> lọc Không tồn, lẫn
+    // lộn cả hai -> giữ Tất cả.
+    final matchedInStock = matched.where((e) => e.hasStock).length;
+    final matchedOutOfStock = matched.length - matchedInStock;
+    final scanStockFilter = matchedOutOfStock == 0
+        ? SaleAssignStockFilter.inStock
+        : matchedInStock == 0
+        ? SaleAssignStockFilter.outOfStock
+        : SaleAssignStockFilter.all;
+    final stockLabel = scanStockFilter == SaleAssignStockFilter.inStock
+        ? 'Có tồn'
+        : scanStockFilter == SaleAssignStockFilter.outOfStock
+        ? 'Không tồn'
+        : 'Có tồn: $matchedInStock, Không tồn: $matchedOutOfStock';
+
+    // Dựng lại danh sách đang hiển thị theo từ khoá + nhóm hiện tại và bộ
+    // lọc tồn của sản phẩm vừa quét, rồi đẩy các dòng khớp lên đầu; phần
+    // còn lại giữ nguyên thứ tự, không bị clear đi. Dòng khớp bị từ
+    // khoá/nhóm hiện tại che khuất vẫn được đưa lên đầu để thấy ngay.
+    final filteredVisible = <SaleAssignInventory>[];
+    final searchIndex = state.assignSearchIndex;
+    for (var i = 0; i < state.assignInventories.length; i++) {
+      final item = state.assignInventories[i];
+      if (state.assignProductGroupId != null &&
+          item.productGroupId != state.assignProductGroupId) {
+        continue;
+      }
+      if (scanStockFilter == SaleAssignStockFilter.inStock && !item.hasStock) {
+        continue;
+      }
+      if (scanStockFilter == SaleAssignStockFilter.outOfStock &&
+          item.hasStock) {
+        continue;
+      }
+      if (state.assignKeyword.isNotEmpty &&
+          (i >= searchIndex.length ||
+              !searchIndex[i].contains(state.assignKeyword))) {
+        continue;
+      }
+      filteredVisible.add(item);
+    }
+
+    final matchedIds = {
+      for (final item in matched)
+        if (item.inventoryId != null) item.inventoryId!,
+    };
+    // Sản phẩm vừa quét lên đầu tiên, tiếp theo là các sản phẩm đã chọn
+    // trước đó, cuối cùng là các dòng chưa chọn giữ nguyên thứ tự.
+    final rest = [
+      for (final item in filteredVisible)
+        if (!matchedIds.contains(item.inventoryId)) item,
+    ];
+    final reorderedVisible = <SaleAssignInventory>[
+      ...matched,
+      ..._selectedFirst(rest, selected),
+    ];
+
+    emit(
+      state.copyWith(
+        assignStockFilter: scanStockFilter,
+        assignVisibleInventories: reorderedVisible,
+        selectedAssignInventoryIds: selected,
+        assignQuantities: _pruneAssignQuantities(
+          inventoryIds: selected,
+          locationIds: state.selectedAssignLocationIds,
+        ),
+        assignVisibleSelectedCount: _visibleSelectedCount(
+          reorderedVisible,
+          selected,
+        ),
+        assignMessage: null,
+        assignScanMessage:
+            'Đã chọn ${matched.length} sản phẩm ($stockLabel) với mã "$scanned"',
+        assignScanMessageIsError: false,
+        assignScannedInventoryId: matched.first.inventoryId,
+        assignScanRequestId: state.assignScanRequestId + 1,
       ),
     );
   }

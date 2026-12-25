@@ -109,6 +109,18 @@ enum SaleAssignStockFilter {
   outOfStock,
 }
 
+/// Mã quét có khớp 1 dòng sản phẩm tồn để chuyển đổi vị trí hay không.
+///
+/// So khớp chính xác (không phân biệt hoa/thường) với `ProductNewCode`
+/// trước — đây là mã in trên tem QR — sau đó mới tới `ProductCode` vì tem
+/// thực tế có thể in một trong hai mã (cùng quy tắc với kiểm kê kho Sale).
+bool saleAssignInventoryMatchesCode(SaleAssignInventory item, String code) {
+  final target = code.trim().toLowerCase();
+  if (target.isEmpty) return false;
+  bool equals(String? value) => (value ?? '').trim().toLowerCase() == target;
+  return equals(item.productNewCode) || equals(item.productCode);
+}
+
 /// Tổng phân bổ có khớp số tồn hay không (chịu sai số số thực).
 bool saleAssignAllocationMatches(double allocated, double total) =>
     (allocated - total).abs() < 0.000001;

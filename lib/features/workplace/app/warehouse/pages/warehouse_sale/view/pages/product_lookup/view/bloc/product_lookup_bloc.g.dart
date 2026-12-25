@@ -74,6 +74,16 @@ abstract class _$ProductLookupSaleStateCWProxy {
 
   ProductLookupSaleState isAssignSuccess(bool isAssignSuccess);
 
+  ProductLookupSaleState assignScanMessage(String? assignScanMessage);
+
+  ProductLookupSaleState assignScanMessageIsError(
+      bool assignScanMessageIsError);
+
+  ProductLookupSaleState assignScannedInventoryId(
+      int? assignScannedInventoryId);
+
+  ProductLookupSaleState assignScanRequestId(int assignScanRequestId);
+
   ProductLookupSaleState warehouseId(int warehouseId);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ProductLookupSaleState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -112,6 +122,10 @@ abstract class _$ProductLookupSaleStateCWProxy {
     bool? isAssignSubmitting,
     String? assignMessage,
     bool? isAssignSuccess,
+    String? assignScanMessage,
+    bool? assignScanMessageIsError,
+    int? assignScannedInventoryId,
+    int? assignScanRequestId,
     int? warehouseId,
   });
 }
@@ -247,6 +261,24 @@ class _$ProductLookupSaleStateCWProxyImpl
       this(isAssignSuccess: isAssignSuccess);
 
   @override
+  ProductLookupSaleState assignScanMessage(String? assignScanMessage) =>
+      this(assignScanMessage: assignScanMessage);
+
+  @override
+  ProductLookupSaleState assignScanMessageIsError(
+          bool assignScanMessageIsError) =>
+      this(assignScanMessageIsError: assignScanMessageIsError);
+
+  @override
+  ProductLookupSaleState assignScannedInventoryId(
+          int? assignScannedInventoryId) =>
+      this(assignScannedInventoryId: assignScannedInventoryId);
+
+  @override
+  ProductLookupSaleState assignScanRequestId(int assignScanRequestId) =>
+      this(assignScanRequestId: assignScanRequestId);
+
+  @override
   ProductLookupSaleState warehouseId(int warehouseId) =>
       this(warehouseId: warehouseId);
 
@@ -288,6 +320,10 @@ class _$ProductLookupSaleStateCWProxyImpl
     Object? isAssignSubmitting = const $CopyWithPlaceholder(),
     Object? assignMessage = const $CopyWithPlaceholder(),
     Object? isAssignSuccess = const $CopyWithPlaceholder(),
+    Object? assignScanMessage = const $CopyWithPlaceholder(),
+    Object? assignScanMessageIsError = const $CopyWithPlaceholder(),
+    Object? assignScannedInventoryId = const $CopyWithPlaceholder(),
+    Object? assignScanRequestId = const $CopyWithPlaceholder(),
     Object? warehouseId = const $CopyWithPlaceholder(),
   }) {
     return ProductLookupSaleState(
@@ -433,6 +469,27 @@ class _$ProductLookupSaleStateCWProxyImpl
           ? _value.isAssignSuccess
           // ignore: cast_nullable_to_non_nullable
           : isAssignSuccess as bool,
+      assignScanMessage: assignScanMessage == const $CopyWithPlaceholder()
+          ? _value.assignScanMessage
+          // ignore: cast_nullable_to_non_nullable
+          : assignScanMessage as String?,
+      assignScanMessageIsError:
+          assignScanMessageIsError == const $CopyWithPlaceholder() ||
+                  assignScanMessageIsError == null
+              ? _value.assignScanMessageIsError
+              // ignore: cast_nullable_to_non_nullable
+              : assignScanMessageIsError as bool,
+      assignScannedInventoryId:
+          assignScannedInventoryId == const $CopyWithPlaceholder()
+              ? _value.assignScannedInventoryId
+              // ignore: cast_nullable_to_non_nullable
+              : assignScannedInventoryId as int?,
+      assignScanRequestId:
+          assignScanRequestId == const $CopyWithPlaceholder() ||
+                  assignScanRequestId == null
+              ? _value.assignScanRequestId
+              // ignore: cast_nullable_to_non_nullable
+              : assignScanRequestId as int,
       warehouseId:
           warehouseId == const $CopyWithPlaceholder() || warehouseId == null
               ? _value.warehouseId

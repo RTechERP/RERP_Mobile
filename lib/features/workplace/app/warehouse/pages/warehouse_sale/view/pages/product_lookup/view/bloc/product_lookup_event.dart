@@ -80,6 +80,14 @@ class ProductLookupSaleEvent with _$ProductLookupSaleEvent {
     Map<String, double> quantities,
   ) = _SetAssignQuantities;
 
+  /// Quét mã sản phẩm (`ProductNewCode`) để chọn nhanh sản phẩm cần chuyển.
+  ///
+  /// Mã từ camera (mobile) hay trigger PDA đều đi qua event này: bloc tìm
+  /// các dòng khớp mã trong toàn bộ danh sách tồn đã tải và chọn các dòng
+  /// khớp, giữ nguyên danh sách/bộ lọc đang hiển thị.
+  const factory ProductLookupSaleEvent.scanAssignProductCode(String code) =
+      _ScanAssignProductCode;
+
   /// Xác nhận chuyển các sản phẩm tồn đã chọn sang vị trí đích đã chọn.
   const factory ProductLookupSaleEvent.confirmAssign() = _ConfirmAssign;
 
@@ -87,3 +95,4 @@ class ProductLookupSaleEvent with _$ProductLookupSaleEvent {
   const factory ProductLookupSaleEvent.clearAssignMessage() =
       _ClearAssignMessage;
 }
+
