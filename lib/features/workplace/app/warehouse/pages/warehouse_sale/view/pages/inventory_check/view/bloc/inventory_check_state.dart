@@ -844,11 +844,23 @@ class InventoryCheckSaleState extends BaseBlocState {
     return parts.isEmpty ? [text] : parts;
   }
 
-  /// Vị trí hiện tại của một dòng sản phẩm trên phiếu (ô đầu tiên của
-  /// `AddressBox`, dự phòng `LocationName`).
+  /// Vị trí hiện tại của một dòng sản phẩm trên phiếu.
+  ///
+  /// Nếu đang kiểm ở một vị trí cụ thể ([locationFilter]) và sản phẩm có ô
+  /// đó thì ô đang kiểm là vị trí hiện tại (vd. đang kiểm `E4.2` thì hiện
+  /// `E4.2`, không phải ô đầu tiên `E4.4` trong `AddressBox`). Ngược lại lấy
+  /// ô đầu tiên của `AddressBox`, dự phòng `LocationName`.
   String? displayLocationOf(InventoryCountSaleSheetItem item) {
     final boxes = locationBoxesOf(item);
-    return boxes.isEmpty ? null : boxes.first;
+    if (boxes.isEmpty) return null;
+
+    final filter = locationFilter;
+    if (filter != null && filter != kAnyLocationFilter && filter != kNoLocationFilter) {
+      for (final box in boxes) {
+        if (box == filter) return box;
+      }
+    }
+    return boxes.first;
   }
 
   /// Các vị trí khác đang có của sản phẩm: những ô còn lại từ `AddressBox`
@@ -875,7 +887,10 @@ class InventoryCheckSaleState extends BaseBlocState {
         add(label.split('›').last.trim());
       }
     } else {
-      for (final box in locationBoxesOf(item).skip(1)) {
+      // Mọi ô của `AddressBox` trừ ô hiện tại (đang kiểm nếu khớp filter,
+      // ngược lại ô đầu tiên) — vd. đang kiểm `E4.2` thì "Vị trí khác" là
+      // `E4.4, E4.3`, không phải bỏ `E4.4` và hiện `E4.3, E4.2`.
+      for (final box in locationBoxesOf(item)) {
         add(box);
       }
     }
