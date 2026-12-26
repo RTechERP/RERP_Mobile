@@ -186,6 +186,7 @@ class InventoryCountSaleStagedEdit {
     required this.note,
     this.locationId = 0,
     this.inventoryQuantity = 0,
+    this.totalQuantityLastActual = 0,
     this.isComplete = false,
     this.pickedLocationIds = const [],
     this.pickedLocationLabels = const [],
@@ -225,6 +226,14 @@ class InventoryCountSaleStagedEdit {
 
   /// Số lượng kỳ vọng tại vị trí này (`InventoryQuantity` từ phiếu).
   final int inventoryQuantity;
+
+  /// Tổng tồn thực tế của cả sản phẩm (`TotalQuantityLastActual` từ phiếu).
+  ///
+  /// Dùng làm tổng phân bổ khi gán vị trí trong kiểm kê. Nguồn này lệch
+  /// với `TotalQuantityLast` của bản ghi tồn ở một số sản phẩm (vd phiếu
+  /// hiện 40 nhưng bản ghi tồn trả 20) — gửi theo bản ghi tồn sẽ chỉ gán
+  /// 20 vào vị trí đích dù người dùng chuyển toàn bộ sản phẩm.
+  final double totalQuantityLastActual;
 
   /// Chốt hoàn thành dòng vị trí ngay khi lưu số lượng (MD mục 7.2), chỉ
   /// `true` khi người dùng bấm "Xác nhận đã kiểm vị trí".

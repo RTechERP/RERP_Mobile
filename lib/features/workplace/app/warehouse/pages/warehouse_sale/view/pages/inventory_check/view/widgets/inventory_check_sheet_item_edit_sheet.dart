@@ -246,12 +246,19 @@ class _InventoryCheckSaleSheetItemEditSheetState
     _draftQuantities = {...widget.stagedLocationQuantities};
   }
 
+  /// Tổng phân bổ phải khớp: lấy `TotalQuantityLastActual` của cả sản phẩm
+  /// (số hiển thị ở ô "Tổng tồn"), không lấy `InventoryQuantity` — trường
+  /// này bằng tồn của riêng dòng vị trí hiện tại khi đã có sổ vị trí (vd
+  /// dòng E4.4 chỉ 20 trong khi tổng sản phẩm là 40).
+  double get _allocationTotal =>
+      widget.item.displayTotalStockQuantity ?? widget.item.totalStockQuantity;
+
   /// Sản phẩm còn tồn và đã chọn từ 2 vị trí: phải nhập phân bổ thủ công.
   bool get _requiresAllocation {
     final locations = _hasPickedLocations
         ? (_selectedLocations ?? const [])
         : const [];
-    return widget.item.hasTotalStock && locations.length >= 2;
+    return _allocationTotal > 0 && locations.length >= 2;
   }
 
   /// Danh sách vị trí đã xác nhận để mở/hiển thị phân bổ.
@@ -261,7 +268,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
   /// Đã nhập đủ mọi vị trí và tổng khớp tồn hay chưa.
   bool get _allocationComplete {
     if (!_requiresAllocation) return true;
-    final total = widget.item.totalStockQuantity;
+    final total = _allocationTotal;
     final pickedIds = {for (final p in _pickedForAllocation) p.id};
     if (!_draftQuantities.keys.every(pickedIds.contains) ||
         _draftQuantities.length != _pickedForAllocation.length) {
@@ -696,7 +703,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
   /// Chỉ hiện khi [_requiresAllocation]. Đã phân bổ đủ thì hiện tổng đã nhập;
   /// chưa đủ thì nhắc chạm để nhập. Nút "Lưu vị trí" bị khóa đến khi đủ.
   Widget _buildAllocationEntry() {
-    final total = widget.item.totalStockQuantity;
+    final total = _allocationTotal;
     final allocated = _draftQuantities.values.fold<double>(0, (s, e) => s + e);
     final complete = _allocationComplete;
 
@@ -1052,7 +1059,8 @@ class _InventoryCheckSaleAllocationSheetState
 
   /// Đã nhập đủ mọi vị trí và tổng đúng bằng tồn hay chưa.
   bool get _allComplete {
-    final total = widget.item.totalStockQuantity;
+    final total =
+        widget.item.displayTotalStockQuantity ?? widget.item.totalStockQuantity;
     final result = _result;
     if (result.length != widget.pickedLocations.length) return false;
     final sum = result.values.fold<double>(0, (s, e) => s + e);
@@ -1062,7 +1070,8 @@ class _InventoryCheckSaleAllocationSheetState
   @override
   Widget build(BuildContext context) {
     final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
-    final total = widget.item.totalStockQuantity;
+    final total =
+        widget.item.displayTotalStockQuantity ?? widget.item.totalStockQuantity;
     final result = _result;
     final allocated = result.values.fold<double>(0, (s, e) => s + e);
     final remaining = total - allocated;

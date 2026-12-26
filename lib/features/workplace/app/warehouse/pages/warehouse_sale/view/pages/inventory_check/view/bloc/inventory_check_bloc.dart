@@ -907,17 +907,18 @@ class InventoryCheckSaleBloc
           continue;
         }
 
+        final sheetTotalQuantity = edit.totalQuantityLastActual > 0
+            ? edit.totalQuantityLastActual
+            : edit.inventoryQuantity.toDouble();
         final requiresManualAllocation =
-            locationIds.length >= 2 &&
-            (item.hasStock || edit.inventoryQuantity > 0);
+            locationIds.length >= 2 && sheetTotalQuantity > 0;
         if (requiresManualAllocation) {
           _failAssignLocation(
             emit,
             edit: edit,
             message:
                 'Cần nhập phân bổ số lượng tại ${locationIds.length} vị trí: '
-                'tổng phải đúng bằng số tồn '
-                '${item.hasStock ? (item.totalQuantityLast ?? 0) : edit.inventoryQuantity}',
+                'tổng phải đúng bằng số tồn $sheetTotalQuantity',
           );
           return;
         }
@@ -941,11 +942,11 @@ class InventoryCheckSaleBloc
           buildSaleAssignLocationQuantities(
             inventoryId: item.inventoryId,
             productSaleId: item.productSaleId,
-            // Fallback sang tồn phiếu khi bản ghi tồn không có TotalQuantityLast
-            // (vd. 1 vị trí đích) để không gửi quantity = 0 làm LocationQty đứng yên.
-            totalQuantity: (item.totalQuantityLast ?? 0) > 0
-                ? item.totalQuantityLast
-                : edit.inventoryQuantity.toDouble(),
+            // Tổng phân bổ lấy từ phiếu (`TotalQuantityLastActual` lưu trong
+            // nháp): bản ghi tồn có thể lệch với phiếu (vd phiếu 40 nhưng
+            // `TotalQuantityLast` chỉ 20) — dùng bản ghi tồn sẽ gán thiếu
+            // một nửa vào vị trí đích duy nhất.
+            totalQuantity: sheetTotalQuantity,
             effectiveLocationIds: locationIds,
             existingQuantities: existingQuantities,
           ),
@@ -1035,6 +1036,8 @@ class InventoryCheckSaleBloc
         note: current.note,
         locationId: movedItem.locationId ?? current.locationId,
         inventoryQuantity: movedItem.numberInStore,
+        totalQuantityLastActual:
+            movedItem.totalQuantityLastActual ?? current.totalQuantityLastActual,
         isComplete: current.isComplete,
         pickedLocationIds: current.pickedLocationIds,
         pickedLocationLabels: current.pickedLocationLabels,

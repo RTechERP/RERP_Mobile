@@ -1249,6 +1249,7 @@ class _InventoryCheckSaleSheetScreenState
           note: result.note,
           locationId: item.locationId ?? 0,
           inventoryQuantity: item.numberInStore,
+          totalQuantityLastActual: item.totalQuantityLastActual ?? 0,
           isComplete: item.isComplete,
           pickedLocationIds: [for (final picked in pickedLocations) picked.id],
           pickedLocationLabels: [
