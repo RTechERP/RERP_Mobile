@@ -129,7 +129,7 @@ flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
-  image_path: assets/images/icons/logo/logo_app_test.png
+  image_path: assets/images/icons/logo/logo_app_tet_test.png
 
 dev_dependencies:
   flutter_test:
