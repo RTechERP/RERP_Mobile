@@ -1216,6 +1216,8 @@ class _InventoryCheckSaleSheetScreenState
         stagedLocations: stagedLocations,
         stagedHasPickedLocations: staged?.hasPickedLocations ?? false,
         stagedLocationQuantities: picked?.pickedLocationQuantities ?? const {},
+        productLocations: bloc.state.productLocations,
+        warehouseLocations: bloc.state.warehouseLocations,
         productGroups: productGroups,
       );
     } finally {

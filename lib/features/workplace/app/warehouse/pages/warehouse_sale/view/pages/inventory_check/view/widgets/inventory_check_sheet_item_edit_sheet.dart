@@ -9,6 +9,8 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_difference_chip.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_location_picker_sheet.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/datasource/models/product_lookup_model.dart';
+import 'package:rtc_erp/di/injection.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/repository/product_lookup_repo.dart';
 
 /// Kết quả nhập từ bottom sheet cập nhật kết quả kiểm kê.
 ///
@@ -83,6 +85,8 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
     this.stagedLocations = const [],
     this.stagedHasPickedLocations = false,
     this.stagedLocationQuantities = const {},
+    this.productLocations = const {},
+    this.warehouseLocations = const [],
     this.productGroups = const [],
   });
 
@@ -107,6 +111,12 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
   /// Số lượng phân bổ thủ công theo từng vị trí đã nhập trong nháp.
   final Map<int, double> stagedLocationQuantities;
 
+  /// Sổ vị trí của các sản phẩm trong phiếu (khoá theo `ProductSaleID`).
+  final Map<int, List<SaleProductLocation>> productLocations;
+
+  /// Sơ đồ vị trí kho — dùng để lấy đường dẫn đầy đủ theo id vị trí.
+  final List<SaleLocationNode> warehouseLocations;
+
   /// Danh mục nhóm sản phẩm để giải mã mã tem vị trí khi chọn trong sơ đồ.
   final List<InventoryCheckSaleProductGroup> productGroups;
 
@@ -121,6 +131,8 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
     List<InventoryCheckSalePickedLocation> stagedLocations = const [],
     bool stagedHasPickedLocations = false,
     Map<int, double> stagedLocationQuantities = const {},
+    Map<int, List<SaleProductLocation>> productLocations = const {},
+    List<SaleLocationNode> warehouseLocations = const [],
     List<InventoryCheckSaleProductGroup> productGroups = const [],
   }) {
     return showModalBottomSheet<Object>(
@@ -135,6 +147,8 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
         stagedLocations: stagedLocations,
         stagedHasPickedLocations: stagedHasPickedLocations,
         stagedLocationQuantities: stagedLocationQuantities,
+        productLocations: productLocations,
+        warehouseLocations: warehouseLocations,
         productGroups: productGroups,
       ),
     );
@@ -197,7 +211,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
     }
 
     final original = {
-      for (final raw in _initialLocationNames(widget.item)) codeOf(raw),
+      for (final raw in _originalLocationNames()) codeOf(raw),
     }..remove('');
     final selected = {
       for (final picked
@@ -207,6 +221,30 @@ class _InventoryCheckSaleSheetItemEditSheetState
 
     return selected.length != original.length ||
         !selected.every(original.contains);
+  }
+
+  /// Phân bổ số lượng theo vị trí có khác số tồn vị trí hiện tại hay không.
+  ///
+  /// Dùng để tránh coi việc tick sẵn + prefill ban đầu là thay đổi, khi đó
+  /// không hiện nút "Lưu vị trí" và không gọi lại `assign-product-locations`.
+  bool get _quantitiesChanged {
+    if (!_requiresAllocation) return false;
+    final existing = <int, double>{};
+    for (final link
+        in widget.productLocations[widget.item.productSaleId] ??
+            const <SaleProductLocation>[]) {
+      final id = link.locationId;
+      final qty = link.locationQty;
+      if (id != null && id > 0 && qty != null) existing[id] = qty;
+    }
+    final picked = _pickedForAllocation;
+    if (picked.isEmpty) return false;
+    for (final location in picked) {
+      final draft = _draftQuantities[location.id] ?? 0;
+      final current = existing[location.id] ?? 0;
+      if ((draft - current).abs() > 0.000001) return true;
+    }
+    return false;
   }
 
   /// Chênh lệch giữa số lượng thực tế đang nhập và số lượng kỳ vọng.
@@ -237,19 +275,56 @@ class _InventoryCheckSaleSheetItemEditSheetState
     _quantity = staged;
 
     /// Vị trí khởi tạo: nếu đã xác nhận picker lần trước thì dùng đúng danh
-    /// sách đó (kể cả rỗng); chưa từng xác nhận thì `null` để lấy vị trí hiện
-    /// tại từ `AddressBox` / `LocationName` của sản phẩm.
+    /// sách đó (kể cả rỗng); nếu sản phẩm đang nằm ở 2+ vị trí thì tick sẵn
+    /// toàn bộ vị trí của sản phẩm và đánh dấu đã xác nhận để mở thẳng sheet
+    /// phân bổ (xem [initState] → [_maybeOpenInitialAllocationSheet]);
+    /// ngược lại để `null` để lấy vị trí hiện tại từ `AddressBox` / `LocationName`.
+    final initialIds = _initialLocationIds();
+    final labelsById = _locationLabelsById();
+    final initialLocations = [
+      for (final id in initialIds)
+        InventoryCheckSalePickedLocation(
+          id: id,
+          label: labelsById[id] ?? '',
+        ),
+    ];
     _selectedLocations = widget.stagedHasPickedLocations
         ? widget.stagedLocations
-        : null;
-    _hasPickedLocations = widget.stagedHasPickedLocations;
-    _draftQuantities = {...widget.stagedLocationQuantities};
+        : initialLocations.length >= 2
+            ? initialLocations
+            : null;
+    _hasPickedLocations =
+        widget.stagedHasPickedLocations || initialLocations.length >= 2;
+    _draftQuantities = {
+      ..._prefillQuantitiesFromSheet(initialLocations),
+      ...widget.stagedLocationQuantities,
+    };
+  }
+
+  /// Nạp sẵn phân bổ từ `LocationQty` của các dòng cùng sản phẩm trong phiếu
+  /// (không gọi API) để mở bottomSheet là đã đúng tồn vị trí hiện tại.
+  Map<int, double> _prefillQuantitiesFromSheet(
+    List<InventoryCheckSalePickedLocation> picked,
+  ) {
+    final result = <int, double>{};
+    final pickedIds = {for (final location in picked) location.id};
+    for (final link
+        in widget.productLocations[widget.item.productSaleId] ??
+            const <SaleProductLocation>[]) {
+      final id = link.locationId;
+      final qty = link.locationQty;
+      if (id != null && pickedIds.contains(id) && qty != null && qty > 0) {
+        result.putIfAbsent(id, () => qty);
+      }
+    }
+    return result;
   }
 
   /// Tổng phân bổ phải khớp: lấy `TotalQuantityLastActual` của cả sản phẩm
   /// (số hiển thị ở ô "Tổng tồn"), không lấy `InventoryQuantity` — trường
   /// này bằng tồn của riêng dòng vị trí hiện tại khi đã có sổ vị trí (vd
-  /// dòng E4.4 chỉ 20 trong khi tổng sản phẩm là 40).
+  /// dòng F4.1 chỉ 25 trong khi tổng sản phẩm là 53). Vì picker tick sẵn mọi
+  /// vị trí của sản phẩm, phân bổ luôn tính trên tổng cả sản phẩm.
   double get _allocationTotal =>
       widget.item.displayTotalStockQuantity ?? widget.item.totalStockQuantity;
 
@@ -266,8 +341,18 @@ class _InventoryCheckSaleSheetItemEditSheetState
       _hasPickedLocations ? (_selectedLocations ?? const []) : const [];
 
   /// Đã nhập đủ mọi vị trí và tổng khớp tồn hay chưa.
+  ///
+  /// Khi chưa có nháp phân bổ thủ công, chấp nhận trạng thái tồn vị trí hiện
+  /// tại trong phiếu (`LocationQty`) là đã phân bổ đủ (vd `1-66101-9`:
+  /// E4.1=20, E4.2=20, tổng=40) thay vì báo "Chưa phân bổ đủ".
   bool get _allocationComplete {
     if (!_requiresAllocation) return true;
+    if (_draftQuantities.isEmpty) {
+      final sheetQuantities = _prefillQuantitiesFromSheet(_pickedForAllocation);
+      final sum = sheetQuantities.values.fold<double>(0, (s, e) => s + e);
+      return sheetQuantities.length == _pickedForAllocation.length &&
+          saleAssignAllocationMatches(sum, _allocationTotal);
+    }
     final total = _allocationTotal;
     final pickedIds = {for (final p in _pickedForAllocation) p.id};
     if (!_draftQuantities.keys.every(pickedIds.contains) ||
@@ -285,24 +370,122 @@ class _InventoryCheckSaleSheetItemEditSheetState
   }
 
   /// Mở bottom sheet phân bổ riêng và nhận kết quả về nháp.
+  ///
+  /// Trước khi mở, điền sẵn `LocationQty` của từng vị trí đang chọn từ bản đồ
+  /// vị trí của phiếu (và sổ vị trí nếu gọi được) để thủ kho không quên tồn
+  /// thực tế tại ô cũ.
   Future<void> _openAllocationSheet() async {
     if (!_requiresAllocation) return;
+    final picked = _pickedLocationsWithLabels();
+    final prefill = await _prefillLocationQuantities(picked);
+    if (!mounted) return;
     final result = await InventoryCheckSaleAllocationSheet.show(
       context,
       item: widget.item,
-      pickedLocations: _pickedForAllocation,
-      initialQuantities: _draftQuantities,
+      warehouseId: widget.warehouseId,
+      productGroups: widget.productGroups,
+      pickedLocations: picked,
+      initialQuantities: prefill,
     );
     if (!mounted || result == null) return;
-    setState(() => _draftQuantities = result);
+    setState(() {
+      _selectedLocations = result.pickedLocations.isNotEmpty
+          ? result.pickedLocations
+          : _selectedLocations;
+      _draftQuantities = result.quantities;
+    });
+  }
+
+  /// Nạp sẵn số lượng phân bổ từ tồn vị trí thực (`LocationQty`).
+  ///
+  /// Ưu tiên số đã nhập trong nháp; các vị trí chưa có số thì lấy `LocationQty`
+  /// từ phiếu / sổ vị trí nếu > 0. Lỗi tải không chặn mở sheet phân bổ.
+  Future<Map<int, double>> _prefillLocationQuantities(
+    List<InventoryCheckSalePickedLocation> picked,
+  ) async {
+    final result = Map<int, double>.from(_draftQuantities);
+    final links = widget.productLocations[widget.item.productSaleId] ??
+        const <SaleProductLocation>[];
+    for (final link in links) {
+      final id = link.locationId;
+      final qty = link.locationQty;
+      if (id != null && id > 0 && qty != null && qty > 0) {
+        result.putIfAbsent(id, () => qty);
+      }
+    }
+    final warehouseId = widget.warehouseId;
+    final productSaleId = widget.item.productSaleId;
+    if (warehouseId == null || productSaleId == null || productSaleId <= 0) {
+      return result;
+    }
+    try {
+      final repo = getIt<ProductLookupSaleRepo>();
+      final linksRes = await repo.getProductLocations(
+        warehouseId: warehouseId,
+        productSaleId: productSaleId,
+      );
+      linksRes.fold((_) {}, (links) {
+        for (final link in links) {
+          final id = link.locationId;
+          final qty = link.locationQty;
+          if (id != null && id > 0 && qty != null && qty > 0) {
+            result.putIfAbsent(id, () => qty);
+          }
+        }
+      });
+    } catch (_) {
+      // Không lấy được sổ vị trí thì vẫn dùng LocationQty từ phiếu.
+    }
+    return result;
+  }
+
+  /// Tập vị trí gốc của sản phẩm (mọi ô đang có của cùng `ProductSaleID`) để
+  /// so sánh với lựa chọn hiện tại — tick sẵn ban đầu không tính là thay đổi.
+  List<String> _originalLocationNames() {
+    final labelsById = _locationLabelsById();
+    final names = <String>[];
+    for (final id in _initialLocationIds()) {
+      final label = labelsById[id];
+      if (label != null && label.isNotEmpty) {
+        names.add(label.split('›').last.trim());
+      }
+    }
+    return names.isEmpty ? _initialLocationNames(widget.item) : names;
   }
 
   /// Các ô vị trí hiện tại để chọn sẵn trong sơ đồ (tách từ `AddressBox`).
   static List<String> _initialLocationNames(InventoryCountSaleSheetItem item) =>
       InventoryCheckSaleState.locationBoxesOf(item);
 
+  /// Toàn bộ id vị trí của sản phẩm trên sơ đồ (mọi dòng cùng `ProductSaleID`)
+  /// để tick sẵn trong picker; khi chưa có sổ thì dùng id của riêng dòng hiện tại.
+  List<int> _initialLocationIds() {
+    final ids = <int>{};
+    for (final link
+        in widget.productLocations[widget.item.productSaleId] ?? const <SaleProductLocation>[]) {
+      if (link.locationId != null && link.locationId! > 0) {
+        ids.add(link.locationId!);
+      }
+    }
+    if (ids.isEmpty &&
+        widget.item.locationId != null &&
+        widget.item.locationId! > 0) {
+      ids.add(widget.item.locationId!);
+    }
+    return ids.toList();
+  }
+
+  /// Đường dẫn đầy đủ (`... › E4.1`) theo id vị trí từ sơ đồ kho, để tick
+  /// sẵn đúng cả 2+ ô của cùng sản phẩm khi mở picker / phân bổ.
+  Map<int, String> _locationLabelsById() => {
+        for (final node in widget.warehouseLocations)
+          if (!node.deleted && node.id != null && node.id! > 0)
+            node.id!: node.pathLabel,
+      };
+
   /// Các ô cần tick sẵn khi mở picker: ưu tiên lựa chọn đã xác nhận lần trước,
-  /// lần đầu thì lấy vị trí cũ từ `AddressBox` / `LocationName`.
+  /// lần đầu thì lấy toàn bộ vị trí của sản phẩm từ sơ đồ (theo id), dự phòng
+  /// bằng `AddressBox` / `LocationName`.
   List<String> _currentLocationNames() {
     if (_hasPickedLocations) {
       return [
@@ -311,7 +494,26 @@ class _InventoryCheckSaleSheetItemEditSheetState
           picked.label.split('›').last.trim(),
       ];
     }
-    return _initialLocationNames(widget.item);
+    final labelsById = _locationLabelsById();
+    final names = <String>[];
+    for (final id in _initialLocationIds()) {
+      final label = labelsById[id];
+      if (label != null && label.isNotEmpty) names.add(label.split('›').last.trim());
+    }
+    return names.isEmpty ? _initialLocationNames(widget.item) : names;
+  }
+
+  /// Các vị trí đã xác nhận để mở/hiển thị phân bổ, kèm đường dẫn đầy đủ.
+  List<InventoryCheckSalePickedLocation> _pickedLocationsWithLabels() {
+    final locations = _pickedForAllocation;
+    final labelsById = _locationLabelsById();
+    return [
+      for (final picked in locations)
+        InventoryCheckSalePickedLocation(
+          id: picked.id,
+          label: labelsById[picked.id] ?? picked.label,
+        ),
+    ];
   }
 
   @override
@@ -634,8 +836,8 @@ class _InventoryCheckSaleSheetItemEditSheetState
       return selected.map((e) => e.label.split('›').last.trim()).join(', ');
     }
     final labels = <String>[];
-    for (final raw in _initialLocationNames(widget.item)) {
-      final text = raw.trim();
+    for (final raw in _currentLocationNames()) {
+      final text = raw.split('›').last.trim();
       if (text.isNotEmpty && !labels.contains(text)) labels.add(text);
     }
     return labels.join(', ');
@@ -655,6 +857,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
       context,
       warehouseId: warehouseId,
       initialLocationNames: _currentLocationNames(),
+      initialLocationIds: _initialLocationIds(),
       productGroups: widget.productGroups,
     );
     if (!mounted || selected == null) return;
@@ -824,7 +1027,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
               ),
             ),
             // MD mục 2.1: thiếu N1/N144 thì không hiện nút ghi vị trí.
-            if (_locationChanged &&
+            if ((_locationChanged || _quantitiesChanged) &&
                 PermissionService.canAssignSaleLocation) ...[
               const SizedBox(width: 8),
               Expanded(
@@ -955,6 +1158,21 @@ class _InventoryCheckSaleSheetItemEditSheetState
   }
 }
 
+/// Kết quả xác nhận phân bổ: danh sách vị trí cuối cùng (đã thêm / xoá trong
+/// sheet) cùng số lượng tương ứng.
+class InventoryCheckSaleAllocationResult {
+  const InventoryCheckSaleAllocationResult({
+    required this.pickedLocations,
+    required this.quantities,
+  });
+
+  /// Toàn bộ vị trí giữ lại + vừa thêm.
+  final List<InventoryCheckSalePickedLocation> pickedLocations;
+
+  /// Số lượng phân bổ theo id vị trí.
+  final Map<int, double> quantities;
+}
+
 /// Bottom sheet nhập số lượng phân bổ theo từng vị trí cho 1 sản phẩm kiểm kê.
 ///
 /// Tách riêng khỏi sheet sửa dòng (giống màn chuyển đổi vị trí): chỉ dùng
@@ -962,12 +1180,16 @@ class _InventoryCheckSaleSheetItemEditSheetState
 /// cho mọi vị trí và tổng đúng bằng tồn thực tế
 /// (`InventoryQuantity`) thì nút
 /// "Xác nhận" mới sáng; chưa đủ thì nút mờ, không bấm được.
-/// Trả về map phân bổ (`locationId` → số lượng), null khi huỷ.
+/// Cho phép thêm vị trí mới / xoá vị trí cũ ngay trong sheet: phân bổ của ô
+/// bị xoá bỏ đi (về 0), các ô còn lại giữ nguyên số đã nhập.
+/// Trả về [InventoryCheckSaleAllocationResult], null khi huỷ.
 class InventoryCheckSaleAllocationSheet extends StatefulWidget {
   const InventoryCheckSaleAllocationSheet({
     super.key,
     required this.item,
     required this.pickedLocations,
+    this.warehouseId,
+    this.productGroups = const [],
     this.initialQuantities = const {},
   });
 
@@ -977,25 +1199,35 @@ class InventoryCheckSaleAllocationSheet extends StatefulWidget {
   /// Các vị trí đã chọn ở picker, theo thứ tự hiển thị.
   final List<InventoryCheckSalePickedLocation> pickedLocations;
 
+  /// Id kho để mở sơ đồ thêm vị trí mới trong sheet phân bổ.
+  final int? warehouseId;
+
+  /// Danh mục nhóm sản phẩm để giải mã mã tem khi thêm vị trí.
+  final List<InventoryCheckSaleProductGroup> productGroups;
+
   /// Số lượng đã nhập trước đó để prefill (0/trống hiện hint `0`).
   final Map<int, double> initialQuantities;
 
   /// Mở sheet và chờ kết quả phân bổ.
-  static Future<Map<int, double>?> show(
+  static Future<InventoryCheckSaleAllocationResult?> show(
     BuildContext context, {
     required InventoryCountSaleSheetItem item,
     required List<InventoryCheckSalePickedLocation> pickedLocations,
+    int? warehouseId,
+    List<InventoryCheckSaleProductGroup> productGroups = const [],
     Map<int, double> initialQuantities = const {},
   }) {
-    return showModalBottomSheet<Map<int, double>>(
+    return showModalBottomSheet<InventoryCheckSaleAllocationResult?>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      isDismissible: false,
-      enableDrag: false,
+      isDismissible: true,
+      enableDrag: true,
       builder: (_) => InventoryCheckSaleAllocationSheet(
         item: item,
         pickedLocations: pickedLocations,
+        warehouseId: warehouseId,
+        productGroups: productGroups,
         initialQuantities: initialQuantities,
       ),
     );
@@ -1011,10 +1243,19 @@ class _InventoryCheckSaleAllocationSheetState
   /// Controller ô số lượng theo id vị trí.
   final Map<int, TextEditingController> _controllers = {};
 
+  /// Danh sách vị trí hiện tại trong sheet (có thể thêm / xoá tại đây).
+  late List<InventoryCheckSalePickedLocation> _locations;
+
+  /// Thêm vị trí mới trong sheet phân bổ.
+  final Set<int> _addedLocationIds = {};
+
   @override
   void initState() {
     super.initState();
-    for (final picked in widget.pickedLocations) {
+    _locations = List<InventoryCheckSalePickedLocation>.from(
+      widget.pickedLocations,
+    );
+    for (final picked in _locations) {
       final qty = widget.initialQuantities[picked.id];
       _controllers[picked.id] = TextEditingController(
         text: qty == null || qty == 0 ? '' : _formatQty(qty),
@@ -1028,6 +1269,44 @@ class _InventoryCheckSaleAllocationSheetState
       controller.dispose();
     }
     super.dispose();
+  }
+
+  /// Mở sơ đồ để thêm 1 vị trí mới (chỉ giữ các ô chưa có trong sheet).
+  Future<void> _addLocation() async {
+    final warehouseId = widget.warehouseId;
+    if (warehouseId == null) return;
+    final selected = await InventoryCheckSaleLocationPickerSheet.show(
+      context,
+      warehouseId: warehouseId,
+      initialLocationNames: const [],
+      initialLocationIds: [for (final picked in _locations) picked.id],
+      productGroups: widget.productGroups,
+    );
+    if (!mounted || selected == null) return;
+    final existingIds = {for (final picked in _locations) picked.id};
+    final added = <InventoryCheckSalePickedLocation>[];
+    for (final picked in selected) {
+      if (!existingIds.add(picked.id)) continue;
+      added.add(picked);
+      _addedLocationIds.add(picked.id);
+      _controllers[picked.id] = TextEditingController(text: '');
+    }
+    if (added.isEmpty) return;
+    setState(() => _locations = [..._locations, ...added]);
+  }
+
+  /// Xoá vị trí [locationId] kèm phân bổ của nó.
+  ///
+  /// Số lượng của ô bị xoá không chuyển sang ô khác (ô còn lại như E4.2 giữ
+  /// nguyên phân bổ); ô mới thêm tự nhập số để tổng khớp tồn.
+  void _removeLocation(int locationId) {
+    if (_locations.length <= 1) return;
+    final remaining = [
+      for (final picked in _locations) if (picked.id != locationId) picked,
+    ];
+    _controllers.remove(locationId)?.dispose();
+    _addedLocationIds.remove(locationId);
+    setState(() => _locations = remaining);
   }
 
   /// Số lượng dạng text gọn (`1` thay vì `1.0`).
@@ -1050,7 +1329,7 @@ class _InventoryCheckSaleAllocationSheetState
   /// Map phân bổ hiện tại (chỉ gồm ô đã nhập hợp lệ).
   Map<int, double> get _result {
     final result = <int, double>{};
-    for (final picked in widget.pickedLocations) {
+    for (final picked in _locations) {
       final qty = _parse(picked.id);
       if (qty != null) result[picked.id] = qty;
     }
@@ -1062,7 +1341,7 @@ class _InventoryCheckSaleAllocationSheetState
     final total =
         widget.item.displayTotalStockQuantity ?? widget.item.totalStockQuantity;
     final result = _result;
-    if (result.length != widget.pickedLocations.length) return false;
+    if (result.length != _locations.length) return false;
     final sum = result.values.fold<double>(0, (s, e) => s + e);
     return saleAssignAllocationMatches(sum, total);
   }
@@ -1165,12 +1444,12 @@ class _InventoryCheckSaleAllocationSheetState
                           ],
                         ),
                         const SizedBox(height: 10),
-                        for (final picked in widget.pickedLocations) ...[
+                        for (final picked in _locations) ...[
                           Row(
                             children: [
                               Expanded(
                                 child: Text(
-                                  picked.label,
+                                  picked.label.split('›').last.trim(),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
@@ -1181,7 +1460,7 @@ class _InventoryCheckSaleAllocationSheetState
                               ),
                               const SizedBox(width: 8),
                               SizedBox(
-                                width: 110,
+                                width: 96,
                                 child: TextField(
                                   key: ValueKey('ic_alloc_${picked.id}'),
                                   controller: _controllers[picked.id],
@@ -1246,17 +1525,68 @@ class _InventoryCheckSaleAllocationSheetState
                                   },
                                 ),
                               ),
+                              if (_locations.length > 1) ...[
+                                const SizedBox(width: 4),
+                                IconButton(
+                                  onPressed: () => _removeLocation(picked.id),
+                                  icon: const Icon(
+                                    Icons.delete_outline,
+                                    size: 18,
+                                    color: AppColors.stateErrorColor,
+                                  ),
+                                  tooltip: 'Xoá vị trí',
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(
+                                    minWidth: 32,
+                                    minHeight: 32,
+                                  ),
+                                ),
+                              ],
                             ],
                           ),
                           const SizedBox(height: 8),
                         ],
+                        if (widget.warehouseId != null)
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: InkWell(
+                              onTap: _addLocation,
+                              borderRadius: BorderRadius.circular(8),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                  vertical: 4,
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(
+                                      Icons.add_circle_outline,
+                                      size: 16,
+                                      color: AppColors.primaryERP,
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      'Thêm vị trí',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primaryERP,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        const SizedBox(height: 6),
                         Text(
                           complete
                               ? 'Đã phân bổ đủ ${_formatQty(allocated)}/${_formatQty(total)}'
                               : 'Đã nhập ${_formatQty(allocated)}/${_formatQty(total)}'
                                     '${remaining > 0.000001 ? ' • còn thiếu ${_formatQty(remaining)}' : ''}'
                                     '${remaining < -0.000001 ? ' • thừa ${_formatQty(-remaining)}' : ''}'
-                                    '${result.length != widget.pickedLocations.length ? ' • chưa nhập đủ vị trí' : ''}',
+                                    '${result.length != _locations.length ? ' • chưa nhập đủ vị trí' : ''}',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
@@ -1281,7 +1611,12 @@ class _InventoryCheckSaleAllocationSheetState
                   saveText: 'Xác nhận',
                   saveEnabled: complete,
                   onCancel: () => Navigator.of(context).pop(),
-                  onSave: () => Navigator.of(context).pop(_result),
+                  onSave: () => Navigator.of(
+                    context,
+                  ).pop(InventoryCheckSaleAllocationResult(
+                    pickedLocations: _locations,
+                    quantities: _result,
+                  )),
                 ),
               ),
             ],

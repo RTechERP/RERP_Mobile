@@ -592,10 +592,37 @@ class InventoryCheckSaleBloc
             sheet: sheet,
             allSheetItems: sheet.items,
             warehouseLocations: locations,
+            productLocations: _productLocationsFromSheet(sheet.items),
           ),
         );
       },
     );
+  }
+
+  /// Gom các dòng phiếu thành bản đồ `ProductSaleID → vị trí` (không gọi API).
+  ///
+  /// Phiếu đã trả một dòng cho mỗi cặp `(ProductSaleID, LocationID)`, nên
+  /// "Vị trí khác" và picker chỉ cần đọc từ đây thay vì gọi
+  /// `get-product-locations` cho từng sản phẩm khi vào màn hình.
+  Map<int, List<SaleProductLocation>> _productLocationsFromSheet(
+    List<InventoryCountSaleSheetItem> items,
+  ) {
+    final result = <int, List<SaleProductLocation>>{};
+    for (final item in items) {
+      final productId = item.productSaleId;
+      final locationId = item.locationId;
+      if (productId == null || productId <= 0 || locationId == null || locationId <= 0) {
+        continue;
+      }
+      result.putIfAbsent(productId, () => []).add(
+        SaleProductLocation(
+          locationId: locationId,
+          locationName: item.locationName ?? item.addressBox,
+          locationQty: item.locationQty,
+        ),
+      );
+    }
+    return result;
   }
 
   /// Tải sơ đồ vị trí kho để khớp mã tem quét (dãy/tầng/kệ/ô) với ô trong phiếu.

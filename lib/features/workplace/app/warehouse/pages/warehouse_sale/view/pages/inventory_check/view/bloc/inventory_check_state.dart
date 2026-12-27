@@ -382,6 +382,13 @@ class InventoryCheckSaleState extends BaseBlocState {
   /// quét chứa dãy/tầng/kệ (`HN.D.D2.T4.E4.3`) với ô `AddressBox` trong phiếu.
   final List<SaleLocationNode> warehouseLocations;
 
+  /// Vị trí thực tế của từng sản phẩm trong kho, khoá theo `ProductSaleID`.
+  ///
+  /// Suy trực tiếp từ các dòng phiếu (`get-inventory-sheet` trả 1 dòng cho mỗi
+  /// cặp `(ProductSaleID, LocationID)`), nên không gọi thêm API khi vào màn.
+  /// Dùng để hiển thị "Vị trí khác" và tick sẵn toàn bộ vị trí cũ trong picker.
+  final Map<int, List<SaleProductLocation>> productLocations;
+
   /// Id đợt kiểm kê đang xem — dùng để tải lại bảng sản phẩm theo vị trí.
   final int? sheetCountId;
 
@@ -475,6 +482,7 @@ class InventoryCheckSaleState extends BaseBlocState {
     this.sheet,
     this.allSheetItems = const [],
     this.warehouseLocations = const [],
+    this.productLocations = const {},
     this.sheetCountId,
     this.locationFilter,
     this.isLoadingSheet = false,
@@ -989,16 +997,42 @@ class InventoryCheckSaleState extends BaseBlocState {
     return boxes.first;
   }
 
-  /// Các vị trí khác đang có của sản phẩm: những ô còn lại từ `AddressBox`
-  /// cộng thêm ô vừa chọn trong nháp (phiếu chưa tải lại nên chưa có trong
-  /// `item`), loại trùng và loại ô hiện tại.
+  /// Trích mã ô ngắn từ tên/đường dẫn vị trí (vd `Kho Dự án > ... > Kệ E4.1`
+  /// → `E4.1`, `E4.2` → `E4.2`) để "Vị trí khác" luôn hiển thị gọn và khử
+  /// trùng được giữa `AddressBox` và `LocationName`.
+  static String _cellCodeOf(String raw) {
+    final text = normalizeLocationName(raw);
+    if (text.isEmpty) return '';
+    final matches = RegExp(
+      r'[A-Za-z]+\d+(?:\.[A-Za-z0-9]+)*',
+    ).allMatches(text).toList();
+    return matches.isEmpty ? text : matches.last.group(0)!.toUpperCase();
+  }
+
+  /// Các vị trí khác đang có của sản phẩm: gom mọi ô của cùng `ProductSaleID`
+  /// trong phiếu, chuẩn hoá về mã ô ngắn và loại trùng / loại ô hiện tại.
+  /// Không gọi thêm API.
   List<String> displayOtherLocationsOf(InventoryCountSaleSheetItem item) {
-    final current = displayLocationOf(item);
+    final current = _cellCodeOf(displayLocationOf(item) ?? '');
     final others = <String>[];
     void add(String raw) {
-      final text = normalizeLocationName(raw);
+      final text = _cellCodeOf(raw);
       if (text.isNotEmpty && text != current && !others.contains(text)) {
         others.add(text);
+      }
+    }
+
+    final productId = item.productSaleId;
+    if (productId != null && productId > 0) {
+      for (final row in allSheetItems) {
+        if (row.productSaleId != productId) continue;
+        for (final box in locationBoxesOf(row)) {
+          add(box);
+        }
+      }
+    } else {
+      for (final box in locationBoxesOf(item)) {
+        add(box);
       }
     }
 
@@ -1009,15 +1043,9 @@ class InventoryCheckSaleState extends BaseBlocState {
     if (confirmedEdit != null) {
       // Đã xác nhận picker → danh sách ô cuối cùng là nguồn duy nhất,
       // ô đã bỏ tick không được hiển thị lại dù phiếu chưa tải lại.
+      others.clear();
       for (final label in confirmedEdit.pickedLocationLabels) {
         add(label.split('›').last.trim());
-      }
-    } else {
-      // Mọi ô của `AddressBox` trừ ô hiện tại (đang kiểm nếu khớp filter,
-      // ngược lại ô đầu tiên) — vd. đang kiểm `E4.2` thì "Vị trí khác" là
-      // `E4.4, E4.3`, không phải bỏ `E4.4` và hiện `E4.3, E4.2`.
-      for (final box in locationBoxesOf(item)) {
-        add(box);
       }
     }
     return others;

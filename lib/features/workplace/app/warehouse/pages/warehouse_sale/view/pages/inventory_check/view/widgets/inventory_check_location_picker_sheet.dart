@@ -44,6 +44,7 @@ class InventoryCheckSaleLocationPickerSheet extends StatefulWidget {
     super.key,
     required this.warehouseId,
     this.initialLocationNames = const [],
+    this.initialLocationIds = const [],
     this.productGroups = const [],
   });
 
@@ -54,6 +55,10 @@ class InventoryCheckSaleLocationPickerSheet extends StatefulWidget {
   /// để chọn sẵn trên cây khi mở sheet.
   final List<String> initialLocationNames;
 
+  /// Toàn bộ id vị trí hiện có của sản phẩm (mọi dòng cùng `ProductSaleID`)
+  /// để tick sẵn trên sơ đồ, tránh bỏ sót ô khác khi chỉ đổi 1 dòng.
+  final List<int> initialLocationIds;
+
   /// Danh mục nhóm sản phẩm (`GET /ProductGroup/product-group-new`) để giải
   /// mã `ProductGroupCode` trên tem vị trí (`HN.D.D2.T4.E4.3`).
   final List<InventoryCheckSaleProductGroup> productGroups;
@@ -63,6 +68,7 @@ class InventoryCheckSaleLocationPickerSheet extends StatefulWidget {
     BuildContext context, {
     required int warehouseId,
     List<String> initialLocationNames = const [],
+    List<int> initialLocationIds = const [],
     List<InventoryCheckSaleProductGroup> productGroups = const [],
   }) {
     return showModalBottomSheet<List<InventoryCheckSalePickedLocation>>(
@@ -72,6 +78,7 @@ class InventoryCheckSaleLocationPickerSheet extends StatefulWidget {
       builder: (_) => InventoryCheckSaleLocationPickerSheet(
         warehouseId: warehouseId,
         initialLocationNames: initialLocationNames,
+        initialLocationIds: initialLocationIds,
         productGroups: productGroups,
       ),
     );
@@ -204,11 +211,9 @@ class _InventoryCheckSaleLocationPickerSheetState
         }
       }
     }
-    if (cellCodes.isEmpty) return;
-
-    /// Khớp trực tiếp theo tên ô trên cây (`node.label` là cấp cuối của
-    /// `pathParts`) thay vì lọc `LevelType == 'BIN'` — API có thể trả cấp lá
-    /// với `LevelType` khác, làm bỏ sót ô và mất cả tự động cuộn.
+    /// Khớp trực tiếp theo id vị trí trước (nguồn chính xác từ phiếu),
+    /// rồi mới khớp theo mã ô trong `AddressBox` khi không có id.
+    final initialIds = widget.initialLocationIds.toSet();
     final binsById = <int, SaleLocationNode>{
       for (final location in locations)
         if (!location.deleted && location.id != null) location.id!: location,
@@ -217,20 +222,23 @@ class _InventoryCheckSaleLocationPickerSheetState
     final selected = <String, _PickerNode>{..._selectedLocations};
     _PickerNode? firstInitialNode;
     for (final node in _allNodes()) {
+      final isInitialById = initialIds.contains(node.locationId);
       final location = binsById[node.locationId!];
       final searchText = (location?.searchText ?? '')
           .toUpperCase()
           .replaceAll(RegExp(r'[,;]+'), ' ');
       final nodeLabel = node.label.trim().toUpperCase();
-      final matchedCode = cellCodes.firstWhere(
-        (code) =>
-            nodeLabel == code ||
-            nodeLabel.startsWith('$code ') ||
-            nodeLabel.endsWith(' $code') ||
-            RegExp(r'(^|[^A-Z0-9])${RegExp.escape(code)}([^A-Z0-9]|$)')
-                .hasMatch(searchText),
-        orElse: () => '',
-      );
+      final matchedCode = isInitialById
+          ? nodeLabel
+          : cellCodes.firstWhere(
+              (code) =>
+                  nodeLabel == code ||
+                  nodeLabel.startsWith('$code ') ||
+                  nodeLabel.endsWith(' $code') ||
+                  RegExp(r'(^|[^A-Z0-9])${RegExp.escape(code)}([^A-Z0-9]|$)')
+                      .hasMatch(searchText),
+              orElse: () => '',
+            );
       if (matchedCode.isEmpty) continue;
       firstInitialNode ??= node;
       selected[node.key] = node;
@@ -238,6 +246,7 @@ class _InventoryCheckSaleLocationPickerSheetState
         expanded.add(node.pathParts.sublist(0, i).join(' > '));
       }
     }
+    if (cellCodes.isEmpty && initialIds.isEmpty) return;
     if (selected.length == _selectedLocations.length &&
         expanded.length == _expandedKeys.length) {
       return;

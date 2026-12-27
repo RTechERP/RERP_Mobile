@@ -59,6 +59,9 @@ abstract class _$InventoryCheckSaleStateCWProxy {
   InventoryCheckSaleState warehouseLocations(
       List<SaleLocationNode> warehouseLocations);
 
+  InventoryCheckSaleState productLocations(
+      Map<int, List<SaleProductLocation>> productLocations);
+
   InventoryCheckSaleState sheetCountId(int? sheetCountId);
 
   InventoryCheckSaleState locationFilter(String? locationFilter);
@@ -124,6 +127,7 @@ abstract class _$InventoryCheckSaleStateCWProxy {
     InventoryCountSaleSheet? sheet,
     List<InventoryCountSaleSheetItem>? allSheetItems,
     List<SaleLocationNode>? warehouseLocations,
+    Map<int, List<SaleProductLocation>>? productLocations,
     int? sheetCountId,
     String? locationFilter,
     bool? isLoadingSheet,
@@ -248,6 +252,11 @@ class _$InventoryCheckSaleStateCWProxyImpl
       this(warehouseLocations: warehouseLocations);
 
   @override
+  InventoryCheckSaleState productLocations(
+          Map<int, List<SaleProductLocation>> productLocations) =>
+      this(productLocations: productLocations);
+
+  @override
   InventoryCheckSaleState sheetCountId(int? sheetCountId) =>
       this(sheetCountId: sheetCountId);
 
@@ -345,6 +354,7 @@ class _$InventoryCheckSaleStateCWProxyImpl
     Object? sheet = const $CopyWithPlaceholder(),
     Object? allSheetItems = const $CopyWithPlaceholder(),
     Object? warehouseLocations = const $CopyWithPlaceholder(),
+    Object? productLocations = const $CopyWithPlaceholder(),
     Object? sheetCountId = const $CopyWithPlaceholder(),
     Object? locationFilter = const $CopyWithPlaceholder(),
     Object? isLoadingSheet = const $CopyWithPlaceholder(),
@@ -467,6 +477,11 @@ class _$InventoryCheckSaleStateCWProxyImpl
           ? _value.warehouseLocations
           // ignore: cast_nullable_to_non_nullable
           : warehouseLocations as List<SaleLocationNode>,
+      productLocations: productLocations == const $CopyWithPlaceholder() ||
+              productLocations == null
+          ? _value.productLocations
+          // ignore: cast_nullable_to_non_nullable
+          : productLocations as Map<int, List<SaleProductLocation>>,
       sheetCountId: sheetCountId == const $CopyWithPlaceholder()
           ? _value.sheetCountId
           // ignore: cast_nullable_to_non_nullable
