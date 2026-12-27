@@ -4111,11 +4111,11 @@ mixin _$InventoryCountSaleSheetItem {
 
   /// Tồn thực tế của sản phẩm (`InventoryQuantity`).
   ///
-  /// Đây là tổng tồn dùng để tính chênh lệch kiểm kê và là tổng phải
-  /// khớp khi phân bổ số lượng theo nhiều vị trí — xem
-  /// `totalStockQuantity`.
+  /// Có thể nhận số nguyên hoặc số thập phân (`.xx`) từ API nên lưu `double`
+  /// để không mất phần lẻ khi parse — đây là tổng tồn dùng để tính chênh lệch
+  /// kiểm kê và là tổng phải khớp khi phân bổ số lượng theo nhiều vị trí.
   @JsonKey(name: 'InventoryQuantity')
-  int get numberInStore => throw _privateConstructorUsedError;
+  double get numberInStore => throw _privateConstructorUsedError;
 
   /// Tổng tồn đã chốt của lần kiểm trước (`TotalQuantityLastActual`).
   ///
@@ -4189,7 +4189,7 @@ abstract class $InventoryCountSaleSheetItemCopyWith<$Res> {
       @JsonKey(name: 'HasLocationLedger') bool? hasLocationLedger,
       @JsonKey(name: 'IsComplete') bool isComplete,
       @JsonKey(name: 'Serial') String? serial,
-      @JsonKey(name: 'InventoryQuantity') int numberInStore,
+      @JsonKey(name: 'InventoryQuantity') double numberInStore,
       @JsonKey(name: 'TotalQuantityLastActual') double? totalQuantityLastActual,
       @JsonKey(name: 'LocationQty') double? locationQty,
       @JsonKey(name: 'LocationCount') int? locationCount,
@@ -4323,7 +4323,7 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
       numberInStore: null == numberInStore
           ? _value.numberInStore
           : numberInStore // ignore: cast_nullable_to_non_nullable
-              as int,
+              as double,
       totalQuantityLastActual: freezed == totalQuantityLastActual
           ? _value.totalQuantityLastActual
           : totalQuantityLastActual // ignore: cast_nullable_to_non_nullable
@@ -4390,7 +4390,7 @@ abstract class _$$InventoryCountSaleSheetItemImplCopyWith<$Res>
       @JsonKey(name: 'HasLocationLedger') bool? hasLocationLedger,
       @JsonKey(name: 'IsComplete') bool isComplete,
       @JsonKey(name: 'Serial') String? serial,
-      @JsonKey(name: 'InventoryQuantity') int numberInStore,
+      @JsonKey(name: 'InventoryQuantity') double numberInStore,
       @JsonKey(name: 'TotalQuantityLastActual') double? totalQuantityLastActual,
       @JsonKey(name: 'LocationQty') double? locationQty,
       @JsonKey(name: 'LocationCount') int? locationCount,
@@ -4523,7 +4523,7 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
       numberInStore: null == numberInStore
           ? _value.numberInStore
           : numberInStore // ignore: cast_nullable_to_non_nullable
-              as int,
+              as double,
       totalQuantityLastActual: freezed == totalQuantityLastActual
           ? _value.totalQuantityLastActual
           : totalQuantityLastActual // ignore: cast_nullable_to_non_nullable
@@ -4702,12 +4702,12 @@ class _$InventoryCountSaleSheetItemImpl
 
   /// Tồn thực tế của sản phẩm (`InventoryQuantity`).
   ///
-  /// Đây là tổng tồn dùng để tính chênh lệch kiểm kê và là tổng phải
-  /// khớp khi phân bổ số lượng theo nhiều vị trí — xem
-  /// `totalStockQuantity`.
+  /// Có thể nhận số nguyên hoặc số thập phân (`.xx`) từ API nên lưu `double`
+  /// để không mất phần lẻ khi parse — đây là tổng tồn dùng để tính chênh lệch
+  /// kiểm kê và là tổng phải khớp khi phân bổ số lượng theo nhiều vị trí.
   @override
   @JsonKey(name: 'InventoryQuantity')
-  final int numberInStore;
+  final double numberInStore;
 
   /// Tổng tồn đã chốt của lần kiểm trước (`TotalQuantityLastActual`).
   ///
@@ -4892,7 +4892,7 @@ abstract class _InventoryCountSaleSheetItem
       @JsonKey(name: 'HasLocationLedger') final bool? hasLocationLedger,
       @JsonKey(name: 'IsComplete') final bool isComplete,
       @JsonKey(name: 'Serial') final String? serial,
-      @JsonKey(name: 'InventoryQuantity') final int numberInStore,
+      @JsonKey(name: 'InventoryQuantity') final double numberInStore,
       @JsonKey(name: 'TotalQuantityLastActual')
       final double? totalQuantityLastActual,
       @JsonKey(name: 'LocationQty') final double? locationQty,
@@ -5011,11 +5011,11 @@ abstract class _InventoryCountSaleSheetItem
 
   /// Tồn thực tế của sản phẩm (`InventoryQuantity`).
   ///
-  /// Đây là tổng tồn dùng để tính chênh lệch kiểm kê và là tổng phải
-  /// khớp khi phân bổ số lượng theo nhiều vị trí — xem
-  /// `totalStockQuantity`.
+  /// Có thể nhận số nguyên hoặc số thập phân (`.xx`) từ API nên lưu `double`
+  /// để không mất phần lẻ khi parse — đây là tổng tồn dùng để tính chênh lệch
+  /// kiểm kê và là tổng phải khớp khi phân bổ số lượng theo nhiều vị trí.
   @JsonKey(name: 'InventoryQuantity')
-  int get numberInStore;
+  double get numberInStore;
   @override
 
   /// Tổng tồn đã chốt của lần kiểm trước (`TotalQuantityLastActual`).

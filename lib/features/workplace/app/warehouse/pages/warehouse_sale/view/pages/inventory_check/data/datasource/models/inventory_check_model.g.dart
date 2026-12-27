@@ -330,7 +330,7 @@ _$InventoryCountSaleSheetItemImpl _$$InventoryCountSaleSheetItemImplFromJson(
       hasLocationLedger: json['HasLocationLedger'] as bool?,
       isComplete: json['IsComplete'] as bool? ?? false,
       serial: json['Serial'] as String?,
-      numberInStore: (json['InventoryQuantity'] as num?)?.toInt() ?? 0,
+      numberInStore: (json['InventoryQuantity'] as num?)?.toDouble() ?? 0,
       totalQuantityLastActual:
           (json['TotalQuantityLastActual'] as num?)?.toDouble(),
       locationQty: (json['LocationQty'] as num?)?.toDouble(),

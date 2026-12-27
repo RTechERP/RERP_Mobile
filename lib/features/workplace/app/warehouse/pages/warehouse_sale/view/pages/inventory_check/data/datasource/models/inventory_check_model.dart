@@ -402,10 +402,10 @@ class InventoryCountSaleSheetItem with _$InventoryCountSaleSheetItem {
 
     /// Tồn thực tế của sản phẩm (`InventoryQuantity`).
     ///
-    /// Đây là tổng tồn dùng để tính chênh lệch kiểm kê và là tổng phải
-    /// khớp khi phân bổ số lượng theo nhiều vị trí — xem
-    /// `totalStockQuantity`.
-    @JsonKey(name: 'InventoryQuantity') @Default(0) int numberInStore,
+    /// Có thể nhận số nguyên hoặc số thập phân (`.xx`) từ API nên lưu `double`
+    /// để không mất phần lẻ khi parse — đây là tổng tồn dùng để tính chênh lệch
+    /// kiểm kê và là tổng phải khớp khi phân bổ số lượng theo nhiều vị trí.
+    @JsonKey(name: 'InventoryQuantity') @Default(0) double numberInStore,
 
     /// Tổng tồn đã chốt của lần kiểm trước (`TotalQuantityLastActual`).
     ///
@@ -474,7 +474,7 @@ extension InventoryCountSaleSheetItemQuantity on InventoryCountSaleSheetItem {
   ///
   /// Chỉ dùng làm số kỳ vọng (tính chênh lệch) và tổng phải khớp khi phân
   /// bổ theo nhiều vị trí — không hiển thị ở ô "Tổng tồn".
-  double get totalStockQuantity => numberInStore.toDouble();
+  double get totalStockQuantity => numberInStore;
 
   /// Tồn vị trí của dòng này (`LocationQty`).
   ///

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/common/utils/dialog/dialog_service.dart';
 import 'package:rtc_erp/common/services/permissions/permission_service.dart';
 import 'package:rtc_erp/common/enums/index.dart';
 import 'package:rtc_erp/common/widgets/form/index.dart';
@@ -88,6 +89,7 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
     this.productLocations = const {},
     this.warehouseLocations = const [],
     this.productGroups = const [],
+    this.sheetItems = const [],
   });
 
   /// Dòng sản phẩm cần cập nhật kết quả kiểm kê.
@@ -120,6 +122,9 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
   /// Danh mục nhóm sản phẩm để giải mã mã tem vị trí khi chọn trong sơ đồ.
   final List<InventoryCheckSaleProductGroup> productGroups;
 
+  /// Toàn bộ dòng phiếu — để biết vị trí nào của sản phẩm đã xác nhận kiểm kê.
+  final List<InventoryCountSaleSheetItem> sheetItems;
+
   /// Mở bottom sheet. Trả về kết quả lưu vị trí / lưu số lượng, hoặc null nếu
   /// người dùng huỷ.
   static Future<Object?> show(
@@ -134,6 +139,7 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
     Map<int, List<SaleProductLocation>> productLocations = const {},
     List<SaleLocationNode> warehouseLocations = const [],
     List<InventoryCheckSaleProductGroup> productGroups = const [],
+    List<InventoryCountSaleSheetItem> sheetItems = const [],
   }) {
     return showModalBottomSheet<Object>(
       context: context,
@@ -150,6 +156,7 @@ class InventoryCheckSaleSheetItemEditSheet extends StatefulWidget {
         productLocations: productLocations,
         warehouseLocations: warehouseLocations,
         productGroups: productGroups,
+        sheetItems: sheetItems,
       ),
     );
   }
@@ -185,8 +192,20 @@ class _InventoryCheckSaleSheetItemEditSheetState
   /// (`replaceExisting: true`), nên bỏ tick ô nào là ô đó được loại bỏ.
   List<InventoryCheckSalePickedLocation>? _selectedLocations;
 
-  /// Đã xác nhận picker vị trí hay chưa.
+  /// Đã xác nhận picker / phân bổ vị trí hay chưa.
+  ///
+  /// Khác với danh sách tick sẵn ban đầu: sản phẩm có 2+ vị trí được tick sẵn
+  /// trên giao diện nhưng chưa từng xác nhận thì vẫn là `false`, nên bấm
+  /// "Lưu số lượng" sẽ không gọi `assign-product-locations` nếu người dùng
+  /// bỏ hết tick hoặc không đổi gì.
   bool _hasPickedLocations = false;
+
+  /// Trạng thái lựa chọn trước khi mở picker/phân bổ, để khôi phục khi huỷ.
+  ({List<InventoryCheckSalePickedLocation>? locations, bool confirmed})
+      _selectionBeforeEdit = (locations: null, confirmed: false);
+
+  /// Phân bổ trước khi mở picker/phân bổ, để khôi phục khi huỷ.
+  Map<int, double> _draftQuantitiesBeforeEdit = {};
 
   /// Số lượng phân bổ thủ công theo từng vị trí (key = id vị trí).
   ///
@@ -202,23 +221,17 @@ class _InventoryCheckSaleSheetItemEditSheetState
   /// bấm nhầm.
   bool get _locationChanged {
     if (!_hasPickedLocations) return false;
-
-    String codeOf(String raw) {
-      final match = RegExp(
-        r'[A-Za-z]+\d+(?:\.[A-Za-z0-9]+)*',
-      ).firstMatch(raw.trim());
-      return (match?.group(0) ?? raw.trim()).toUpperCase();
-    }
-
-    final original = {
-      for (final raw in _originalLocationNames()) codeOf(raw),
-    }..remove('');
     final selected = {
       for (final picked
           in _selectedLocations ?? const <InventoryCheckSalePickedLocation>[])
-        codeOf(picked.label.split('›').last),
+        InventoryCheckSaleState.normalizeLocationCellCode(
+          picked.label.split('›').last,
+        ),
     }..remove('');
-
+    final original = {
+      for (final raw in _originalLocationNames())
+        InventoryCheckSaleState.normalizeLocationCellCode(raw),
+    }..remove('');
     return selected.length != original.length ||
         !selected.every(original.contains);
   }
@@ -293,8 +306,11 @@ class _InventoryCheckSaleSheetItemEditSheetState
         : initialLocations.length >= 2
             ? initialLocations
             : null;
-    _hasPickedLocations =
-        widget.stagedHasPickedLocations || initialLocations.length >= 2;
+    _hasPickedLocations = widget.stagedHasPickedLocations;
+    _selectionBeforeEdit = (
+      locations: _selectedLocations,
+      confirmed: _hasPickedLocations,
+    );
     _draftQuantities = {
       ..._prefillQuantitiesFromSheet(initialLocations),
       ...widget.stagedLocationQuantities,
@@ -329,6 +345,9 @@ class _InventoryCheckSaleSheetItemEditSheetState
       widget.item.displayTotalStockQuantity ?? widget.item.totalStockQuantity;
 
   /// Sản phẩm còn tồn và đã chọn từ 2 vị trí: phải nhập phân bổ thủ công.
+  ///
+  /// Chỉ áp dụng khi người dùng đã xác nhận picker/phân bổ, hoặc đã có nháp
+  /// phân bổ từ trước — tick sẵn ban đầu không bắt buộc phải mở sheet phân bổ.
   bool get _requiresAllocation {
     final locations = _hasPickedLocations
         ? (_selectedLocations ?? const [])
@@ -363,10 +382,12 @@ class _InventoryCheckSaleSheetItemEditSheetState
     return saleAssignAllocationMatches(sum, total);
   }
 
-  /// Chỉ giữ phân bổ của các vị trí còn đang chọn.
+  /// Chỉ giữ phân bổ của các vị trí còn đang chọn và nạp lại `LocationQty`
+  /// từ phiếu cho ô mới tick (tránh mất tồn vị trí cũ khi bỏ rồi tick lại).
   void _pruneDraftQuantities(List<InventoryCheckSalePickedLocation> picked) {
     final keepIds = {for (final p in picked) p.id};
     _draftQuantities.removeWhere((id, _) => !keepIds.contains(id));
+    _draftQuantities.addAll(_prefillQuantitiesFromSheet(picked));
   }
 
   /// Mở bottom sheet phân bổ riêng và nhận kết quả về nháp.
@@ -386,9 +407,19 @@ class _InventoryCheckSaleSheetItemEditSheetState
       productGroups: widget.productGroups,
       pickedLocations: picked,
       initialQuantities: prefill,
+      sheetItems: widget.sheetItems,
     );
-    if (!mounted || result == null) return;
+    if (!mounted || result == null) {
+      // Huỷ sheet phân bổ → khôi phục lựa chọn trước khi mở picker/phân bổ.
+      setState(() {
+        _selectedLocations = _selectionBeforeEdit.locations;
+        _hasPickedLocations = _selectionBeforeEdit.confirmed;
+        _draftQuantities = {..._draftQuantitiesBeforeEdit};
+      });
+      return;
+    }
     setState(() {
+      _hasPickedLocations = true;
       _selectedLocations = result.pickedLocations.isNotEmpty
           ? result.pickedLocations
           : _selectedLocations;
@@ -553,7 +584,7 @@ class _InventoryCheckSaleSheetItemEditSheetState
                     _buildQuantityField(),
                     const SizedBox(height: 12),
                     _buildLocationField(),
-                    if (_requiresAllocation) ...[
+                    if (_hasPickedLocations && (_selectedLocations?.length ?? 0) >= 2) ...[
                       const SizedBox(height: 12),
                       _buildAllocationEntry(),
                     ],
@@ -843,6 +874,48 @@ class _InventoryCheckSaleSheetItemEditSheetState
     return labels.join(', ');
   }
 
+  /// Vị trí đã xác nhận kiểm kê (`HasCounted` / `IsComplete`) của sản phẩm,
+  /// ưu tiên dòng khớp với lựa chọn hiện tại (vd đang kiểm ở E4.2 thì lấy
+  /// E4.2 thay vì dòng E4.1 đầu tiên trong phiếu).
+  String? _countedLocationOfProduct(Iterable<String> keepCodes) {
+    final labelsById = _locationLabelsById();
+    final preferred = <String>[];
+    final fallback = <String>[];
+    for (final sheetItem in widget.sheetItems) {
+      if (sheetItem.productSaleId != widget.item.productSaleId) continue;
+      if (!sheetItem.hasCounted && !sheetItem.isComplete) continue;
+      final id = sheetItem.locationId;
+      final code = InventoryCheckSaleState.normalizeLocationCellCode(
+        (id != null && id > 0 ? labelsById[id] : null) ??
+            sheetItem.addressBox ??
+            sheetItem.locationName ??
+            '',
+      );
+      if (code.isEmpty) continue;
+      if (keepCodes.contains(code)) {
+        preferred.add(code);
+      } else {
+        fallback.add(code);
+      }
+    }
+    return preferred.firstWhere(
+      (code) => keepCodes.contains(code),
+      orElse: () => fallback.isNotEmpty ? fallback.first : '',
+    );
+  }
+
+  /// Cảnh báo vị trí đã kiểm kê sắp bị bỏ tick qua [DialogService].
+  Future<void> _showCountedLocationRemovedWarning(
+    String countedLocation,
+    String removedLocation,
+  ) async {
+    await DialogService.showCountedLocationRemovedWarning(
+      context: context,
+      countedLocation: countedLocation,
+      removedLocation: removedLocation,
+    );
+  }
+
   /// Mở sheet chọn vị trí và cập nhật danh sách vị trí mới chọn.
   Future<void> _openLocationPicker() async {
     final warehouseId = widget.warehouseId;
@@ -853,6 +926,14 @@ class _InventoryCheckSaleSheetItemEditSheetState
       return;
     }
 
+    /// Lưu lại trạng thái trước khi mở picker để huỷ sheet phân bổ có thể
+    /// khôi phục nguyên lựa chọn.
+    _selectionBeforeEdit = (
+      locations: _selectedLocations,
+      confirmed: _hasPickedLocations,
+    );
+    _draftQuantitiesBeforeEdit = {..._draftQuantities};
+
     final selected = await InventoryCheckSaleLocationPickerSheet.show(
       context,
       warehouseId: warehouseId,
@@ -861,6 +942,48 @@ class _InventoryCheckSaleSheetItemEditSheetState
       productGroups: widget.productGroups,
     );
     if (!mounted || selected == null) return;
+
+    final keepCodes = {
+      for (final p in selected)
+        InventoryCheckSaleState.normalizeLocationCellCode(
+          p.label.split('›').last,
+        ),
+    }..remove('');
+
+    /// Bỏ tick vị trí của sản phẩm đã kiểm kê → cảnh báo và hoàn tác nguyên
+    /// lựa chọn trước đó (không áp dụng lựa chọn mới, không gọi API).
+    final countedLocation = _countedLocationOfProduct(keepCodes);
+    if (countedLocation != null && countedLocation.isNotEmpty) {
+      final removedCode = (() {
+        for (final link
+            in widget.productLocations[widget.item.productSaleId] ??
+                const <SaleProductLocation>[]) {
+          final label = _locationLabelsById()[link.locationId];
+          final code = InventoryCheckSaleState.normalizeLocationCellCode(
+            label ?? link.locationName ?? '',
+          );
+          if (code.isNotEmpty && !keepCodes.contains(code)) return code;
+        }
+        for (final sheetItem in widget.sheetItems) {
+          if (sheetItem.productSaleId != widget.item.productSaleId) continue;
+          final code = InventoryCheckSaleState.normalizeLocationCellCode(
+            sheetItem.addressBox ?? sheetItem.locationName ?? '',
+          );
+          if (code.isNotEmpty && !keepCodes.contains(code)) return code;
+        }
+        return '';
+      })();
+      if (removedCode.isNotEmpty && removedCode != countedLocation) {
+        await _showCountedLocationRemovedWarning(countedLocation, removedCode);
+        if (!mounted) return;
+        setState(() {
+          _selectedLocations = _selectionBeforeEdit.locations;
+          _hasPickedLocations = _selectionBeforeEdit.confirmed;
+          _draftQuantities = {..._draftQuantitiesBeforeEdit};
+        });
+        return;
+      }
+    }
 
     /// Lưu nguyên danh sách xác nhận: bỏ tick ô nào thì ô đó không còn được
     /// gửi lên API gán vị trí nữa.
@@ -1191,6 +1314,7 @@ class InventoryCheckSaleAllocationSheet extends StatefulWidget {
     this.warehouseId,
     this.productGroups = const [],
     this.initialQuantities = const {},
+    this.sheetItems = const [],
   });
 
   /// Dòng sản phẩm cần phân bổ (lấy tên + tồn để đối chiếu tổng).
@@ -1208,6 +1332,9 @@ class InventoryCheckSaleAllocationSheet extends StatefulWidget {
   /// Số lượng đã nhập trước đó để prefill (0/trống hiện hint `0`).
   final Map<int, double> initialQuantities;
 
+  /// Toàn bộ dòng phiếu — để kiểm tra vị trí bị xoá đã xác nhận kiểm kê chưa.
+  final List<InventoryCountSaleSheetItem> sheetItems;
+
   /// Mở sheet và chờ kết quả phân bổ.
   static Future<InventoryCheckSaleAllocationResult?> show(
     BuildContext context, {
@@ -1216,6 +1343,7 @@ class InventoryCheckSaleAllocationSheet extends StatefulWidget {
     int? warehouseId,
     List<InventoryCheckSaleProductGroup> productGroups = const [],
     Map<int, double> initialQuantities = const {},
+    List<InventoryCountSaleSheetItem> sheetItems = const [],
   }) {
     return showModalBottomSheet<InventoryCheckSaleAllocationResult?>(
       context: context,
@@ -1229,6 +1357,7 @@ class InventoryCheckSaleAllocationSheet extends StatefulWidget {
         warehouseId: warehouseId,
         productGroups: productGroups,
         initialQuantities: initialQuantities,
+        sheetItems: sheetItems,
       ),
     );
   }
@@ -1298,9 +1427,45 @@ class _InventoryCheckSaleAllocationSheetState
   /// Xoá vị trí [locationId] kèm phân bổ của nó.
   ///
   /// Số lượng của ô bị xoá không chuyển sang ô khác (ô còn lại như E4.2 giữ
-  /// nguyên phân bổ); ô mới thêm tự nhập số để tổng khớp tồn.
-  void _removeLocation(int locationId) {
+  /// nguyên phân bổ); ô mới thêm tự nhập số để tổng khớp tồn. Nếu sản phẩm đã
+  /// xác nhận kiểm kê ở vị trí khác thì cảnh báo "vị trí XX đã kiểm kê, xoá YY
+  /// sẽ gây chênh lệch" và hoàn tác (không xoá).
+  Future<void> _removeLocation(int locationId) async {
     if (_locations.length <= 1) return;
+    final removedCode = InventoryCheckSaleState.normalizeLocationCellCode(
+      _locations.firstWhere((p) => p.id == locationId).label.split('›').last,
+    );
+    final keepCodes = {
+      for (final picked in _locations)
+        if (picked.id != locationId)
+          InventoryCheckSaleState.normalizeLocationCellCode(
+            picked.label.split('›').last,
+          ),
+    }..remove('');
+    String? countedCode;
+    for (final sheetItem in widget.sheetItems) {
+      if (sheetItem.productSaleId != widget.item.productSaleId) continue;
+      if (!sheetItem.hasCounted && !sheetItem.isComplete) continue;
+      final code = InventoryCheckSaleState.normalizeLocationCellCode(
+        sheetItem.addressBox ?? sheetItem.locationName ?? '',
+      );
+      if (code.isNotEmpty) {
+        countedCode = code;
+        if (keepCodes.contains(code)) break;
+      }
+    }
+    if (countedCode != null &&
+        countedCode.isNotEmpty &&
+        countedCode != removedCode) {
+      await DialogService.showCountedLocationRemovedWarning(
+        context: context,
+        countedLocation: countedCode,
+        removedLocation: removedCode,
+      );
+      if (!mounted) return;
+      // Hoàn tác: giữ nguyên vị trí, không xoá.
+      return;
+    }
     final remaining = [
       for (final picked in _locations) if (picked.id != locationId) picked,
     ];

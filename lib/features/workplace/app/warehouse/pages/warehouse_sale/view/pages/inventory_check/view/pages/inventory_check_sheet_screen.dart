@@ -1219,6 +1219,7 @@ class _InventoryCheckSaleSheetScreenState
         productLocations: bloc.state.productLocations,
         warehouseLocations: bloc.state.warehouseLocations,
         productGroups: productGroups,
+        sheetItems: bloc.state.allSheetItems,
       );
     } finally {
       _isItemSheetOpen = false;

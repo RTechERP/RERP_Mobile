@@ -225,7 +225,7 @@ class InventoryCountSaleStagedEdit {
   final int locationId;
 
   /// Số lượng kỳ vọng tại vị trí này (`InventoryQuantity` từ phiếu).
-  final int inventoryQuantity;
+  final double inventoryQuantity;
 
   /// Tổng tồn thực tế của cả sản phẩm (`TotalQuantityLastActual` từ phiếu).
   ///
@@ -263,13 +263,18 @@ class InventoryCountSaleStagedEdit {
   ///
   /// Server khớp theo cặp `(ProductSaleID, LocationID)` và chốt hoàn thành
   /// luôn dòng vị trí đó khi `IsComplete = true` nên cả hai trường đều phải
-  /// có mặt. `QuantityActual` là số nguyên.
+  /// có mặt.
+  ///
+  /// `save-count-details` khai báo `InventoryQuantity` là `Nullable<int>`,
+  /// nên dù model phiếu giữ `double` để đọc được `.xx`, khi gửi phải ép về
+  /// `int` (làm tròn) nếu không server trả 400. `QuantityActual` giữ nguyên
+  /// phần thập phân (`.xx`) nếu có.
   Map<String, dynamic> toJson() => {
     'ID': itemId,
     'ProductSaleID': productSaleId,
     'LocationID': locationId,
-    'InventoryQuantity': inventoryQuantity,
-    'QuantityActual': quantityActual.round(),
+    'InventoryQuantity': inventoryQuantity.round(),
+    'QuantityActual': quantityActual,
     'Note': note,
     'IsComplete': isComplete,
   };
@@ -907,11 +912,6 @@ class InventoryCheckSaleState extends BaseBlocState {
         .toList();
   }
 
-  /// Dòng sản phẩm đã được kiểm hay chưa.
-  ///
-  /// Chỉ lấy theo kết quả server trả về ([InventoryCountSaleSheetItem.hasCounted]).
-  /// Sản phẩm vừa quét mã (đang nằm trong nháp) không tính là đã kiểm — nháp
-  /// chỉ thành "đã kiểm" sau khi bấm "Xác nhận đã kiểm vị trí" và server lưu.
   bool isCounted(InventoryCountSaleSheetItem item) => item.hasCounted;
 
   /// Dòng sản phẩm có vị trí kho hay không.
@@ -998,9 +998,9 @@ class InventoryCheckSaleState extends BaseBlocState {
   }
 
   /// Trích mã ô ngắn từ tên/đường dẫn vị trí (vd `Kho Dự án > ... > Kệ E4.1`
-  /// → `E4.1`, `E4.2` → `E4.2`) để "Vị trí khác" luôn hiển thị gọn và khử
-  /// trùng được giữa `AddressBox` và `LocationName`.
-  static String _cellCodeOf(String raw) {
+  /// → `E4.1`, `E4.2` → `E4.2`) để "Vị trí khác" luôn hiển thị gọn, khử
+  /// trùng được giữa `AddressBox` và `LocationName`, và so sánh vị trí chính xác.
+  static String normalizeLocationCellCode(String raw) {
     final text = normalizeLocationName(raw);
     if (text.isEmpty) return '';
     final matches = RegExp(
@@ -1013,10 +1013,10 @@ class InventoryCheckSaleState extends BaseBlocState {
   /// trong phiếu, chuẩn hoá về mã ô ngắn và loại trùng / loại ô hiện tại.
   /// Không gọi thêm API.
   List<String> displayOtherLocationsOf(InventoryCountSaleSheetItem item) {
-    final current = _cellCodeOf(displayLocationOf(item) ?? '');
+    final current = normalizeLocationCellCode(displayLocationOf(item) ?? '');
     final others = <String>[];
     void add(String raw) {
-      final text = _cellCodeOf(raw);
+      final text = normalizeLocationCellCode(raw);
       if (text.isNotEmpty && text != current && !others.contains(text)) {
         others.add(text);
       }

@@ -827,7 +827,7 @@ class InventoryCheckSaleBloc
     if (a == null || b == null) return false;
     if (a.length != b.length) return false;
     for (final entry in a.entries) {
-      if (b[entry.key] != entry.value) return false;
+      if (((b[entry.key] ?? 0) - entry.value).abs() > 0.000001) return false;
     }
     return true;
   }
@@ -891,11 +891,12 @@ class InventoryCheckSaleBloc
       return;
     }
 
-    /// Đúng danh sách vị trí người dùng xác nhận trong picker, không gộp
-    /// thêm vị trí cũ nào — trùng khớp `effectiveLocationIds` ở
-    /// `_onConfirmAssign` bên chuyển đổi vị trí. Với `replaceExisting: true`,
-    /// bỏ tick ô nào là ô đó bị gỡ trên server.
-    final locationIds = pickedIds;
+    /// Đúng danh sách vị trí người dùng xác nhận trong picker (khử trùng id
+    /// để payload không gửi cùng `LocationID` nhiều lần), không gộp thêm vị
+    /// trí cũ nào — trùng khớp `effectiveLocationIds` ở `_onConfirmAssign` bên
+    /// chuyển đổi vị trí. Với `replaceExisting: true`, bỏ tick ô nào là ô đó
+    /// bị gỡ trên server.
+    final locationIds = {...pickedIds}.toList();
 
     /// Dựng `locationQuantities` y hệt `_buildAssignLocationQuantities` bên
     /// chuyển đổi vị trí:

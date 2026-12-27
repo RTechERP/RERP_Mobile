@@ -1083,6 +1083,63 @@ class DialogService {
     return confirmed;
   }
 
+  /// Cảnh báo khi bỏ tick / xoá vị trí của sản phẩm đã xác nhận kiểm kê.
+  ///
+  /// [countedLocation] là vị trí đã kiểm kê của sản phẩm, [removedLocation] là
+  /// vị trí đang bị bỏ tick / xoá — xoá sẽ làm tồn dồn về ô còn lại và gây
+  /// lệch số liệu kiểm kê. Chỉ có nút "Đã hiểu".
+  static Future<void> showCountedLocationRemovedWarning({
+    required BuildContext context,
+    required String countedLocation,
+    required String removedLocation,
+    String buttonLabel = 'Đã hiểu',
+  }) async {
+    await BaseDialog.oneOptionDialog(
+      context: context,
+      image: const Icon(
+        Icons.warning_amber_rounded,
+        size: 64,
+        color: AppColors.stateWarningColor,
+      ),
+      title: 'Không thể bỏ vị trí này',
+      descriptionWidget: RichText(
+        textAlign: TextAlign.center,
+        text: TextSpan(
+          style: AppStyles.body2.copyWith(
+            color: AppColors.textSecondaryColor,
+          ),
+          children: [
+            const TextSpan(text: 'Vị trí '),
+            TextSpan(
+              text: countedLocation,
+              style: const TextStyle(
+                color: AppColors.stateSuccessColor,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const TextSpan(
+              text: ' cũng đang có sản phẩm này và đã được kiểm kê.\n'
+                  'Nếu bỏ / xoá vị trí ',
+            ),
+            TextSpan(
+              text: removedLocation,
+              style: const TextStyle(
+                color: AppColors.stateErrorColor,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const TextSpan(
+              text: ' thì tồn sẽ dồn sang vị trí còn lại, làm chênh lệch '
+                  'số liệu kiểm kê. Vui lòng giữ nguyên vị trí đã chọn.',
+            ),
+          ],
+        ),
+      ),
+      contentButton: buttonLabel,
+      onTapFunc: () => onBack(context),
+    );
+  }
+
   /// Dialog xác nhận hoàn thành / mở lại một đợt kiểm kê.
   ///
   /// [isComplete] = `true` → xác nhận hoàn thành (cache số lượng tồn kho &
