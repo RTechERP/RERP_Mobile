@@ -33,7 +33,7 @@ class InventoryCheckSaleProductGroupList extends StatelessWidget {
   final int totalItems;
 
   /// Tổng tồn kho của các sản phẩm trong phiếu (hiển thị ở dòng tổng quan).
-  final int stockTotal;
+  final double stockTotal;
 
   /// Callback chọn nhóm sản phẩm.
   final ValueChanged<InventorySheetProductGroupSale> onSelectGroup;

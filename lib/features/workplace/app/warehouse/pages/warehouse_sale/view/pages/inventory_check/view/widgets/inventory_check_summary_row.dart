@@ -18,8 +18,8 @@ class InventoryCheckSaleSummaryRow extends StatelessWidget {
   /// Tổng số sản phẩm.
   final int totalItems;
 
-  /// Tổng tồn kho của các sản phẩm.
-  final int stockTotal;
+  /// Tổng tồn kho của các sản phẩm (`TotalQuantityLastActual`).
+  final double stockTotal;
 
   /// Khoảng cách ngoài (mỗi nơi dùng cần lề khác nhau).
   final EdgeInsetsGeometry margin;
@@ -63,7 +63,9 @@ class InventoryCheckSaleSummaryRow extends StatelessWidget {
 /// Nhóm hàng nghìn bằng dấu phẩy: 30335 -> 30,335.
 ///
 /// Ép locale `en` để không phụ thuộc locale đang chạy của app (vi_VN sẽ ra dấu chấm).
-String _groupThousands(int value) => NumberFormat('#,###', 'en').format(value);
+/// Phần thập phân (nếu có từ `TotalQuantityLastActual`) hiển thị tối đa 2 chữ số.
+String _groupThousands(double value) =>
+    NumberFormat('#,###.##', 'en').format(value);
 
 /// Một ô số liệu trong dòng tổng quan: nhãn nhỏ trên, giá trị lớn đậm dưới.
 class _SummaryCell extends StatelessWidget {

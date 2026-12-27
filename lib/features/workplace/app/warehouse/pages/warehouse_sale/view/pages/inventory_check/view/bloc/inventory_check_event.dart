@@ -52,6 +52,13 @@ class InventoryCheckSaleEvent with _$InventoryCheckSaleEvent {
   /// Lấy phiếu kiểm kê kèm danh sách sản phẩm đã kiểm kê.
   const factory InventoryCheckSaleEvent.fetchSheet(int countId) = _FetchSheet;
 
+  /// Tải lại dữ liệu phiếu kiểm kê nhưng **giữ nguyên** trạng thái đang xem
+  /// (nhóm sản phẩm, vị trí đang lọc, từ khoá, bộ lọc, nháp đã nhập).
+  ///
+  /// Dùng cho nút tải lại cây danh sách vị trí: chỉ đồng bộ lại số liệu từ
+  /// server, không đưa người dùng về đầu flow.
+  const factory InventoryCheckSaleEvent.reloadSheet() = _ReloadSheet;
+
   /// Chọn một vị trí cụ thể để lọc danh sách sản phẩm.
   ///
   /// [name] = `null` → bỏ lọc; [kNoLocationFilter] → sản phẩm chưa có vị trí;
@@ -83,10 +90,13 @@ class InventoryCheckSaleEvent with _$InventoryCheckSaleEvent {
   /// Lưu kết quả kiểm kê thực tế cho các dòng sản phẩm trong phiếu.
   ///
   /// [changedItems] là danh sách dòng chi tiết cần cập nhật, mỗi dòng gồm
-  /// `ID`, `ProductRTCID`, `QuantityActual`, `Note`.
+  /// `ID`, `ProductSaleID`, `QuantityActual`, `Note`. [submittedRowKeys] là
+  /// khoá các dòng nháp đã gửi (chỉ xoá đúng những dòng này khi lưu thành
+  /// công, giữ lại nháp của vị trí khác).
   const factory InventoryCheckSaleEvent.saveCountDetails({
     required int countId,
     required List<Map<String, dynamic>> changedItems,
+    @Default(<String>[]) List<String> submittedRowKeys,
   }) = _SaveCountDetails;
 
   /// Cập nhật nháp kết quả kiểm kê của 1 dòng sản phẩm (chưa gửi lên server).

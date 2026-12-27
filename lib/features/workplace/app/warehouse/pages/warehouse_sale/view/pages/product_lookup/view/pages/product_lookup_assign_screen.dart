@@ -6,8 +6,10 @@ import 'package:lottie/lottie.dart';
 import 'package:rtc_erp/base/network/errors/extension.dart';
 import 'package:rtc_erp/base/widgets/base_scaffold.dart';
 import 'package:rtc_erp/base/widgets/base_widget.dart';
+import 'package:rtc_erp/base/widgets/qr_barcode_scanner_page.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/common/enums/index.dart';
+import 'package:rtc_erp/common/services/device/pda_helper.dart';
 import 'package:rtc_erp/common/utils/navigation/navigation_utils.dart';
 import 'package:rtc_erp/common/utils/snack_bar_helper.dart';
 import 'package:rtc_erp/common/widgets/form/index.dart';
@@ -70,18 +72,103 @@ class _ProductLookupSaleAssignScreenState
   /// Từ khoá đang áp dụng cho cây vị trí (đã lowercase).
   String _treeKeyword = '';
 
+  /// Subscription nhận mã quét từ phần cứng PDA (nút trigger).
+  StreamSubscription<Map<String, dynamic>>? _scanSub;
+
+  /// Thiết bị hiện tại có phải PDA hay không (null = đang kiểm tra).
+  ///
+  /// PDA quét bằng nút trigger phần cứng nên không cần action quét QR bằng
+  /// camera; máy Android thường / iOS mới hiện nút quét QR trên AppBar.
+  bool? _isPda;
+
+  /// Sheet nhập phân bổ số lượng đang mở hay không (chặn quét chồng khi
+  /// đang nhập số cho nhiều vị trí).
+  bool _isAllocationSheetOpen = false;
+
+  /// Controller cuộn danh sách sản phẩm để nhảy tới dòng vừa quét.
+  final ScrollController _productListController = ScrollController();
+
+  /// Yêu cầu quét đã xử lý gần nhất (tránh cuộn/báo lại khi state đổi vì
+  /// lý do khác).
+  int _handledScanRequestId = 0;
+
   @override
   void initState() {
     super.initState();
     bloc.add(const ProductLookupSaleEvent.loadAssignInventories());
+    _checkPdaDevice();
   }
 
   @override
   void dispose() {
+    _scanSub?.cancel();
     _searchDebounce?.cancel();
     _searchController.dispose();
     _searchFocus.dispose();
+    _productListController.dispose();
     super.dispose();
+  }
+
+  /// Kiểm tra thiết bị 1 lần khi mở màn: PDA thì nghe trigger phần cứng,
+  /// máy thường thì hiện nút quét QR bằng camera trên AppBar.
+  Future<void> _checkPdaDevice() async {
+    final isPda = await PdaHelper.isPdaDevice();
+    if (!mounted) return;
+    setState(() => _isPda = isPda);
+    if (isPda) _startScanListening();
+  }
+
+  /// Bắt đầu nghe mã quét từ phần cứng PDA.
+  void _startScanListening() {
+    if (_scanSub != null || _isPda != true) return;
+    _scanSub = PdaHelper.scanStream.listen(_handleScanEvent);
+  }
+
+  /// Nhận sự kiện quét từ phần cứng PDA.
+  ///
+  /// Sự kiện bấm nút trigger không mang mã (mã đến ở event kế tiếp) nên bỏ
+  /// qua. Đang mở sheet phân bổ thì bỏ qua để không làm đổi lựa chọn giữa
+  /// lúc nhập số.
+  void _handleScanEvent(Map<String, dynamic> event) {
+    if (!mounted || _isAllocationSheetOpen) return;
+    if (event.containsKey('keyEvent')) return;
+
+    final code = event['code']?.toString().trim();
+    if (code == null || code.isEmpty) return;
+
+    _dispatchScannedCode(code);
+  }
+
+  /// Mã quét được đưa vào cùng 1 event như khi quét bằng camera để kết quả
+  /// xử lý hoàn toàn giống nhau: chọn sản phẩm khớp, giữ nguyên danh sách.
+  void _dispatchScannedCode(String code) {
+    if (_tabIndex != 0) setState(() => _tabIndex = 0);
+    bloc.add(ProductLookupSaleEvent.scanAssignProductCode(code));
+  }
+
+  /// Mở trang quét QR bằng camera để quét `ProductNewCode` (máy thường).
+  ///
+  /// Trên máy PDA, đầu đọc mã hoạt động qua nút quét (trigger) chứ không
+  /// qua camera → nhắc người dùng dùng trigger thay vì mở trang quét.
+  Future<void> _openProductScanner() async {
+    if (await PdaHelper.isPdaDevice()) {
+      if (!mounted) return;
+      showMessage(
+        context,
+        'Thiết bị PDA: vui lòng dùng nút quét (trigger) trên máy để quét mã ProductNewCode',
+        type: SnackBarType.info,
+      );
+      return;
+    }
+
+    if (!mounted) return;
+    final code = await QrBarcodeScannerPage.open(
+      context,
+      scanMode: ScanMode.all,
+      title: 'Quét mã sản phẩm (ProductNewCode)',
+    );
+    if (!mounted || code == null || code.trim().isEmpty) return;
+    _dispatchScannedCode(code);
   }
 
   /// Bật / tắt ô tìm kiếm từ action trên AppBar.
@@ -137,6 +224,16 @@ class _ProductLookupSaleAssignScreenState
                     onPressed: () => _openGroupFilterSheet(state),
                   ),
                 ),
+
+              /// Quét QR `ProductNewCode`: chỉ ở tab Sản phẩm; PDA đã có nút
+              /// trigger phần cứng nên chỉ máy thường mới hiện action camera,
+              /// chưa kiểm tra xong thiết bị thì ẩn để tránh nháy icon.
+              if (_tabIndex == 0 && _isPda == false)
+                IconButton(
+                  tooltip: 'Quét mã sản phẩm (ProductNewCode)',
+                  icon: const Icon(Icons.qr_code_scanner_outlined),
+                  onPressed: _openProductScanner,
+                ),
               IconButton(
                 tooltip: _isSearchOpen ? 'Đóng tìm kiếm' : 'Tìm kiếm',
                 icon: Icon(
@@ -165,9 +262,30 @@ class _ProductLookupSaleAssignScreenState
           body: BlocListener<ProductLookupSaleBloc, ProductLookupSaleState>(
             bloc: bloc,
             listenWhen: (prev, curr) =>
-                prev.assignMessage != curr.assignMessage &&
-                curr.assignMessage != null,
+                (prev.assignMessage != curr.assignMessage &&
+                    curr.assignMessage != null) ||
+                prev.assignScanRequestId != curr.assignScanRequestId,
             listener: (context, state) {
+              /// Kết quả quét `ProductNewCode`: báo tìm thấy/không tìm thấy
+              /// và cuộn tới dòng khớp trong danh sách.
+              if (state.assignScanRequestId != _handledScanRequestId) {
+                _handledScanRequestId = state.assignScanRequestId;
+                final scanMessage = state.assignScanMessage;
+                if (scanMessage != null && scanMessage.isNotEmpty) {
+                  context.showMessage(
+                    scanMessage,
+                    type: state.assignScanMessageIsError
+                        ? SnackBarType.error
+                        : SnackBarType.success,
+                  );
+                }
+                if (!state.assignScanMessageIsError &&
+                    state.assignScannedInventoryId != null) {
+                  _scrollToScannedItem(state);
+                }
+                return;
+              }
+
               final message = state.assignMessage;
               if (message == null || message.isEmpty) return;
 
@@ -249,7 +367,7 @@ class _ProductLookupSaleAssignScreenState
               controller: _searchController,
               focusNode: _searchFocus,
               hintText: _tabIndex == 0
-                  ? 'Tìm mã / tên sản phẩm, ô lưu...'
+                  ? 'Tìm mã / mã mới (ProductNewCode) / tên sản phẩm, ô lưu...'
                   : 'Tìm kho, dãy, tầng, kệ, vị trí...',
               onChanged: _onSearchChanged,
               onClear: _clearSearch,
@@ -293,11 +411,12 @@ class _ProductLookupSaleAssignScreenState
           child: FormActions(
             mode: FormActionMode.edit,
             cancelText: 'Huỷ',
-            saveText: 'Lưu',
             saveEnabled: state.canConfirmAssign,
+            saveText: state.hasIncompleteAllocations
+                ? 'Nhập số lượng & Lưu'
+                : 'Lưu',
             onCancel: () => onBack(context),
-            onSave: () =>
-                bloc.add(const ProductLookupSaleEvent.confirmAssign()),
+            onSave: () => _onSave(state),
           ),
         ),
       ],
@@ -316,9 +435,20 @@ class _ProductLookupSaleAssignScreenState
 
     return Column(
       children: [
+        /// ===== CHIP LỌC CÓ TỒN / KHÔNG TỒN =====
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+          child: _AssignStockFilterBar(
+            selected: state.assignStockFilter,
+            onChanged: (filter) => bloc.add(
+              ProductLookupSaleEvent.selectAssignStockFilter(filter),
+            ),
+          ),
+        ),
+
         /// ===== DÒNG TÓM TẮT + CHỌN TẤT CẢ =====
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
           child: Row(
             children: [
               Expanded(
@@ -368,6 +498,110 @@ class _ProductLookupSaleAssignScreenState
     );
   }
 
+  /// Bấm Lưu: còn dòng có tồn chưa phân bổ đủ (nhiều vị trí) → mở sheet nhập
+  /// phân bổ; đủ rồi (hoặc không phải nhập) → gửi API ngay.
+  Future<void> _onSave(ProductLookupSaleState state) async {
+    if (state.hasIncompleteAllocations) {
+      final saved = await _openAllocationSheet(state);
+      // Bloc xử lý event theo thứ tự nên confirmAssign (dispatch sau
+      // setAssignQuantities) sẽ thấy phân bổ mới nhất dù state chưa kịp emit.
+      if (saved && mounted) {
+        bloc.add(const ProductLookupSaleEvent.confirmAssign());
+      }
+      return;
+    }
+    bloc.add(const ProductLookupSaleEvent.confirmAssign());
+  }
+
+  /// Thứ tự vị trí đích theo thứ tự duyệt cây (như tag ở tab Vị trí).
+  List<int> _orderedLocationIds(ProductLookupSaleState state) {
+    final orderIndex = _locationOrderIndex(state.rootItems);
+    return state.selectedAssignLocationIds.toList(growable: false)..sort(
+      (a, b) => (orderIndex[a] ?? 1 << 30).compareTo(orderIndex[b] ?? 1 << 30),
+    );
+  }
+
+  /// Mở sheet nhập số lượng phân bổ cho các sản phẩm còn tồn.
+  /// Trả true khi thủ kho xác nhận đủ số lượng trong sheet.
+  Future<bool> _openAllocationSheet(ProductLookupSaleState state) async {
+    final locationIds = _orderedLocationIds(state);
+    if (locationIds.isEmpty) return false;
+
+    final items = [
+      for (final item in state.selectedAssignInventories)
+        if (state.requiresManualAllocation(item)) item,
+    ];
+    if (items.isEmpty) return false;
+
+    /// Đang tải LocationQty cũ để prefill; lỗi được xử lý trong bloc
+    /// (prefill mặc định vẫn dựng được từ số tồn).
+    Map<String, double> prefill;
+    try {
+      prefill = await bloc.loadAssignQuantityPrefill(locationIds);
+    } catch (_) {
+      prefill = {...state.assignQuantities};
+    }
+    if (!mounted) return false;
+
+    /// Lựa chọn có thể đã đổi trong lúc chờ tải → chỉ nhập cho các cặp
+    /// còn chọn tại thời điểm mở sheet.
+    final liveItems = [
+      for (final item in items)
+        if (bloc.state.selectedAssignInventoryIds.contains(item.inventoryId) &&
+            bloc.state.requiresManualAllocation(item))
+          item,
+    ];
+    final liveLocationIds = [
+      for (final id in locationIds)
+        if (bloc.state.selectedAssignLocationIds.contains(id)) id,
+    ];
+    if (liveItems.isEmpty || liveLocationIds.length < 2) return false;
+
+    _isAllocationSheetOpen = true;
+    final result = await AssignQuantityAllocationSheet.show(
+      context,
+      items: liveItems,
+      locationIds: liveLocationIds,
+      locationLabel: (id) =>
+          _locationLabel(bloc.state, bloc.state.treeItemByLocationId, id),
+      initialQuantities: prefill,
+    );
+    _isAllocationSheetOpen = false;
+    if (result == null || !mounted) return false;
+    bloc.add(ProductLookupSaleEvent.setAssignQuantities(result));
+    return true;
+  }
+
+  /// Cuộn danh sách tới dòng sản phẩm vừa quét khớp `ProductNewCode`.
+  ///
+  /// Danh sách được giữ nguyên sau khi quét nên cuộn theo vị trí thực của
+  /// dòng khớp trong danh sách đang hiển thị; dòng khớp đang bị bộ lọc che
+  /// khuất thì không cuộn được (vẫn đã được chọn trong bloc).
+  void _scrollToScannedItem(ProductLookupSaleState state) {
+    final scannedId = state.assignScannedInventoryId;
+    if (scannedId == null || _tabIndex != 0) return;
+
+    final items = state.assignVisibleInventories;
+    var index = -1;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].inventoryId == scannedId) {
+        index = i;
+        break;
+      }
+    }
+    if (index < 0 || !_productListController.hasClients) return;
+
+    /// Chiều cao xấp xỉ 1 thẻ (~96) + khoảng cách 8: nhảy thẳng tới vùng
+    /// chứa dòng khớp, ListView vẫn dựng tiếp các thẻ quanh đó.
+    final target = index * 104.0;
+    final maxExtent = _productListController.position.maxScrollExtent;
+    _productListController.animateTo(
+      target < maxExtent ? target : maxExtent,
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeOut,
+    );
+  }
+
   /// Dòng tóm tắt: số đã chọn + số dòng đang hiển thị, kèm bộ lọc đang áp dụng.
   String _summaryText(
     ProductLookupSaleState state,
@@ -386,6 +620,9 @@ class _ProductLookupSaleAssignScreenState
       if (groupId != null)
         state.assignProductGroupOptions[groupId] ??
             ProductLookupSaleState.unknownProductGroupLabel,
+      if (state.assignStockFilter == SaleAssignStockFilter.inStock) 'Có tồn',
+      if (state.assignStockFilter == SaleAssignStockFilter.outOfStock)
+        'Không tồn',
       if (state.assignKeyword.isNotEmpty) '"${state.assignKeyword}"',
     ];
   }
@@ -426,6 +663,7 @@ class _ProductLookupSaleAssignScreenState
     }
 
     return ListView.builder(
+      controller: _productListController,
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
 
       /// Dựng sẵn thêm một đoạn quanh viewport để cuộn mượt mà không phải
@@ -1160,6 +1398,455 @@ class _AssignSelectedLocationChip extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Thanh chip lọc có tồn / không tồn cho tab Sản phẩm.
+///
+/// Lọc cục bộ trên danh sách đã tải (`SaleAssignStockFilter`), không gọi API.
+class _AssignStockFilterBar extends StatelessWidget {
+  const _AssignStockFilterBar({
+    required this.selected,
+    required this.onChanged,
+  });
+
+  /// Bộ lọc đang chọn.
+  final SaleAssignStockFilter selected;
+
+  /// Đổi bộ lọc.
+  final ValueChanged<SaleAssignStockFilter> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: _AssignStockChip(
+            label: 'Tất cả',
+            isSelected: selected == SaleAssignStockFilter.all,
+            onTap: () => onChanged(SaleAssignStockFilter.all),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: _AssignStockChip(
+            label: 'Có tồn',
+            isSelected: selected == SaleAssignStockFilter.inStock,
+            onTap: () => onChanged(SaleAssignStockFilter.inStock),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: _AssignStockChip(
+            label: 'Không tồn',
+            isSelected: selected == SaleAssignStockFilter.outOfStock,
+            onTap: () => onChanged(SaleAssignStockFilter.outOfStock),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// 1 chip trong [_AssignStockFilterBar].
+class _AssignStockChip extends StatelessWidget {
+  const _AssignStockChip({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  /// Nhãn chip.
+  final String label;
+
+  /// Chip đang được chọn hay không.
+  final bool isSelected;
+
+  /// Bấm chip.
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isSelected ? AppColors.primaryERP : AppColors.gray;
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(10),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(10),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? AppColors.primaryERP.withValues(alpha: 0.1)
+                : AppColors.backgroundLight,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: isSelected
+                  ? AppColors.primaryERP.withValues(alpha: 0.35)
+                  : AppColors.borderColor,
+            ),
+          ),
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: color,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Sheet nhập số lượng phân bổ cho từng sản phẩm ở nhiều vị trí đích.
+///
+/// Chỉ hiện cho sản phẩm còn tồn khi chọn từ 2 vị trí trở lên: mỗi sản phẩm
+/// phải nhập đủ số lượng cho mọi vị trí và tổng đúng bằng số tồn
+/// (`TotalQuantityLast`), nút Lưu chỉ bật khi mọi sản phẩm đều đạt.
+/// Trả về map phân bổ (`<InventoryID>|<LocationID>` → số lượng), null khi
+/// đóng mà không lưu.
+class AssignQuantityAllocationSheet extends StatefulWidget {
+  const AssignQuantityAllocationSheet({
+    super.key,
+    required this.items,
+    required this.locationIds,
+    required this.locationLabel,
+    required this.initialQuantities,
+  });
+
+  /// Các dòng tồn cần nhập phân bổ (đã lọc còn tồn + đang chọn).
+  final List<SaleAssignInventory> items;
+
+  /// Các vị trí đích đang chọn, theo thứ tự hiển thị trên cây.
+  final List<int> locationIds;
+
+  /// Nhãn đường dẫn của vị trí theo id.
+  final String Function(int locationId) locationLabel;
+
+  /// Số lượng prefill (ưu tiên đã nhập trước, sau đó suy từ LocationQty cũ).
+  final Map<String, double> initialQuantities;
+
+  /// Mở sheet và chờ kết quả phân bổ.
+  static Future<Map<String, double>?> show(
+    BuildContext context, {
+    required List<SaleAssignInventory> items,
+    required List<int> locationIds,
+    required String Function(int locationId) locationLabel,
+    required Map<String, double> initialQuantities,
+  }) {
+    return showModalBottomSheet<Map<String, double>>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      isDismissible: false,
+      enableDrag: false,
+      builder: (_) => AssignQuantityAllocationSheet(
+        items: items,
+        locationIds: locationIds,
+        locationLabel: locationLabel,
+        initialQuantities: initialQuantities,
+      ),
+    );
+  }
+
+  @override
+  State<AssignQuantityAllocationSheet> createState() =>
+      _AssignQuantityAllocationSheetState();
+}
+
+class _AssignQuantityAllocationSheetState
+    extends State<AssignQuantityAllocationSheet> {
+  /// Controller nhập số lượng theo key `<InventoryID>|<LocationID>`.
+  final Map<String, TextEditingController> _controllers = {};
+
+  @override
+  void initState() {
+    super.initState();
+    for (final item in widget.items) {
+      final inventoryId = item.inventoryId;
+      if (inventoryId == null) continue;
+      for (final locationId in widget.locationIds) {
+        final key = ProductLookupSaleState.assignQuantityKey(
+          inventoryId,
+          locationId,
+        );
+        final value = widget.initialQuantities[key];
+        _controllers[key] = TextEditingController(
+          text: value == null ? '' : _formatQty(value),
+        );
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final controller in _controllers.values) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  /// Số lượng dạng text gọn (`1` thay vì `1.0`).
+  static String _formatQty(double value) => value == value.roundToDouble()
+      ? value.toStringAsFixed(0)
+      : value.toString();
+
+  /// Đọc số đã nhập (chấp nhận dấu phẩy thập phân), null khi trống/sai định dạng.
+  double? _parse(String key) {
+    final text = (_controllers[key]?.text ?? '').trim().replaceAll(',', '.');
+    if (text.isEmpty) return null;
+    return double.tryParse(text);
+  }
+
+  /// Tổng đã phân bổ + còn thiếu của 1 sản phẩm; null khi chưa nhập đủ ô.
+  ({double allocated, double total, bool complete}) _summaryOf(
+    SaleAssignInventory item,
+  ) {
+    final inventoryId = item.inventoryId;
+    final total = item.totalQuantityLast ?? 0;
+    if (inventoryId == null) {
+      return (allocated: 0, total: total, complete: false);
+    }
+    var sum = 0.0;
+    for (final locationId in widget.locationIds) {
+      final qty = _parse(
+        ProductLookupSaleState.assignQuantityKey(inventoryId, locationId),
+      );
+      if (qty == null || qty < 0) {
+        return (allocated: sum, total: total, complete: false);
+      }
+      sum += qty;
+    }
+    return (
+      allocated: sum,
+      total: total,
+      complete: saleAssignAllocationMatches(sum, total),
+    );
+  }
+
+  /// Mọi sản phẩm đã phân bổ đủ và tổng đúng bằng số tồn hay chưa.
+  bool get _allComplete => widget.items.every((e) => _summaryOf(e).complete);
+
+  /// Map phân bổ hiện tại để trả về khi bấm Lưu.
+  Map<String, double> get _result => {
+    for (final entry in _controllers.entries)
+      if (_parse(entry.key) != null) entry.key: _parse(entry.key)!,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
+
+    return AnimatedPadding(
+      duration: const Duration(milliseconds: 150),
+      padding: EdgeInsets.only(bottom: keyboardInset),
+      child: Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.88,
+        ),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                margin: const EdgeInsets.only(top: 10),
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.line,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Phân bổ số lượng theo vị trí',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.heading,
+                ),
+              ),
+              const SizedBox(height: 4),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  'Nhập số lượng cho từng vị trí. Tổng các vị trí của mỗi '
+                  'sản phẩm phải bằng số tồn.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 12, color: AppColors.gray),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Flexible(
+                child: ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                  shrinkWrap: true,
+                  itemCount: widget.items.length,
+                  itemBuilder: (context, index) =>
+                      _buildItemCard(widget.items[index]),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+                decoration: const BoxDecoration(
+                  border: Border(top: BorderSide(color: AppColors.borderColor)),
+                ),
+                child: FormActions(
+                  mode: FormActionMode.edit,
+                  cancelText: 'Huỷ',
+                  saveText: 'Lưu',
+                  saveEnabled: _allComplete,
+                  onCancel: () => Navigator.of(context).pop(),
+                  onSave: () => Navigator.of(context).pop(_result),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Khối nhập phân bổ của 1 sản phẩm: tên + tồn + các ô vị trí + trạng thái tổng.
+  Widget _buildItemCard(SaleAssignInventory item) {
+    final summary = _summaryOf(item);
+    final remaining = summary.total - summary.allocated;
+    final name = (item.productName ?? '').trim().isNotEmpty
+        ? item.productName!
+        : (item.productCode ?? 'Sản phẩm');
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.borderColor),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.heading,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                'Tồn: ${_formatQty(summary.total)}',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primaryERP,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          for (final locationId in widget.locationIds) ...[
+            _buildLocationRow(item, locationId),
+            const SizedBox(height: 8),
+          ],
+          Text(
+            summary.complete
+                ? 'Đã phân bổ đủ ${_formatQty(summary.allocated)}/'
+                      '${_formatQty(summary.total)}'
+                : 'Đã nhập ${_formatQty(summary.allocated)}/'
+                      '${_formatQty(summary.total)}'
+                      '${remaining > 0 ? ' • còn thiếu ${_formatQty(remaining)}' : ''}'
+                      '${remaining < 0 ? ' • thừa ${_formatQty(-remaining)}' : ''}',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: summary.complete ? Colors.green[700] : Colors.red[600],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 1 dòng vị trí: nhãn đường dẫn + ô nhập số lượng.
+  Widget _buildLocationRow(SaleAssignInventory item, int locationId) {
+    final key = ProductLookupSaleState.assignQuantityKey(
+      item.inventoryId ?? 0,
+      locationId,
+    );
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            widget.locationLabel(locationId),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 12, color: AppColors.heading),
+          ),
+        ),
+        const SizedBox(width: 8),
+        SizedBox(
+          width: 110,
+          child: TextField(
+            key: ValueKey(key),
+            controller: _controllers[key],
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textInputAction: TextInputAction.next,
+            textAlign: TextAlign.right,
+            style: const TextStyle(fontSize: 13),
+            decoration: const InputDecoration(
+              isDense: true,
+              filled: true,
+              fillColor: AppColors.backgroundLight,
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 10,
+              ),
+              hintText: '0',
+              hintStyle: TextStyle(color: AppColors.hintText, fontSize: 13),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10)),
+                borderSide: BorderSide.none,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10)),
+                borderSide: BorderSide.none,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10)),
+                borderSide: BorderSide(color: AppColors.primaryERP, width: 1.2),
+              ),
+            ),
+            onChanged: (_) => setState(() {}),
+            onTap: () {
+              final controller = _controllers[key];
+              if (controller == null || controller.text.isEmpty) return;
+              controller.selection = TextSelection(
+                baseOffset: 0,
+                extentOffset: controller.text.length,
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }

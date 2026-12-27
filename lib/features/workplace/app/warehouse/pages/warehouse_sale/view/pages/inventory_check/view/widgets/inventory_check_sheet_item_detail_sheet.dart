@@ -51,7 +51,7 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                   children: [
                     _gridRow(
                       _gridCell('Mã sản phẩm', _orDash(item.productCode)),
-                      _gridCell('Mã nội bộ', _orDash(item.productCodeRtc)),
+                      _gridCell('Mã nội bộ', _orDash(item.productNewCode)),
                     ),
                     _gridRow(
                       _gridCell('Nhà sản xuất', _orDash(item.maker)),
@@ -83,14 +83,33 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                   title: 'Số lượng',
                   children: [
                     _gridRow(
-                      _gridCell('Tồn thực tế', _formatQty(item.numberInStore)),
-                      _gridCell('SL kiểm', _formatQty(item.quantityActual)),
+                      _gridCell(
+                        'Tổng tồn',
+                        _formatQty(item.displayTotalStockQuantity),
+                        highlighted: true,
+                      ),
+                      _gridCell(
+                        'Tồn vị trí',
+                        _formatQty(item.locationStockQuantity),
+                      ),
+                    ),
+                    _gridRow(
+                      // Chưa kiểm thì không hiện SL kiểm/chênh lệch của server
+                      // (chỉ lưu theo ProductSaleID, sẽ rò sang ô chưa kiểm).
+                      _gridCell(
+                        'SL kiểm',
+                        _formatQty(
+                          item.hasCounted ? item.quantityActual : null,
+                        ),
+                      ),
                     ),
                     _gridRow(
                       _gridCell(
                         'Chênh lệch',
-                        _formatQty(item.difference),
-                        valueColor: _differenceColor(item.difference),
+                        _formatQty(item.hasCounted ? item.difference : null),
+                        valueColor: _differenceColor(
+                          item.hasCounted ? item.difference : null,
+                        ),
                       ),
                     ),
                   ],
@@ -153,6 +172,7 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    /// Tên sản phẩm — hiển thị đầy đủ, tự giãn nhiều dòng.
                     Text(
                       _orDash(item.productName),
                       style: const TextStyle(
@@ -161,12 +181,16 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                         color: AppColors.enableText,
                         height: 1.3,
                       ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 3),
+
+                    /// Mã sản phẩm gốc + mã nội bộ (mã mới).
                     Text(
-                      '${_orDash(item.productCode)}  •  ${_orDash(item.productCodeRtc)}',
+                      [
+                        _orDash(item.productCode),
+                        if ((item.productNewCode ?? '').trim().isNotEmpty)
+                          item.productNewCode!.trim(),
+                      ].join(' · '),
                       style: const TextStyle(
                         fontSize: 12,
                         color: AppColors.gray,
@@ -293,7 +317,14 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
   }
 
   /// Một ô trong lưới thông tin: nhãn nhỏ ở trên, giá trị ở dưới.
-  Widget _gridCell(String label, String value, {Color? valueColor}) {
+  ///
+  /// [highlighted] (Tổng tồn): chỉ đổi màu giá trị, nhãn giữ nguyên.
+  Widget _gridCell(
+    String label,
+    String value, {
+    Color? valueColor,
+    bool highlighted = false,
+  }) {
     final isEmpty = value == '-';
 
     return Column(
@@ -314,10 +345,14 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
           value,
           style: TextStyle(
             fontSize: 12.5,
-            fontWeight: isEmpty ? FontWeight.w400 : FontWeight.w700,
+            fontWeight: isEmpty ? FontWeight.w400 : FontWeight.w800,
             color:
                 valueColor ??
-                (isEmpty ? AppColors.disableText : AppColors.enableText),
+                (highlighted
+                    ? AppColors.secondaryERP
+                    : (isEmpty
+                          ? AppColors.disableText
+                          : AppColors.enableText)),
             height: 1.35,
           ),
         ),

@@ -20,6 +20,9 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
     required this.item,
     required this.index,
     this.stagedQuantity,
+    this.locationLabel,
+    this.otherLocationLabels = const [],
+    this.note,
     this.isScanned = false,
     this.onTap,
   });
@@ -31,6 +34,16 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
 
   /// Số lượng thực tế đã nhập nhưng chưa lưu lên server (null = chưa nhập).
   final double? stagedQuantity;
+
+  /// Vị trí hiện tại của dòng (ô đầu tiên của `AddressBox`).
+  final String? locationLabel;
+
+  /// Các vị trí khác đang có của sản phẩm (ô còn lại + ô vừa chọn trong nháp).
+  final List<String> otherLocationLabels;
+
+  /// Ghi chú của dòng: ghi chú nháp vừa nhập ở bottom sheet, hoặc ghi chú
+  /// server trả về trong phiếu (null/rỗng = không hiển thị).
+  final String? note;
 
   /// Dòng này đã được quét mã (chưa lưu kết quả lên server).
   final bool isScanned;
@@ -48,9 +61,14 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
     final hasCounted = item.hasCounted;
     // Chênh lệch vẫn tính live theo số lượng trong nháp để người dùng thấy
     // ngay kết quả vừa quét.
+    // Chưa kiểm ở ô hiện tại và không có nháp: SL kiểm/chênh lệch phải rỗng,
+    // không lấy số server (chỉ lưu theo ProductSaleID) của ô đã kiểm khác.
     final difference = hasStaged
         ? staged - item.expectedQuantity
-        : item.difference;
+        : (hasCounted ? item.difference : null);
+    final effectiveQuantityActual = hasStaged
+        ? staged
+        : (hasCounted ? item.quantityActual : null);
 
     return Material(
       color: AppColors.white,
@@ -76,12 +94,19 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                   if (difference != null)
                     InventoryCheckSaleDifferenceChip(difference: difference),
                   if (isScanned) const _ScannedChip(),
-                  _CountedChip(hasCounted: hasCounted, isScanned: isScanned),
+                  _CountedChip(
+                    hasCounted: hasCounted,
+                    isScanned: isScanned,
+                    isCompleted: item.isComplete,
+                  ),
                 ],
               ),
               const SizedBox(height: 8),
 
-              /// ===== HEADER: STT + MÃ SẢN PHẨM + TÊN SẢN PHẨM =====
+              /// ===== HEADER: STT + MÃ SẢN PHẨM + TÊN + MÃ NỘI BỘ =====
+              /// Thứ tự cố định: mã sản phẩm (mã gốc) → tên sản phẩm → mã nội
+              /// bộ (mã mới). Tên sản phẩm không giới hạn số dòng để không bị
+              /// cắt mất thông tin.
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -107,6 +132,21 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        /// Mã sản phẩm gốc (đối chiếu với hàng thực tế).
+                        Text(
+                          _text(item.productCode),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.secondaryERP,
+                            height: 1.25,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 2),
+
+                        /// Tên sản phẩm — hiển thị đầy đủ, tự giãn nhiều dòng.
                         Text(
                           _text(item.productName),
                           style: const TextStyle(
@@ -115,12 +155,12 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                             color: AppColors.enableText,
                             height: 1.25,
                           ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: 3),
+                        const SizedBox(height: 2),
+
+                        /// Mã nội bộ (mã mới) dùng để quét.
                         Text(
-                          _text(item.productCode),
+                          _text(item.productNewCode),
                           style: const TextStyle(
                             fontSize: 11.5,
                             color: AppColors.gray,
@@ -135,6 +175,94 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
               ),
               const SizedBox(height: 10),
 
+              /// ===== VỊ TRÍ KHO =====
+              /// Hiển thị vị trí hiện tại và các vị trí khác đang có của sản
+              /// phẩm (gồm cả ô vừa chọn trong nháp dù phiếu chưa tải lại).
+              if ((locationLabel ?? '').trim().isNotEmpty ||
+                  otherLocationLabels.isNotEmpty) ...[
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(
+                      Icons.place_outlined,
+                      size: 13,
+                      color: AppColors.gray,
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if ((locationLabel ?? '').trim().isNotEmpty)
+                            Text(
+                              'Vị trí hiện tại: ${locationLabel!.trim()}',
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                color: AppColors.gray,
+                              ),
+                            ),
+                          if (otherLocationLabels.isNotEmpty)
+                            Text(
+                              'Vị trí khác: ${otherLocationLabels.join(', ')}',
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                color: AppColors.gray,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+              ],
+
+              /// ===== GHI CHÚ =====
+              /// Ghi chú từ phiếu (API) hoặc vừa nhập ở bottom sheet nhập
+              /// số lượng. Chỉ hiển thị khi có nội dung.
+              if ((note ?? '').trim().isNotEmpty) ...[
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.stateWarningColor.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: AppColors.stateWarningColor.withValues(alpha: 0.3),
+                    ),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.only(top: 1),
+                        child: Icon(
+                          Icons.notes_outlined,
+                          size: 13,
+                          color: AppColors.stateWarningColor,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          note!.trim(),
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            color: AppColors.enableText,
+                            height: 1.3,
+                          ),
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+              ],
+
               /// ===== DẢI SỐ LIỆU =====
               Container(
                 padding: const EdgeInsets.symmetric(vertical: 9),
@@ -146,20 +274,26 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _MetricCell(
-                        label: 'Tồn thực tế',
-                        value: _formatQty(item.numberInStore),
+                        label: 'Tổng tồn',
+                        value: _formatQty(item.displayTotalStockQuantity),
+                        highlighted: true,
+                      ),
+                    ),
+                    const _MetricDivider(),
+                    Expanded(
+                      child: _MetricCell(
+                        label: 'Tồn vị trí',
+                        value: _formatQty(item.locationStockQuantity),
                       ),
                     ),
                     const _MetricDivider(),
                     Expanded(
                       child: _MetricCell(
                         label: 'SL kiểm',
-                        value: hasStaged
-                            ? _formatQty(staged)
-                            : _formatQty(item.quantityActual),
+                        value: _formatQty(effectiveQuantityActual),
                         color: hasStaged
                             ? AppColors.primaryERP
-                            : item.hasCounted
+                            : hasCounted
                             ? AppColors.secondaryERP
                             : null,
                       ),
@@ -243,7 +377,11 @@ class _ScannedChip extends StatelessWidget {
 /// - Chưa lưu → vàng, cùng nhóm "Chưa kiểm" trong bộ lọc; nếu đã quét thì nhãn
 ///   là "Chưa xác nhận" để phân biệt với dòng chưa quét gì.
 class _CountedChip extends StatelessWidget {
-  const _CountedChip({required this.hasCounted, required this.isScanned});
+  const _CountedChip({
+    required this.hasCounted,
+    required this.isScanned,
+    this.isCompleted = false,
+  });
 
   /// Server đã lưu kết quả kiểm kê cho dòng này.
   final bool hasCounted;
@@ -251,15 +389,21 @@ class _CountedChip extends StatelessWidget {
   /// Dòng này đã được quét mã (còn nằm trong nháp).
   final bool isScanned;
 
+  /// Dòng đã chốt hoàn thành tại vị trí này (`IsComplete`, MD mục 7.1).
+  final bool isCompleted;
+
   @override
   Widget build(BuildContext context) {
+    // Đã chốt hoàn thành → ưu tiên nhãn "Đã hoàn thành" hơn "Đã kiểm".
     // Chưa lưu kết quả → vẫn thuộc nhóm "Chưa kiểm" nên dùng màu vàng; chỉ
     // khác nhãn khi đã quét ("Chưa xác nhận").
-    final color = hasCounted
+    final color = isCompleted || hasCounted
         ? AppColors.stateSuccessColor
         : AppColors.stateWarningColor;
 
-    final label = hasCounted
+    final label = isCompleted
+        ? 'Đã hoàn thành'
+        : hasCounted
         ? 'Đã kiểm'
         : isScanned
         ? 'Chưa xác nhận'
@@ -276,7 +420,7 @@ class _CountedChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            hasCounted
+            isCompleted || hasCounted
                 ? Icons.check_circle
                 : isScanned
                 ? Icons.help_outline
@@ -300,12 +444,20 @@ class _CountedChip extends StatelessWidget {
 }
 
 /// Ô số liệu trong dải: nhãn nhỏ ở trên, giá trị đậm ở dưới.
+///
+/// [highlighted] (Tổng tồn): chỉ đổi màu giá trị, nhãn giữ nguyên.
 class _MetricCell extends StatelessWidget {
-  const _MetricCell({required this.label, required this.value, this.color});
+  const _MetricCell({
+    required this.label,
+    required this.value,
+    this.color,
+    this.highlighted = false,
+  });
 
   final String label;
   final String value;
   final Color? color;
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
@@ -327,7 +479,9 @@ class _MetricCell extends StatelessWidget {
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w800,
-            color: color ?? AppColors.enableText,
+            color: highlighted
+                ? AppColors.secondaryERP
+                : (color ?? AppColors.enableText),
             height: 1.15,
           ),
           maxLines: 1,

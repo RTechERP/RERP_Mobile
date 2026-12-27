@@ -4,8 +4,9 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 
 /// Thẻ 1 sản phẩm tồn trong danh sách "Sản phẩm cần chuyển".
 ///
-/// Hiển thị tên + mã sản phẩm, số lượng tồn, ô lưu và kho; bấm vào thẻ để
-/// chọn / bỏ chọn. Viền và icon đổi màu theo trạng thái chọn.
+/// Hiển thị lần lượt `ProductCode`, tên sản phẩm và `ProductNewCode`, kèm
+/// số lượng tồn, ô lưu và kho; bấm vào thẻ để chọn / bỏ chọn. Viền và icon
+/// đổi màu theo trạng thái chọn.
 class ProductLookupSaleAssignInventoryCard extends StatelessWidget {
   const ProductLookupSaleAssignInventoryCard({
     super.key,
@@ -33,6 +34,7 @@ class ProductLookupSaleAssignInventoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final name = (item.productName ?? '').trim();
     final code = (item.productCode ?? '').trim();
+    final newCode = (item.productNewCode ?? '').trim();
     final address = (item.addressBox ?? '').trim();
 
     return Material(
@@ -57,7 +59,7 @@ class ProductLookupSaleAssignInventoryCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              /// ===== Tên + mã + thông tin tồn =====
+              /// ===== ProductCode / Tên sản phẩm / ProductNewCode + tồn =====
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,36 +73,55 @@ class ProductLookupSaleAssignInventoryCard extends StatelessWidget {
                           const SizedBox(width: 6),
                         ],
                         Expanded(
-                          child: Text(
-                            name.isEmpty ? '--' : name,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                              color: isSelected
-                                  ? AppColors.primaryERP
-                                  : AppColors.enableText,
-                              height: 1.25,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (code.isNotEmpty) ...[
+                                Text(
+                                  code,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.gray,
+                                    height: 1.2,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                              ],
+                              Text(
+                                name.isEmpty ? '--' : name,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: isSelected
+                                      ? AppColors.primaryERP
+                                      : AppColors.enableText,
+                                  height: 1.25,
+                                ),
+                              ),
+                              if (newCode.isNotEmpty) ...[
+                                const SizedBox(height: 2),
+                                Text(
+                                  newCode,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.gray,
+                                    height: 1.2,
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
                       ],
                     ),
-                    if (code.isNotEmpty) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        code,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.gray,
-                          height: 1.2,
-                        ),
-                      ),
-                    ],
                     const SizedBox(height: 5),
 
                     /// Chip thông tin dùng [Wrap]: chip luôn rộng đủ nội dung,

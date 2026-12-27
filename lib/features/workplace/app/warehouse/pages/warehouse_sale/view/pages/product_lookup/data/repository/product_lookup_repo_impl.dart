@@ -14,6 +14,11 @@ class ProductLookupSaleRepoImpl implements ProductLookupSaleRepo {
 
   ProductLookupSaleRepoImpl(this._service);
 
+  /// Cache tồn theo kho (MD mục 4.4): API này tải toàn bộ tồn của kho nên
+  /// dùng lại bản đã tải trong cùng phiên; xoá cache sau mỗi lần gán/gỡ
+  /// vị trí thành công để lần sau đọc `LocationIDs`/`LocationQty` mới nhất.
+  final Map<int, List<SaleAssignInventory>> _inventoriesCache = {};
+
   @override
   Future<Either<BaseError, List<SaleLocationNode>>> getLocations({
     required int warehouseId,
@@ -74,11 +79,15 @@ class ProductLookupSaleRepoImpl implements ProductLookupSaleRepo {
   Future<Either<BaseError, List<SaleAssignInventory>>> getInventoriesForAssign({
     required int warehouseId,
   }) async {
+    final cached = _inventoriesCache[warehouseId];
+    if (cached != null && cached.isNotEmpty) return right(cached);
     try {
       final res = await _service.getInventoriesForAssign(
         warehouseId: warehouseId,
       );
-      return right(res.data ?? const <SaleAssignInventory>[]);
+      final data = res.data ?? const <SaleAssignInventory>[];
+      if (data.isNotEmpty) _inventoriesCache[warehouseId] = data;
+      return right(data);
     } on DioException catch (e) {
       return left(e.baseError);
     } catch (e) {
@@ -93,6 +102,7 @@ class ProductLookupSaleRepoImpl implements ProductLookupSaleRepo {
     required List<int> locationIds,
     required List<int> productSaleIds,
     bool replaceExisting = true,
+    List<SaleAssignLocationQuantity>? locationQuantities,
   }) async {
     try {
       final res = await _service.assignProductLocations(
@@ -101,7 +111,10 @@ class ProductLookupSaleRepoImpl implements ProductLookupSaleRepo {
         locationIds: locationIds,
         productSaleIds: productSaleIds,
         replaceExisting: replaceExisting,
+        locationQuantities: locationQuantities,
       );
+      // Gán xong thì LocationIDs trên server đã đổi → bỏ cache tồn.
+      _inventoriesCache.remove(warehouseId);
       return right(res.data ?? const SaleAssignResult());
     } on DioException catch (e) {
       return left(e.baseError);
@@ -109,4 +122,39 @@ class ProductLookupSaleRepoImpl implements ProductLookupSaleRepo {
       return left(BaseError.httpInternalServerError(e.toString()));
     }
   }
+  @override
+  Future<Either<BaseError, List<SaleProductLocation>>> getProductLocations({
+    required int warehouseId,
+    int? productSaleId,
+    int? inventoryId,
+  }) async {
+    try {
+      final res = await _service.getProductLocations(
+        warehouseId: warehouseId,
+        productSaleId: productSaleId,
+        inventoryId: inventoryId,
+      );
+      return right(res.data ?? const <SaleProductLocation>[]);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<BaseError, bool>> removeProductLocation(
+    SaleRemoveProductLocationRequest request,
+  ) async {
+    try {
+      final res = await _service.removeProductLocation(request);
+      _inventoriesCache.clear();
+      return right(res.data ?? false);
+    } on DioException catch (e) {
+      return left(e.baseError);
+    } catch (e) {
+      return left(BaseError.httpInternalServerError(e.toString()));
+    }
+  }
+
 }

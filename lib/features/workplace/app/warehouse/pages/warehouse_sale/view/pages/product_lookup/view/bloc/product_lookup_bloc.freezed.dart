@@ -33,6 +33,11 @@ mixin _$ProductLookupSaleEvent {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) =>
@@ -54,6 +59,9 @@ mixin _$ProductLookupSaleEvent {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) =>
@@ -75,6 +83,9 @@ mixin _$ProductLookupSaleEvent {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -102,6 +113,11 @@ mixin _$ProductLookupSaleEvent {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) =>
@@ -124,6 +140,9 @@ mixin _$ProductLookupSaleEvent {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) =>
@@ -145,6 +164,9 @@ mixin _$ProductLookupSaleEvent {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -251,6 +273,11 @@ class _$SetWarehouseImpl implements _SetWarehouse {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -275,6 +302,9 @@ class _$SetWarehouseImpl implements _SetWarehouse {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -299,6 +329,9 @@ class _$SetWarehouseImpl implements _SetWarehouse {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -332,6 +365,11 @@ class _$SetWarehouseImpl implements _SetWarehouse {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -357,6 +395,9 @@ class _$SetWarehouseImpl implements _SetWarehouse {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -381,6 +422,9 @@ class _$SetWarehouseImpl implements _SetWarehouse {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -482,6 +526,11 @@ class _$FetchImpl implements _Fetch {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -506,6 +555,9 @@ class _$FetchImpl implements _Fetch {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -530,6 +582,9 @@ class _$FetchImpl implements _Fetch {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -563,6 +618,11 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -588,6 +648,9 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -612,6 +675,9 @@ class _$FetchImpl implements _Fetch {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -713,6 +779,11 @@ class _$SelectLocationImpl implements _SelectLocation {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -737,6 +808,9 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -761,6 +835,9 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -794,6 +871,11 @@ class _$SelectLocationImpl implements _SelectLocation {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -819,6 +901,9 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -843,6 +928,9 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -978,6 +1066,11 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -1002,6 +1095,9 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -1027,6 +1123,9 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -1061,6 +1160,11 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -1086,6 +1190,9 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -1110,6 +1217,9 @@ class _$ApplyFilterImpl implements _ApplyFilter {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -1216,6 +1326,11 @@ class _$SearchImpl implements _Search {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -1240,6 +1355,9 @@ class _$SearchImpl implements _Search {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -1264,6 +1382,9 @@ class _$SearchImpl implements _Search {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -1297,6 +1418,11 @@ class _$SearchImpl implements _Search {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -1322,6 +1448,9 @@ class _$SearchImpl implements _Search {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -1346,6 +1475,9 @@ class _$SearchImpl implements _Search {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -1423,6 +1555,11 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -1447,6 +1584,9 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -1471,6 +1611,9 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -1504,6 +1647,11 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -1529,6 +1677,9 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -1553,6 +1704,9 @@ class _$ToggleIncludeUnassignedImpl implements _ToggleIncludeUnassigned {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -1624,6 +1778,11 @@ class _$LoadAssignInventoriesImpl implements _LoadAssignInventories {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -1648,6 +1807,9 @@ class _$LoadAssignInventoriesImpl implements _LoadAssignInventories {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -1672,6 +1834,9 @@ class _$LoadAssignInventoriesImpl implements _LoadAssignInventories {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -1705,6 +1870,11 @@ class _$LoadAssignInventoriesImpl implements _LoadAssignInventories {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -1730,6 +1900,9 @@ class _$LoadAssignInventoriesImpl implements _LoadAssignInventories {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -1754,6 +1927,9 @@ class _$LoadAssignInventoriesImpl implements _LoadAssignInventories {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -1852,6 +2028,11 @@ class _$SearchAssignInventoriesImpl implements _SearchAssignInventories {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -1876,6 +2057,9 @@ class _$SearchAssignInventoriesImpl implements _SearchAssignInventories {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -1900,6 +2084,9 @@ class _$SearchAssignInventoriesImpl implements _SearchAssignInventories {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -1933,6 +2120,11 @@ class _$SearchAssignInventoriesImpl implements _SearchAssignInventories {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -1958,6 +2150,9 @@ class _$SearchAssignInventoriesImpl implements _SearchAssignInventories {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -1982,6 +2177,9 @@ class _$SearchAssignInventoriesImpl implements _SearchAssignInventories {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -2087,6 +2285,11 @@ class _$SelectAssignProductGroupImpl implements _SelectAssignProductGroup {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -2111,6 +2314,9 @@ class _$SelectAssignProductGroupImpl implements _SelectAssignProductGroup {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -2135,6 +2341,9 @@ class _$SelectAssignProductGroupImpl implements _SelectAssignProductGroup {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -2168,6 +2377,11 @@ class _$SelectAssignProductGroupImpl implements _SelectAssignProductGroup {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -2193,6 +2407,9 @@ class _$SelectAssignProductGroupImpl implements _SelectAssignProductGroup {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -2217,6 +2434,9 @@ class _$SelectAssignProductGroupImpl implements _SelectAssignProductGroup {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -2321,6 +2541,11 @@ class _$ToggleAssignInventoryImpl implements _ToggleAssignInventory {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -2345,6 +2570,9 @@ class _$ToggleAssignInventoryImpl implements _ToggleAssignInventory {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -2369,6 +2597,9 @@ class _$ToggleAssignInventoryImpl implements _ToggleAssignInventory {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -2402,6 +2633,11 @@ class _$ToggleAssignInventoryImpl implements _ToggleAssignInventory {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -2427,6 +2663,9 @@ class _$ToggleAssignInventoryImpl implements _ToggleAssignInventory {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -2451,6 +2690,9 @@ class _$ToggleAssignInventoryImpl implements _ToggleAssignInventory {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -2529,6 +2771,11 @@ class _$SelectAllAssignInventoriesImpl implements _SelectAllAssignInventories {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -2553,6 +2800,9 @@ class _$SelectAllAssignInventoriesImpl implements _SelectAllAssignInventories {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -2577,6 +2827,9 @@ class _$SelectAllAssignInventoriesImpl implements _SelectAllAssignInventories {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -2610,6 +2863,11 @@ class _$SelectAllAssignInventoriesImpl implements _SelectAllAssignInventories {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -2635,6 +2893,9 @@ class _$SelectAllAssignInventoriesImpl implements _SelectAllAssignInventories {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -2659,6 +2920,9 @@ class _$SelectAllAssignInventoriesImpl implements _SelectAllAssignInventories {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -2732,6 +2996,11 @@ class _$ClearAllAssignInventoriesImpl implements _ClearAllAssignInventories {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -2756,6 +3025,9 @@ class _$ClearAllAssignInventoriesImpl implements _ClearAllAssignInventories {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -2780,6 +3052,9 @@ class _$ClearAllAssignInventoriesImpl implements _ClearAllAssignInventories {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -2813,6 +3088,11 @@ class _$ClearAllAssignInventoriesImpl implements _ClearAllAssignInventories {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -2838,6 +3118,9 @@ class _$ClearAllAssignInventoriesImpl implements _ClearAllAssignInventories {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -2862,6 +3145,9 @@ class _$ClearAllAssignInventoriesImpl implements _ClearAllAssignInventories {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -2960,6 +3246,11 @@ class _$ToggleAssignLocationImpl implements _ToggleAssignLocation {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -2984,6 +3275,9 @@ class _$ToggleAssignLocationImpl implements _ToggleAssignLocation {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -3008,6 +3302,9 @@ class _$ToggleAssignLocationImpl implements _ToggleAssignLocation {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -3041,6 +3338,11 @@ class _$ToggleAssignLocationImpl implements _ToggleAssignLocation {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -3066,6 +3368,9 @@ class _$ToggleAssignLocationImpl implements _ToggleAssignLocation {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -3090,6 +3395,9 @@ class _$ToggleAssignLocationImpl implements _ToggleAssignLocation {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -3108,6 +3416,779 @@ abstract class _ToggleAssignLocation implements ProductLookupSaleEvent {
   int get locationId;
   @JsonKey(ignore: true)
   _$$ToggleAssignLocationImplCopyWith<_$ToggleAssignLocationImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$SelectAssignStockFilterImplCopyWith<$Res> {
+  factory _$$SelectAssignStockFilterImplCopyWith(
+          _$SelectAssignStockFilterImpl value,
+          $Res Function(_$SelectAssignStockFilterImpl) then) =
+      __$$SelectAssignStockFilterImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({SaleAssignStockFilter filter});
+}
+
+/// @nodoc
+class __$$SelectAssignStockFilterImplCopyWithImpl<$Res>
+    extends _$ProductLookupSaleEventCopyWithImpl<$Res,
+        _$SelectAssignStockFilterImpl>
+    implements _$$SelectAssignStockFilterImplCopyWith<$Res> {
+  __$$SelectAssignStockFilterImplCopyWithImpl(
+      _$SelectAssignStockFilterImpl _value,
+      $Res Function(_$SelectAssignStockFilterImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? filter = null,
+  }) {
+    return _then(_$SelectAssignStockFilterImpl(
+      null == filter
+          ? _value.filter
+          : filter // ignore: cast_nullable_to_non_nullable
+              as SaleAssignStockFilter,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$SelectAssignStockFilterImpl implements _SelectAssignStockFilter {
+  const _$SelectAssignStockFilterImpl(this.filter);
+
+  @override
+  final SaleAssignStockFilter filter;
+
+  @override
+  String toString() {
+    return 'ProductLookupSaleEvent.selectAssignStockFilter(filter: $filter)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SelectAssignStockFilterImpl &&
+            (identical(other.filter, filter) || other.filter == filter));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, filter);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SelectAssignStockFilterImplCopyWith<_$SelectAssignStockFilterImpl>
+      get copyWith => __$$SelectAssignStockFilterImplCopyWithImpl<
+          _$SelectAssignStockFilterImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(int warehouseId) setWarehouse,
+    required TResult Function(bool resetFilter) fetch,
+    required TResult Function(int? locationId) selectLocation,
+    required TResult Function(int? locationId, int productGroupId,
+            String keyword, bool includeUnassigned)
+        applyFilter,
+    required TResult Function(String keyword) search,
+    required TResult Function() toggleIncludeUnassigned,
+    required TResult Function() loadAssignInventories,
+    required TResult Function(String keyword) searchAssignInventories,
+    required TResult Function(int? productGroupId) selectAssignProductGroup,
+    required TResult Function(int inventoryId) toggleAssignInventory,
+    required TResult Function() selectAllAssignInventories,
+    required TResult Function() clearAllAssignInventories,
+    required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
+    required TResult Function() confirmAssign,
+    required TResult Function() clearAssignMessage,
+  }) {
+    return selectAssignStockFilter(filter);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(int warehouseId)? setWarehouse,
+    TResult? Function(bool resetFilter)? fetch,
+    TResult? Function(int? locationId)? selectLocation,
+    TResult? Function(int? locationId, int productGroupId, String keyword,
+            bool includeUnassigned)?
+        applyFilter,
+    TResult? Function(String keyword)? search,
+    TResult? Function()? toggleIncludeUnassigned,
+    TResult? Function()? loadAssignInventories,
+    TResult? Function(String keyword)? searchAssignInventories,
+    TResult? Function(int? productGroupId)? selectAssignProductGroup,
+    TResult? Function(int inventoryId)? toggleAssignInventory,
+    TResult? Function()? selectAllAssignInventories,
+    TResult? Function()? clearAllAssignInventories,
+    TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
+    TResult? Function()? confirmAssign,
+    TResult? Function()? clearAssignMessage,
+  }) {
+    return selectAssignStockFilter?.call(filter);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(int warehouseId)? setWarehouse,
+    TResult Function(bool resetFilter)? fetch,
+    TResult Function(int? locationId)? selectLocation,
+    TResult Function(int? locationId, int productGroupId, String keyword,
+            bool includeUnassigned)?
+        applyFilter,
+    TResult Function(String keyword)? search,
+    TResult Function()? toggleIncludeUnassigned,
+    TResult Function()? loadAssignInventories,
+    TResult Function(String keyword)? searchAssignInventories,
+    TResult Function(int? productGroupId)? selectAssignProductGroup,
+    TResult Function(int inventoryId)? toggleAssignInventory,
+    TResult Function()? selectAllAssignInventories,
+    TResult Function()? clearAllAssignInventories,
+    TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
+    TResult Function()? confirmAssign,
+    TResult Function()? clearAssignMessage,
+    required TResult orElse(),
+  }) {
+    if (selectAssignStockFilter != null) {
+      return selectAssignStockFilter(filter);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_SetWarehouse value) setWarehouse,
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_SelectLocation value) selectLocation,
+    required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_Search value) search,
+    required TResult Function(_ToggleIncludeUnassigned value)
+        toggleIncludeUnassigned,
+    required TResult Function(_LoadAssignInventories value)
+        loadAssignInventories,
+    required TResult Function(_SearchAssignInventories value)
+        searchAssignInventories,
+    required TResult Function(_SelectAssignProductGroup value)
+        selectAssignProductGroup,
+    required TResult Function(_ToggleAssignInventory value)
+        toggleAssignInventory,
+    required TResult Function(_SelectAllAssignInventories value)
+        selectAllAssignInventories,
+    required TResult Function(_ClearAllAssignInventories value)
+        clearAllAssignInventories,
+    required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
+    required TResult Function(_ConfirmAssign value) confirmAssign,
+    required TResult Function(_ClearAssignMessage value) clearAssignMessage,
+  }) {
+    return selectAssignStockFilter(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_SetWarehouse value)? setWarehouse,
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_SelectLocation value)? selectLocation,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_Search value)? search,
+    TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
+    TResult? Function(_LoadAssignInventories value)? loadAssignInventories,
+    TResult? Function(_SearchAssignInventories value)? searchAssignInventories,
+    TResult? Function(_SelectAssignProductGroup value)?
+        selectAssignProductGroup,
+    TResult? Function(_ToggleAssignInventory value)? toggleAssignInventory,
+    TResult? Function(_SelectAllAssignInventories value)?
+        selectAllAssignInventories,
+    TResult? Function(_ClearAllAssignInventories value)?
+        clearAllAssignInventories,
+    TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
+    TResult? Function(_ConfirmAssign value)? confirmAssign,
+    TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
+  }) {
+    return selectAssignStockFilter?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_SetWarehouse value)? setWarehouse,
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_SelectLocation value)? selectLocation,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_Search value)? search,
+    TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
+    TResult Function(_LoadAssignInventories value)? loadAssignInventories,
+    TResult Function(_SearchAssignInventories value)? searchAssignInventories,
+    TResult Function(_SelectAssignProductGroup value)? selectAssignProductGroup,
+    TResult Function(_ToggleAssignInventory value)? toggleAssignInventory,
+    TResult Function(_SelectAllAssignInventories value)?
+        selectAllAssignInventories,
+    TResult Function(_ClearAllAssignInventories value)?
+        clearAllAssignInventories,
+    TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
+    TResult Function(_ConfirmAssign value)? confirmAssign,
+    TResult Function(_ClearAssignMessage value)? clearAssignMessage,
+    required TResult orElse(),
+  }) {
+    if (selectAssignStockFilter != null) {
+      return selectAssignStockFilter(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _SelectAssignStockFilter implements ProductLookupSaleEvent {
+  const factory _SelectAssignStockFilter(final SaleAssignStockFilter filter) =
+      _$SelectAssignStockFilterImpl;
+
+  SaleAssignStockFilter get filter;
+  @JsonKey(ignore: true)
+  _$$SelectAssignStockFilterImplCopyWith<_$SelectAssignStockFilterImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$SetAssignQuantitiesImplCopyWith<$Res> {
+  factory _$$SetAssignQuantitiesImplCopyWith(_$SetAssignQuantitiesImpl value,
+          $Res Function(_$SetAssignQuantitiesImpl) then) =
+      __$$SetAssignQuantitiesImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({Map<String, double> quantities});
+}
+
+/// @nodoc
+class __$$SetAssignQuantitiesImplCopyWithImpl<$Res>
+    extends _$ProductLookupSaleEventCopyWithImpl<$Res,
+        _$SetAssignQuantitiesImpl>
+    implements _$$SetAssignQuantitiesImplCopyWith<$Res> {
+  __$$SetAssignQuantitiesImplCopyWithImpl(_$SetAssignQuantitiesImpl _value,
+      $Res Function(_$SetAssignQuantitiesImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quantities = null,
+  }) {
+    return _then(_$SetAssignQuantitiesImpl(
+      null == quantities
+          ? _value._quantities
+          : quantities // ignore: cast_nullable_to_non_nullable
+              as Map<String, double>,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$SetAssignQuantitiesImpl implements _SetAssignQuantities {
+  const _$SetAssignQuantitiesImpl(final Map<String, double> quantities)
+      : _quantities = quantities;
+
+  final Map<String, double> _quantities;
+  @override
+  Map<String, double> get quantities {
+    if (_quantities is EqualUnmodifiableMapView) return _quantities;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_quantities);
+  }
+
+  @override
+  String toString() {
+    return 'ProductLookupSaleEvent.setAssignQuantities(quantities: $quantities)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SetAssignQuantitiesImpl &&
+            const DeepCollectionEquality()
+                .equals(other._quantities, _quantities));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, const DeepCollectionEquality().hash(_quantities));
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SetAssignQuantitiesImplCopyWith<_$SetAssignQuantitiesImpl> get copyWith =>
+      __$$SetAssignQuantitiesImplCopyWithImpl<_$SetAssignQuantitiesImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(int warehouseId) setWarehouse,
+    required TResult Function(bool resetFilter) fetch,
+    required TResult Function(int? locationId) selectLocation,
+    required TResult Function(int? locationId, int productGroupId,
+            String keyword, bool includeUnassigned)
+        applyFilter,
+    required TResult Function(String keyword) search,
+    required TResult Function() toggleIncludeUnassigned,
+    required TResult Function() loadAssignInventories,
+    required TResult Function(String keyword) searchAssignInventories,
+    required TResult Function(int? productGroupId) selectAssignProductGroup,
+    required TResult Function(int inventoryId) toggleAssignInventory,
+    required TResult Function() selectAllAssignInventories,
+    required TResult Function() clearAllAssignInventories,
+    required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
+    required TResult Function() confirmAssign,
+    required TResult Function() clearAssignMessage,
+  }) {
+    return setAssignQuantities(quantities);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(int warehouseId)? setWarehouse,
+    TResult? Function(bool resetFilter)? fetch,
+    TResult? Function(int? locationId)? selectLocation,
+    TResult? Function(int? locationId, int productGroupId, String keyword,
+            bool includeUnassigned)?
+        applyFilter,
+    TResult? Function(String keyword)? search,
+    TResult? Function()? toggleIncludeUnassigned,
+    TResult? Function()? loadAssignInventories,
+    TResult? Function(String keyword)? searchAssignInventories,
+    TResult? Function(int? productGroupId)? selectAssignProductGroup,
+    TResult? Function(int inventoryId)? toggleAssignInventory,
+    TResult? Function()? selectAllAssignInventories,
+    TResult? Function()? clearAllAssignInventories,
+    TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
+    TResult? Function()? confirmAssign,
+    TResult? Function()? clearAssignMessage,
+  }) {
+    return setAssignQuantities?.call(quantities);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(int warehouseId)? setWarehouse,
+    TResult Function(bool resetFilter)? fetch,
+    TResult Function(int? locationId)? selectLocation,
+    TResult Function(int? locationId, int productGroupId, String keyword,
+            bool includeUnassigned)?
+        applyFilter,
+    TResult Function(String keyword)? search,
+    TResult Function()? toggleIncludeUnassigned,
+    TResult Function()? loadAssignInventories,
+    TResult Function(String keyword)? searchAssignInventories,
+    TResult Function(int? productGroupId)? selectAssignProductGroup,
+    TResult Function(int inventoryId)? toggleAssignInventory,
+    TResult Function()? selectAllAssignInventories,
+    TResult Function()? clearAllAssignInventories,
+    TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
+    TResult Function()? confirmAssign,
+    TResult Function()? clearAssignMessage,
+    required TResult orElse(),
+  }) {
+    if (setAssignQuantities != null) {
+      return setAssignQuantities(quantities);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_SetWarehouse value) setWarehouse,
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_SelectLocation value) selectLocation,
+    required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_Search value) search,
+    required TResult Function(_ToggleIncludeUnassigned value)
+        toggleIncludeUnassigned,
+    required TResult Function(_LoadAssignInventories value)
+        loadAssignInventories,
+    required TResult Function(_SearchAssignInventories value)
+        searchAssignInventories,
+    required TResult Function(_SelectAssignProductGroup value)
+        selectAssignProductGroup,
+    required TResult Function(_ToggleAssignInventory value)
+        toggleAssignInventory,
+    required TResult Function(_SelectAllAssignInventories value)
+        selectAllAssignInventories,
+    required TResult Function(_ClearAllAssignInventories value)
+        clearAllAssignInventories,
+    required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
+    required TResult Function(_ConfirmAssign value) confirmAssign,
+    required TResult Function(_ClearAssignMessage value) clearAssignMessage,
+  }) {
+    return setAssignQuantities(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_SetWarehouse value)? setWarehouse,
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_SelectLocation value)? selectLocation,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_Search value)? search,
+    TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
+    TResult? Function(_LoadAssignInventories value)? loadAssignInventories,
+    TResult? Function(_SearchAssignInventories value)? searchAssignInventories,
+    TResult? Function(_SelectAssignProductGroup value)?
+        selectAssignProductGroup,
+    TResult? Function(_ToggleAssignInventory value)? toggleAssignInventory,
+    TResult? Function(_SelectAllAssignInventories value)?
+        selectAllAssignInventories,
+    TResult? Function(_ClearAllAssignInventories value)?
+        clearAllAssignInventories,
+    TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
+    TResult? Function(_ConfirmAssign value)? confirmAssign,
+    TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
+  }) {
+    return setAssignQuantities?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_SetWarehouse value)? setWarehouse,
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_SelectLocation value)? selectLocation,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_Search value)? search,
+    TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
+    TResult Function(_LoadAssignInventories value)? loadAssignInventories,
+    TResult Function(_SearchAssignInventories value)? searchAssignInventories,
+    TResult Function(_SelectAssignProductGroup value)? selectAssignProductGroup,
+    TResult Function(_ToggleAssignInventory value)? toggleAssignInventory,
+    TResult Function(_SelectAllAssignInventories value)?
+        selectAllAssignInventories,
+    TResult Function(_ClearAllAssignInventories value)?
+        clearAllAssignInventories,
+    TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
+    TResult Function(_ConfirmAssign value)? confirmAssign,
+    TResult Function(_ClearAssignMessage value)? clearAssignMessage,
+    required TResult orElse(),
+  }) {
+    if (setAssignQuantities != null) {
+      return setAssignQuantities(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _SetAssignQuantities implements ProductLookupSaleEvent {
+  const factory _SetAssignQuantities(final Map<String, double> quantities) =
+      _$SetAssignQuantitiesImpl;
+
+  Map<String, double> get quantities;
+  @JsonKey(ignore: true)
+  _$$SetAssignQuantitiesImplCopyWith<_$SetAssignQuantitiesImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ScanAssignProductCodeImplCopyWith<$Res> {
+  factory _$$ScanAssignProductCodeImplCopyWith(
+          _$ScanAssignProductCodeImpl value,
+          $Res Function(_$ScanAssignProductCodeImpl) then) =
+      __$$ScanAssignProductCodeImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String code});
+}
+
+/// @nodoc
+class __$$ScanAssignProductCodeImplCopyWithImpl<$Res>
+    extends _$ProductLookupSaleEventCopyWithImpl<$Res,
+        _$ScanAssignProductCodeImpl>
+    implements _$$ScanAssignProductCodeImplCopyWith<$Res> {
+  __$$ScanAssignProductCodeImplCopyWithImpl(_$ScanAssignProductCodeImpl _value,
+      $Res Function(_$ScanAssignProductCodeImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? code = null,
+  }) {
+    return _then(_$ScanAssignProductCodeImpl(
+      null == code
+          ? _value.code
+          : code // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$ScanAssignProductCodeImpl implements _ScanAssignProductCode {
+  const _$ScanAssignProductCodeImpl(this.code);
+
+  @override
+  final String code;
+
+  @override
+  String toString() {
+    return 'ProductLookupSaleEvent.scanAssignProductCode(code: $code)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ScanAssignProductCodeImpl &&
+            (identical(other.code, code) || other.code == code));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, code);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ScanAssignProductCodeImplCopyWith<_$ScanAssignProductCodeImpl>
+      get copyWith => __$$ScanAssignProductCodeImplCopyWithImpl<
+          _$ScanAssignProductCodeImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(int warehouseId) setWarehouse,
+    required TResult Function(bool resetFilter) fetch,
+    required TResult Function(int? locationId) selectLocation,
+    required TResult Function(int? locationId, int productGroupId,
+            String keyword, bool includeUnassigned)
+        applyFilter,
+    required TResult Function(String keyword) search,
+    required TResult Function() toggleIncludeUnassigned,
+    required TResult Function() loadAssignInventories,
+    required TResult Function(String keyword) searchAssignInventories,
+    required TResult Function(int? productGroupId) selectAssignProductGroup,
+    required TResult Function(int inventoryId) toggleAssignInventory,
+    required TResult Function() selectAllAssignInventories,
+    required TResult Function() clearAllAssignInventories,
+    required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
+    required TResult Function() confirmAssign,
+    required TResult Function() clearAssignMessage,
+  }) {
+    return scanAssignProductCode(code);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(int warehouseId)? setWarehouse,
+    TResult? Function(bool resetFilter)? fetch,
+    TResult? Function(int? locationId)? selectLocation,
+    TResult? Function(int? locationId, int productGroupId, String keyword,
+            bool includeUnassigned)?
+        applyFilter,
+    TResult? Function(String keyword)? search,
+    TResult? Function()? toggleIncludeUnassigned,
+    TResult? Function()? loadAssignInventories,
+    TResult? Function(String keyword)? searchAssignInventories,
+    TResult? Function(int? productGroupId)? selectAssignProductGroup,
+    TResult? Function(int inventoryId)? toggleAssignInventory,
+    TResult? Function()? selectAllAssignInventories,
+    TResult? Function()? clearAllAssignInventories,
+    TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
+    TResult? Function()? confirmAssign,
+    TResult? Function()? clearAssignMessage,
+  }) {
+    return scanAssignProductCode?.call(code);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(int warehouseId)? setWarehouse,
+    TResult Function(bool resetFilter)? fetch,
+    TResult Function(int? locationId)? selectLocation,
+    TResult Function(int? locationId, int productGroupId, String keyword,
+            bool includeUnassigned)?
+        applyFilter,
+    TResult Function(String keyword)? search,
+    TResult Function()? toggleIncludeUnassigned,
+    TResult Function()? loadAssignInventories,
+    TResult Function(String keyword)? searchAssignInventories,
+    TResult Function(int? productGroupId)? selectAssignProductGroup,
+    TResult Function(int inventoryId)? toggleAssignInventory,
+    TResult Function()? selectAllAssignInventories,
+    TResult Function()? clearAllAssignInventories,
+    TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
+    TResult Function()? confirmAssign,
+    TResult Function()? clearAssignMessage,
+    required TResult orElse(),
+  }) {
+    if (scanAssignProductCode != null) {
+      return scanAssignProductCode(code);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_SetWarehouse value) setWarehouse,
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_SelectLocation value) selectLocation,
+    required TResult Function(_ApplyFilter value) applyFilter,
+    required TResult Function(_Search value) search,
+    required TResult Function(_ToggleIncludeUnassigned value)
+        toggleIncludeUnassigned,
+    required TResult Function(_LoadAssignInventories value)
+        loadAssignInventories,
+    required TResult Function(_SearchAssignInventories value)
+        searchAssignInventories,
+    required TResult Function(_SelectAssignProductGroup value)
+        selectAssignProductGroup,
+    required TResult Function(_ToggleAssignInventory value)
+        toggleAssignInventory,
+    required TResult Function(_SelectAllAssignInventories value)
+        selectAllAssignInventories,
+    required TResult Function(_ClearAllAssignInventories value)
+        clearAllAssignInventories,
+    required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
+    required TResult Function(_ConfirmAssign value) confirmAssign,
+    required TResult Function(_ClearAssignMessage value) clearAssignMessage,
+  }) {
+    return scanAssignProductCode(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_SetWarehouse value)? setWarehouse,
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_SelectLocation value)? selectLocation,
+    TResult? Function(_ApplyFilter value)? applyFilter,
+    TResult? Function(_Search value)? search,
+    TResult? Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
+    TResult? Function(_LoadAssignInventories value)? loadAssignInventories,
+    TResult? Function(_SearchAssignInventories value)? searchAssignInventories,
+    TResult? Function(_SelectAssignProductGroup value)?
+        selectAssignProductGroup,
+    TResult? Function(_ToggleAssignInventory value)? toggleAssignInventory,
+    TResult? Function(_SelectAllAssignInventories value)?
+        selectAllAssignInventories,
+    TResult? Function(_ClearAllAssignInventories value)?
+        clearAllAssignInventories,
+    TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
+    TResult? Function(_ConfirmAssign value)? confirmAssign,
+    TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
+  }) {
+    return scanAssignProductCode?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_SetWarehouse value)? setWarehouse,
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_SelectLocation value)? selectLocation,
+    TResult Function(_ApplyFilter value)? applyFilter,
+    TResult Function(_Search value)? search,
+    TResult Function(_ToggleIncludeUnassigned value)? toggleIncludeUnassigned,
+    TResult Function(_LoadAssignInventories value)? loadAssignInventories,
+    TResult Function(_SearchAssignInventories value)? searchAssignInventories,
+    TResult Function(_SelectAssignProductGroup value)? selectAssignProductGroup,
+    TResult Function(_ToggleAssignInventory value)? toggleAssignInventory,
+    TResult Function(_SelectAllAssignInventories value)?
+        selectAllAssignInventories,
+    TResult Function(_ClearAllAssignInventories value)?
+        clearAllAssignInventories,
+    TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
+    TResult Function(_ConfirmAssign value)? confirmAssign,
+    TResult Function(_ClearAssignMessage value)? clearAssignMessage,
+    required TResult orElse(),
+  }) {
+    if (scanAssignProductCode != null) {
+      return scanAssignProductCode(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ScanAssignProductCode implements ProductLookupSaleEvent {
+  const factory _ScanAssignProductCode(final String code) =
+      _$ScanAssignProductCodeImpl;
+
+  String get code;
+  @JsonKey(ignore: true)
+  _$$ScanAssignProductCodeImplCopyWith<_$ScanAssignProductCodeImpl>
       get copyWith => throw _privateConstructorUsedError;
 }
 
@@ -3164,6 +4245,11 @@ class _$ConfirmAssignImpl implements _ConfirmAssign {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -3188,6 +4274,9 @@ class _$ConfirmAssignImpl implements _ConfirmAssign {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -3212,6 +4301,9 @@ class _$ConfirmAssignImpl implements _ConfirmAssign {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -3245,6 +4337,11 @@ class _$ConfirmAssignImpl implements _ConfirmAssign {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -3270,6 +4367,9 @@ class _$ConfirmAssignImpl implements _ConfirmAssign {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -3294,6 +4394,9 @@ class _$ConfirmAssignImpl implements _ConfirmAssign {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),
@@ -3362,6 +4465,11 @@ class _$ClearAssignMessageImpl implements _ClearAssignMessage {
     required TResult Function() selectAllAssignInventories,
     required TResult Function() clearAllAssignInventories,
     required TResult Function(int locationId) toggleAssignLocation,
+    required TResult Function(SaleAssignStockFilter filter)
+        selectAssignStockFilter,
+    required TResult Function(Map<String, double> quantities)
+        setAssignQuantities,
+    required TResult Function(String code) scanAssignProductCode,
     required TResult Function() confirmAssign,
     required TResult Function() clearAssignMessage,
   }) {
@@ -3386,6 +4494,9 @@ class _$ClearAssignMessageImpl implements _ClearAssignMessage {
     TResult? Function()? selectAllAssignInventories,
     TResult? Function()? clearAllAssignInventories,
     TResult? Function(int locationId)? toggleAssignLocation,
+    TResult? Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult? Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult? Function(String code)? scanAssignProductCode,
     TResult? Function()? confirmAssign,
     TResult? Function()? clearAssignMessage,
   }) {
@@ -3410,6 +4521,9 @@ class _$ClearAssignMessageImpl implements _ClearAssignMessage {
     TResult Function()? selectAllAssignInventories,
     TResult Function()? clearAllAssignInventories,
     TResult Function(int locationId)? toggleAssignLocation,
+    TResult Function(SaleAssignStockFilter filter)? selectAssignStockFilter,
+    TResult Function(Map<String, double> quantities)? setAssignQuantities,
+    TResult Function(String code)? scanAssignProductCode,
     TResult Function()? confirmAssign,
     TResult Function()? clearAssignMessage,
     required TResult orElse(),
@@ -3443,6 +4557,11 @@ class _$ClearAssignMessageImpl implements _ClearAssignMessage {
     required TResult Function(_ClearAllAssignInventories value)
         clearAllAssignInventories,
     required TResult Function(_ToggleAssignLocation value) toggleAssignLocation,
+    required TResult Function(_SelectAssignStockFilter value)
+        selectAssignStockFilter,
+    required TResult Function(_SetAssignQuantities value) setAssignQuantities,
+    required TResult Function(_ScanAssignProductCode value)
+        scanAssignProductCode,
     required TResult Function(_ConfirmAssign value) confirmAssign,
     required TResult Function(_ClearAssignMessage value) clearAssignMessage,
   }) {
@@ -3468,6 +4587,9 @@ class _$ClearAssignMessageImpl implements _ClearAssignMessage {
     TResult? Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult? Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult? Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult? Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult? Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult? Function(_ConfirmAssign value)? confirmAssign,
     TResult? Function(_ClearAssignMessage value)? clearAssignMessage,
   }) {
@@ -3492,6 +4614,9 @@ class _$ClearAssignMessageImpl implements _ClearAssignMessage {
     TResult Function(_ClearAllAssignInventories value)?
         clearAllAssignInventories,
     TResult Function(_ToggleAssignLocation value)? toggleAssignLocation,
+    TResult Function(_SelectAssignStockFilter value)? selectAssignStockFilter,
+    TResult Function(_SetAssignQuantities value)? setAssignQuantities,
+    TResult Function(_ScanAssignProductCode value)? scanAssignProductCode,
     TResult Function(_ConfirmAssign value)? confirmAssign,
     TResult Function(_ClearAssignMessage value)? clearAssignMessage,
     required TResult orElse(),

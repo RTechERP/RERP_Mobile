@@ -2535,6 +2535,14 @@ mixin _$SaleAssignProductLocationsRequest {
   @JsonKey(name: 'replaceExisting')
   bool get replaceExisting => throw _privateConstructorUsedError;
 
+  /// Tồn đầu kỳ phân bổ theo từng cặp (sản phẩm, vị trí) — MD mục 4.6.
+  ///
+  /// Chỉ gửi khi có dữ liệu (1 vị trí: toàn bộ tồn; nhiều vị trí: phân bổ
+  /// chi tiết) để tương thích ngược khi server bản cũ chưa hỗ trợ.
+  @JsonKey(name: 'locationQuantities', includeIfNull: false)
+  List<SaleAssignLocationQuantity>? get locationQuantities =>
+      throw _privateConstructorUsedError;
+
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
   $SaleAssignProductLocationsRequestCopyWith<SaleAssignProductLocationsRequest>
@@ -2554,7 +2562,9 @@ abstract class $SaleAssignProductLocationsRequestCopyWith<$Res> {
       @JsonKey(name: 'inventoryIDs') List<int> inventoryIds,
       @JsonKey(name: 'productSaleIDs') List<int> productSaleIds,
       @JsonKey(name: 'locationIDs') List<int> locationIds,
-      @JsonKey(name: 'replaceExisting') bool replaceExisting});
+      @JsonKey(name: 'replaceExisting') bool replaceExisting,
+      @JsonKey(name: 'locationQuantities', includeIfNull: false)
+      List<SaleAssignLocationQuantity>? locationQuantities});
 }
 
 /// @nodoc
@@ -2576,6 +2586,7 @@ class _$SaleAssignProductLocationsRequestCopyWithImpl<$Res,
     Object? productSaleIds = null,
     Object? locationIds = null,
     Object? replaceExisting = null,
+    Object? locationQuantities = freezed,
   }) {
     return _then(_value.copyWith(
       warehouseId: null == warehouseId
@@ -2598,6 +2609,10 @@ class _$SaleAssignProductLocationsRequestCopyWithImpl<$Res,
           ? _value.replaceExisting
           : replaceExisting // ignore: cast_nullable_to_non_nullable
               as bool,
+      locationQuantities: freezed == locationQuantities
+          ? _value.locationQuantities
+          : locationQuantities // ignore: cast_nullable_to_non_nullable
+              as List<SaleAssignLocationQuantity>?,
     ) as $Val);
   }
 }
@@ -2616,7 +2631,9 @@ abstract class _$$SaleAssignProductLocationsRequestImplCopyWith<$Res>
       @JsonKey(name: 'inventoryIDs') List<int> inventoryIds,
       @JsonKey(name: 'productSaleIDs') List<int> productSaleIds,
       @JsonKey(name: 'locationIDs') List<int> locationIds,
-      @JsonKey(name: 'replaceExisting') bool replaceExisting});
+      @JsonKey(name: 'replaceExisting') bool replaceExisting,
+      @JsonKey(name: 'locationQuantities', includeIfNull: false)
+      List<SaleAssignLocationQuantity>? locationQuantities});
 }
 
 /// @nodoc
@@ -2637,6 +2654,7 @@ class __$$SaleAssignProductLocationsRequestImplCopyWithImpl<$Res>
     Object? productSaleIds = null,
     Object? locationIds = null,
     Object? replaceExisting = null,
+    Object? locationQuantities = freezed,
   }) {
     return _then(_$SaleAssignProductLocationsRequestImpl(
       warehouseId: null == warehouseId
@@ -2659,6 +2677,10 @@ class __$$SaleAssignProductLocationsRequestImplCopyWithImpl<$Res>
           ? _value.replaceExisting
           : replaceExisting // ignore: cast_nullable_to_non_nullable
               as bool,
+      locationQuantities: freezed == locationQuantities
+          ? _value._locationQuantities
+          : locationQuantities // ignore: cast_nullable_to_non_nullable
+              as List<SaleAssignLocationQuantity>?,
     ));
   }
 }
@@ -2672,10 +2694,13 @@ class _$SaleAssignProductLocationsRequestImpl
       @JsonKey(name: 'inventoryIDs') required final List<int> inventoryIds,
       @JsonKey(name: 'productSaleIDs') required final List<int> productSaleIds,
       @JsonKey(name: 'locationIDs') required final List<int> locationIds,
-      @JsonKey(name: 'replaceExisting') required this.replaceExisting})
+      @JsonKey(name: 'replaceExisting') required this.replaceExisting,
+      @JsonKey(name: 'locationQuantities', includeIfNull: false)
+      final List<SaleAssignLocationQuantity>? locationQuantities})
       : _inventoryIds = inventoryIds,
         _productSaleIds = productSaleIds,
-        _locationIds = locationIds;
+        _locationIds = locationIds,
+        _locationQuantities = locationQuantities;
 
   factory _$SaleAssignProductLocationsRequestImpl.fromJson(
           Map<String, dynamic> json) =>
@@ -2727,9 +2752,30 @@ class _$SaleAssignProductLocationsRequestImpl
   @JsonKey(name: 'replaceExisting')
   final bool replaceExisting;
 
+  /// Tồn đầu kỳ phân bổ theo từng cặp (sản phẩm, vị trí) — MD mục 4.6.
+  ///
+  /// Chỉ gửi khi có dữ liệu (1 vị trí: toàn bộ tồn; nhiều vị trí: phân bổ
+  /// chi tiết) để tương thích ngược khi server bản cũ chưa hỗ trợ.
+  final List<SaleAssignLocationQuantity>? _locationQuantities;
+
+  /// Tồn đầu kỳ phân bổ theo từng cặp (sản phẩm, vị trí) — MD mục 4.6.
+  ///
+  /// Chỉ gửi khi có dữ liệu (1 vị trí: toàn bộ tồn; nhiều vị trí: phân bổ
+  /// chi tiết) để tương thích ngược khi server bản cũ chưa hỗ trợ.
+  @override
+  @JsonKey(name: 'locationQuantities', includeIfNull: false)
+  List<SaleAssignLocationQuantity>? get locationQuantities {
+    final value = _locationQuantities;
+    if (value == null) return null;
+    if (_locationQuantities is EqualUnmodifiableListView)
+      return _locationQuantities;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   @override
   String toString() {
-    return 'SaleAssignProductLocationsRequest(warehouseId: $warehouseId, inventoryIds: $inventoryIds, productSaleIds: $productSaleIds, locationIds: $locationIds, replaceExisting: $replaceExisting)';
+    return 'SaleAssignProductLocationsRequest(warehouseId: $warehouseId, inventoryIds: $inventoryIds, productSaleIds: $productSaleIds, locationIds: $locationIds, replaceExisting: $replaceExisting, locationQuantities: $locationQuantities)';
   }
 
   @override
@@ -2746,7 +2792,9 @@ class _$SaleAssignProductLocationsRequestImpl
             const DeepCollectionEquality()
                 .equals(other._locationIds, _locationIds) &&
             (identical(other.replaceExisting, replaceExisting) ||
-                other.replaceExisting == replaceExisting));
+                other.replaceExisting == replaceExisting) &&
+            const DeepCollectionEquality()
+                .equals(other._locationQuantities, _locationQuantities));
   }
 
   @JsonKey(ignore: true)
@@ -2757,7 +2805,8 @@ class _$SaleAssignProductLocationsRequestImpl
       const DeepCollectionEquality().hash(_inventoryIds),
       const DeepCollectionEquality().hash(_productSaleIds),
       const DeepCollectionEquality().hash(_locationIds),
-      replaceExisting);
+      replaceExisting,
+      const DeepCollectionEquality().hash(_locationQuantities));
 
   @JsonKey(ignore: true)
   @override
@@ -2782,9 +2831,10 @@ abstract class _SaleAssignProductLocationsRequest
       @JsonKey(name: 'inventoryIDs') required final List<int> inventoryIds,
       @JsonKey(name: 'productSaleIDs') required final List<int> productSaleIds,
       @JsonKey(name: 'locationIDs') required final List<int> locationIds,
-      @JsonKey(name: 'replaceExisting')
-      required final bool
-          replaceExisting}) = _$SaleAssignProductLocationsRequestImpl;
+      @JsonKey(name: 'replaceExisting') required final bool replaceExisting,
+      @JsonKey(name: 'locationQuantities', includeIfNull: false)
+      final List<SaleAssignLocationQuantity>?
+          locationQuantities}) = _$SaleAssignProductLocationsRequestImpl;
 
   factory _SaleAssignProductLocationsRequest.fromJson(
           Map<String, dynamic> json) =
@@ -2816,9 +2866,949 @@ abstract class _SaleAssignProductLocationsRequest
   @JsonKey(name: 'replaceExisting')
   bool get replaceExisting;
   @override
+
+  /// Tồn đầu kỳ phân bổ theo từng cặp (sản phẩm, vị trí) — MD mục 4.6.
+  ///
+  /// Chỉ gửi khi có dữ liệu (1 vị trí: toàn bộ tồn; nhiều vị trí: phân bổ
+  /// chi tiết) để tương thích ngược khi server bản cũ chưa hỗ trợ.
+  @JsonKey(name: 'locationQuantities', includeIfNull: false)
+  List<SaleAssignLocationQuantity>? get locationQuantities;
+  @override
   @JsonKey(ignore: true)
   _$$SaleAssignProductLocationsRequestImplCopyWith<
           _$SaleAssignProductLocationsRequestImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+SaleAssignLocationQuantity _$SaleAssignLocationQuantityFromJson(
+    Map<String, dynamic> json) {
+  return _SaleAssignLocationQuantity.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SaleAssignLocationQuantity {
+  /// Id bản ghi tồn kho (`Inventory.ID`).
+  @JsonKey(name: 'inventoryID')
+  int? get inventoryId => throw _privateConstructorUsedError;
+
+  /// Id sản phẩm (`ProductSale.ID`).
+  @JsonKey(name: 'productSaleID')
+  int? get productSaleId => throw _privateConstructorUsedError;
+
+  /// Id vị trí (`SaleWarehouseLocation.ID`).
+  @JsonKey(name: 'locationID')
+  int get locationId => throw _privateConstructorUsedError;
+
+  /// Số lượng đầu kỳ tại vị trí (`>= 0`).
+  @JsonKey(name: 'quantity')
+  double get quantity => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $SaleAssignLocationQuantityCopyWith<SaleAssignLocationQuantity>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SaleAssignLocationQuantityCopyWith<$Res> {
+  factory $SaleAssignLocationQuantityCopyWith(SaleAssignLocationQuantity value,
+          $Res Function(SaleAssignLocationQuantity) then) =
+      _$SaleAssignLocationQuantityCopyWithImpl<$Res,
+          SaleAssignLocationQuantity>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'inventoryID') int? inventoryId,
+      @JsonKey(name: 'productSaleID') int? productSaleId,
+      @JsonKey(name: 'locationID') int locationId,
+      @JsonKey(name: 'quantity') double quantity});
+}
+
+/// @nodoc
+class _$SaleAssignLocationQuantityCopyWithImpl<$Res,
+        $Val extends SaleAssignLocationQuantity>
+    implements $SaleAssignLocationQuantityCopyWith<$Res> {
+  _$SaleAssignLocationQuantityCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? inventoryId = freezed,
+    Object? productSaleId = freezed,
+    Object? locationId = null,
+    Object? quantity = null,
+  }) {
+    return _then(_value.copyWith(
+      inventoryId: freezed == inventoryId
+          ? _value.inventoryId
+          : inventoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productSaleId: freezed == productSaleId
+          ? _value.productSaleId
+          : productSaleId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationId: null == locationId
+          ? _value.locationId
+          : locationId // ignore: cast_nullable_to_non_nullable
+              as int,
+      quantity: null == quantity
+          ? _value.quantity
+          : quantity // ignore: cast_nullable_to_non_nullable
+              as double,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$SaleAssignLocationQuantityImplCopyWith<$Res>
+    implements $SaleAssignLocationQuantityCopyWith<$Res> {
+  factory _$$SaleAssignLocationQuantityImplCopyWith(
+          _$SaleAssignLocationQuantityImpl value,
+          $Res Function(_$SaleAssignLocationQuantityImpl) then) =
+      __$$SaleAssignLocationQuantityImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'inventoryID') int? inventoryId,
+      @JsonKey(name: 'productSaleID') int? productSaleId,
+      @JsonKey(name: 'locationID') int locationId,
+      @JsonKey(name: 'quantity') double quantity});
+}
+
+/// @nodoc
+class __$$SaleAssignLocationQuantityImplCopyWithImpl<$Res>
+    extends _$SaleAssignLocationQuantityCopyWithImpl<$Res,
+        _$SaleAssignLocationQuantityImpl>
+    implements _$$SaleAssignLocationQuantityImplCopyWith<$Res> {
+  __$$SaleAssignLocationQuantityImplCopyWithImpl(
+      _$SaleAssignLocationQuantityImpl _value,
+      $Res Function(_$SaleAssignLocationQuantityImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? inventoryId = freezed,
+    Object? productSaleId = freezed,
+    Object? locationId = null,
+    Object? quantity = null,
+  }) {
+    return _then(_$SaleAssignLocationQuantityImpl(
+      inventoryId: freezed == inventoryId
+          ? _value.inventoryId
+          : inventoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productSaleId: freezed == productSaleId
+          ? _value.productSaleId
+          : productSaleId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationId: null == locationId
+          ? _value.locationId
+          : locationId // ignore: cast_nullable_to_non_nullable
+              as int,
+      quantity: null == quantity
+          ? _value.quantity
+          : quantity // ignore: cast_nullable_to_non_nullable
+              as double,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SaleAssignLocationQuantityImpl implements _SaleAssignLocationQuantity {
+  const _$SaleAssignLocationQuantityImpl(
+      {@JsonKey(name: 'inventoryID') this.inventoryId,
+      @JsonKey(name: 'productSaleID') this.productSaleId,
+      @JsonKey(name: 'locationID') required this.locationId,
+      @JsonKey(name: 'quantity') required this.quantity});
+
+  factory _$SaleAssignLocationQuantityImpl.fromJson(
+          Map<String, dynamic> json) =>
+      _$$SaleAssignLocationQuantityImplFromJson(json);
+
+  /// Id bản ghi tồn kho (`Inventory.ID`).
+  @override
+  @JsonKey(name: 'inventoryID')
+  final int? inventoryId;
+
+  /// Id sản phẩm (`ProductSale.ID`).
+  @override
+  @JsonKey(name: 'productSaleID')
+  final int? productSaleId;
+
+  /// Id vị trí (`SaleWarehouseLocation.ID`).
+  @override
+  @JsonKey(name: 'locationID')
+  final int locationId;
+
+  /// Số lượng đầu kỳ tại vị trí (`>= 0`).
+  @override
+  @JsonKey(name: 'quantity')
+  final double quantity;
+
+  @override
+  String toString() {
+    return 'SaleAssignLocationQuantity(inventoryId: $inventoryId, productSaleId: $productSaleId, locationId: $locationId, quantity: $quantity)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SaleAssignLocationQuantityImpl &&
+            (identical(other.inventoryId, inventoryId) ||
+                other.inventoryId == inventoryId) &&
+            (identical(other.productSaleId, productSaleId) ||
+                other.productSaleId == productSaleId) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, inventoryId, productSaleId, locationId, quantity);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SaleAssignLocationQuantityImplCopyWith<_$SaleAssignLocationQuantityImpl>
+      get copyWith => __$$SaleAssignLocationQuantityImplCopyWithImpl<
+          _$SaleAssignLocationQuantityImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SaleAssignLocationQuantityImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _SaleAssignLocationQuantity
+    implements SaleAssignLocationQuantity {
+  const factory _SaleAssignLocationQuantity(
+          {@JsonKey(name: 'inventoryID') final int? inventoryId,
+          @JsonKey(name: 'productSaleID') final int? productSaleId,
+          @JsonKey(name: 'locationID') required final int locationId,
+          @JsonKey(name: 'quantity') required final double quantity}) =
+      _$SaleAssignLocationQuantityImpl;
+
+  factory _SaleAssignLocationQuantity.fromJson(Map<String, dynamic> json) =
+      _$SaleAssignLocationQuantityImpl.fromJson;
+
+  @override
+
+  /// Id bản ghi tồn kho (`Inventory.ID`).
+  @JsonKey(name: 'inventoryID')
+  int? get inventoryId;
+  @override
+
+  /// Id sản phẩm (`ProductSale.ID`).
+  @JsonKey(name: 'productSaleID')
+  int? get productSaleId;
+  @override
+
+  /// Id vị trí (`SaleWarehouseLocation.ID`).
+  @JsonKey(name: 'locationID')
+  int get locationId;
+  @override
+
+  /// Số lượng đầu kỳ tại vị trí (`>= 0`).
+  @JsonKey(name: 'quantity')
+  double get quantity;
+  @override
+  @JsonKey(ignore: true)
+  _$$SaleAssignLocationQuantityImplCopyWith<_$SaleAssignLocationQuantityImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+SaleProductLocation _$SaleProductLocationFromJson(Map<String, dynamic> json) {
+  return _SaleProductLocation.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SaleProductLocation {
+  /// Id liên kết sản phẩm ↔ vị trí.
+  @JsonKey(name: 'LinkID')
+  int? get linkId => throw _privateConstructorUsedError;
+
+  /// Id vị trí.
+  @JsonKey(name: 'LocationID')
+  int? get locationId => throw _privateConstructorUsedError;
+
+  /// Mã vị trí đầy đủ (vd. `HN.D.D1.K1.T1.K1-T1.1`).
+  @JsonKey(name: 'LocationCode')
+  String? get locationCode => throw _privateConstructorUsedError;
+
+  /// Tên vị trí ngắn gọn.
+  @JsonKey(name: 'LocationName')
+  String? get locationName => throw _privateConstructorUsedError;
+
+  /// Đường dẫn đầy đủ.
+  @JsonKey(name: 'FullPathText')
+  String? get fullPathText => throw _privateConstructorUsedError;
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId => throw _privateConstructorUsedError;
+
+  /// Id bản ghi tồn (nếu server trả).
+  @JsonKey(name: 'InventoryID')
+  int? get inventoryId => throw _privateConstructorUsedError;
+
+  /// Id sản phẩm (nếu server trả).
+  @JsonKey(name: 'ProductSaleID')
+  int? get productSaleId => throw _privateConstructorUsedError;
+
+  /// Vị trí chính của sản phẩm.
+  @JsonKey(name: 'IsPrimary')
+  bool? get isPrimary => throw _privateConstructorUsedError;
+
+  /// Tồn hiện tại tại vị trí này (sổ cái theo vị trí).
+  @JsonKey(name: 'LocationQty')
+  double? get locationQty => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $SaleProductLocationCopyWith<SaleProductLocation> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SaleProductLocationCopyWith<$Res> {
+  factory $SaleProductLocationCopyWith(
+          SaleProductLocation value, $Res Function(SaleProductLocation) then) =
+      _$SaleProductLocationCopyWithImpl<$Res, SaleProductLocation>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'LinkID') int? linkId,
+      @JsonKey(name: 'LocationID') int? locationId,
+      @JsonKey(name: 'LocationCode') String? locationCode,
+      @JsonKey(name: 'LocationName') String? locationName,
+      @JsonKey(name: 'FullPathText') String? fullPathText,
+      @JsonKey(name: 'WarehouseID') int? warehouseId,
+      @JsonKey(name: 'InventoryID') int? inventoryId,
+      @JsonKey(name: 'ProductSaleID') int? productSaleId,
+      @JsonKey(name: 'IsPrimary') bool? isPrimary,
+      @JsonKey(name: 'LocationQty') double? locationQty});
+}
+
+/// @nodoc
+class _$SaleProductLocationCopyWithImpl<$Res, $Val extends SaleProductLocation>
+    implements $SaleProductLocationCopyWith<$Res> {
+  _$SaleProductLocationCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? linkId = freezed,
+    Object? locationId = freezed,
+    Object? locationCode = freezed,
+    Object? locationName = freezed,
+    Object? fullPathText = freezed,
+    Object? warehouseId = freezed,
+    Object? inventoryId = freezed,
+    Object? productSaleId = freezed,
+    Object? isPrimary = freezed,
+    Object? locationQty = freezed,
+  }) {
+    return _then(_value.copyWith(
+      linkId: freezed == linkId
+          ? _value.linkId
+          : linkId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationId: freezed == locationId
+          ? _value.locationId
+          : locationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationCode: freezed == locationCode
+          ? _value.locationCode
+          : locationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationName: freezed == locationName
+          ? _value.locationName
+          : locationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fullPathText: freezed == fullPathText
+          ? _value.fullPathText
+          : fullPathText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      inventoryId: freezed == inventoryId
+          ? _value.inventoryId
+          : inventoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productSaleId: freezed == productSaleId
+          ? _value.productSaleId
+          : productSaleId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isPrimary: freezed == isPrimary
+          ? _value.isPrimary
+          : isPrimary // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      locationQty: freezed == locationQty
+          ? _value.locationQty
+          : locationQty // ignore: cast_nullable_to_non_nullable
+              as double?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$SaleProductLocationImplCopyWith<$Res>
+    implements $SaleProductLocationCopyWith<$Res> {
+  factory _$$SaleProductLocationImplCopyWith(_$SaleProductLocationImpl value,
+          $Res Function(_$SaleProductLocationImpl) then) =
+      __$$SaleProductLocationImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'LinkID') int? linkId,
+      @JsonKey(name: 'LocationID') int? locationId,
+      @JsonKey(name: 'LocationCode') String? locationCode,
+      @JsonKey(name: 'LocationName') String? locationName,
+      @JsonKey(name: 'FullPathText') String? fullPathText,
+      @JsonKey(name: 'WarehouseID') int? warehouseId,
+      @JsonKey(name: 'InventoryID') int? inventoryId,
+      @JsonKey(name: 'ProductSaleID') int? productSaleId,
+      @JsonKey(name: 'IsPrimary') bool? isPrimary,
+      @JsonKey(name: 'LocationQty') double? locationQty});
+}
+
+/// @nodoc
+class __$$SaleProductLocationImplCopyWithImpl<$Res>
+    extends _$SaleProductLocationCopyWithImpl<$Res, _$SaleProductLocationImpl>
+    implements _$$SaleProductLocationImplCopyWith<$Res> {
+  __$$SaleProductLocationImplCopyWithImpl(_$SaleProductLocationImpl _value,
+      $Res Function(_$SaleProductLocationImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? linkId = freezed,
+    Object? locationId = freezed,
+    Object? locationCode = freezed,
+    Object? locationName = freezed,
+    Object? fullPathText = freezed,
+    Object? warehouseId = freezed,
+    Object? inventoryId = freezed,
+    Object? productSaleId = freezed,
+    Object? isPrimary = freezed,
+    Object? locationQty = freezed,
+  }) {
+    return _then(_$SaleProductLocationImpl(
+      linkId: freezed == linkId
+          ? _value.linkId
+          : linkId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationId: freezed == locationId
+          ? _value.locationId
+          : locationId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationCode: freezed == locationCode
+          ? _value.locationCode
+          : locationCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      locationName: freezed == locationName
+          ? _value.locationName
+          : locationName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fullPathText: freezed == fullPathText
+          ? _value.fullPathText
+          : fullPathText // ignore: cast_nullable_to_non_nullable
+              as String?,
+      warehouseId: freezed == warehouseId
+          ? _value.warehouseId
+          : warehouseId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      inventoryId: freezed == inventoryId
+          ? _value.inventoryId
+          : inventoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productSaleId: freezed == productSaleId
+          ? _value.productSaleId
+          : productSaleId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isPrimary: freezed == isPrimary
+          ? _value.isPrimary
+          : isPrimary // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      locationQty: freezed == locationQty
+          ? _value.locationQty
+          : locationQty // ignore: cast_nullable_to_non_nullable
+              as double?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SaleProductLocationImpl implements _SaleProductLocation {
+  const _$SaleProductLocationImpl(
+      {@JsonKey(name: 'LinkID') this.linkId,
+      @JsonKey(name: 'LocationID') this.locationId,
+      @JsonKey(name: 'LocationCode') this.locationCode,
+      @JsonKey(name: 'LocationName') this.locationName,
+      @JsonKey(name: 'FullPathText') this.fullPathText,
+      @JsonKey(name: 'WarehouseID') this.warehouseId,
+      @JsonKey(name: 'InventoryID') this.inventoryId,
+      @JsonKey(name: 'ProductSaleID') this.productSaleId,
+      @JsonKey(name: 'IsPrimary') this.isPrimary,
+      @JsonKey(name: 'LocationQty') this.locationQty});
+
+  factory _$SaleProductLocationImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SaleProductLocationImplFromJson(json);
+
+  /// Id liên kết sản phẩm ↔ vị trí.
+  @override
+  @JsonKey(name: 'LinkID')
+  final int? linkId;
+
+  /// Id vị trí.
+  @override
+  @JsonKey(name: 'LocationID')
+  final int? locationId;
+
+  /// Mã vị trí đầy đủ (vd. `HN.D.D1.K1.T1.K1-T1.1`).
+  @override
+  @JsonKey(name: 'LocationCode')
+  final String? locationCode;
+
+  /// Tên vị trí ngắn gọn.
+  @override
+  @JsonKey(name: 'LocationName')
+  final String? locationName;
+
+  /// Đường dẫn đầy đủ.
+  @override
+  @JsonKey(name: 'FullPathText')
+  final String? fullPathText;
+
+  /// Id kho.
+  @override
+  @JsonKey(name: 'WarehouseID')
+  final int? warehouseId;
+
+  /// Id bản ghi tồn (nếu server trả).
+  @override
+  @JsonKey(name: 'InventoryID')
+  final int? inventoryId;
+
+  /// Id sản phẩm (nếu server trả).
+  @override
+  @JsonKey(name: 'ProductSaleID')
+  final int? productSaleId;
+
+  /// Vị trí chính của sản phẩm.
+  @override
+  @JsonKey(name: 'IsPrimary')
+  final bool? isPrimary;
+
+  /// Tồn hiện tại tại vị trí này (sổ cái theo vị trí).
+  @override
+  @JsonKey(name: 'LocationQty')
+  final double? locationQty;
+
+  @override
+  String toString() {
+    return 'SaleProductLocation(linkId: $linkId, locationId: $locationId, locationCode: $locationCode, locationName: $locationName, fullPathText: $fullPathText, warehouseId: $warehouseId, inventoryId: $inventoryId, productSaleId: $productSaleId, isPrimary: $isPrimary, locationQty: $locationQty)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SaleProductLocationImpl &&
+            (identical(other.linkId, linkId) || other.linkId == linkId) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.locationCode, locationCode) ||
+                other.locationCode == locationCode) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName) &&
+            (identical(other.fullPathText, fullPathText) ||
+                other.fullPathText == fullPathText) &&
+            (identical(other.warehouseId, warehouseId) ||
+                other.warehouseId == warehouseId) &&
+            (identical(other.inventoryId, inventoryId) ||
+                other.inventoryId == inventoryId) &&
+            (identical(other.productSaleId, productSaleId) ||
+                other.productSaleId == productSaleId) &&
+            (identical(other.isPrimary, isPrimary) ||
+                other.isPrimary == isPrimary) &&
+            (identical(other.locationQty, locationQty) ||
+                other.locationQty == locationQty));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType,
+      linkId,
+      locationId,
+      locationCode,
+      locationName,
+      fullPathText,
+      warehouseId,
+      inventoryId,
+      productSaleId,
+      isPrimary,
+      locationQty);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SaleProductLocationImplCopyWith<_$SaleProductLocationImpl> get copyWith =>
+      __$$SaleProductLocationImplCopyWithImpl<_$SaleProductLocationImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SaleProductLocationImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _SaleProductLocation implements SaleProductLocation {
+  const factory _SaleProductLocation(
+          {@JsonKey(name: 'LinkID') final int? linkId,
+          @JsonKey(name: 'LocationID') final int? locationId,
+          @JsonKey(name: 'LocationCode') final String? locationCode,
+          @JsonKey(name: 'LocationName') final String? locationName,
+          @JsonKey(name: 'FullPathText') final String? fullPathText,
+          @JsonKey(name: 'WarehouseID') final int? warehouseId,
+          @JsonKey(name: 'InventoryID') final int? inventoryId,
+          @JsonKey(name: 'ProductSaleID') final int? productSaleId,
+          @JsonKey(name: 'IsPrimary') final bool? isPrimary,
+          @JsonKey(name: 'LocationQty') final double? locationQty}) =
+      _$SaleProductLocationImpl;
+
+  factory _SaleProductLocation.fromJson(Map<String, dynamic> json) =
+      _$SaleProductLocationImpl.fromJson;
+
+  @override
+
+  /// Id liên kết sản phẩm ↔ vị trí.
+  @JsonKey(name: 'LinkID')
+  int? get linkId;
+  @override
+
+  /// Id vị trí.
+  @JsonKey(name: 'LocationID')
+  int? get locationId;
+  @override
+
+  /// Mã vị trí đầy đủ (vd. `HN.D.D1.K1.T1.K1-T1.1`).
+  @JsonKey(name: 'LocationCode')
+  String? get locationCode;
+  @override
+
+  /// Tên vị trí ngắn gọn.
+  @JsonKey(name: 'LocationName')
+  String? get locationName;
+  @override
+
+  /// Đường dẫn đầy đủ.
+  @JsonKey(name: 'FullPathText')
+  String? get fullPathText;
+  @override
+
+  /// Id kho.
+  @JsonKey(name: 'WarehouseID')
+  int? get warehouseId;
+  @override
+
+  /// Id bản ghi tồn (nếu server trả).
+  @JsonKey(name: 'InventoryID')
+  int? get inventoryId;
+  @override
+
+  /// Id sản phẩm (nếu server trả).
+  @JsonKey(name: 'ProductSaleID')
+  int? get productSaleId;
+  @override
+
+  /// Vị trí chính của sản phẩm.
+  @JsonKey(name: 'IsPrimary')
+  bool? get isPrimary;
+  @override
+
+  /// Tồn hiện tại tại vị trí này (sổ cái theo vị trí).
+  @JsonKey(name: 'LocationQty')
+  double? get locationQty;
+  @override
+  @JsonKey(ignore: true)
+  _$$SaleProductLocationImplCopyWith<_$SaleProductLocationImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SaleRemoveProductLocationRequest _$SaleRemoveProductLocationRequestFromJson(
+    Map<String, dynamic> json) {
+  return _SaleRemoveProductLocationRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SaleRemoveProductLocationRequest {
+  /// Id liên kết cần gỡ (0/null = gỡ theo cặp bên dưới).
+  @JsonKey(name: 'linkID')
+  int? get linkId => throw _privateConstructorUsedError;
+
+  /// Id bản ghi tồn kho.
+  @JsonKey(name: 'inventoryID')
+  int? get inventoryId => throw _privateConstructorUsedError;
+
+  /// Id sản phẩm kho sale.
+  @JsonKey(name: 'productSaleID')
+  int? get productSaleId => throw _privateConstructorUsedError;
+
+  /// Id vị trí cần gỡ khỏi sản phẩm.
+  @JsonKey(name: 'locationID')
+  int get locationId => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $SaleRemoveProductLocationRequestCopyWith<SaleRemoveProductLocationRequest>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SaleRemoveProductLocationRequestCopyWith<$Res> {
+  factory $SaleRemoveProductLocationRequestCopyWith(
+          SaleRemoveProductLocationRequest value,
+          $Res Function(SaleRemoveProductLocationRequest) then) =
+      _$SaleRemoveProductLocationRequestCopyWithImpl<$Res,
+          SaleRemoveProductLocationRequest>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'linkID') int? linkId,
+      @JsonKey(name: 'inventoryID') int? inventoryId,
+      @JsonKey(name: 'productSaleID') int? productSaleId,
+      @JsonKey(name: 'locationID') int locationId});
+}
+
+/// @nodoc
+class _$SaleRemoveProductLocationRequestCopyWithImpl<$Res,
+        $Val extends SaleRemoveProductLocationRequest>
+    implements $SaleRemoveProductLocationRequestCopyWith<$Res> {
+  _$SaleRemoveProductLocationRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? linkId = freezed,
+    Object? inventoryId = freezed,
+    Object? productSaleId = freezed,
+    Object? locationId = null,
+  }) {
+    return _then(_value.copyWith(
+      linkId: freezed == linkId
+          ? _value.linkId
+          : linkId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      inventoryId: freezed == inventoryId
+          ? _value.inventoryId
+          : inventoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productSaleId: freezed == productSaleId
+          ? _value.productSaleId
+          : productSaleId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationId: null == locationId
+          ? _value.locationId
+          : locationId // ignore: cast_nullable_to_non_nullable
+              as int,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$SaleRemoveProductLocationRequestImplCopyWith<$Res>
+    implements $SaleRemoveProductLocationRequestCopyWith<$Res> {
+  factory _$$SaleRemoveProductLocationRequestImplCopyWith(
+          _$SaleRemoveProductLocationRequestImpl value,
+          $Res Function(_$SaleRemoveProductLocationRequestImpl) then) =
+      __$$SaleRemoveProductLocationRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'linkID') int? linkId,
+      @JsonKey(name: 'inventoryID') int? inventoryId,
+      @JsonKey(name: 'productSaleID') int? productSaleId,
+      @JsonKey(name: 'locationID') int locationId});
+}
+
+/// @nodoc
+class __$$SaleRemoveProductLocationRequestImplCopyWithImpl<$Res>
+    extends _$SaleRemoveProductLocationRequestCopyWithImpl<$Res,
+        _$SaleRemoveProductLocationRequestImpl>
+    implements _$$SaleRemoveProductLocationRequestImplCopyWith<$Res> {
+  __$$SaleRemoveProductLocationRequestImplCopyWithImpl(
+      _$SaleRemoveProductLocationRequestImpl _value,
+      $Res Function(_$SaleRemoveProductLocationRequestImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? linkId = freezed,
+    Object? inventoryId = freezed,
+    Object? productSaleId = freezed,
+    Object? locationId = null,
+  }) {
+    return _then(_$SaleRemoveProductLocationRequestImpl(
+      linkId: freezed == linkId
+          ? _value.linkId
+          : linkId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      inventoryId: freezed == inventoryId
+          ? _value.inventoryId
+          : inventoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      productSaleId: freezed == productSaleId
+          ? _value.productSaleId
+          : productSaleId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      locationId: null == locationId
+          ? _value.locationId
+          : locationId // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SaleRemoveProductLocationRequestImpl
+    implements _SaleRemoveProductLocationRequest {
+  const _$SaleRemoveProductLocationRequestImpl(
+      {@JsonKey(name: 'linkID') this.linkId,
+      @JsonKey(name: 'inventoryID') this.inventoryId,
+      @JsonKey(name: 'productSaleID') this.productSaleId,
+      @JsonKey(name: 'locationID') required this.locationId});
+
+  factory _$SaleRemoveProductLocationRequestImpl.fromJson(
+          Map<String, dynamic> json) =>
+      _$$SaleRemoveProductLocationRequestImplFromJson(json);
+
+  /// Id liên kết cần gỡ (0/null = gỡ theo cặp bên dưới).
+  @override
+  @JsonKey(name: 'linkID')
+  final int? linkId;
+
+  /// Id bản ghi tồn kho.
+  @override
+  @JsonKey(name: 'inventoryID')
+  final int? inventoryId;
+
+  /// Id sản phẩm kho sale.
+  @override
+  @JsonKey(name: 'productSaleID')
+  final int? productSaleId;
+
+  /// Id vị trí cần gỡ khỏi sản phẩm.
+  @override
+  @JsonKey(name: 'locationID')
+  final int locationId;
+
+  @override
+  String toString() {
+    return 'SaleRemoveProductLocationRequest(linkId: $linkId, inventoryId: $inventoryId, productSaleId: $productSaleId, locationId: $locationId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SaleRemoveProductLocationRequestImpl &&
+            (identical(other.linkId, linkId) || other.linkId == linkId) &&
+            (identical(other.inventoryId, inventoryId) ||
+                other.inventoryId == inventoryId) &&
+            (identical(other.productSaleId, productSaleId) ||
+                other.productSaleId == productSaleId) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, linkId, inventoryId, productSaleId, locationId);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SaleRemoveProductLocationRequestImplCopyWith<
+          _$SaleRemoveProductLocationRequestImpl>
+      get copyWith => __$$SaleRemoveProductLocationRequestImplCopyWithImpl<
+          _$SaleRemoveProductLocationRequestImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SaleRemoveProductLocationRequestImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _SaleRemoveProductLocationRequest
+    implements SaleRemoveProductLocationRequest {
+  const factory _SaleRemoveProductLocationRequest(
+          {@JsonKey(name: 'linkID') final int? linkId,
+          @JsonKey(name: 'inventoryID') final int? inventoryId,
+          @JsonKey(name: 'productSaleID') final int? productSaleId,
+          @JsonKey(name: 'locationID') required final int locationId}) =
+      _$SaleRemoveProductLocationRequestImpl;
+
+  factory _SaleRemoveProductLocationRequest.fromJson(
+          Map<String, dynamic> json) =
+      _$SaleRemoveProductLocationRequestImpl.fromJson;
+
+  @override
+
+  /// Id liên kết cần gỡ (0/null = gỡ theo cặp bên dưới).
+  @JsonKey(name: 'linkID')
+  int? get linkId;
+  @override
+
+  /// Id bản ghi tồn kho.
+  @JsonKey(name: 'inventoryID')
+  int? get inventoryId;
+  @override
+
+  /// Id sản phẩm kho sale.
+  @JsonKey(name: 'productSaleID')
+  int? get productSaleId;
+  @override
+
+  /// Id vị trí cần gỡ khỏi sản phẩm.
+  @JsonKey(name: 'locationID')
+  int get locationId;
+  @override
+  @JsonKey(ignore: true)
+  _$$SaleRemoveProductLocationRequestImplCopyWith<
+          _$SaleRemoveProductLocationRequestImpl>
       get copyWith => throw _privateConstructorUsedError;
 }
 

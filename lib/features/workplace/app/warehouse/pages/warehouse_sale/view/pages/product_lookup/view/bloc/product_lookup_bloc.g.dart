@@ -48,6 +48,11 @@ abstract class _$ProductLookupSaleStateCWProxy {
 
   ProductLookupSaleState assignProductGroupId(int? assignProductGroupId);
 
+  ProductLookupSaleState assignStockFilter(
+      SaleAssignStockFilter assignStockFilter);
+
+  ProductLookupSaleState assignQuantities(Map<String, double> assignQuantities);
+
   ProductLookupSaleState assignProductGroupOptions(
       Map<int, String> assignProductGroupOptions);
 
@@ -68,6 +73,16 @@ abstract class _$ProductLookupSaleStateCWProxy {
   ProductLookupSaleState assignMessage(String? assignMessage);
 
   ProductLookupSaleState isAssignSuccess(bool isAssignSuccess);
+
+  ProductLookupSaleState assignScanMessage(String? assignScanMessage);
+
+  ProductLookupSaleState assignScanMessageIsError(
+      bool assignScanMessageIsError);
+
+  ProductLookupSaleState assignScannedInventoryId(
+      int? assignScannedInventoryId);
+
+  ProductLookupSaleState assignScanRequestId(int assignScanRequestId);
 
   ProductLookupSaleState warehouseId(int warehouseId);
 
@@ -97,6 +112,8 @@ abstract class _$ProductLookupSaleStateCWProxy {
     List<String>? assignSearchIndex,
     String? assignKeyword,
     int? assignProductGroupId,
+    SaleAssignStockFilter? assignStockFilter,
+    Map<String, double>? assignQuantities,
     Map<int, String>? assignProductGroupOptions,
     int? assignVisibleSelectedCount,
     bool? isAssignInventoriesLoading,
@@ -105,6 +122,10 @@ abstract class _$ProductLookupSaleStateCWProxy {
     bool? isAssignSubmitting,
     String? assignMessage,
     bool? isAssignSuccess,
+    String? assignScanMessage,
+    bool? assignScanMessageIsError,
+    int? assignScannedInventoryId,
+    int? assignScanRequestId,
     int? warehouseId,
   });
 }
@@ -193,6 +214,16 @@ class _$ProductLookupSaleStateCWProxyImpl
       this(assignProductGroupId: assignProductGroupId);
 
   @override
+  ProductLookupSaleState assignStockFilter(
+          SaleAssignStockFilter assignStockFilter) =>
+      this(assignStockFilter: assignStockFilter);
+
+  @override
+  ProductLookupSaleState assignQuantities(
+          Map<String, double> assignQuantities) =>
+      this(assignQuantities: assignQuantities);
+
+  @override
   ProductLookupSaleState assignProductGroupOptions(
           Map<int, String> assignProductGroupOptions) =>
       this(assignProductGroupOptions: assignProductGroupOptions);
@@ -230,6 +261,24 @@ class _$ProductLookupSaleStateCWProxyImpl
       this(isAssignSuccess: isAssignSuccess);
 
   @override
+  ProductLookupSaleState assignScanMessage(String? assignScanMessage) =>
+      this(assignScanMessage: assignScanMessage);
+
+  @override
+  ProductLookupSaleState assignScanMessageIsError(
+          bool assignScanMessageIsError) =>
+      this(assignScanMessageIsError: assignScanMessageIsError);
+
+  @override
+  ProductLookupSaleState assignScannedInventoryId(
+          int? assignScannedInventoryId) =>
+      this(assignScannedInventoryId: assignScannedInventoryId);
+
+  @override
+  ProductLookupSaleState assignScanRequestId(int assignScanRequestId) =>
+      this(assignScanRequestId: assignScanRequestId);
+
+  @override
   ProductLookupSaleState warehouseId(int warehouseId) =>
       this(warehouseId: warehouseId);
 
@@ -261,6 +310,8 @@ class _$ProductLookupSaleStateCWProxyImpl
     Object? assignSearchIndex = const $CopyWithPlaceholder(),
     Object? assignKeyword = const $CopyWithPlaceholder(),
     Object? assignProductGroupId = const $CopyWithPlaceholder(),
+    Object? assignStockFilter = const $CopyWithPlaceholder(),
+    Object? assignQuantities = const $CopyWithPlaceholder(),
     Object? assignProductGroupOptions = const $CopyWithPlaceholder(),
     Object? assignVisibleSelectedCount = const $CopyWithPlaceholder(),
     Object? isAssignInventoriesLoading = const $CopyWithPlaceholder(),
@@ -269,6 +320,10 @@ class _$ProductLookupSaleStateCWProxyImpl
     Object? isAssignSubmitting = const $CopyWithPlaceholder(),
     Object? assignMessage = const $CopyWithPlaceholder(),
     Object? isAssignSuccess = const $CopyWithPlaceholder(),
+    Object? assignScanMessage = const $CopyWithPlaceholder(),
+    Object? assignScanMessageIsError = const $CopyWithPlaceholder(),
+    Object? assignScannedInventoryId = const $CopyWithPlaceholder(),
+    Object? assignScanRequestId = const $CopyWithPlaceholder(),
     Object? warehouseId = const $CopyWithPlaceholder(),
   }) {
     return ProductLookupSaleState(
@@ -360,6 +415,16 @@ class _$ProductLookupSaleStateCWProxyImpl
           ? _value.assignProductGroupId
           // ignore: cast_nullable_to_non_nullable
           : assignProductGroupId as int?,
+      assignStockFilter: assignStockFilter == const $CopyWithPlaceholder() ||
+              assignStockFilter == null
+          ? _value.assignStockFilter
+          // ignore: cast_nullable_to_non_nullable
+          : assignStockFilter as SaleAssignStockFilter,
+      assignQuantities: assignQuantities == const $CopyWithPlaceholder() ||
+              assignQuantities == null
+          ? _value.assignQuantities
+          // ignore: cast_nullable_to_non_nullable
+          : assignQuantities as Map<String, double>,
       assignProductGroupOptions:
           assignProductGroupOptions == const $CopyWithPlaceholder() ||
                   assignProductGroupOptions == null
@@ -404,6 +469,27 @@ class _$ProductLookupSaleStateCWProxyImpl
           ? _value.isAssignSuccess
           // ignore: cast_nullable_to_non_nullable
           : isAssignSuccess as bool,
+      assignScanMessage: assignScanMessage == const $CopyWithPlaceholder()
+          ? _value.assignScanMessage
+          // ignore: cast_nullable_to_non_nullable
+          : assignScanMessage as String?,
+      assignScanMessageIsError:
+          assignScanMessageIsError == const $CopyWithPlaceholder() ||
+                  assignScanMessageIsError == null
+              ? _value.assignScanMessageIsError
+              // ignore: cast_nullable_to_non_nullable
+              : assignScanMessageIsError as bool,
+      assignScannedInventoryId:
+          assignScannedInventoryId == const $CopyWithPlaceholder()
+              ? _value.assignScannedInventoryId
+              // ignore: cast_nullable_to_non_nullable
+              : assignScannedInventoryId as int?,
+      assignScanRequestId:
+          assignScanRequestId == const $CopyWithPlaceholder() ||
+                  assignScanRequestId == null
+              ? _value.assignScanRequestId
+              // ignore: cast_nullable_to_non_nullable
+              : assignScanRequestId as int,
       warehouseId:
           warehouseId == const $CopyWithPlaceholder() || warehouseId == null
               ? _value.warehouseId

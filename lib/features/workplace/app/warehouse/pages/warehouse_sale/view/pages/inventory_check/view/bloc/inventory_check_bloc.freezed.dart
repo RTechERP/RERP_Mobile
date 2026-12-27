@@ -32,6 +32,7 @@ mixin _$InventoryCheckSaleEvent {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -39,7 +40,9 @@ mixin _$InventoryCheckSaleEvent {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -67,12 +70,14 @@ mixin _$InventoryCheckSaleEvent {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -98,12 +103,14 @@ mixin _$InventoryCheckSaleEvent {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -132,6 +139,7 @@ mixin _$InventoryCheckSaleEvent {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -165,6 +173,7 @@ mixin _$InventoryCheckSaleEvent {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -195,6 +204,7 @@ mixin _$InventoryCheckSaleEvent {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -284,6 +294,7 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -291,7 +302,9 @@ class _$FetchImpl implements _Fetch {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -322,12 +335,14 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -356,12 +371,14 @@ class _$FetchImpl implements _Fetch {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -396,6 +413,7 @@ class _$FetchImpl implements _Fetch {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -432,6 +450,7 @@ class _$FetchImpl implements _Fetch {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -465,6 +484,7 @@ class _$FetchImpl implements _Fetch {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -543,6 +563,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -550,7 +571,9 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -581,12 +604,14 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -615,12 +640,14 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -655,6 +682,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -691,6 +719,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -724,6 +753,7 @@ class _$FetchEmployeesImpl implements _FetchEmployees {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -802,6 +832,7 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -809,7 +840,9 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -840,12 +873,14 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -874,12 +909,14 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -914,6 +951,7 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -950,6 +988,7 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -983,6 +1022,7 @@ class _$FetchWarehousesImpl implements _FetchWarehouses {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -1087,6 +1127,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -1094,7 +1135,9 @@ class _$SearchImpl implements _Search {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -1125,12 +1168,14 @@ class _$SearchImpl implements _Search {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -1159,12 +1204,14 @@ class _$SearchImpl implements _Search {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -1199,6 +1246,7 @@ class _$SearchImpl implements _Search {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -1235,6 +1283,7 @@ class _$SearchImpl implements _Search {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -1268,6 +1317,7 @@ class _$SearchImpl implements _Search {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -1379,6 +1429,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -1386,7 +1437,9 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -1417,12 +1470,14 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -1451,12 +1506,14 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -1491,6 +1548,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -1527,6 +1585,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -1560,6 +1619,7 @@ class _$SelectEmployeeImpl implements _SelectEmployee {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -1673,6 +1733,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -1680,7 +1741,9 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -1711,12 +1774,14 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -1745,12 +1810,14 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -1785,6 +1852,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -1821,6 +1889,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -1854,6 +1923,7 @@ class _$ChangeWarehouseFilterImpl implements _ChangeWarehouseFilter {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -1969,6 +2039,7 @@ class _$ChangeProductGroupFilterImpl implements _ChangeProductGroupFilter {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -1976,7 +2047,9 @@ class _$ChangeProductGroupFilterImpl implements _ChangeProductGroupFilter {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -2007,12 +2080,14 @@ class _$ChangeProductGroupFilterImpl implements _ChangeProductGroupFilter {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -2041,12 +2116,14 @@ class _$ChangeProductGroupFilterImpl implements _ChangeProductGroupFilter {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -2081,6 +2158,7 @@ class _$ChangeProductGroupFilterImpl implements _ChangeProductGroupFilter {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -2117,6 +2195,7 @@ class _$ChangeProductGroupFilterImpl implements _ChangeProductGroupFilter {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -2150,6 +2229,7 @@ class _$ChangeProductGroupFilterImpl implements _ChangeProductGroupFilter {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -2270,6 +2350,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -2277,7 +2358,9 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -2308,12 +2391,14 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -2342,12 +2427,14 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -2382,6 +2469,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -2418,6 +2506,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -2451,6 +2540,7 @@ class _$ChangeDateRangeImpl implements _ChangeDateRange {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -2563,6 +2653,7 @@ class _$GenerateCodeImpl implements _GenerateCode {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -2570,7 +2661,9 @@ class _$GenerateCodeImpl implements _GenerateCode {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -2601,12 +2694,14 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -2635,12 +2730,14 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -2675,6 +2772,7 @@ class _$GenerateCodeImpl implements _GenerateCode {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -2711,6 +2809,7 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -2744,6 +2843,7 @@ class _$GenerateCodeImpl implements _GenerateCode {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -2863,6 +2963,7 @@ class _$SaveImpl implements _Save {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -2870,7 +2971,9 @@ class _$SaveImpl implements _Save {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -2901,12 +3004,14 @@ class _$SaveImpl implements _Save {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -2935,12 +3040,14 @@ class _$SaveImpl implements _Save {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -2975,6 +3082,7 @@ class _$SaveImpl implements _Save {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -3011,6 +3119,7 @@ class _$SaveImpl implements _Save {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -3044,6 +3153,7 @@ class _$SaveImpl implements _Save {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -3153,6 +3263,7 @@ class _$GetByIdImpl implements _GetById {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -3160,7 +3271,9 @@ class _$GetByIdImpl implements _GetById {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -3191,12 +3304,14 @@ class _$GetByIdImpl implements _GetById {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -3225,12 +3340,14 @@ class _$GetByIdImpl implements _GetById {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -3265,6 +3382,7 @@ class _$GetByIdImpl implements _GetById {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -3301,6 +3419,7 @@ class _$GetByIdImpl implements _GetById {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -3334,6 +3453,7 @@ class _$GetByIdImpl implements _GetById {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -3443,6 +3563,7 @@ class _$DeleteImpl implements _Delete {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -3450,7 +3571,9 @@ class _$DeleteImpl implements _Delete {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -3481,12 +3604,14 @@ class _$DeleteImpl implements _Delete {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -3515,12 +3640,14 @@ class _$DeleteImpl implements _Delete {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -3555,6 +3682,7 @@ class _$DeleteImpl implements _Delete {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -3591,6 +3719,7 @@ class _$DeleteImpl implements _Delete {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -3624,6 +3753,7 @@ class _$DeleteImpl implements _Delete {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -3733,6 +3863,7 @@ class _$FetchSheetImpl implements _FetchSheet {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -3740,7 +3871,9 @@ class _$FetchSheetImpl implements _FetchSheet {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -3771,12 +3904,14 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -3805,12 +3940,14 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -3845,6 +3982,7 @@ class _$FetchSheetImpl implements _FetchSheet {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -3881,6 +4019,7 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -3914,6 +4053,7 @@ class _$FetchSheetImpl implements _FetchSheet {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -3943,6 +4083,275 @@ abstract class _FetchSheet implements InventoryCheckSaleEvent {
   @JsonKey(ignore: true)
   _$$FetchSheetImplCopyWith<_$FetchSheetImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ReloadSheetImplCopyWith<$Res> {
+  factory _$$ReloadSheetImplCopyWith(
+          _$ReloadSheetImpl value, $Res Function(_$ReloadSheetImpl) then) =
+      __$$ReloadSheetImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$ReloadSheetImplCopyWithImpl<$Res>
+    extends _$InventoryCheckSaleEventCopyWithImpl<$Res, _$ReloadSheetImpl>
+    implements _$$ReloadSheetImplCopyWith<$Res> {
+  __$$ReloadSheetImplCopyWithImpl(
+      _$ReloadSheetImpl _value, $Res Function(_$ReloadSheetImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$ReloadSheetImpl implements _ReloadSheet {
+  const _$ReloadSheetImpl();
+
+  @override
+  String toString() {
+    return 'InventoryCheckSaleEvent.reloadSheet()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$ReloadSheetImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetch,
+    required TResult Function() fetchEmployees,
+    required TResult Function() fetchWarehouses,
+    required TResult Function(String keyword) search,
+    required TResult Function(int? employeeId) selectEmployee,
+    required TResult Function(int? warehouseId) changeWarehouseFilter,
+    required TResult Function(int? productGroupId) changeProductGroupFilter,
+    required TResult Function(DateTime dateStart, DateTime dateEnd)
+        changeDateRange,
+    required TResult Function(DateTime date) generateCode,
+    required TResult Function(InventoryCountSaleSavePayload payload) save,
+    required TResult Function(int id) getById,
+    required TResult Function(int id) delete,
+    required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
+    required TResult Function(String? name) selectLocation,
+    required TResult Function() clearLocationFilter,
+    required TResult Function(String keyword) searchSheet,
+    required TResult Function(InventoryCheckSaleSheetFilter? filter)
+        filterSheet,
+    required TResult Function(int? groupId) filterSheetProductGroup,
+    required TResult Function(
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
+        saveCountDetails,
+    required TResult Function(InventoryCountSaleStagedEdit edit)
+        stageCountDetail,
+    required TResult Function(String rowKey) unstageCountDetail,
+    required TResult Function() clearStagedCountDetails,
+    required TResult Function(InventoryCountSaleSheetItem item)
+        countScannedItem,
+    required TResult Function(String code) findCountByCode,
+    required TResult Function() clearScanCountResult,
+    required TResult Function(int id, bool isComplete) confirmComplete,
+  }) {
+    return reloadSheet();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetch,
+    TResult? Function()? fetchEmployees,
+    TResult? Function()? fetchWarehouses,
+    TResult? Function(String keyword)? search,
+    TResult? Function(int? employeeId)? selectEmployee,
+    TResult? Function(int? warehouseId)? changeWarehouseFilter,
+    TResult? Function(int? productGroupId)? changeProductGroupFilter,
+    TResult? Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult? Function(DateTime date)? generateCode,
+    TResult? Function(InventoryCountSaleSavePayload payload)? save,
+    TResult? Function(int id)? getById,
+    TResult? Function(int id)? delete,
+    TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
+    TResult? Function(String? name)? selectLocation,
+    TResult? Function()? clearLocationFilter,
+    TResult? Function(String keyword)? searchSheet,
+    TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
+    TResult? Function(int? groupId)? filterSheetProductGroup,
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
+        saveCountDetails,
+    TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
+    TResult? Function(String rowKey)? unstageCountDetail,
+    TResult? Function()? clearStagedCountDetails,
+    TResult? Function(InventoryCountSaleSheetItem item)? countScannedItem,
+    TResult? Function(String code)? findCountByCode,
+    TResult? Function()? clearScanCountResult,
+    TResult? Function(int id, bool isComplete)? confirmComplete,
+  }) {
+    return reloadSheet?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetch,
+    TResult Function()? fetchEmployees,
+    TResult Function()? fetchWarehouses,
+    TResult Function(String keyword)? search,
+    TResult Function(int? employeeId)? selectEmployee,
+    TResult Function(int? warehouseId)? changeWarehouseFilter,
+    TResult Function(int? productGroupId)? changeProductGroupFilter,
+    TResult Function(DateTime dateStart, DateTime dateEnd)? changeDateRange,
+    TResult Function(DateTime date)? generateCode,
+    TResult Function(InventoryCountSaleSavePayload payload)? save,
+    TResult Function(int id)? getById,
+    TResult Function(int id)? delete,
+    TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
+    TResult Function(String? name)? selectLocation,
+    TResult Function()? clearLocationFilter,
+    TResult Function(String keyword)? searchSheet,
+    TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
+    TResult Function(int? groupId)? filterSheetProductGroup,
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
+        saveCountDetails,
+    TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
+    TResult Function(String rowKey)? unstageCountDetail,
+    TResult Function()? clearStagedCountDetails,
+    TResult Function(InventoryCountSaleSheetItem item)? countScannedItem,
+    TResult Function(String code)? findCountByCode,
+    TResult Function()? clearScanCountResult,
+    TResult Function(int id, bool isComplete)? confirmComplete,
+    required TResult orElse(),
+  }) {
+    if (reloadSheet != null) {
+      return reloadSheet();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Fetch value) fetch,
+    required TResult Function(_FetchEmployees value) fetchEmployees,
+    required TResult Function(_FetchWarehouses value) fetchWarehouses,
+    required TResult Function(_Search value) search,
+    required TResult Function(_SelectEmployee value) selectEmployee,
+    required TResult Function(_ChangeWarehouseFilter value)
+        changeWarehouseFilter,
+    required TResult Function(_ChangeProductGroupFilter value)
+        changeProductGroupFilter,
+    required TResult Function(_ChangeDateRange value) changeDateRange,
+    required TResult Function(_GenerateCode value) generateCode,
+    required TResult Function(_Save value) save,
+    required TResult Function(_GetById value) getById,
+    required TResult Function(_Delete value) delete,
+    required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
+    required TResult Function(_SelectLocation value) selectLocation,
+    required TResult Function(_ClearLocationFilter value) clearLocationFilter,
+    required TResult Function(_SearchSheet value) searchSheet,
+    required TResult Function(_FilterSheet value) filterSheet,
+    required TResult Function(_FilterSheetProductGroup value)
+        filterSheetProductGroup,
+    required TResult Function(_SaveCountDetails value) saveCountDetails,
+    required TResult Function(_StageCountDetail value) stageCountDetail,
+    required TResult Function(_UnstageCountDetail value) unstageCountDetail,
+    required TResult Function(_ClearStagedCountDetails value)
+        clearStagedCountDetails,
+    required TResult Function(_CountScannedItem value) countScannedItem,
+    required TResult Function(_FindCountByCode value) findCountByCode,
+    required TResult Function(_ClearScanCountResult value) clearScanCountResult,
+    required TResult Function(_ConfirmComplete value) confirmComplete,
+  }) {
+    return reloadSheet(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Fetch value)? fetch,
+    TResult? Function(_FetchEmployees value)? fetchEmployees,
+    TResult? Function(_FetchWarehouses value)? fetchWarehouses,
+    TResult? Function(_Search value)? search,
+    TResult? Function(_SelectEmployee value)? selectEmployee,
+    TResult? Function(_ChangeWarehouseFilter value)? changeWarehouseFilter,
+    TResult? Function(_ChangeProductGroupFilter value)?
+        changeProductGroupFilter,
+    TResult? Function(_ChangeDateRange value)? changeDateRange,
+    TResult? Function(_GenerateCode value)? generateCode,
+    TResult? Function(_Save value)? save,
+    TResult? Function(_GetById value)? getById,
+    TResult? Function(_Delete value)? delete,
+    TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
+    TResult? Function(_SelectLocation value)? selectLocation,
+    TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
+    TResult? Function(_SearchSheet value)? searchSheet,
+    TResult? Function(_FilterSheet value)? filterSheet,
+    TResult? Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
+    TResult? Function(_SaveCountDetails value)? saveCountDetails,
+    TResult? Function(_StageCountDetail value)? stageCountDetail,
+    TResult? Function(_UnstageCountDetail value)? unstageCountDetail,
+    TResult? Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
+    TResult? Function(_CountScannedItem value)? countScannedItem,
+    TResult? Function(_FindCountByCode value)? findCountByCode,
+    TResult? Function(_ClearScanCountResult value)? clearScanCountResult,
+    TResult? Function(_ConfirmComplete value)? confirmComplete,
+  }) {
+    return reloadSheet?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Fetch value)? fetch,
+    TResult Function(_FetchEmployees value)? fetchEmployees,
+    TResult Function(_FetchWarehouses value)? fetchWarehouses,
+    TResult Function(_Search value)? search,
+    TResult Function(_SelectEmployee value)? selectEmployee,
+    TResult Function(_ChangeWarehouseFilter value)? changeWarehouseFilter,
+    TResult Function(_ChangeProductGroupFilter value)? changeProductGroupFilter,
+    TResult Function(_ChangeDateRange value)? changeDateRange,
+    TResult Function(_GenerateCode value)? generateCode,
+    TResult Function(_Save value)? save,
+    TResult Function(_GetById value)? getById,
+    TResult Function(_Delete value)? delete,
+    TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
+    TResult Function(_SelectLocation value)? selectLocation,
+    TResult Function(_ClearLocationFilter value)? clearLocationFilter,
+    TResult Function(_SearchSheet value)? searchSheet,
+    TResult Function(_FilterSheet value)? filterSheet,
+    TResult Function(_FilterSheetProductGroup value)? filterSheetProductGroup,
+    TResult Function(_SaveCountDetails value)? saveCountDetails,
+    TResult Function(_StageCountDetail value)? stageCountDetail,
+    TResult Function(_UnstageCountDetail value)? unstageCountDetail,
+    TResult Function(_ClearStagedCountDetails value)? clearStagedCountDetails,
+    TResult Function(_CountScannedItem value)? countScannedItem,
+    TResult Function(_FindCountByCode value)? findCountByCode,
+    TResult Function(_ClearScanCountResult value)? clearScanCountResult,
+    TResult Function(_ConfirmComplete value)? confirmComplete,
+    required TResult orElse(),
+  }) {
+    if (reloadSheet != null) {
+      return reloadSheet(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ReloadSheet implements InventoryCheckSaleEvent {
+  const factory _ReloadSheet() = _$ReloadSheetImpl;
 }
 
 /// @nodoc
@@ -4024,6 +4433,7 @@ class _$SelectLocationImpl implements _SelectLocation {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -4031,7 +4441,9 @@ class _$SelectLocationImpl implements _SelectLocation {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -4062,12 +4474,14 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -4096,12 +4510,14 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -4136,6 +4552,7 @@ class _$SelectLocationImpl implements _SelectLocation {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -4172,6 +4589,7 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -4205,6 +4623,7 @@ class _$SelectLocationImpl implements _SelectLocation {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -4290,6 +4709,7 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -4297,7 +4717,9 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -4328,12 +4750,14 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -4362,12 +4786,14 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -4402,6 +4828,7 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -4438,6 +4865,7 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -4471,6 +4899,7 @@ class _$ClearLocationFilterImpl implements _ClearLocationFilter {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -4575,6 +5004,7 @@ class _$SearchSheetImpl implements _SearchSheet {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -4582,7 +5012,9 @@ class _$SearchSheetImpl implements _SearchSheet {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -4613,12 +5045,14 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -4647,12 +5081,14 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -4687,6 +5123,7 @@ class _$SearchSheetImpl implements _SearchSheet {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -4723,6 +5160,7 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -4756,6 +5194,7 @@ class _$SearchSheetImpl implements _SearchSheet {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -4865,6 +5304,7 @@ class _$FilterSheetImpl implements _FilterSheet {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -4872,7 +5312,9 @@ class _$FilterSheetImpl implements _FilterSheet {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -4903,12 +5345,14 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -4937,12 +5381,14 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -4977,6 +5423,7 @@ class _$FilterSheetImpl implements _FilterSheet {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -5013,6 +5460,7 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -5046,6 +5494,7 @@ class _$FilterSheetImpl implements _FilterSheet {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -5160,6 +5609,7 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -5167,7 +5617,9 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -5198,12 +5650,14 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -5232,12 +5686,14 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -5272,6 +5728,7 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -5308,6 +5765,7 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -5341,6 +5799,7 @@ class _$FilterSheetProductGroupImpl implements _FilterSheetProductGroup {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -5379,7 +5838,10 @@ abstract class _$$SaveCountDetailsImplCopyWith<$Res> {
           $Res Function(_$SaveCountDetailsImpl) then) =
       __$$SaveCountDetailsImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({int countId, List<Map<String, dynamic>> changedItems});
+  $Res call(
+      {int countId,
+      List<Map<String, dynamic>> changedItems,
+      List<String> submittedRowKeys});
 }
 
 /// @nodoc
@@ -5395,6 +5857,7 @@ class __$$SaveCountDetailsImplCopyWithImpl<$Res>
   $Res call({
     Object? countId = null,
     Object? changedItems = null,
+    Object? submittedRowKeys = null,
   }) {
     return _then(_$SaveCountDetailsImpl(
       countId: null == countId
@@ -5405,6 +5868,10 @@ class __$$SaveCountDetailsImplCopyWithImpl<$Res>
           ? _value._changedItems
           : changedItems // ignore: cast_nullable_to_non_nullable
               as List<Map<String, dynamic>>,
+      submittedRowKeys: null == submittedRowKeys
+          ? _value._submittedRowKeys
+          : submittedRowKeys // ignore: cast_nullable_to_non_nullable
+              as List<String>,
     ));
   }
 }
@@ -5414,8 +5881,10 @@ class __$$SaveCountDetailsImplCopyWithImpl<$Res>
 class _$SaveCountDetailsImpl implements _SaveCountDetails {
   const _$SaveCountDetailsImpl(
       {required this.countId,
-      required final List<Map<String, dynamic>> changedItems})
-      : _changedItems = changedItems;
+      required final List<Map<String, dynamic>> changedItems,
+      final List<String> submittedRowKeys = const <String>[]})
+      : _changedItems = changedItems,
+        _submittedRowKeys = submittedRowKeys;
 
   @override
   final int countId;
@@ -5427,9 +5896,19 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     return EqualUnmodifiableListView(_changedItems);
   }
 
+  final List<String> _submittedRowKeys;
+  @override
+  @JsonKey()
+  List<String> get submittedRowKeys {
+    if (_submittedRowKeys is EqualUnmodifiableListView)
+      return _submittedRowKeys;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_submittedRowKeys);
+  }
+
   @override
   String toString() {
-    return 'InventoryCheckSaleEvent.saveCountDetails(countId: $countId, changedItems: $changedItems)';
+    return 'InventoryCheckSaleEvent.saveCountDetails(countId: $countId, changedItems: $changedItems, submittedRowKeys: $submittedRowKeys)';
   }
 
   @override
@@ -5439,12 +5918,17 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
             other is _$SaveCountDetailsImpl &&
             (identical(other.countId, countId) || other.countId == countId) &&
             const DeepCollectionEquality()
-                .equals(other._changedItems, _changedItems));
+                .equals(other._changedItems, _changedItems) &&
+            const DeepCollectionEquality()
+                .equals(other._submittedRowKeys, _submittedRowKeys));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, countId, const DeepCollectionEquality().hash(_changedItems));
+      runtimeType,
+      countId,
+      const DeepCollectionEquality().hash(_changedItems),
+      const DeepCollectionEquality().hash(_submittedRowKeys));
 
   @JsonKey(ignore: true)
   @override
@@ -5470,6 +5954,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -5477,7 +5962,9 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -5489,7 +5976,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     required TResult Function() clearScanCountResult,
     required TResult Function(int id, bool isComplete) confirmComplete,
   }) {
-    return saveCountDetails(countId, changedItems);
+    return saveCountDetails(countId, changedItems, submittedRowKeys);
   }
 
   @override
@@ -5508,12 +5995,14 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -5523,7 +6012,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult? Function()? clearScanCountResult,
     TResult? Function(int id, bool isComplete)? confirmComplete,
   }) {
-    return saveCountDetails?.call(countId, changedItems);
+    return saveCountDetails?.call(countId, changedItems, submittedRowKeys);
   }
 
   @override
@@ -5542,12 +6031,14 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -5559,7 +6050,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     required TResult orElse(),
   }) {
     if (saveCountDetails != null) {
-      return saveCountDetails(countId, changedItems);
+      return saveCountDetails(countId, changedItems, submittedRowKeys);
     }
     return orElse();
   }
@@ -5582,6 +6073,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -5618,6 +6110,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -5651,6 +6144,7 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -5675,12 +6169,13 @@ class _$SaveCountDetailsImpl implements _SaveCountDetails {
 
 abstract class _SaveCountDetails implements InventoryCheckSaleEvent {
   const factory _SaveCountDetails(
-          {required final int countId,
-          required final List<Map<String, dynamic>> changedItems}) =
-      _$SaveCountDetailsImpl;
+      {required final int countId,
+      required final List<Map<String, dynamic>> changedItems,
+      final List<String> submittedRowKeys}) = _$SaveCountDetailsImpl;
 
   int get countId;
   List<Map<String, dynamic>> get changedItems;
+  List<String> get submittedRowKeys;
   @JsonKey(ignore: true)
   _$$SaveCountDetailsImplCopyWith<_$SaveCountDetailsImpl> get copyWith =>
       throw _privateConstructorUsedError;
@@ -5765,6 +6260,7 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -5772,7 +6268,9 @@ class _$StageCountDetailImpl implements _StageCountDetail {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -5803,12 +6301,14 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -5837,12 +6337,14 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -5877,6 +6379,7 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -5913,6 +6416,7 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -5946,6 +6450,7 @@ class _$StageCountDetailImpl implements _StageCountDetail {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -6058,6 +6563,7 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -6065,7 +6571,9 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -6096,12 +6604,14 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -6130,12 +6640,14 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -6170,6 +6682,7 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -6206,6 +6719,7 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -6239,6 +6753,7 @@ class _$UnstageCountDetailImpl implements _UnstageCountDetail {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -6327,6 +6842,7 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -6334,7 +6850,9 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -6365,12 +6883,14 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -6399,12 +6919,14 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -6439,6 +6961,7 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -6475,6 +6998,7 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -6508,6 +7032,7 @@ class _$ClearStagedCountDetailsImpl implements _ClearStagedCountDetails {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -6623,6 +7148,7 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -6630,7 +7156,9 @@ class _$CountScannedItemImpl implements _CountScannedItem {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -6661,12 +7189,14 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -6695,12 +7225,14 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -6735,6 +7267,7 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -6771,6 +7304,7 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -6804,6 +7338,7 @@ class _$CountScannedItemImpl implements _CountScannedItem {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -6915,6 +7450,7 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -6922,7 +7458,9 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -6953,12 +7491,14 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -6987,12 +7527,14 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -7027,6 +7569,7 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -7063,6 +7606,7 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -7096,6 +7640,7 @@ class _$FindCountByCodeImpl implements _FindCountByCode {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -7181,6 +7726,7 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -7188,7 +7734,9 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -7219,12 +7767,14 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -7253,12 +7803,14 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -7293,6 +7845,7 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -7329,6 +7882,7 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -7362,6 +7916,7 @@ class _$ClearScanCountResultImpl implements _ClearScanCountResult {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,
@@ -7476,6 +8031,7 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     required TResult Function(int id) getById,
     required TResult Function(int id) delete,
     required TResult Function(int countId) fetchSheet,
+    required TResult Function() reloadSheet,
     required TResult Function(String? name) selectLocation,
     required TResult Function() clearLocationFilter,
     required TResult Function(String keyword) searchSheet,
@@ -7483,7 +8039,9 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
         filterSheet,
     required TResult Function(int? groupId) filterSheetProductGroup,
     required TResult Function(
-            int countId, List<Map<String, dynamic>> changedItems)
+            int countId,
+            List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)
         saveCountDetails,
     required TResult Function(InventoryCountSaleStagedEdit edit)
         stageCountDetail,
@@ -7514,12 +8072,14 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult? Function(int id)? getById,
     TResult? Function(int id)? delete,
     TResult? Function(int countId)? fetchSheet,
+    TResult? Function()? reloadSheet,
     TResult? Function(String? name)? selectLocation,
     TResult? Function()? clearLocationFilter,
     TResult? Function(String keyword)? searchSheet,
     TResult? Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult? Function(int? groupId)? filterSheetProductGroup,
-    TResult? Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult? Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult? Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult? Function(String rowKey)? unstageCountDetail,
@@ -7548,12 +8108,14 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult Function(int id)? getById,
     TResult Function(int id)? delete,
     TResult Function(int countId)? fetchSheet,
+    TResult Function()? reloadSheet,
     TResult Function(String? name)? selectLocation,
     TResult Function()? clearLocationFilter,
     TResult Function(String keyword)? searchSheet,
     TResult Function(InventoryCheckSaleSheetFilter? filter)? filterSheet,
     TResult Function(int? groupId)? filterSheetProductGroup,
-    TResult Function(int countId, List<Map<String, dynamic>> changedItems)?
+    TResult Function(int countId, List<Map<String, dynamic>> changedItems,
+            List<String> submittedRowKeys)?
         saveCountDetails,
     TResult Function(InventoryCountSaleStagedEdit edit)? stageCountDetail,
     TResult Function(String rowKey)? unstageCountDetail,
@@ -7588,6 +8150,7 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     required TResult Function(_GetById value) getById,
     required TResult Function(_Delete value) delete,
     required TResult Function(_FetchSheet value) fetchSheet,
+    required TResult Function(_ReloadSheet value) reloadSheet,
     required TResult Function(_SelectLocation value) selectLocation,
     required TResult Function(_ClearLocationFilter value) clearLocationFilter,
     required TResult Function(_SearchSheet value) searchSheet,
@@ -7624,6 +8187,7 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult? Function(_GetById value)? getById,
     TResult? Function(_Delete value)? delete,
     TResult? Function(_FetchSheet value)? fetchSheet,
+    TResult? Function(_ReloadSheet value)? reloadSheet,
     TResult? Function(_SelectLocation value)? selectLocation,
     TResult? Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult? Function(_SearchSheet value)? searchSheet,
@@ -7657,6 +8221,7 @@ class _$ConfirmCompleteImpl implements _ConfirmComplete {
     TResult Function(_GetById value)? getById,
     TResult Function(_Delete value)? delete,
     TResult Function(_FetchSheet value)? fetchSheet,
+    TResult Function(_ReloadSheet value)? reloadSheet,
     TResult Function(_SelectLocation value)? selectLocation,
     TResult Function(_ClearLocationFilter value)? clearLocationFilter,
     TResult Function(_SearchSheet value)? searchSheet,

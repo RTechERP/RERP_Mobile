@@ -56,11 +56,19 @@ abstract class _$InventoryCheckSaleStateCWProxy {
   InventoryCheckSaleState allSheetItems(
       List<InventoryCountSaleSheetItem> allSheetItems);
 
+  InventoryCheckSaleState warehouseLocations(
+      List<SaleLocationNode> warehouseLocations);
+
+  InventoryCheckSaleState productLocations(
+      Map<int, List<SaleProductLocation>> productLocations);
+
   InventoryCheckSaleState sheetCountId(int? sheetCountId);
 
   InventoryCheckSaleState locationFilter(String? locationFilter);
 
   InventoryCheckSaleState isLoadingSheet(bool isLoadingSheet);
+
+  InventoryCheckSaleState isSilentReloadingSheet(bool isSilentReloadingSheet);
 
   InventoryCheckSaleState sheetKeyword(String sheetKeyword);
 
@@ -118,9 +126,12 @@ abstract class _$InventoryCheckSaleStateCWProxy {
     String? deleteError,
     InventoryCountSaleSheet? sheet,
     List<InventoryCountSaleSheetItem>? allSheetItems,
+    List<SaleLocationNode>? warehouseLocations,
+    Map<int, List<SaleProductLocation>>? productLocations,
     int? sheetCountId,
     String? locationFilter,
     bool? isLoadingSheet,
+    bool? isSilentReloadingSheet,
     String? sheetKeyword,
     InventoryCheckSaleSheetFilter? sheetFilter,
     int? sheetProductGroupId,
@@ -236,6 +247,16 @@ class _$InventoryCheckSaleStateCWProxyImpl
       this(allSheetItems: allSheetItems);
 
   @override
+  InventoryCheckSaleState warehouseLocations(
+          List<SaleLocationNode> warehouseLocations) =>
+      this(warehouseLocations: warehouseLocations);
+
+  @override
+  InventoryCheckSaleState productLocations(
+          Map<int, List<SaleProductLocation>> productLocations) =>
+      this(productLocations: productLocations);
+
+  @override
   InventoryCheckSaleState sheetCountId(int? sheetCountId) =>
       this(sheetCountId: sheetCountId);
 
@@ -246,6 +267,10 @@ class _$InventoryCheckSaleStateCWProxyImpl
   @override
   InventoryCheckSaleState isLoadingSheet(bool isLoadingSheet) =>
       this(isLoadingSheet: isLoadingSheet);
+
+  @override
+  InventoryCheckSaleState isSilentReloadingSheet(bool isSilentReloadingSheet) =>
+      this(isSilentReloadingSheet: isSilentReloadingSheet);
 
   @override
   InventoryCheckSaleState sheetKeyword(String sheetKeyword) =>
@@ -328,9 +353,12 @@ class _$InventoryCheckSaleStateCWProxyImpl
     Object? deleteError = const $CopyWithPlaceholder(),
     Object? sheet = const $CopyWithPlaceholder(),
     Object? allSheetItems = const $CopyWithPlaceholder(),
+    Object? warehouseLocations = const $CopyWithPlaceholder(),
+    Object? productLocations = const $CopyWithPlaceholder(),
     Object? sheetCountId = const $CopyWithPlaceholder(),
     Object? locationFilter = const $CopyWithPlaceholder(),
     Object? isLoadingSheet = const $CopyWithPlaceholder(),
+    Object? isSilentReloadingSheet = const $CopyWithPlaceholder(),
     Object? sheetKeyword = const $CopyWithPlaceholder(),
     Object? sheetFilter = const $CopyWithPlaceholder(),
     Object? sheetProductGroupId = const $CopyWithPlaceholder(),
@@ -444,6 +472,16 @@ class _$InventoryCheckSaleStateCWProxyImpl
               ? _value.allSheetItems
               // ignore: cast_nullable_to_non_nullable
               : allSheetItems as List<InventoryCountSaleSheetItem>,
+      warehouseLocations: warehouseLocations == const $CopyWithPlaceholder() ||
+              warehouseLocations == null
+          ? _value.warehouseLocations
+          // ignore: cast_nullable_to_non_nullable
+          : warehouseLocations as List<SaleLocationNode>,
+      productLocations: productLocations == const $CopyWithPlaceholder() ||
+              productLocations == null
+          ? _value.productLocations
+          // ignore: cast_nullable_to_non_nullable
+          : productLocations as Map<int, List<SaleProductLocation>>,
       sheetCountId: sheetCountId == const $CopyWithPlaceholder()
           ? _value.sheetCountId
           // ignore: cast_nullable_to_non_nullable
@@ -457,6 +495,12 @@ class _$InventoryCheckSaleStateCWProxyImpl
           ? _value.isLoadingSheet
           // ignore: cast_nullable_to_non_nullable
           : isLoadingSheet as bool,
+      isSilentReloadingSheet:
+          isSilentReloadingSheet == const $CopyWithPlaceholder() ||
+                  isSilentReloadingSheet == null
+              ? _value.isSilentReloadingSheet
+              // ignore: cast_nullable_to_non_nullable
+              : isSilentReloadingSheet as bool,
       sheetKeyword:
           sheetKeyword == const $CopyWithPlaceholder() || sheetKeyword == null
               ? _value.sheetKeyword

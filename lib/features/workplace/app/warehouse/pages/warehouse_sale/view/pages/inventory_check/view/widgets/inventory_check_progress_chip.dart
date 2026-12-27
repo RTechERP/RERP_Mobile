@@ -11,6 +11,7 @@ class InventoryCheckSaleProgressChip extends StatelessWidget {
     super.key,
     required this.counted,
     required this.total,
+    this.completed,
   });
 
   /// Số sản phẩm đã kiểm.
@@ -19,12 +20,20 @@ class InventoryCheckSaleProgressChip extends StatelessWidget {
   /// Tổng số sản phẩm.
   final int total;
 
+  /// Số dòng đã chốt hoàn thành tại vị trí này (`IsComplete`, MD mục 7).
+  /// Null = không hiển thị trạng thái hoàn thành (danh sách nhóm SP).
+  final int? completed;
+
   @override
   Widget build(BuildContext context) {
+    final isCompleted = completed != null && total > 0 && completed! >= total;
     final uncounted = (total - counted).clamp(0, total);
-    final (label, color) = switch (uncounted) {
-      > 0 => ('$uncounted', AppColors.stateWarningColor),
-      _ => ('Xong', AppColors.stateSuccessColor),
+    final (label, color) = switch (isCompleted) {
+      true => ('Xong', AppColors.stateSuccessColor),
+      _ => switch (uncounted) {
+        > 0 => ('$uncounted', AppColors.stateWarningColor),
+        _ => ('Xong', AppColors.stateSuccessColor),
+      },
     };
 
     return Container(

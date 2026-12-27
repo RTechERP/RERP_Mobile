@@ -23,8 +23,16 @@ import '../widgets/inventory_check_form.dart';
 ///
 /// Mã đợt được sinh tự động từ API `generate-code` theo ngày kiểm kê đang
 /// chọn; danh sách nhân viên kiểm kê lấy từ API `get-employees`.
+///
+/// Khi mở từ một khu vực (Hà Nội / Hồ Chí Minh / Bắc Ninh), kho kiểm kê được
+/// tự map theo khu vực đó và nhóm sản phẩm của kho được tải sẵn.
 class InventoryCheckSaleAddScreen extends StatefulWidget {
-  const InventoryCheckSaleAddScreen({super.key});
+  const InventoryCheckSaleAddScreen({super.key, this.areaId});
+
+  /// `areaId` của khu vực đang chọn (vd. `warehouse_area:ha_noi`).
+  ///
+  /// Null = mở từ ngoài khu vực → người dùng tự chọn kho.
+  final String? areaId;
 
   @override
   State<InventoryCheckSaleAddScreen> createState() =>
@@ -70,6 +78,12 @@ class _InventoryCheckSaleAddScreenState
   /// Nhóm sản phẩm đang chọn (null = kiểm kê toàn kho).
   InventoryCheckSaleProductGroup? _selectedProductGroup;
 
+  /// Đã tự map kho theo khu vực hay chưa.
+  ///
+  /// Chỉ map 1 lần khi mở màn: danh sách kho về sau (hoặc người dùng đổi kho)
+  /// không được ghi đè lựa chọn của người dùng.
+  bool _areaWarehouseApplied = false;
+
   @override
   void initState() {
     super.initState();
@@ -80,6 +94,58 @@ class _InventoryCheckSaleAddScreenState
     bloc.add(const InventoryCheckSaleEvent.fetchEmployees());
     bloc.add(const InventoryCheckSaleEvent.fetchWarehouses());
     bloc.add(InventoryCheckSaleEvent.generateCode(_dateCount));
+    // Tự map kho theo khu vực đang mở (vd. Hà Nội → kho HN) rồi tải luôn
+    // nhóm sản phẩm của kho đó.
+    _applyAreaWarehouse();
+  }
+
+  /// Map `areaId` của khu vực sang mã kho tương ứng.
+  ///
+  /// - Hà Nội → `HN`, Hồ Chí Minh → `HCM`, Bắc Ninh → `BN`.
+  ///
+  /// Trả về null khi không mở từ khu vực nào (giữ nguyên hành vi chọn tay).
+  static String? _areaIdToWarehouseCode(String? areaId) {
+    switch (areaId) {
+      case 'warehouse_area:ha_noi':
+        return 'HN';
+      case 'warehouse_area:ho_chi_minh':
+        return 'HCM';
+      case 'warehouse_area:bac_ninh':
+        return 'BN';
+      default:
+        return null;
+    }
+  }
+
+  /// Tự chọn kho theo khu vực và tải sẵn nhóm sản phẩm của kho.
+  ///
+  /// Chạy 1 lần khi mở màn (xem [_areaWarehouseApplied]): chờ danh sách kho
+  /// từ API rồi khớp theo `WarehouseCode`, không ghi đè lựa chọn sau đó của
+  /// người dùng.
+  Future<void> _applyAreaWarehouse() async {
+    final code = _areaIdToWarehouseCode(widget.areaId);
+    if (code == null || _areaWarehouseApplied) return;
+
+    final warehouses = await bloc.loadWarehouses();
+    if (!mounted) return;
+
+    InventoryCheckSaleWarehouse? matched;
+    for (final warehouse in warehouses) {
+      if ((warehouse.warehouseCode ?? '').trim().toUpperCase() == code) {
+        matched = warehouse;
+        break;
+      }
+    }
+    if (matched == null) return;
+
+    _areaWarehouseApplied = true;
+    _selectWarehouse(matched);
+
+    // Tải sẵn nhóm sản phẩm của kho để mở sheet là có dữ liệu ngay; kho chỉ
+    // có 1 nhóm thì chọn luôn cho khỏi phải bấm thêm.
+    final groups = await bloc.loadProductGroups(matched.id);
+    if (!mounted || groups.isEmpty) return;
+    if (groups.length == 1) _selectProductGroup(groups.first);
   }
 
   @override
@@ -270,24 +336,58 @@ class _InventoryCheckSaleAddScreenState
         if (code.isEmpty) return name;
         return name.isEmpty ? code : '$code - $name';
       },
-      onSelected: (item) {
-        setState(() {
-          _selectedWarehouse = item;
-          // Nhóm sản phẩm thuộc kho cũ → bỏ chọn để người dùng chọn lại.
-          _selectedProductGroup = null;
-          _productGroupController.clear();
-        });
-        final name = (item.warehouseName ?? '').trim();
-        if (_warehouseController.text != name) {
-          _warehouseController.text = name;
-        }
-        _formKey.currentState?.fields['inventory_check_warehouse']?.didChange(
-          name,
-        );
-        _formKey.currentState?.fields['inventory_check_product_group']
-            ?.didChange('');
-      },
+      onSelected: _selectWarehouse,
     );
+  }
+
+  /// Gán kho kiểm kê vào state + các ô hiển thị, bỏ chọn nhóm sản phẩm cũ.
+  ///
+  /// Dùng chung cho chọn tay trong sheet và tự map theo khu vực.
+  void _selectWarehouse(InventoryCheckSaleWarehouse item) {
+    if (!mounted) return;
+    setState(() {
+      _selectedWarehouse = item;
+      // Nhóm sản phẩm thuộc kho cũ → bỏ chọn để người dùng chọn lại.
+      _selectedProductGroup = null;
+      _productGroupController.clear();
+    });
+    final name = (item.warehouseName ?? '').trim();
+    if (_warehouseController.text != name) {
+      _warehouseController.text = name;
+    }
+    _setFormField('inventory_check_warehouse', name);
+    _setFormField('inventory_check_product_group', '');
+  }
+
+  /// Gán nhóm sản phẩm vào state + các ô hiển thị.
+  ///
+  /// Dùng chung cho chọn tay trong sheet và tự chọn khi kho chỉ có 1 nhóm.
+  void _selectProductGroup(InventoryCheckSaleProductGroup item) {
+    if (!mounted) return;
+    setState(() => _selectedProductGroup = item);
+    final name = (item.groupName ?? '').trim();
+    if (_productGroupController.text != name) {
+      _productGroupController.text = name;
+    }
+    _setFormField('inventory_check_product_group', name);
+  }
+
+  /// Gán giá trị cho field của form.
+  ///
+  /// Field có thể chưa mount (dữ liệu về trước frame đầu tiên, vd. tự map kho
+  /// theo khu vực ở [initState]) → thử lại ở frame kế tiếp thay vì bỏ mất giá
+  /// trị.
+  void _setFormField(String name, String value) {
+    final field = _formKey.currentState?.fields[name];
+    if (field == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final late = _formKey.currentState?.fields[name];
+        if (late != null && late.value != value) late.didChange(value);
+      });
+      return;
+    }
+    if (field.value != value) field.didChange(value);
   }
 
   /// Mở sheet chọn nhóm sản phẩm (không bắt buộc) rồi đồng bộ giá trị vào form.
@@ -325,15 +425,7 @@ class _InventoryCheckSaleAddScreenState
         if (code.isEmpty) return name;
         return name.isEmpty ? code : '$code - $name';
       },
-      onSelected: (item) {
-        setState(() => _selectedProductGroup = item);
-        final name = (item.groupName ?? '').trim();
-        if (_productGroupController.text != name) {
-          _productGroupController.text = name;
-        }
-        _formKey.currentState?.fields['inventory_check_product_group']
-            ?.didChange(name);
-      },
+      onSelected: _selectProductGroup,
     );
   }
 

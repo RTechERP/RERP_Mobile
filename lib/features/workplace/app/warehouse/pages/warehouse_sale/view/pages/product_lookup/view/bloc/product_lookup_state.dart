@@ -65,6 +65,16 @@ class ProductLookupSaleState extends BaseBlocState {
   /// Nhóm sản phẩm đang lọc ở bước chuyển đổi (null = hiện mọi nhóm).
   final int? assignProductGroupId;
 
+  /// Bộ lọc tồn kho ở bước chuyển đổi (tất cả / có tồn / không tồn).
+  final SaleAssignStockFilter assignStockFilter;
+
+  /// Số lượng thủ kho nhập để phân bổ cho từng cặp sản phẩm × vị trí.
+  ///
+  /// Key là `<InventoryID>|<LocationID>`. Chỉ bắt buộc khi chọn từ 2 vị trí
+  /// trở lên và sản phẩm còn tồn: tổng các vị trí phải đúng bằng số tồn của
+  /// sản phẩm đó. Chưa nhập đủ cặp nào thì cặp đó vắng mặt trong map.
+  final Map<String, double> assignQuantities;
+
   /// Các nhóm sản phẩm có sản phẩm tồn: id → tên (`13` → `KHO DỰ ÁN`).
   ///
   /// Dựng sẵn 1 lần lúc tải, đã sắp theo tên tự nhiên, để dải chip không phải
@@ -98,6 +108,19 @@ class ProductLookupSaleState extends BaseBlocState {
   /// Bước chuyển đổi vừa thành công hay không.
   final bool isAssignSuccess;
 
+  /// Thông báo kết quả quét mã sản phẩm (`ProductNewCode`) ở bước chuyển đổi.
+  final String? assignScanMessage;
+
+  /// Thông báo quét là lỗi (false = thành công / info).
+  final bool assignScanMessageIsError;
+
+  /// Dòng sản phẩm tồn khớp mã vừa quét gần nhất (để cuộn tới trong danh sách).
+  final int? assignScannedInventoryId;
+
+  /// Số lần quét thành công (tăng mỗi lần) để UI cuộn lại kể cả khi quét
+  /// trùng cùng 1 sản phẩm 2 lần liên tiếp.
+  final int assignScanRequestId;
+
   /// Id kho đang tra cứu (theo khu vực đã chọn từ menu).
   final int warehouseId;
 
@@ -124,6 +147,8 @@ class ProductLookupSaleState extends BaseBlocState {
     this.assignSearchIndex = const [],
     this.assignKeyword = '',
     this.assignProductGroupId,
+    this.assignStockFilter = SaleAssignStockFilter.all,
+    this.assignQuantities = const {},
     this.assignProductGroupOptions = const {},
     this.assignVisibleSelectedCount = 0,
     this.isAssignInventoriesLoading = false,
@@ -132,6 +157,10 @@ class ProductLookupSaleState extends BaseBlocState {
     this.isAssignSubmitting = false,
     this.assignMessage,
     this.isAssignSuccess = false,
+    this.assignScanMessage,
+    this.assignScanMessageIsError = false,
+    this.assignScannedInventoryId,
+    this.assignScanRequestId = 0,
     this.warehouseId = defaultWarehouseId,
   });
 
@@ -257,7 +286,56 @@ class ProductLookupSaleState extends BaseBlocState {
     (sum, e) => sum + (e.totalQuantityLast ?? 0),
   );
 
-  /// Đang chuyển đổi có hợp lệ để bấm Lưu hay không.
+  /// Khoá cặp phân bổ của một dòng tồn tại một vị trí.
+  static String assignQuantityKey(int inventoryId, int locationId) =>
+      '$inventoryId|$locationId';
+
+  /// Sản phẩm này có phải tự nhập phân bổ số lượng hay không.
+  ///
+  /// Chỉ khi chọn từ 2 vị trí trở lên và sản phẩm còn tồn; 1 vị trí thì
+  /// toàn bộ tồn tự vào ô đó, sản phẩm không tồn thì mọi ô nhận 0.
+  bool requiresManualAllocation(SaleAssignInventory item) =>
+      item.hasStock && selectedAssignLocationIds.length >= 2;
+
+  /// Số lượng đã phân bổ cho một dòng tồn trên các vị trí đang chọn.
+  ///
+  /// Trả về null khi còn vị trí chưa nhập (chưa đủ cặp) để phân biệt với
+  /// tổng bằng 0 hợp lệ của sản phẩm không tồn.
+  double? allocatedQuantityOf(SaleAssignInventory item) {
+    final inventoryId = item.inventoryId;
+    if (inventoryId == null) return null;
+    var sum = 0.0;
+    for (final locationId in selectedAssignLocationIds) {
+      final qty = assignQuantities[assignQuantityKey(inventoryId, locationId)];
+      if (qty == null) return null;
+      sum += qty;
+    }
+    return sum;
+  }
+
+  /// Dòng tồn đã phân bổ đủ và tổng đúng bằng số tồn hay chưa.
+  bool isAllocationCompleteFor(SaleAssignInventory item) {
+    if (!requiresManualAllocation(item)) return true;
+    final allocated = allocatedQuantityOf(item);
+    if (allocated == null) return false;
+    return saleAssignAllocationMatches(allocated, item.totalQuantityLast ?? 0);
+  }
+
+  /// Các dòng còn tồn đang chọn nhưng chưa phân bổ đủ số lượng.
+  List<SaleAssignInventory> get incompleteAllocationInventories => [
+    for (final item in selectedAssignInventories)
+      if (!isAllocationCompleteFor(item)) item,
+  ];
+
+  /// Còn dòng nào chưa phân bổ đủ số lượng hay không.
+  bool get hasIncompleteAllocations =>
+      incompleteAllocationInventories.isNotEmpty;
+
+  /// Đã chọn đủ sản phẩm + ít nhất 1 vị trí để bấm Lưu hay chưa.
+  ///
+  /// Thiếu phân bổ số lượng (nhiều vị trí + còn tồn) không tắt nút Lưu:
+  /// bấm Lưu khi đó sẽ mở sheet nhập phân bổ; bloc vẫn chặn ở
+  /// `_onConfirmAssign` nếu sheet chưa được xác nhận đủ.
   bool get canConfirmAssign =>
       !isAssignSubmitting &&
       hasSelectedAssignInventory &&
@@ -290,6 +368,8 @@ class ProductLookupSaleState extends BaseBlocState {
     _Identity(assignSearchIndex),
     assignKeyword,
     assignProductGroupId,
+    assignStockFilter,
+    _Identity(assignQuantities),
     _Identity(assignProductGroupOptions),
     assignVisibleSelectedCount,
     isAssignInventoriesLoading,
@@ -298,6 +378,10 @@ class ProductLookupSaleState extends BaseBlocState {
     isAssignSubmitting,
     assignMessage,
     isAssignSuccess,
+    assignScanMessage,
+    assignScanMessageIsError,
+    assignScannedInventoryId,
+    assignScanRequestId,
     warehouseId,
   ];
 }
