@@ -3,7 +3,7 @@ description: "RTC ERP"
 
 publish_to: 'none'
 
-version: 1.11.0+53
+version: 1.11.1+54
 
 environment:
   sdk: ^3.10.7
