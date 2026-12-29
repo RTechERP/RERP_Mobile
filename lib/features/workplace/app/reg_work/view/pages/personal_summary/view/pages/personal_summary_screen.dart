@@ -11,6 +11,7 @@ import '../../../../../../../../../base/widgets/base_scaffold.dart';
 import '../../../../../../../../../common/app_theme/index.dart';
 import '../../../../../../../../../common/constants/index.dart';
 import '../../../../../../../../../common/widgets/date_range_picker.dart';
+import '../../../../../../../../../common/widgets/icon_grid.dart';
 import '../../../../../../../../../base/widgets/base_widget.dart';
 import '../../data/datasource/models/personal_summary_model.dart';
 import '../bloc/personal_summary_bloc.dart';
@@ -18,7 +19,42 @@ import '../widgets/personal_summary_cards.dart';
 import '../widgets/personal_summary_employee_drawer.dart';
 import '../widgets/personal_summary_filter_sheet.dart';
 import '../widgets/personal_summary_list_header.dart';
-import '../widgets/personal_summary_section_grid.dart';
+
+/// Nguồn dữ liệu của từng phần trong Personal Summary.
+enum PersonalSummarySource {
+  onLeave,
+  earlyLate,
+  overTime,
+  bussiness,
+  wfh,
+  enf,
+  nightShift,
+  attendance,
+}
+
+/// Định nghĩa 1 phần (mục) trong lưới: nhãn + icon + màu + nguồn dữ liệu.
+class PersonalSummarySection {
+  const PersonalSummarySection({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.source,
+    this.imageUrl,
+  });
+
+  final String label;
+
+  /// Icon đại diện riêng cho từng phần (dùng ở header danh sách chi tiết).
+  final IconData icon;
+
+  /// Màu nhấn của icon.
+  final Color color;
+
+  /// Ảnh icon trong assets (dùng ở lưới menu, ưu tiên hơn [icon]).
+  final String? imageUrl;
+
+  final PersonalSummarySource source;
+}
 
 class PersonalSummaryScreen extends StatefulWidget {
   const PersonalSummaryScreen({super.key});
@@ -47,42 +83,49 @@ class _PersonalSummaryScreenState
       label: 'Đăng ký nghỉ',
       icon: Icons.beach_access_outlined,
       color: AppColors.blueMain,
+      imageUrl: AppImages.app_leave,
       source: PersonalSummarySource.onLeave,
     ),
     PersonalSummarySection(
       label: 'Đi muộn về sớm',
       icon: Icons.schedule_outlined,
       color: AppColors.orangeA500,
+      imageUrl: AppImages.app_in_out,
       source: PersonalSummarySource.earlyLate,
     ),
     PersonalSummarySection(
       label: 'Làm thêm',
       icon: Icons.more_time_outlined,
       color: AppColors.tealA400,
+      imageUrl: AppImages.app_overtime,
       source: PersonalSummarySource.overTime,
     ),
     PersonalSummarySection(
       label: 'Công tác',
       icon: Icons.luggage_outlined,
       color: AppColors.purpleA500,
+      imageUrl: AppImages.app_work_trip,
       source: PersonalSummarySource.bussiness,
     ),
     PersonalSummarySection(
       label: 'Làm việc ở nhà',
       icon: Icons.home_work_outlined,
       color: AppColors.greenA500,
+      imageUrl: AppImages.app_wfh,
       source: PersonalSummarySource.wfh,
     ),
     PersonalSummarySection(
       label: 'Quên chấm công',
       icon: Icons.event_busy_outlined,
       color: AppColors.redA500,
+      imageUrl: AppImages.app_missed,
       source: PersonalSummarySource.enf,
     ),
     PersonalSummarySection(
       label: 'Làm đêm',
       icon: Icons.nightlight_outlined,
       color: AppColors.blueA400,
+      imageUrl: AppImages.app_overnight,
       source: PersonalSummarySource.nightShift,
     ),
     PersonalSummarySection(
@@ -344,10 +387,17 @@ class _PersonalSummaryScreenState
   // ── Section grid ─────────────────────────────────────────────────────────
 
   Widget _buildSectionGrid(PersonalSummaryState state) {
-    return PersonalSummarySectionGrid(
-      sections: _sections,
+    return IconGrid(
+      items: [
+        for (final section in _sections)
+          IconGridItem(
+            label: section.label,
+            icon: section.icon,
+            imageUrl: section.imageUrl,
+          ),
+      ],
+      countOf: (index) => _count(state, _sections[index].source),
       selectedIndex: _selectedSection,
-      countOf: (source) => _count(state, source),
       onSelected: (index) {
         setState(() {
           _selectedSection = index;

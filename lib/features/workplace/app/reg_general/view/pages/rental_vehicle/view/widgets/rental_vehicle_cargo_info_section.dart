@@ -14,11 +14,15 @@ class RentalVehicleCargoInfoSection extends StatelessWidget {
   const RentalVehicleCargoInfoSection({
     super.key,
     required this.projects,
+    required this.projectsStream,
     required this.selectedProject,
     required this.onProjectChanged,
   });
 
   final List<RentalVehicleProject> projects;
+
+  /// Stream danh sách dự án - sheet chọn dự án tự cập nhật khi bloc tải xong.
+  final Stream<List<RentalVehicleProject>> projectsStream;
   final RentalVehicleProject? selectedProject;
   final ValueChanged<RentalVehicleProject> onProjectChanged;
 
@@ -49,6 +53,7 @@ class RentalVehicleCargoInfoSection extends StatelessWidget {
             label: 'Dự án',
             icon: Icons.folder_outlined,
             items: projects,
+            itemsStream: projectsStream,
             sheetTitle: 'Chọn dự án',
             displayText: formatRentalVehicleProjectLabel,
             initialSelectedItem: selectedProject,

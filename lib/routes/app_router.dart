@@ -67,6 +67,8 @@ import '../features/workplace/app/personal_approve/view/pages/personal_approve_m
 import '../features/workplace/app/personal_approve/view/pages/personal_approve_timesheet_menu_screen.dart';
 import '../features/more/view/pages/avatar_viewer_screen.dart';
 import '../features/workplace/app/general_form/view/bloc/general_form_bloc.dart';
+import '../features/workplace/app/borrow_history/view/pages/borrow_history_screen.dart';
+import '../features/workplace/app/borrow_history/view/pages/borrow_return_qr_screen.dart';
 import '../features/workplace/app/reg_general/view/pages/booking_guest_house/view/pages/booking_guest_house_add_screen.dart';
 import '../features/workplace/app/reg_general/view/pages/booking_guest_house/view/pages/booking_guest_house_advance_request_screen.dart';
 import '../features/workplace/app/reg_general/view/pages/booking_guest_house/view/pages/booking_guest_house_settlement_screen.dart';
@@ -213,9 +215,42 @@ import '../features/workplace/app/summary_work/overnight/view/bloc/summary_overn
 import '../features/workplace/app/summary_work/overnight/view/pages/summary_overnight_screen.dart';
 import '../features/workplace/app/summary_work/overtime/view/bloc/summary_overtime_bloc.dart';
 import '../features/workplace/app/summary_work/overtime/view/pages/summary_overtime_screen.dart';
+import '../features/workplace/app/crm/summary_customer/view/bloc/summary_customer_bloc.dart';
+import '../features/workplace/app/crm/summary_customer/view/pages/summary_customer_screen.dart';
+import '../features/workplace/app/crm/lead_marketing/data/datasource/models/lead_marketing_model.dart';
+import '../features/workplace/app/crm/lead_marketing/view/pages/lead_activity_add_screen.dart';
+import '../features/workplace/app/crm/lead_marketing/view/pages/lead_marketing_add_screen.dart';
+import '../features/workplace/app/crm/lead_marketing/view/pages/lead_marketing_edit_screen.dart';
+import '../features/workplace/app/crm/lead_marketing/view/pages/lead_marketing_screen.dart';
+import '../features/workplace/app/crm/lead_sale/data/datasource/models/lead_sale_model.dart';
+import '../features/workplace/app/crm/lead_sale/view/pages/lead_sale_activity_add_screen.dart';
+import '../features/workplace/app/crm/lead_sale/view/pages/lead_sale_add_screen.dart';
+import '../features/workplace/app/crm/lead_sale/view/pages/lead_sale_edit_screen.dart';
+import '../features/workplace/app/crm/lead_sale/view/pages/lead_sale_screen.dart';
+import '../features/workplace/app/crm/lead_source/data/datasource/models/lead_source_model.dart';
+import '../features/workplace/app/crm/lead_source/view/pages/lead_source_add_screen.dart';
+import '../features/workplace/app/crm/lead_source/view/pages/lead_source_screen.dart';
+import '../features/workplace/app/crm/dashboard/view/pages/crm_dashboard_screen.dart';
+import '../features/workplace/app/crm/view/pages/crm_menu_screen.dart';
 import '../features/workplace/app/warehouse/enums/warehouse_type.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_area_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/warehouse_demo_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_add_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_edit_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/pages/inventory_check_sheet_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_add_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_edit_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/pages/inventory_check_sheet_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/view/pages/product_return_approval_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/pages/location_transfer_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/pages/product_lookup_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/history_import_export/view/pages/history_import_export_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/pages/product_lookup_assign_screen.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/pages/product_lookup_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/datasource/models/sale_gdn_model.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/pages/sale_gdn_detail_screen.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/view/bloc/sale_gdn_bloc.dart';
@@ -777,7 +812,25 @@ class AppRouter {
           ),
           GoRoute(
             path: RouteNames.reportSaleStaffAdd,
-            builder: (context, state) => const SaleStaffAddScreen(),
+            builder: (context, state) {
+              final extra = state.extra;
+              int? leadCustomerId;
+              String? leadContactName;
+              String? leadCode;
+              String? needDescription;
+              if (extra is Map) {
+                leadCustomerId = extra['leadCustomerId'] as int?;
+                leadContactName = extra['leadContactName'] as String?;
+                leadCode = extra['leadCode'] as String?;
+                needDescription = extra['needDescription'] as String?;
+              }
+              return SaleStaffAddScreen(
+                leadCustomerId: leadCustomerId,
+                leadContactName: leadContactName,
+                leadCode: leadCode,
+                needDescription: needDescription,
+              );
+            },
           ),
           GoRoute(
             path: RouteNames.reportSaleAdminAdd,
@@ -990,10 +1043,7 @@ class AppRouter {
               // `isOwnBooking = true` (phiếu của chính user, cho sửa).
               if (extra is int) {
                 return BookingGuestHouseSettlementScreen(
-                  extra: SettlementExtra(
-                    bookingId: extra,
-                    isOwnBooking: true,
-                  ),
+                  extra: SettlementExtra(bookingId: extra, isOwnBooking: true),
                 );
               }
               return const SizedBox.shrink();
@@ -1044,9 +1094,7 @@ class AppRouter {
               if (extra is RentalVehicleUpdateScreen) {
                 return extra;
               }
-              return const RentalVehicleUpdateScreen(
-                item: RentalVehicleItem(),
-              );
+              return const RentalVehicleUpdateScreen(item: RentalVehicleItem());
             },
           ),
         ],
@@ -1191,6 +1239,21 @@ class AppRouter {
             },
           ),
         ],
+      ),
+
+      //---(Borrow History - Cá nhân)---//
+      GoRoute(
+        path: RouteNames.borrowHistory,
+        builder: (context, state) => const BorrowHistoryScreen(),
+      ),
+
+      //---(Đăng ký trả có quét QR)---//
+      GoRoute(
+        path: RouteNames.borrowReturnQr,
+        builder: (context, state) {
+          final extra = state.extra as List<int>?;
+          return BorrowReturnQrScreen(historyIds: extra ?? const []);
+        },
       ),
 
       //---(Stationery)---//
@@ -1459,7 +1522,10 @@ class AppRouter {
       //---(Test Table)---//
       ShellRoute(
         builder: (context, state, child) {
-          return BlocProvider.value(value: getIt<TestTableBloc>(), child: child);
+          return BlocProvider.value(
+            value: getIt<TestTableBloc>(),
+            child: child,
+          );
         },
         routes: [
           GoRoute(
@@ -1487,7 +1553,9 @@ class AppRouter {
               final cardItem = state.extra as TestCardItem?;
               if (registrationId == null || registrationId == 0) {
                 return Scaffold(
-                  appBar: AppBar(title: const Text('Chỉnh sửa đăng ký bàn test')),
+                  appBar: AppBar(
+                    title: const Text('Chỉnh sửa đăng ký bàn test'),
+                  ),
                   body: const Center(
                     child: Text('Không tìm thấy mã phiếu đăng ký.'),
                   ),
@@ -1745,7 +1813,8 @@ class AppRouter {
               ),
               GoRoute(
                 path: RouteNames.personalApproveSeniorTimesheet,
-                builder: (context, state) => const ApproveTimesheetSeniorScreen(),
+                builder: (context, state) =>
+                    const ApproveTimesheetSeniorScreen(),
               ),
               GoRoute(
                 path: RouteNames.personalApproveSeniorTimesheetDetail,
@@ -1918,6 +1987,39 @@ class AppRouter {
         ],
       ),
 
+      GoRoute(
+        path: RouteNames.warehouseSaleHistoryImportExport,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          return HistoryImportExportScreen(areaId: extra?['areaId'] as String?);
+        },
+      ),
+
+      // Warehouse Sale - Tra cứu theo sơ đồ vị trí (bloc singleton)
+      ShellRoute(
+        builder: (context, state, child) {
+          return BlocProvider.value(
+            value: getIt<ProductLookupSaleBloc>(),
+            child: child,
+          );
+        },
+        routes: [
+          GoRoute(
+            path: RouteNames.warehouseSaleProductLookup,
+            builder: (context, state) {
+              final extra = state.extra as Map<String, dynamic>?;
+              return ProductLookupSaleScreen(
+                areaId: extra?['areaId'] as String?,
+              );
+            },
+          ),
+          GoRoute(
+            path: RouteNames.warehouseSaleProductAssign,
+            builder: (context, state) => const ProductLookupSaleAssignScreen(),
+          ),
+        ],
+      ),
+
       // Warehouse Demo
       GoRoute(
         path: RouteNames.warehouseDemo,
@@ -1928,6 +2030,117 @@ class AppRouter {
             areaName: extra?['areaName'] as String? ?? '',
           );
         },
+      ),
+
+      // Warehouse Demo - Kiểm kê
+      GoRoute(
+        path: RouteNames.warehouseDemoInventoryCheck,
+        builder: (context, state) => const InventoryCheckScreen(),
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseDemoInventoryCheckAdd,
+        builder: (context, state) => const InventoryCheckAddScreen(),
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseDemoInventoryCheckEdit,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! int) {
+            return const Scaffold(
+              body: Center(child: Text('Thiếu id đợt kiểm kê')),
+            );
+          }
+          return InventoryCheckEditScreen(id: extra);
+        },
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseDemoInventoryCheckSheet,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! int) {
+            return const Scaffold(
+              body: Center(child: Text('Thiếu id đợt kiểm kê')),
+            );
+          }
+          return InventoryCheckSheetScreen(countId: extra);
+        },
+      ),
+
+      // Warehouse Sale - Kiểm kê (copy từ kho Demo)
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheck,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          return InventoryCheckSaleScreen(areaId: extra?['areaId'] as String?);
+        },
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheckAdd,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          return InventoryCheckSaleAddScreen(
+            areaId: extra?['areaId'] as String?,
+          );
+        },
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheckEdit,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! int) {
+            return const Scaffold(
+              body: Center(child: Text('Thiếu id đợt kiểm kê')),
+            );
+          }
+          return InventoryCheckSaleEditScreen(id: extra);
+        },
+      ),
+
+      GoRoute(
+        path: RouteNames.warehouseSaleInventoryCheckSheet,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! InventoryCheckSaleSheetArgs) {
+            return const Scaffold(
+              body: Center(child: Text('Thiếu id đợt kiểm kê')),
+            );
+          }
+          return InventoryCheckSaleSheetScreen(
+            countId: extra.countId,
+            productGroupId: extra.productGroupId,
+          );
+        },
+      ),
+
+      // Warehouse Demo - Duyệt trả sản phẩm
+      GoRoute(
+        path: RouteNames.warehouseDemoProductReturnApproval,
+        builder: (context, state) => const ProductReturnApprovalScreen(),
+      ),
+
+      // Warehouse Demo - Tra cứu + Chuyển vị trí (dùng chung bloc singleton)
+      ShellRoute(
+        builder: (context, state, child) {
+          return BlocProvider.value(
+            value: getIt<ProductLookupBloc>(),
+            child: child,
+          );
+        },
+        routes: [
+          GoRoute(
+            path: RouteNames.warehouseDemoProductLookup,
+            builder: (context, state) => const ProductLookupScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.warehouseDemoProductLocationTransfer,
+            builder: (context, state) => const LocationTransferScreen(),
+          ),
+        ],
       ),
 
       // Warehouse AGV
@@ -2034,10 +2247,162 @@ class AppRouter {
       GoRoute(
         path: RouteNames.celebration,
         builder: (context, state) => BlocProvider(
-          create: (_) => CelebrationBloc(getIt<CelebrationRepo>())
-            ..add(const CelebrationEvent.checkBirthdaySeniority()),
+          create: (_) =>
+              CelebrationBloc(getIt<CelebrationRepo>())
+                ..add(const CelebrationEvent.checkBirthdaySeniority()),
           child: const CelebrationPopupScreen(),
         ),
+      ),
+
+      //---(CRM - Tổng hợp khách hàng)---//
+      // Flow: workspace → CRM menu → Tổng hợp khách hàng.
+      // Menu là route cha, màn tổng hợp là route con.
+      GoRoute(
+        path: RouteNames.crmMenu,
+        builder: (context, state) => const CrmMenuScreen(),
+        routes: [
+          GoRoute(
+            path: RouteNames.crmSummaryCustomer,
+            builder: (context, state) => BlocProvider.value(
+              value: getIt<SummaryCustomerBloc>(),
+              child: const SummaryCustomerScreen(),
+            ),
+          ),
+          GoRoute(
+            path: RouteNames.crmLeadMarketing,
+            builder: (context, state) => const LeadMarketingScreen(),
+            routes: [
+              GoRoute(
+                // Path con phải là relative (không có `/` đầu).
+                path: 'add',
+                builder: (context, state) => const LeadMarketingAddScreen(),
+              ),
+              GoRoute(
+                // Path con phải là relative (không có `/` đầu).
+                path: 'edit',
+                builder: (context, state) {
+                  final extra = state.extra;
+                  int leadId = 0;
+                  int? stage;
+                  String? customerLabel;
+                  LeadCustomer? customerSnapshot;
+                  if (extra is Map) {
+                    leadId = (extra['id'] as int?) ?? 0;
+                    stage = extra['stage'] as int?;
+                    customerLabel = extra['customerLabel'] as String?;
+                    customerSnapshot =
+                        extra['customerSnapshot'] as LeadCustomer?;
+                  } else if (extra is int) {
+                    leadId = extra;
+                  }
+                  return LeadMarketingEditScreen(
+                    leadId: leadId,
+                    stage: stage,
+                    customerLabel: customerLabel,
+                    customerSnapshot: customerSnapshot,
+                  );
+                },
+              ),
+              GoRoute(
+                // Path con phải là relative (không có `/` đầu).
+                path: 'activity/add',
+                builder: (context, state) {
+                  final extra = state.extra;
+                  int leadId = 0;
+                  String? leadCode;
+                  if (extra is Map) {
+                    leadId = (extra['id'] as int?) ?? 0;
+                    leadCode = extra['leadCode'] as String?;
+                  } else if (extra is int) {
+                    leadId = extra;
+                  }
+                  return LeadActivityAddScreen(
+                    leadId: leadId,
+                    leadCode: leadCode,
+                  );
+                },
+              ),
+            ],
+          ),
+          GoRoute(
+            path: RouteNames.crmLeadSale,
+            builder: (context, state) => const LeadSaleScreen(),
+            routes: [
+              GoRoute(
+                // Path con phải là relative (không có `/` đầu).
+                path: 'add',
+                builder: (context, state) => const LeadSaleAddScreen(),
+              ),
+              GoRoute(
+                // Path con phải là relative (không có `/` đầu).
+                path: 'edit',
+                builder: (context, state) {
+                  final extra = state.extra;
+                  int leadId = 0;
+                  int? stage;
+                  String? customerLabel;
+                  LeadSaleCustomer? customerSnapshot;
+                  if (extra is Map) {
+                    leadId = (extra['id'] as int?) ?? 0;
+                    stage = extra['stage'] as int?;
+                    customerLabel = extra['customerLabel'] as String?;
+                    customerSnapshot =
+                        extra['customerSnapshot'] as LeadSaleCustomer?;
+                  } else if (extra is int) {
+                    leadId = extra;
+                  }
+                  return LeadSaleEditScreen(
+                    leadId: leadId,
+                    stage: stage,
+                    customerLabel: customerLabel,
+                    customerSnapshot: customerSnapshot,
+                  );
+                },
+              ),
+              GoRoute(
+                // Path con phải là relative (không có `/` đầu).
+                path: 'activity/add',
+                builder: (context, state) {
+                  final extra = state.extra;
+                  int leadId = 0;
+                  String? leadCode;
+                  if (extra is Map) {
+                    leadId = (extra['id'] as int?) ?? 0;
+                    leadCode = extra['leadCode'] as String?;
+                  } else if (extra is int) {
+                    leadId = extra;
+                  }
+                  return LeadSaleActivityAddScreen(
+                    leadId: leadId,
+                    leadCode: leadCode,
+                  );
+                },
+              ),
+            ],
+          ),
+          GoRoute(
+            path: RouteNames.crmLeadSource,
+            builder: (context, state) => const LeadSourceScreen(),
+            routes: [
+              GoRoute(
+                // Path con phải là relative (không có `/` đầu).
+                path: 'add',
+                builder: (context, state) {
+                  final extra = state.extra;
+                  LeadSourceItem? source;
+                  if (extra is LeadSourceItem) {
+                    source = extra;
+                  }
+                  return LeadSourceAddScreen(source: source);
+                },
+              ),
+            ],
+          ),
+          GoRoute(
+            path: RouteNames.crmDashboard,
+            builder: (context, state) => const CrmDashboardScreen(),
+          ),
+        ],
       ),
     ],
   );

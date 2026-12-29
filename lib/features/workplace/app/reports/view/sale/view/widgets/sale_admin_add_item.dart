@@ -249,7 +249,11 @@ class _SaleAdminAddItemState extends State<SaleAdminAddItem> {
                 openSelectBottomSheet<SaleAdminProjectResponse>(
                   context: context,
                   title: 'Chọn dự án',
-                  items: state.adminProjects,
+                  itemsStream: projectItemsStream(
+                    context.read<SaleBloc>(),
+                    selectItems: (state) => state.adminProjects,
+                    // thay vì loading.
+                  ),
                   displayText: (v) => '${v.projectCode} - ${v.projectName}',
                   onSelected: (item) {
                     projectField?.didChange(

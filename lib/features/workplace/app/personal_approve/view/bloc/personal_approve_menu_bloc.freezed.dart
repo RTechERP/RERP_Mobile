@@ -19,32 +19,38 @@ mixin _$PersonalApproveMenuEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() init,
+    required TResult Function() loadPendingCounts,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? init,
+    TResult? Function()? loadPendingCounts,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? init,
+    TResult Function()? loadPendingCounts,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Init value) init,
+    required TResult Function(_LoadPendingCounts value) loadPendingCounts,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Init value)? init,
+    TResult? Function(_LoadPendingCounts value)? loadPendingCounts,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Init value)? init,
+    TResult Function(_LoadPendingCounts value)? loadPendingCounts,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -107,6 +113,7 @@ class _$InitImpl implements _Init {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() init,
+    required TResult Function() loadPendingCounts,
   }) {
     return init();
   }
@@ -115,6 +122,7 @@ class _$InitImpl implements _Init {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? init,
+    TResult? Function()? loadPendingCounts,
   }) {
     return init?.call();
   }
@@ -123,6 +131,7 @@ class _$InitImpl implements _Init {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? init,
+    TResult Function()? loadPendingCounts,
     required TResult orElse(),
   }) {
     if (init != null) {
@@ -135,6 +144,7 @@ class _$InitImpl implements _Init {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Init value) init,
+    required TResult Function(_LoadPendingCounts value) loadPendingCounts,
   }) {
     return init(this);
   }
@@ -143,6 +153,7 @@ class _$InitImpl implements _Init {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Init value)? init,
+    TResult? Function(_LoadPendingCounts value)? loadPendingCounts,
   }) {
     return init?.call(this);
   }
@@ -151,6 +162,7 @@ class _$InitImpl implements _Init {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Init value)? init,
+    TResult Function(_LoadPendingCounts value)? loadPendingCounts,
     required TResult orElse(),
   }) {
     if (init != null) {
@@ -162,4 +174,107 @@ class _$InitImpl implements _Init {
 
 abstract class _Init implements PersonalApproveMenuEvent {
   const factory _Init() = _$InitImpl;
+}
+
+/// @nodoc
+abstract class _$$LoadPendingCountsImplCopyWith<$Res> {
+  factory _$$LoadPendingCountsImplCopyWith(_$LoadPendingCountsImpl value,
+          $Res Function(_$LoadPendingCountsImpl) then) =
+      __$$LoadPendingCountsImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$LoadPendingCountsImplCopyWithImpl<$Res>
+    extends _$PersonalApproveMenuEventCopyWithImpl<$Res,
+        _$LoadPendingCountsImpl>
+    implements _$$LoadPendingCountsImplCopyWith<$Res> {
+  __$$LoadPendingCountsImplCopyWithImpl(_$LoadPendingCountsImpl _value,
+      $Res Function(_$LoadPendingCountsImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$LoadPendingCountsImpl implements _LoadPendingCounts {
+  const _$LoadPendingCountsImpl();
+
+  @override
+  String toString() {
+    return 'PersonalApproveMenuEvent.loadPendingCounts()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$LoadPendingCountsImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() init,
+    required TResult Function() loadPendingCounts,
+  }) {
+    return loadPendingCounts();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? init,
+    TResult? Function()? loadPendingCounts,
+  }) {
+    return loadPendingCounts?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? init,
+    TResult Function()? loadPendingCounts,
+    required TResult orElse(),
+  }) {
+    if (loadPendingCounts != null) {
+      return loadPendingCounts();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Init value) init,
+    required TResult Function(_LoadPendingCounts value) loadPendingCounts,
+  }) {
+    return loadPendingCounts(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Init value)? init,
+    TResult? Function(_LoadPendingCounts value)? loadPendingCounts,
+  }) {
+    return loadPendingCounts?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Init value)? init,
+    TResult Function(_LoadPendingCounts value)? loadPendingCounts,
+    required TResult orElse(),
+  }) {
+    if (loadPendingCounts != null) {
+      return loadPendingCounts(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _LoadPendingCounts implements PersonalApproveMenuEvent {
+  const factory _LoadPendingCounts() = _$LoadPendingCountsImpl;
 }

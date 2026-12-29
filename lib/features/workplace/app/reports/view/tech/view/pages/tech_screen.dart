@@ -5,8 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rtc_erp/base/widgets/base_scaffold.dart';
+import 'package:rtc_erp/features/workplace/app/reg_general/view/pages/rental_vehicle/view/widgets/list_header.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../../../../../base/bloc/index.dart';
 import '../../../../../../../../base/widgets/base_widget.dart';
@@ -15,6 +15,7 @@ import '../../../../../../../../common/constants/index.dart';
 import '../../../../../../../../common/utils/dialog/index.dart';
 import '../../../../../../../../common/utils/navigation/navigation_utils.dart';
 import '../../../../../../../../common/utils/snack_bar_helper.dart';
+import '../../../../../../../../common/widgets/date_range_picker.dart';
 import '../../../../../../../../routes/route_names.dart';
 import '../../../../data/datasource/models/report_model.dart';
 import '../bloc/tech_bloc.dart';
@@ -71,7 +72,7 @@ class _TechScreenState
       final aIsPast = da == null || da.isBefore(todayStart);
       final bIsPast = db == null || db.isBefore(todayStart);
 
-      if (aIsPast && !bIsPast) return 1;  // a là quá khứ → xuống dưới
+      if (aIsPast && !bIsPast) return 1; // a là quá khứ → xuống dưới
       if (!aIsPast && bIsPast) return -1; // b là quá khứ → a lên trên
 
       if (!aIsPast && !bIsPast) {
@@ -104,107 +105,94 @@ class _TechScreenState
     super.dispose();
   }
 
+  /// Ghép nội dung copy báo cáo theo format chuẩn.
+  ///
+  /// API trả về mỗi hạng mục công việc là một phần tử (kèm lại mã/tên dự án),
+  /// nên phải gom theo dự án trước khi in: mỗi dự án chỉ in một lần các phân mục
+  /// "Mã dự án - Tên dự án", "Nội dung công việc", "Kết quả công việc";
+  /// các phân mục còn lại (tồn đọng, ghi chú, ...) chỉ in một lần duy nhất.
   String _buildCopyContent(List<CopyNullResponse> reports) {
     if (reports.isEmpty) return '';
 
     final buffer = StringBuffer();
     final date = DateTime.tryParse(reports.first.dateReport ?? '');
-    final formattedDate = date != null
-        ? '${date.day.toString().padLeft(2, '0')}/'
-              '${date.month.toString().padLeft(2, '0')}/'
-              '${date.year}'
-        : '';
+    final formattedDate = date != null ? _formatDate(date) : '';
 
     buffer.writeln('Báo cáo công việc ngày $formattedDate');
 
+    // Gom hạng mục theo dự án để tránh lặp lại header của từng phân mục.
+    final grouped = <String, List<CopyNullResponse>>{};
     for (final r in reports) {
-      final projectLine = '${r.projectCode} - ${r.projectName}'.trim();
+      final key = '${r.projectCode ?? ''} - ${r.projectName ?? ''}'.trim();
+      grouped.putIfAbsent(key, () => []).add(r);
+    }
 
+    for (final project in grouped.entries) {
       buffer.writeln('* Mã dự án - Tên dự án:');
-      buffer.writeln(projectLine);
+      buffer.writeln(project.key);
       buffer.writeln('');
 
       buffer.writeln('* Nội dung công việc:');
-      buffer.writeln(_clean(r.mission));
+      buffer.writeln(_joinLines(project.value.map((r) => r.mission)));
       buffer.writeln('');
 
       buffer.writeln('* Kết quả công việc:');
-      buffer.writeln(_clean(r.results));
-      buffer.writeln('');
-
-      buffer.writeln('* Tồn đọng:');
-      buffer.writeln(_cleanOrDefault(r.backlog));
-      buffer.writeln('');
-
-      buffer.writeln('* Ghi chú:');
-      buffer.writeln(_cleanOrDefault(r.note));
-      buffer.writeln('');
-
-      buffer.writeln('* Vấn đề phát sinh:');
-      buffer.writeln(_cleanOrDefault(r.problem));
-      buffer.writeln('');
-
-      buffer.writeln('* Giải pháp cho vấn đề phát sinh:');
-      buffer.writeln(_cleanOrDefault(r.problemSolve));
-      buffer.writeln('');
-
-      buffer.writeln('* Kế hoạch ngày tiếp theo:');
-      buffer.writeln(_clean(r.planNextDay));
+      buffer.writeln(_joinLines(project.value.map((r) => r.results)));
       buffer.writeln('');
     }
+
+    buffer.writeln('* Tồn đọng:');
+    buffer.writeln(_joinLines(reports.map((r) => r.backlog)));
+    buffer.writeln('');
+
+    buffer.writeln('* Ghi chú:');
+    buffer.writeln(_joinLines(reports.map((r) => r.note)));
+    buffer.writeln('');
+
+    buffer.writeln('* Vấn đề phát sinh:');
+    buffer.writeln(_joinLines(reports.map((r) => r.problem)));
+    buffer.writeln('');
+
+    buffer.writeln('* Giải pháp cho vấn đề phát sinh:');
+    buffer.writeln(_joinLines(reports.map((r) => r.problemSolve)));
+    buffer.writeln('');
+
+    buffer.writeln('* Kế hoạch ngày tiếp theo:');
+    buffer.writeln(_joinPlanLines(reports));
 
     return buffer.toString().trim();
   }
 
-  String _clean(String? value) {
-    if (value == null || value.trim().isEmpty) return '- Không có';
-    return value.trim();
-  }
-
-  String _cleanOrDefault(String? value) {
-    if (value == null || value.trim().isEmpty) return '- Không có';
-    return value.trim();
-  }
-
-  Widget _buildDateHeader(TechState state) {
-    String text;
-
-    final hasFilter = state.dateStart != null && state.dateEnd != null;
-
-    if (hasFilter) {
-      final start = state.dateStart!;
-      final end = state.dateEnd!;
-
-      final isSameDay =
-          start.year == end.year &&
-          start.month == end.month &&
-          start.day == end.day;
-
-      if (isSameDay) {
-        text = 'Hiện tại: ${_formatDate(start)}';
-      } else {
-        text = 'Từ: ${_formatDate(start)} - Đến: ${_formatDate(end)}';
-      }
-    } else {
-      final now = DateTime.now();
-      text = 'Hiện tại: ${_formatDate(now)}';
+  /// Gộp nội dung của nhiều hạng mục: bỏ dòng trống và giá trị trùng lặp
+  /// (các hạng mục trong cùng ngày thường trả về tồn đọng/ghi chú giống nhau).
+  String _joinLines(Iterable<String?> values) {
+    final unique = <String>[];
+    for (final value in values) {
+      final text = (value ?? '').trim();
+      if (text.isNotEmpty && !unique.contains(text)) unique.add(text);
     }
+    return unique.isEmpty ? '- Không có' : unique.join('\n');
+  }
 
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-      alignment: Alignment.center,
-      decoration: const BoxDecoration(color: Colors.white),
-      child: Text(
-        text,
-        style: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: Colors.black,
-        ),
-      ),
-    );
+  /// Gộp kế hoạch ngày tiếp theo.
+  ///
+  /// API trả về `planNextDay` kèm tiền tố mã hạng mục ("RTC1.26.002_64:") cho
+  /// từng hạng mục, nên bỏ các dòng tiền tố đó rồi mới gộp và loại trùng để
+  /// mỗi nội dung kế hoạch chỉ hiện một lần.
+  String _joinPlanLines(List<CopyNullResponse> reports) {
+    final codeLine = RegExp(r'^[A-Za-z0-9._\-]+:\s*$');
+    final codePrefix = RegExp(r'^[A-Za-z0-9._\-]*\d[A-Za-z0-9._\-]*:\s+');
+
+    final unique = <String>[];
+    for (final r in reports) {
+      for (final raw in r.planNextDay.split('\n')) {
+        var line = raw.trim();
+        if (line.isEmpty || codeLine.hasMatch(line)) continue;
+        line = line.replaceFirst(codePrefix, '').trim();
+        if (line.isNotEmpty && !unique.contains(line)) unique.add(line);
+      }
+    }
+    return unique.isEmpty ? '- Không có' : unique.join('\n');
   }
 
   String _formatDate(DateTime d) {
@@ -358,9 +346,11 @@ class _TechScreenState
                 : _sortByDateDesc(state.reports);
             return Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: _buildDateHeader(state),
+                ListHeader(
+                  total: displayList.length,
+                  dateStart: state.dateStart,
+                  dateEnd: state.dateEnd,
+                  isSearching: _isSearching,
                 ),
                 Expanded(
                   child: RefreshIndicator(
@@ -410,7 +400,8 @@ class _TechScreenState
 
                               if (shareText != null && shareText.isNotEmpty) {
                                 await Clipboard.setData(
-                                    ClipboardData(text: shareText));
+                                  ClipboardData(text: shareText),
+                                );
 
                                 await SharePlus.instance.share(
                                   ShareParams(
@@ -555,91 +546,18 @@ class _TechScreenState
 }
 
 class TechDateRangePicker {
-  static DateTime _safeAddMonth(DateTime d, int offset) {
-    final target = DateTime(d.year, d.month + offset, 1);
-    final lastDay = DateTime(target.year, target.month + 1, 0).day;
-    final day = d.day.clamp(1, lastDay);
-    return DateTime(target.year, target.month, day);
-  }
-
+  /// Mở bottom sheet chọn khoảng ngày dùng chung [DateRangePicker].
   static void open(BuildContext context, TechBloc bloc) {
-    final now = DateTime.now();
-    final minDate = _safeAddMonth(now, -1);
-    final maxDate = _safeAddMonth(now, 1);
-
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (_) {
-        DateTime? start;
-        DateTime? end;
-
-        return SafeArea(
-          child: SizedBox(
-            height: 420,
-            child: Column(
-              children: [
-                const SizedBox(height: 12),
-                const Text(
-                  'Chọn ngày / khoảng ngày',
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
-                Expanded(
-                  child: SfDateRangePicker(
-                    selectionMode: DateRangePickerSelectionMode.range,
-                    minDate: minDate,
-                    maxDate: maxDate,
-                    initialSelectedRange:
-                        (bloc.state.dateStart != null &&
-                            bloc.state.dateEnd != null)
-                        ? PickerDateRange(
-                            bloc.state.dateStart,
-                            bloc.state.dateEnd,
-                          )
-                        : null,
-                    onSelectionChanged: (args) {
-                      final range = args.value as PickerDateRange?;
-                      start = range?.startDate;
-                      end = range?.endDate ?? range?.startDate;
-                    },
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () => onBack(context),
-                          child: const Text('Huỷ'),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: () {
-                            if (start != null && end != null) {
-                              onBack(context);
-
-                              bloc.add(
-                                TechEvent.changeDateRange(
-                                  dateStart: start!,
-                                  dateEnd: end!,
-                                ),
-                              );
-                            }
-                          },
-                          child: const Text('Áp dụng'),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+      builder: (_) => DateRangePicker(
+        initialStart: bloc.state.dateStart,
+        initialEnd: bloc.state.dateEnd,
+        onApply: (start, end) {
+          bloc.add(TechEvent.changeDateRange(dateStart: start, dateEnd: end));
+        },
+      ),
     );
   }
 }

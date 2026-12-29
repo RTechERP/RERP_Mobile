@@ -97,15 +97,11 @@ class _PersonalAssetScreenState
   Widget renderUI(BuildContext context) {
     return BlocListener<PersonalAssetBloc, PersonalAssetState>(
       listenWhen: (prev, curr) =>
-          (curr.message != null && prev.message != curr.message) ||
-          prev.isApproving != curr.isApproving,
+          curr.message != null && prev.message != curr.message,
       listener: (context, state) {
         if ((state.message ?? '').isNotEmpty &&
             state.status == BaseStateStatus.failed) {
           context.showMessage(state.message!, type: SnackBarType.error);
-        }
-        if (state.isApproving) {
-          context.showMessage('Đang xử lý duyệt...', type: SnackBarType.info);
         }
       },
       child: BlocBuilder<PersonalAssetBloc, PersonalAssetState>(
@@ -354,6 +350,7 @@ class _PropertyTabBody extends StatelessWidget {
               item: item,
               isApproving: state.isApproving,
               departmentId: state.departmentId,
+              employeeId: state.employeeId,
               onApprove: (approveType) {
                 final deliverId = item.deliverId;
                 final assetId = item.assetId;
@@ -366,6 +363,21 @@ class _PropertyTabBody extends StatelessWidget {
                           deliverId: deliverId,
                           assetId: assetId,
                           approveType: approveType,
+                        ),
+                      );
+                }
+              },
+              onChangeApproveStatus: (isApprove) {
+                final assetId = item.assetId;
+                final assetCategory = item.assetCategory;
+                if (assetId != null &&
+                    assetId > 0 &&
+                    assetCategory != null) {
+                  context.read<PersonalAssetBloc>().add(
+                        PersonalAssetEvent.changeApproveStatus(
+                          assetId: assetId,
+                          assetCategory: assetCategory,
+                          isApprove: isApprove,
                         ),
                       );
                 }

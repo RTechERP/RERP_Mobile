@@ -24,6 +24,8 @@ mixin _$AppVersion {
   int get id => throw _privateConstructorUsedError;
   @JsonKey(name: 'MinSupportedVersion')
   String? get minSupportedVersion => throw _privateConstructorUsedError;
+  @JsonKey(name: 'Content')
+  String? get content => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -39,7 +41,8 @@ abstract class $AppVersionCopyWith<$Res> {
   @useResult
   $Res call(
       {@JsonKey(name: 'ID') int id,
-      @JsonKey(name: 'MinSupportedVersion') String? minSupportedVersion});
+      @JsonKey(name: 'MinSupportedVersion') String? minSupportedVersion,
+      @JsonKey(name: 'Content') String? content});
 }
 
 /// @nodoc
@@ -57,6 +60,7 @@ class _$AppVersionCopyWithImpl<$Res, $Val extends AppVersion>
   $Res call({
     Object? id = null,
     Object? minSupportedVersion = freezed,
+    Object? content = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -66,6 +70,10 @@ class _$AppVersionCopyWithImpl<$Res, $Val extends AppVersion>
       minSupportedVersion: freezed == minSupportedVersion
           ? _value.minSupportedVersion
           : minSupportedVersion // ignore: cast_nullable_to_non_nullable
+              as String?,
+      content: freezed == content
+          ? _value.content
+          : content // ignore: cast_nullable_to_non_nullable
               as String?,
     ) as $Val);
   }
@@ -81,7 +89,8 @@ abstract class _$$AppVersionImplCopyWith<$Res>
   @useResult
   $Res call(
       {@JsonKey(name: 'ID') int id,
-      @JsonKey(name: 'MinSupportedVersion') String? minSupportedVersion});
+      @JsonKey(name: 'MinSupportedVersion') String? minSupportedVersion,
+      @JsonKey(name: 'Content') String? content});
 }
 
 /// @nodoc
@@ -97,6 +106,7 @@ class __$$AppVersionImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? minSupportedVersion = freezed,
+    Object? content = freezed,
   }) {
     return _then(_$AppVersionImpl(
       id: null == id
@@ -107,6 +117,10 @@ class __$$AppVersionImplCopyWithImpl<$Res>
           ? _value.minSupportedVersion
           : minSupportedVersion // ignore: cast_nullable_to_non_nullable
               as String?,
+      content: freezed == content
+          ? _value.content
+          : content // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -116,7 +130,8 @@ class __$$AppVersionImplCopyWithImpl<$Res>
 class _$AppVersionImpl implements _AppVersion {
   const _$AppVersionImpl(
       {@JsonKey(name: 'ID') required this.id,
-      @JsonKey(name: 'MinSupportedVersion') this.minSupportedVersion});
+      @JsonKey(name: 'MinSupportedVersion') this.minSupportedVersion,
+      @JsonKey(name: 'Content') this.content});
 
   factory _$AppVersionImpl.fromJson(Map<String, dynamic> json) =>
       _$$AppVersionImplFromJson(json);
@@ -127,10 +142,13 @@ class _$AppVersionImpl implements _AppVersion {
   @override
   @JsonKey(name: 'MinSupportedVersion')
   final String? minSupportedVersion;
+  @override
+  @JsonKey(name: 'Content')
+  final String? content;
 
   @override
   String toString() {
-    return 'AppVersion(id: $id, minSupportedVersion: $minSupportedVersion)';
+    return 'AppVersion(id: $id, minSupportedVersion: $minSupportedVersion, content: $content)';
   }
 
   @override
@@ -140,12 +158,14 @@ class _$AppVersionImpl implements _AppVersion {
             other is _$AppVersionImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.minSupportedVersion, minSupportedVersion) ||
-                other.minSupportedVersion == minSupportedVersion));
+                other.minSupportedVersion == minSupportedVersion) &&
+            (identical(other.content, content) || other.content == content));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, minSupportedVersion);
+  int get hashCode =>
+      Object.hash(runtimeType, id, minSupportedVersion, content);
 
   @JsonKey(ignore: true)
   @override
@@ -164,8 +184,8 @@ class _$AppVersionImpl implements _AppVersion {
 abstract class _AppVersion implements AppVersion {
   const factory _AppVersion(
       {@JsonKey(name: 'ID') required final int id,
-      @JsonKey(name: 'MinSupportedVersion')
-      final String? minSupportedVersion}) = _$AppVersionImpl;
+      @JsonKey(name: 'MinSupportedVersion') final String? minSupportedVersion,
+      @JsonKey(name: 'Content') final String? content}) = _$AppVersionImpl;
 
   factory _AppVersion.fromJson(Map<String, dynamic> json) =
       _$AppVersionImpl.fromJson;
@@ -176,6 +196,9 @@ abstract class _AppVersion implements AppVersion {
   @override
   @JsonKey(name: 'MinSupportedVersion')
   String? get minSupportedVersion;
+  @override
+  @JsonKey(name: 'Content')
+  String? get content;
   @override
   @JsonKey(ignore: true)
   _$$AppVersionImplCopyWith<_$AppVersionImpl> get copyWith =>

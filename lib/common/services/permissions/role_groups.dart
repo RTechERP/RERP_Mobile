@@ -10,6 +10,20 @@ class DepartmentGroups {
 
   /// ===== DEPARTMENT OVERTIME =====
   static const overtimeDepartmentID = [2, 24, 25, 26, 27, 32];
+
+  /// Phòng ban bắt buộc phải chọn Hạng mục công việc khi đăng ký làm thêm.
+  ///
+  /// Áp dụng khi người dùng đã chọn Dự án (hạng mục được lấy theo dự án).
+  /// User có mã quyền `N80` được miễn validate này.
+  static const departmentRequireProjectItem = [
+    2, 9, 10, 23, 24, 25, 26, 27, 32,
+  ];
+
+  /// Phòng ban bắt buộc phải chọn Dự án + Hạng mục công việc khi báo cáo kỹ thuật.
+  /// (BE cũng chặn khi `ProjectID <= 0` hoặc `ProjectItemID <= 0`.)
+  static const techReportRequireProjectItem = [
+    2, 9, 10, 23, 24, 25, 26, 27,
+  ];
 }
 
 class EmployeeIdGroups {
@@ -63,4 +77,21 @@ class PermissionGroups {
   static const senior = ['N85'];
   static const headOfDepartment = ['N32'];
   static const boardOfDirector = ['N1'];
+
+  /// Quyền được thấy menu CRM "Lead Marketing".
+  static const crmLeadMarketing = ['N124', 'N131'];
+
+  /// Quyền được thấy menu CRM "Lead Sale".
+  static const crmLeadSale = ['N125', 'N126', 'N127'];
+
+  /// Quyền được thấy menu CRM "Nguồn Lead".
+  static const crmLeadSource = ['N124', 'N131', 'N127'];
+
+  /// Mã quyền miễn validate Hạng mục công việc khi đăng ký làm thêm.
+  static const skipProjectItemValidate = ['N80'];
+
+  /// Mã quyền bị loại trừ khỏi nhóm quyền dùng để quyết định hiển thị
+  /// ô "Người duyệt" + "Lý do phát sinh" ở chức năng Đặt xe
+  /// (đăng ký sau 20:00 cần duyệt bổ sung).
+  static const bookingVehicleExtraApproveExcluded = ['N2', 'N34'];
 }

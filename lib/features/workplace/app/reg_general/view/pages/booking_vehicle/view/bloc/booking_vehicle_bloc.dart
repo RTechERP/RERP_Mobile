@@ -14,6 +14,7 @@ import '../booking_vehicle_upload_sub_path.dart';
 import '../../../../../../../../../base/bloc/index.dart';
 import '../../../../../../../../../base/network/errors/extension.dart';
 import '../../../../../../../../../common/logger/index.dart';
+import '../../../../../../../../../common/services/permissions/role_groups.dart';
 import '../../../../../../../../auth/data/repository/auth_repo.dart';
 
 part 'booking_vehicle_event.dart';
@@ -388,7 +389,35 @@ class BookingVehicleBloc
 
   Future<void> _onInitAdd(Emitter<BookingVehicleState> emit) async {
     emit(state.copyWith(passengerGoFirstRowIsCurrentUserSlot: true));
+    await _loadExtraApprovePermissionGroups(emit);
     await _loadInitAdd(emit, silent: false);
+  }
+
+  /// Lấy nhóm quyền (mã Nxx) của user hiện tại từ `userInfo.Permissions`,
+  /// loại trừ N2/N34.
+  ///
+  /// Nhóm quyền này quyết định có hiện ô "Người duyệt" + "Lý do phát sinh"
+  /// hay không khi đăng ký đặt xe sau 20:00.
+  Future<void> _loadExtraApprovePermissionGroups(
+    Emitter<BookingVehicleState> emit,
+  ) async {
+    try {
+      final cachedUser = await AuthRepository.getCurrentUser(log: _log);
+      final permissions = cachedUser?.permissions ?? '';
+      final groups = permissions
+          .split(',')
+          .map((e) => e.trim())
+          .where(
+            (e) =>
+                e.isNotEmpty &&
+                !PermissionGroups.bookingVehicleExtraApproveExcluded.contains(e),
+          )
+          .toSet();
+      _log.logI('📋 extra approve permission groups: $groups');
+      emit(state.copyWith(extraApprovePermissionGroups: groups));
+    } catch (e) {
+      _log.logE('❌ load extra approve permission groups failed: $e');
+    }
   }
 
   Future<void> _onPreloadInitAdd(Emitter<BookingVehicleState> emit) async {
@@ -562,7 +591,7 @@ class BookingVehicleBloc
     }
 
     // Đọc project + approvers + employees từ in-memory cache (đã được preload từ màn list).
-    final projects = BookingVehicleRepository.projectsSync;
+    var projects = BookingVehicleRepository.projectsSync;
     final approvers = BookingVehicleRepository.approversSync;
     final employees = BookingVehicleRepository.employeesSync;
 
@@ -574,7 +603,6 @@ class BookingVehicleBloc
         initAddCache.provinceDeparture.isNotEmpty;
 
     if (restValid &&
-        projects.isNotEmpty &&
         approvers.isNotEmpty &&
         employees.isNotEmpty) {
       _log.logI('✅ initAdd cache hit for user=$employeeId');
@@ -592,6 +620,17 @@ class BookingVehicleBloc
       );
       // Vẫn đảm bảo gọi getDepartmentIds nếu chưa có trong state.
       await _loadSaleDepartmentIdsIfNeeded();
+      // Danh sách dự án luôn gọi lại API để lấy dự án mới nhất — cache chỉ
+      // làm fallback khi API lỗi (xử lý trong repository).
+      final freshProjects = await _bookingVehicleRepo.getProject();
+      final projectList = freshProjects.getOrElse(() => projects);
+      if (projectList.isNotEmpty) {
+        await BookingVehicleRepository.saveProjectsCache(
+          projects: projectList,
+          log: _log,
+        );
+        emit(state.copyWith(projects: projectList));
+      }
       return;
     }
 
@@ -606,9 +645,10 @@ class BookingVehicleBloc
       final currentEmployeeFut =
           _bookingVehicleRepo.getEmployeeById(employeeId: employeeId);
 
+      // Danh sách dự án luôn gọi lại API để lấy dự án mới nhất — cache chỉ
+      // làm fallback khi API lỗi (xử lý trong repository).
+      final projectsFut = _bookingVehicleRepo.getProject();
       // Fallback nếu cache rỗng (chỉ các lookup đã tách cache riêng).
-      final projectsFut =
-          projects.isEmpty ? _bookingVehicleRepo.getProject() : null;
       final approversFut =
           approvers.isEmpty ? _bookingVehicleRepo.getApprover() : null;
       final employeesFut =
@@ -638,18 +678,16 @@ class BookingVehicleBloc
         (r) => currentEmployee = r,
       );
 
-      if (projectsFut != null) {
-        final projectsRes = await projectsFut;
-        projectsRes.fold(
-          (l) => _log.logE('getProject failed: $l'),
-          (r) => fetchedProjects = r,
+      final projectsRes = await projectsFut;
+      projectsRes.fold(
+        (l) => _log.logE('getProject failed: $l'),
+        (r) => fetchedProjects = r,
+      );
+      if (fetchedProjects.isNotEmpty) {
+        await BookingVehicleRepository.saveProjectsCache(
+          projects: fetchedProjects,
+          log: _log,
         );
-        if (fetchedProjects.isNotEmpty) {
-          await BookingVehicleRepository.saveProjectsCache(
-            projects: fetchedProjects,
-            log: _log,
-          );
-        }
       }
 
       if (approversFut != null) {
@@ -1067,13 +1105,18 @@ class BookingVehicleBloc
     final timeNeedPresent = bookingVehicleParseFormDateTime(
       formValues['time_need_present'],
     );
-    final isProblemArises = ValidateHelper.bookingVehicleShouldShowProblemArisesCard(
-      timeNeedPresent,
-      null,
-    );
     final problemArises = bookingVehicleTrimFormValue(
       formValues['problem_rule_reason'],
     );
+    // Cờ phát sinh khớp với UI: hiện ô "Người duyệt" + "Lý do phát sinh" khi
+    // đặt trong ngày, hoặc đặt ngày mai mà giờ thiết bị ≥ 20:00
+    // (và user có nhóm quyền) → payload cũng phải true.
+    final isProblemArises = problemArises.isNotEmpty ||
+        ValidateHelper.bookingVehicleNeedsExtraApprove(
+          timeNeedPresent: timeNeedPresent,
+          hasExtraApprovePermissionGroups:
+              state.extraApprovePermissionGroups.isNotEmpty,
+        );
 
     final payloads = buildAllPassengerGoCreatePayloads(
       formValues: formValues,
@@ -1205,13 +1248,18 @@ class BookingVehicleBloc
     final timeNeedPresent = bookingVehicleParseFormDateTime(
       formValues['time_need_present'],
     );
-    final isProblemArises = ValidateHelper.bookingVehicleShouldShowProblemArisesCard(
-      timeNeedPresent,
-      null,
-    );
     final problemArises = bookingVehicleTrimFormValue(
       formValues['problem_rule_reason'],
     );
+    // Cờ phát sinh khớp với UI: hiện ô "Người duyệt" + "Lý do phát sinh" khi
+    // đặt trong ngày, hoặc đặt ngày mai mà giờ thiết bị ≥ 20:00
+    // (và user có nhóm quyền) → payload cũng phải true.
+    final isProblemArises = problemArises.isNotEmpty ||
+        ValidateHelper.bookingVehicleNeedsExtraApprove(
+          timeNeedPresent: timeNeedPresent,
+          hasExtraApprovePermissionGroups:
+              state.extraApprovePermissionGroups.isNotEmpty,
+        );
 
     final payloads = buildAllSelfVehicleCreatePayloads(
       formValues: formValues,
@@ -1364,13 +1412,18 @@ class BookingVehicleBloc
     final timeNeedPresent = bookingVehicleParseFormDateTime(
       formValues['time_need_present'],
     );
-    final isProblemArises = ValidateHelper.bookingVehicleShouldShowProblemArisesCard(
-      timeNeedPresent,
-      null,
-    );
     final problemArises = bookingVehicleTrimFormValue(
       formValues['problem_rule_reason'],
     );
+    // Cờ phát sinh khớp với UI: hiện ô "Người duyệt" + "Lý do phát sinh" khi
+    // đặt trong ngày, hoặc đặt ngày mai mà giờ thiết bị ≥ 20:00
+    // (và user có nhóm quyền) → payload cũng phải true.
+    final isProblemArises = problemArises.isNotEmpty ||
+        ValidateHelper.bookingVehicleNeedsExtraApprove(
+          timeNeedPresent: timeNeedPresent,
+          hasExtraApprovePermissionGroups:
+              state.extraApprovePermissionGroups.isNotEmpty,
+        );
 
     final payloads = buildAllPassengerReturnCreatePayloads(
       formValues: formValues,
@@ -1608,13 +1661,18 @@ class BookingVehicleBloc
     final timeNeedPresent = bookingVehicleParseFormDateTime(
       formValues['time_need_present'],
     );
-    final isProblemArises = ValidateHelper.bookingVehicleShouldShowProblemArisesCard(
-      timeNeedPresent,
-      null,
-    );
     final problemArises = bookingVehicleTrimFormValue(
       formValues['problem_rule_reason'],
     );
+    // Cờ phát sinh khớp với UI: hiện ô "Người duyệt" + "Lý do phát sinh" khi
+    // đặt trong ngày, hoặc đặt ngày mai mà giờ thiết bị ≥ 20:00
+    // (và user có nhóm quyền) → payload cũng phải true.
+    final isProblemArises = problemArises.isNotEmpty ||
+        ValidateHelper.bookingVehicleNeedsExtraApprove(
+          timeNeedPresent: timeNeedPresent,
+          hasExtraApprovePermissionGroups:
+              state.extraApprovePermissionGroups.isNotEmpty,
+        );
 
     final payloads = buildAllCommercialDeliveryCreatePayloads(
       formValues: formValues,
@@ -1923,13 +1981,18 @@ class BookingVehicleBloc
     final timeNeedPresent = bookingVehicleParseFormDateTime(
       formValues['pickup_need_arrive_time'],
     );
-    final isProblemArises = ValidateHelper.bookingVehicleShouldShowProblemArisesCard(
-      timeNeedPresent,
-      null,
-    );
     final problemArises = bookingVehicleTrimFormValue(
       formValues['problem_rule_reason'],
     );
+    // Cờ phát sinh khớp với UI: hiện ô "Người duyệt" + "Lý do phát sinh" khi
+    // đặt trong ngày, hoặc đặt ngày mai mà giờ thiết bị ≥ 20:00
+    // (và user có nhóm quyền) → payload cũng phải true.
+    final isProblemArises = problemArises.isNotEmpty ||
+        ValidateHelper.bookingVehicleNeedsExtraApprove(
+          timeNeedPresent: timeNeedPresent,
+          hasExtraApprovePermissionGroups:
+              state.extraApprovePermissionGroups.isNotEmpty,
+        );
 
     final payloads = buildAllCommercialPickupCreatePayloads(
       formValues: formValues,

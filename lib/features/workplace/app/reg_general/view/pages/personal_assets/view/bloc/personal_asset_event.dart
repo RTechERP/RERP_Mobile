@@ -26,4 +26,14 @@ class PersonalAssetEvent with _$PersonalAssetEvent {
     required int assetId,
     required int approveType,
   }) = _ApproveProperty;
+
+  /// Bật/tắt duyệt cho một biên bản ([isApprove] = false là huỷ duyệt).
+  ///
+  /// Tách khỏi [PersonalAssetEvent.approveProperty] vì API này chỉ cần
+  /// `AssetID` + `AssetCategory`, không cần `DeliverID` hay loại bước duyệt.
+  const factory PersonalAssetEvent.changeApproveStatus({
+    required int assetId,
+    required int assetCategory,
+    required bool isApprove,
+  }) = _ChangeApproveStatus;
 }

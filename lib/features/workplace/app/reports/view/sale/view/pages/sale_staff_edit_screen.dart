@@ -228,7 +228,11 @@ class _SaleStaffEditScreenState
                                       openSelectBottomSheet(
                                         context: context,
                                         title: 'Chọn dự án',
-                                        items: state.projects,
+                                        itemsStream: projectItemsStream(
+                                          bloc,
+                                          selectItems: (state) =>
+                                              state.projects,
+                                        ),
                                         displayText: (v) =>
                                             '${v.projectCode} - ${v.projectName}',
                                         onSelected: (item) {
@@ -313,7 +317,11 @@ class _SaleStaffEditScreenState
                                       openSelectBottomSheet(
                                         context: context,
                                         title: 'Chọn loại dự án',
-                                        items: state.typeProjectBases,
+                                        itemsStream: projectItemsStream(
+                                          bloc,
+                                          selectItems: (state) =>
+                                              state.typeProjectBases,
+                                        ),
                                         displayText: (v) => v.projectTypeName,
                                         onSelected: (item) {
                                           typeProjectField?.didChange(
@@ -358,7 +366,11 @@ class _SaleStaffEditScreenState
                                       openSelectBottomSheet(
                                         context: context,
                                         title: 'Chọn trạng thái dự án',
-                                        items: state.statusProjects,
+                                        itemsStream: projectItemsStream(
+                                          bloc,
+                                          selectItems: (state) =>
+                                              state.statusProjects,
+                                        ),
                                         displayText: (v) => v.statusName ?? '',
                                         onSelected: (item) {
                                           statusProjectField?.didChange(

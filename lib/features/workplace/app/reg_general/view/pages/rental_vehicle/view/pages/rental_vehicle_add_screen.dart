@@ -12,6 +12,7 @@ import '../../../../../../../../../base/widgets/base_widget.dart';
 import '../../../../../../../../../common/app_theme/index.dart';
 import '../../../../../../../../../common/enums/index.dart';
 import '../../../../../../../../../common/helpers/form_helper.dart';
+import '../../../../../../../../../common/helpers/project_items_stream_helper.dart';
 import '../../../../../../../../../common/utils/snack_bar_helper.dart';
 import '../../../../../../../../../common/widgets/form/index.dart';
 import '../../data/datasource/models/rental_vehicle_model.dart';
@@ -81,6 +82,9 @@ class _RentalVehicleAddScreenState
     // Khởi tạo STT từ list screen truyền vào.
     _currentStt = widget.initialNextStt;
     _sttController.text = _currentStt.toString();
+
+    // Màn add dùng bloc riêng nên phải tự tải danh sách dự án cho sheet chọn.
+    bloc.add(const RentalVehicleEvent.loadProjects());
   }
 
   @override
@@ -254,6 +258,10 @@ class _RentalVehicleAddScreenState
                               const SizedBox(height: 8),
                               RentalVehicleCargoInfoSection(
                                 projects: widget.projects,
+                                projectsStream: projectItemsStream(
+                                  bloc,
+                                  selectItems: (state) => state.projects,
+                                ),
                                 selectedProject: _selectedProject,
                                 onProjectChanged: _onProjectChanged,
                               ),

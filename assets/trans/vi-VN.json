@@ -69,7 +69,8 @@
     "week_plan": "Công việc",
     "stock": "Tồn kho theo SP",
     "personal_approve": "Phê duyệt",
-    "warehouse": "Kho"
+    "warehouse": "Kho",
+    "crm": "CRM"
   },
   "general_forms": {
 
@@ -162,14 +163,30 @@
     "bac_ninh": "Bắc Ninh",
     "dan_phuong": "Đan Phượng"
   },
+  "warehouse_demo": {
+    "inventory_check": "Kiểm kê",
+    "product_return_approval": "Duyệt trả SP",
+    "product_lookup": "Vị trí"
+  },
   "warehouse_sale": {
     "grn": "Phiếu nhập",
-    "gdn": "Phiếu xuất"
+    "gdn": "Phiếu xuất",
+    "history_import_export": "Ls nhập xuất",
+    "product_lookup": "Vị trí",
+    "inventory_check": "Kiểm kê"
   },
   "project": {
     "menu": "Menu dự án",
     "project_list": "DS dự án",
     "list": "Danh sách dự án"
+  },
+  "crm": {
+    "menu": "Menu CRM",
+    "summary_customer": "T.h khách hàng",
+    "lead_marketing": "Lead Marketing",
+    "lead_sale": "Lead Sale",
+    "lead_source": "Nguồn Lead",
+    "dashboard": "Báo cáo CRM"
   },
   "dio": {
     "cancel_request": "Request was cancelled",

@@ -218,7 +218,11 @@ class _SaleAdminEditScreenState
                                       >(
                                         context: context,
                                         title: 'Chọn dự án',
-                                        items: state.adminProjects,
+                                        itemsStream: projectItemsStream(
+                                          bloc,
+                                          selectItems: (state) =>
+                                              state.adminProjects,
+                                        ),
                                         displayText: (v) =>
                                             '${v.projectCode} - ${v.projectName}',
                                         onSelected: (item) {

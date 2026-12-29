@@ -194,3 +194,19 @@ Map<String, dynamic> _$$SeniorInfoItemImplToJson(
       'EmployeeID': instance.employeeId,
       'FullName': instance.fullName,
     };
+
+_$ApproveTimesheetQuantityImpl _$$ApproveTimesheetQuantityImplFromJson(
+        Map<String, dynamic> json) =>
+    _$ApproveTimesheetQuantityImpl(
+      tType: (json['TType'] as num?)?.toInt(),
+      typeText: json['TypeText'] as String?,
+      quantity: (json['Quantity'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$$ApproveTimesheetQuantityImplToJson(
+        _$ApproveTimesheetQuantityImpl instance) =>
+    <String, dynamic>{
+      'TType': instance.tType,
+      'TypeText': instance.typeText,
+      'Quantity': instance.quantity,
+    };

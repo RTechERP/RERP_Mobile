@@ -9,7 +9,12 @@ class PersonalAssetState extends BaseBlocState {
   final bool isDetailLoading;
   final int propertyCategoryFilter;
   final String assetSearchQuery;
+
+  /// Phòng ban của user đang đăng nhập (dùng để xác định ai được duyệt HR/Kế toán).
   final int? departmentId;
+
+  /// Mã nhân viên của user đang đăng nhập (dùng để xác định ai được duyệt bản thân).
+  final int? employeeId;
 
   const PersonalAssetState({
     required super.status,
@@ -22,6 +27,7 @@ class PersonalAssetState extends BaseBlocState {
     this.propertyCategoryFilter = -1,
     this.assetSearchQuery = '',
     this.departmentId,
+    this.employeeId,
   });
 
   factory PersonalAssetState.init() => const PersonalAssetState(
@@ -34,6 +40,7 @@ class PersonalAssetState extends BaseBlocState {
         propertyCategoryFilter: -1,
         assetSearchQuery: '',
         departmentId: null,
+        employeeId: null,
       );
 
   @override
@@ -48,5 +55,6 @@ class PersonalAssetState extends BaseBlocState {
         propertyCategoryFilter,
         assetSearchQuery,
         departmentId,
+        employeeId,
       ];
 }

@@ -107,6 +107,22 @@ class SeniorInfoItem with _$SeniorInfoItem {
       _$SeniorInfoItemFromJson(json);
 }
 
+/// Số lượng phiếu chờ duyệt của 1 loại phiếu (TType).
+///
+/// Response từ `/home/get-approve-quantity-by-type`:
+/// `{ "TType": 1, "TypeText": "Đăng ký nghỉ", "Quantity": 1 }`
+@freezed
+class ApproveTimesheetQuantity with _$ApproveTimesheetQuantity {
+  const factory ApproveTimesheetQuantity({
+    @JsonKey(name: 'TType') int? tType,
+    @JsonKey(name: 'TypeText') String? typeText,
+    @JsonKey(name: 'Quantity') int? quantity,
+  }) = _ApproveTimesheetQuantity;
+
+  factory ApproveTimesheetQuantity.fromJson(Map<String, dynamic> json) =>
+      _$ApproveTimesheetQuantityFromJson(json);
+}
+
 /// Map cứng TType -> [TypeText, TableName] dùng để hiển thị label và resolve table khi API không trả đủ.
 const kApproveTimesheetTypeMap = <int, ({String typeText, String tableName})>{
   1: (typeText: 'Đăng ký nghỉ',            tableName: 'EmployeeOnLeave'),

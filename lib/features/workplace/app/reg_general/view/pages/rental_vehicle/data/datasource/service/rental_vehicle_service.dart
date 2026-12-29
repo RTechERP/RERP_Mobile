@@ -98,7 +98,7 @@ class RentalVehicleService extends DioBaseApiService {
   /// API: `GET /vehiclebookingmanagement/get-projects`
   Future<BaseData<List<RentalVehicleProject>>> getProjects() async {
     return get<BaseData<List<RentalVehicleProject>>>(
-      ApiEndPoint.getBookingVehicleProject,
+      ApiEndPoint.projectVehicleRental,
       parser: (json) => BaseData<List<RentalVehicleProject>>.fromJson(
         json,
         (data) => (data as List)

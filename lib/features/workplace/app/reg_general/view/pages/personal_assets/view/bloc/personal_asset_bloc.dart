@@ -38,6 +38,8 @@ class PersonalAssetBloc extends BaseBloc<PersonalAssetEvent, PersonalAssetState>
             _onFetchPropertyDetail(emit, assetId: assetId, assetCategory: assetCategory),
         approveProperty: (deliverId, assetId, approveType) =>
             _onApproveProperty(emit, deliverId: deliverId, assetId: assetId, approveType: approveType),
+        changeApproveStatus: (assetId, assetCategory, isApprove) =>
+            _onChangeApproveStatus(emit, assetId: assetId, assetCategory: assetCategory, isApprove: isApprove),
       );
     });
   }
@@ -52,7 +54,10 @@ class PersonalAssetBloc extends BaseBloc<PersonalAssetEvent, PersonalAssetState>
         _log.logE('Get current user failed: $err');
       },
       (user) async {
-        emit(state.copyWith(departmentId: user?.departmentId));
+        emit(state.copyWith(
+          departmentId: user?.departmentId,
+          employeeId: user?.employeeId,
+        ));
       },
     );
 
@@ -240,13 +245,17 @@ class PersonalAssetBloc extends BaseBloc<PersonalAssetEvent, PersonalAssetState>
   }) async {
     emit(state.copyWith(isApproving: true, message: null));
 
-    final payload = <String, dynamic>{
-      'DeliverID': deliverId,
-      'AssetID': assetId,
-      'IsApprovedPersonalProperty': approveType == 1,
-      'IsApproveAccountant': approveType == 2,
-      'IsApproved': approveType == 3,
-    };
+   /// Gửi đúng 1 cờ theo bước được duyệt.
+   ///
+   /// Trước đây payload gửi cả 3 cờ với 2 cờ còn lại = false, nên duyệt bước
+   /// Kế toán sẽ xoá luôn kết quả duyệt bước Bản thân/HR trước đó.
+   final payload = <String, dynamic>{
+     'DeliverID': deliverId,
+     'AssetID': assetId,
+     if (approveType == 1) 'IsApprovedPersonalProperty': true,
+     if (approveType == 2) 'IsApproveAccountant': true,
+     if (approveType == 3) 'IsApproved': true,
+   };
 
     _log.logI('📋 Approve payload: $payload');
 
@@ -263,6 +272,44 @@ class PersonalAssetBloc extends BaseBloc<PersonalAssetEvent, PersonalAssetState>
       },
       (_) async {
         _log.logI('✅ Approve property success');
+        emit(state.copyWith(isApproving: false));
+        await _onFetchProperties(emit);
+      },
+    );
+  }
+
+  /// Bật/tắt duyệt của một biên bản qua `/Assets/change-status-asset`.
+  ///
+  /// Sau khi thành công thì tải lại danh sách để chip trạng thái và nút
+  /// đổi ngay giữa "Duyệt" và "Huỷ duyệt".
+  Future<void> _onChangeApproveStatus(
+    Emitter<PersonalAssetState> emit, {
+    required int assetId,
+    required int assetCategory,
+    required bool isApprove,
+  }) async {
+    emit(state.copyWith(isApproving: true, message: null));
+
+    final res = await _personalAssetRepo.changeStatusAsset(
+      assetId: assetId,
+      assetCategory: assetCategory,
+      isApprove: isApprove,
+    );
+
+    await res.fold(
+      (err) async {
+        _log.logE('❌ Change approve status failed: $err');
+        emit(state.copyWith(
+          isApproving: false,
+          status: BaseStateStatus.failed,
+          message: err.getErrorMessage,
+        ));
+      },
+      (_) async {
+        _log.logI(
+          '✅ ${isApprove ? 'Duyệt' : 'Huỷ duyệt'} thành công '
+          '(AssetID=$assetId, AssetCategory=$assetCategory)',
+        );
         emit(state.copyWith(isApproving: false));
         await _onFetchProperties(emit);
       },

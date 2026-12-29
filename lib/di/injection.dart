@@ -32,6 +32,14 @@ import '../features/dashboard/view/newsfeed/data/datasource/service/newsfeed_ser
 import '../features/dashboard/view/newsfeed/data/repository/newsfeed_repo.dart';
 import '../features/dashboard/view/newsfeed/data/repository/newsfeed_repository.dart';
 import '../features/dashboard/view/newsfeed/view/bloc/newsfeed_bloc.dart';
+import '../features/notification/data/datasource/service/notification_inbox_service.dart';
+import '../features/notification/data/repository/notification_inbox_repo.dart';
+import '../features/notification/data/repository/notification_inbox_repo_impl.dart';
+import '../features/notification/view/bloc/notification_inbox_bloc.dart';
+import '../features/workplace/app/crm/dashboard/data/datasource/service/crm_dashboard_service.dart';
+import '../features/workplace/app/crm/dashboard/data/repo/crm_dashboard_repo.dart';
+import '../features/workplace/app/crm/dashboard/data/repo/crm_dashboard_repo_impl.dart';
+import '../features/workplace/app/crm/dashboard/view/bloc/crm_dashboard_bloc.dart';
 import '../features/workplace/app/personal_approve/app/approve_timesheet/data/datasource/service/approve_timesheet_service.dart';
 import '../features/workplace/app/personal_approve/app/approve_timesheet/data/repository/approve_timesheet_repo.dart';
 import '../features/workplace/app/personal_approve/app/approve_timesheet/data/repository/approve_timesheet_repo_impl.dart';
@@ -110,6 +118,11 @@ import '../features/workplace/app/general_form/data/datasource/service/general_f
 import '../features/workplace/app/general_form/data/repository/general_form_repo.dart';
 import '../features/workplace/app/general_form/data/repository/general_form_repo_impl.dart';
 import '../features/workplace/app/general_form/view/bloc/general_form_bloc.dart';
+import '../features/workplace/app/borrow_history/data/datasource/service/borrow_history_service.dart';
+import '../features/workplace/app/borrow_history/data/repository/borrow_history_repo.dart';
+import '../features/workplace/app/borrow_history/data/repository/borrow_history_repo_impl.dart';
+import '../features/workplace/app/borrow_history/view/bloc/borrow_history_bloc.dart';
+import '../features/workplace/app/borrow_history/view/bloc/borrow_return_qr_bloc.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/datasource/service/leave_service.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/repository/leave_repo.dart';
 import '../features/workplace/app/reg_work/view/pages/leave/data/repository/leave_repo_impl.dart';
@@ -201,6 +214,46 @@ import '../features/workplace/app/summary_work/overtime/data/datasource/service/
 import '../features/workplace/app/summary_work/overtime/data/repository/summary_overtime_repo.dart';
 import '../features/workplace/app/summary_work/overtime/data/repository/summary_overtime_repo_impl.dart';
 import '../features/workplace/app/summary_work/overtime/view/bloc/summary_overtime_bloc.dart';
+import '../features/workplace/app/crm/summary_customer/data/datasource/service/summary_customer_service.dart';
+import '../features/workplace/app/crm/summary_customer/data/repository/summary_customer_repo.dart';
+import '../features/workplace/app/crm/summary_customer/data/repository/summary_customer_repo_impl.dart';
+import '../features/workplace/app/crm/summary_customer/view/bloc/summary_customer_bloc.dart';
+import '../features/workplace/app/crm/lead_marketing/data/datasource/service/lead_marketing_service.dart';
+import '../features/workplace/app/crm/lead_marketing/data/repo/lead_marketing_repo.dart';
+import '../features/workplace/app/crm/lead_marketing/data/repo/lead_marketing_repo_impl.dart';
+import '../features/workplace/app/crm/lead_marketing/view/bloc/lead_marketing_bloc.dart';
+import '../features/workplace/app/crm/lead_sale/data/datasource/service/lead_sale_service.dart';
+import '../features/workplace/app/crm/lead_sale/data/repo/lead_sale_repo.dart';
+import '../features/workplace/app/crm/lead_sale/data/repo/lead_sale_repo_impl.dart';
+import '../features/workplace/app/crm/lead_sale/view/bloc/lead_sale_bloc.dart';
+import '../features/workplace/app/crm/lead_source/data/datasource/service/lead_source_service.dart';
+import '../features/workplace/app/crm/lead_source/data/repo/lead_source_repo.dart';
+import '../features/workplace/app/crm/lead_source/data/repo/lead_source_repo_impl.dart';
+import '../features/workplace/app/crm/lead_source/view/bloc/lead_source_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/history_import_export/data/datasource/service/history_import_export_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/history_import_export/data/repository/history_import_export_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/history_import_export/data/repository/history_import_export_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/history_import_export/view/bloc/history_import_export_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/data/datasource/service/inventory_check_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/data/repository/inventory_check_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/data/repository/inventory_check_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/service/inventory_check_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/repository/inventory_check_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/repository/inventory_check_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/data/datasource/service/product_return_approval_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/data/repository/product_return_approval_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/data/repository/product_return_approval_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_return_approval/view/bloc/product_return_approval_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/datasource/service/product_lookup_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/repository/product_lookup_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/data/repository/product_lookup_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_demo/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/datasource/service/product_lookup_service.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/repository/product_lookup_repo.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/repository/product_lookup_repo_impl.dart';
+import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/view/bloc/product_lookup_bloc.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/datasource/service/sale_gdn_service.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/repository/sale_gdn_repo.dart';
 import '../features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/repository/sale_gdn_repo_impl.dart';
@@ -373,6 +426,10 @@ void configureDependencies() {
     () => NewsfeedService(getIt<Dio>()),
   );
 
+  getIt.registerLazySingleton<NotificationInboxService>(
+    () => NotificationInboxService(getIt<Dio>()),
+  );
+
   getIt.registerLazySingleton<AppVersionService>(
     () => AppVersionService(getIt<Dio>()),
   );
@@ -399,6 +456,34 @@ void configureDependencies() {
 
   getIt.registerLazySingleton<SaleGdnService>(
     () => SaleGdnService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<HistoryImportExportService>(
+    () => HistoryImportExportService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<InventoryCheckService>(
+    () => InventoryCheckService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<InventoryCheckSaleService>(
+    () => InventoryCheckSaleService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<ProductReturnApprovalService>(
+    () => ProductReturnApprovalService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<ProductLookupService>(
+    () => ProductLookupService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<ProductLookupSaleService>(
+    () => ProductLookupSaleService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<BorrowHistoryService>(
+    () => BorrowHistoryService(getIt<Dio>()),
   );
 
   getIt.registerLazySingleton<SignatureService>(
@@ -429,6 +514,25 @@ void configureDependencies() {
     () => SummaryOvertimeService(getIt<Dio>()),
   );
 
+  getIt.registerLazySingleton<SummaryCustomerService>(
+    () => SummaryCustomerService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<LeadMarketingService>(
+    () => LeadMarketingService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<LeadSaleService>(
+    () => LeadSaleService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<LeadSourceService>(
+    () => LeadSourceService(getIt<Dio>()),
+  );
+
+  getIt.registerLazySingleton<CrmDashboardService>(
+        () => CrmDashboardService(getIt<Dio>()),
+  );
   getIt.registerLazySingleton<TestTableService>(
     () => TestTableService(getIt<Dio>()),
   );
@@ -437,6 +541,7 @@ void configureDependencies() {
   getIt.registerLazySingleton<RioChatService>(
     () => RioChatService(getIt<Dio>()),
   );
+
 
   /// ===== REPOSITORY =====
   getIt.registerLazySingleton<AuthRepo>(
@@ -581,12 +686,47 @@ void configureDependencies() {
     () => NewsfeedRepoImpl(getIt<NewsfeedService>()),
   );
 
+  getIt.registerLazySingleton<NotificationInboxRepo>(
+    () => NotificationInboxRepoImpl(
+      getIt<NotificationInboxService>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
   getIt.registerLazySingleton<AppVersionRepo>(
     () => AppVersionRepoImpl(getIt<AppVersionService>()),
   );
 
   getIt.registerLazySingleton<SaleGdnRepo>(
     () => SaleGdnRepoImpl(getIt<SaleGdnService>()),
+  );
+
+  getIt.registerLazySingleton<HistoryImportExportRepo>(
+    () => HistoryImportExportRepoImpl(getIt<HistoryImportExportService>()),
+  );
+
+  getIt.registerLazySingleton<InventoryCheckRepo>(
+    () => InventoryCheckRepoImpl(getIt<InventoryCheckService>()),
+  );
+
+  getIt.registerLazySingleton<InventoryCheckSaleRepo>(
+    () => InventoryCheckSaleRepoImpl(getIt<InventoryCheckSaleService>()),
+  );
+
+  getIt.registerLazySingleton<ProductReturnApprovalRepo>(
+    () => ProductReturnApprovalRepoImpl(getIt<ProductReturnApprovalService>()),
+  );
+
+  getIt.registerLazySingleton<ProductLookupRepo>(
+    () => ProductLookupRepoImpl(getIt<ProductLookupService>()),
+  );
+
+  getIt.registerLazySingleton<ProductLookupSaleRepo>(
+    () => ProductLookupSaleRepoImpl(getIt<ProductLookupSaleService>()),
+  );
+
+  getIt.registerLazySingleton<BorrowHistoryRepo>(
+    () => BorrowHistoryRepoImpl(getIt<BorrowHistoryService>()),
   );
 
   getIt.registerLazySingleton<SignatureRepo>(
@@ -617,6 +757,26 @@ void configureDependencies() {
     () => SummaryOvertimeRepoImpl(getIt<SummaryOvertimeService>()),
   );
 
+  getIt.registerLazySingleton<SummaryCustomerRepo>(
+    () => SummaryCustomerRepoImpl(getIt<SummaryCustomerService>()),
+  );
+
+  getIt.registerLazySingleton<LeadMarketingRepo>(
+    () => LeadMarketingRepoImpl(getIt<LeadMarketingService>()),
+  );
+
+  getIt.registerLazySingleton<LeadSaleRepo>(
+    () => LeadSaleRepoImpl(getIt<LeadSaleService>()),
+  );
+
+  getIt.registerLazySingleton<LeadSourceRepo>(
+    () => LeadSourceRepoImpl(getIt<LeadSourceService>()),
+  );
+
+  getIt.registerLazySingleton<CrmDashboardRepo>(
+        () => CrmDashboardRepoImpl(getIt<CrmDashboardService>()),
+  );
+
   getIt.registerLazySingleton<TestTableRepo>(
     () => TestTableRepoImpl(getIt<TestTableService>()),
   );
@@ -634,7 +794,12 @@ void configureDependencies() {
     () => AuthBloc(getIt<AuthRepo>(), getIt<LogUtils>()),
   );
   getIt.registerFactory<TechBloc>(
-    () => TechBloc(getIt<ReportRepo>(), getIt<AuthRepo>(), getIt<LogUtils>()),
+    () => TechBloc(
+      getIt<ReportRepo>(),
+      getIt<AuthRepo>(),
+      getIt<LogUtils>(),
+      getIt<OvertimeRepo>(),
+    ),
   );
   getIt.registerFactory<WorkspaceBloc>(
     () => WorkspaceBloc(
@@ -875,6 +1040,10 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
     () => NewsfeedBloc(getIt<NewsfeedRepo>(), getIt<LogUtils>()),
   );
 
+  getIt.registerFactory<NotificationInboxBloc>(
+    () => NotificationInboxBloc(getIt<NotificationInboxRepo>(), getIt<LogUtils>()),
+  );
+
   getIt.registerFactory<AppVersionBloc>(
     () => AppVersionBloc(getIt<AppVersionRepo>(), getIt<LogUtils>()),
   );
@@ -935,7 +1104,7 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
   );
 
   getIt.registerFactory<PersonalApproveMenuBloc>(
-    () => PersonalApproveMenuBloc(getIt<AuthRepo>(), getIt<LogUtils>()),
+    () => PersonalApproveMenuBloc(getIt<ApproveTimesheetRepo>(), getIt<LogUtils>()),
   );
 
   getIt.registerFactory<GeneralFormBloc>(
@@ -945,6 +1114,64 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
   getIt.registerFactory<SaleGdnBloc>(
     () =>
         SaleGdnBloc(getIt<SaleGdnRepo>(), getIt<AuthRepo>(), getIt<LogUtils>()),
+  );
+
+  getIt.registerFactory<HistoryImportExportBloc>(
+    () => HistoryImportExportBloc(
+      getIt<HistoryImportExportRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<InventoryCheckBloc>(
+    () => InventoryCheckBloc(
+      getIt<InventoryCheckRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<InventoryCheckSaleBloc>(
+    () => InventoryCheckSaleBloc(
+      getIt<InventoryCheckSaleRepo>(),
+      getIt<ProductLookupSaleRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<ProductReturnApprovalBloc>(
+    () => ProductReturnApprovalBloc(
+      getIt<ProductReturnApprovalRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<ProductLookupBloc>(
+    () => ProductLookupBloc(
+      getIt<ProductLookupRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<ProductLookupSaleBloc>(
+    () => ProductLookupSaleBloc(
+      getIt<ProductLookupSaleRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<BorrowHistoryBloc>(
+    () => BorrowHistoryBloc(
+      getIt<BorrowHistoryRepo>(),
+      getIt<AuthRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<BorrowReturnQrBloc>(
+    () => BorrowReturnQrBloc(
+      getIt<BorrowHistoryRepo>(),
+      getIt<LogUtils>(),
+    ),
   );
 
   getIt.registerFactory<MySignatureBloc>(
@@ -996,6 +1223,42 @@ getIt.registerLazySingleton<ApproveBookingGuestHouseBloc>(
       getIt<SummaryOvertimeRepo>(),
       getIt<AuthRepo>(),
       getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<SummaryCustomerBloc>(
+    () => SummaryCustomerBloc(
+      getIt<SummaryCustomerRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<LeadMarketingBloc>(
+    () => LeadMarketingBloc(
+      getIt<LeadMarketingRepo>(),
+      getIt<AuthRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<LeadSaleBloc>(
+    () => LeadSaleBloc(
+      getIt<LeadSaleRepo>(),
+      getIt<AuthRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<LeadSourceBloc>(
+    () => LeadSourceBloc(
+      getIt<LeadSourceRepo>(),
+      getIt<LogUtils>(),
+    ),
+  );
+
+  getIt.registerFactory<CrmDashboardBloc>(
+    () => CrmDashboardBloc(
+      getIt<CrmDashboardRepo>(),
     ),
   );
 

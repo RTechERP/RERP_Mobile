@@ -116,6 +116,29 @@ class PersonalAssetService extends DioBaseApiService {
     return res;
   }
 
+  /// Bật/tắt trạng thái duyệt của biên bản.
+  ///
+  /// [isApprove] = true để duyệt, false để huỷ duyệt. Dùng chung một endpoint
+  /// nên UI có thể biến nút "Duyệt" thành "Huỷ duyệt" khi đã duyệt.
+  Future<BaseData<void>> changeStatusAsset({
+    required int assetId,
+    required int assetCategory,
+    required bool isApprove,
+  }) async {
+    final res = await post<BaseData<void>>(
+      ApiEndPoint.changeStatusAsset,
+      body: {
+        'AssetID': assetId,
+        'AssetCategory': assetCategory,
+        'IsApprove': isApprove,
+      },
+      parser: (json) {
+        return BaseData<void>.fromJson(json as Map<String, dynamic>, (_) {});
+      },
+    );
+    return res;
+  }
+
   Future<BaseData<List<DetailPersonalPropertyItem>>> getPersonalPropertyDetail({
     required Map<String, dynamic> query,
   }) async {

@@ -15,6 +15,10 @@ abstract class ApproveTimesheetRepo{
   // Hàm lấy dữ liệu Senior
   Future<Either<BaseError, List<SeniorInfoItem>>> getApproveSeniorInfo();
 
+  // Hàm lấy số lượng phiếu chờ duyệt theo từng loại phiếu (badge menu)
+  Future<Either<BaseError, List<ApproveTimesheetQuantity>>>
+  getApproveQuantityByType({required int employeeId});
+
   // Duyệt / huỷ duyệt / từ chối hàng loạt (Senior)
   Future<Either<BaseError, bool>> approveSenior({
     required List<ApproveTimesheetItem> items,

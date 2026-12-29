@@ -23,6 +23,11 @@ class PermissionService {
   static Set<AppPermission> _cachedPermissions = {};
   static bool _initialized = false;
 
+  /// Mã quyền thô của user hiện tại (vd. `N1`, `N144`) để kiểm tra quyền
+  /// nghiệp vụ theo API (MD mục 2.1), tách khỏi [AppPermission] của menu.
+  static Set<String> _cachedPermissionCodes = {};
+  static bool _cachedIsAdmin = false;
+
   /// Init permission theo user hiện tại
   static Future<void> init() async {
     final user = await AuthRepository.getCurrentUser();
@@ -35,14 +40,31 @@ class PermissionService {
     final roles = RoleResolver.resolve(user);
 
     _cachedPermissions = _collectPermissions(roles);
+    _cachedPermissionCodes = user.permissions
+        .split(',')
+        .map((e) => e.trim().toUpperCase())
+        .where((e) => e.isNotEmpty)
+        .toSet();
+    _cachedIsAdmin = user.isAdmin;
     _initialized = true;
   }
 
   /// Reset hoàn toàn (dùng khi logout)
   static void reset() {
     _cachedPermissions = {};
+    _cachedPermissionCodes = {};
+    _cachedIsAdmin = false;
     _initialized = false;
   }
+
+  /// Được quyền ghi vị trí Kho Sale hay không (MD mục 2.1: `N1`/`N144`).
+  ///
+  /// Không có quyền thì ẩn nút gán/chuyển vị trí; các API GET tra cứu vẫn
+  /// dùng bình thường. Server trả 403 cho POST ghi nếu thiếu quyền.
+  static bool get canAssignSaleLocation =>
+      _initialized &&
+      (_cachedIsAdmin ||
+          _cachedPermissionCodes.intersection(const {'N1', 'N144'}).isNotEmpty);
 
   static bool hasAccess(String itemId) {
     if (!_initialized) {

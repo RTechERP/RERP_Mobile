@@ -1407,6 +1407,12 @@ CalendarItem _$CalendarItemFromJson(Map<String, dynamic> json) {
 mixin _$CalendarItem {
   @JsonKey(name: 'holidays')
   List<HolidayItem>? get holidays => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleWorkSaturdays')
+  List<ScheduleWorkSaturdayItem>? get scheduleWorkSaturdays =>
+      throw _privateConstructorUsedError;
+  @JsonKey(name: 'companyEvents')
+  List<CompanyEventItem>? get companyEvents =>
+      throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1420,7 +1426,11 @@ abstract class $CalendarItemCopyWith<$Res> {
           CalendarItem value, $Res Function(CalendarItem) then) =
       _$CalendarItemCopyWithImpl<$Res, CalendarItem>;
   @useResult
-  $Res call({@JsonKey(name: 'holidays') List<HolidayItem>? holidays});
+  $Res call(
+      {@JsonKey(name: 'holidays') List<HolidayItem>? holidays,
+      @JsonKey(name: 'scheduleWorkSaturdays')
+      List<ScheduleWorkSaturdayItem>? scheduleWorkSaturdays,
+      @JsonKey(name: 'companyEvents') List<CompanyEventItem>? companyEvents});
 }
 
 /// @nodoc
@@ -1437,12 +1447,22 @@ class _$CalendarItemCopyWithImpl<$Res, $Val extends CalendarItem>
   @override
   $Res call({
     Object? holidays = freezed,
+    Object? scheduleWorkSaturdays = freezed,
+    Object? companyEvents = freezed,
   }) {
     return _then(_value.copyWith(
       holidays: freezed == holidays
           ? _value.holidays
           : holidays // ignore: cast_nullable_to_non_nullable
               as List<HolidayItem>?,
+      scheduleWorkSaturdays: freezed == scheduleWorkSaturdays
+          ? _value.scheduleWorkSaturdays
+          : scheduleWorkSaturdays // ignore: cast_nullable_to_non_nullable
+              as List<ScheduleWorkSaturdayItem>?,
+      companyEvents: freezed == companyEvents
+          ? _value.companyEvents
+          : companyEvents // ignore: cast_nullable_to_non_nullable
+              as List<CompanyEventItem>?,
     ) as $Val);
   }
 }
@@ -1455,7 +1475,11 @@ abstract class _$$CalendarItemImplCopyWith<$Res>
       __$$CalendarItemImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: 'holidays') List<HolidayItem>? holidays});
+  $Res call(
+      {@JsonKey(name: 'holidays') List<HolidayItem>? holidays,
+      @JsonKey(name: 'scheduleWorkSaturdays')
+      List<ScheduleWorkSaturdayItem>? scheduleWorkSaturdays,
+      @JsonKey(name: 'companyEvents') List<CompanyEventItem>? companyEvents});
 }
 
 /// @nodoc
@@ -1470,12 +1494,22 @@ class __$$CalendarItemImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? holidays = freezed,
+    Object? scheduleWorkSaturdays = freezed,
+    Object? companyEvents = freezed,
   }) {
     return _then(_$CalendarItemImpl(
       holidays: freezed == holidays
           ? _value._holidays
           : holidays // ignore: cast_nullable_to_non_nullable
               as List<HolidayItem>?,
+      scheduleWorkSaturdays: freezed == scheduleWorkSaturdays
+          ? _value._scheduleWorkSaturdays
+          : scheduleWorkSaturdays // ignore: cast_nullable_to_non_nullable
+              as List<ScheduleWorkSaturdayItem>?,
+      companyEvents: freezed == companyEvents
+          ? _value._companyEvents
+          : companyEvents // ignore: cast_nullable_to_non_nullable
+              as List<CompanyEventItem>?,
     ));
   }
 }
@@ -1484,8 +1518,14 @@ class __$$CalendarItemImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CalendarItemImpl implements _CalendarItem {
   const _$CalendarItemImpl(
-      {@JsonKey(name: 'holidays') final List<HolidayItem>? holidays})
-      : _holidays = holidays;
+      {@JsonKey(name: 'holidays') final List<HolidayItem>? holidays,
+      @JsonKey(name: 'scheduleWorkSaturdays')
+      final List<ScheduleWorkSaturdayItem>? scheduleWorkSaturdays,
+      @JsonKey(name: 'companyEvents')
+      final List<CompanyEventItem>? companyEvents})
+      : _holidays = holidays,
+        _scheduleWorkSaturdays = scheduleWorkSaturdays,
+        _companyEvents = companyEvents;
 
   factory _$CalendarItemImpl.fromJson(Map<String, dynamic> json) =>
       _$$CalendarItemImplFromJson(json);
@@ -1501,9 +1541,32 @@ class _$CalendarItemImpl implements _CalendarItem {
     return EqualUnmodifiableListView(value);
   }
 
+  final List<ScheduleWorkSaturdayItem>? _scheduleWorkSaturdays;
+  @override
+  @JsonKey(name: 'scheduleWorkSaturdays')
+  List<ScheduleWorkSaturdayItem>? get scheduleWorkSaturdays {
+    final value = _scheduleWorkSaturdays;
+    if (value == null) return null;
+    if (_scheduleWorkSaturdays is EqualUnmodifiableListView)
+      return _scheduleWorkSaturdays;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<CompanyEventItem>? _companyEvents;
+  @override
+  @JsonKey(name: 'companyEvents')
+  List<CompanyEventItem>? get companyEvents {
+    final value = _companyEvents;
+    if (value == null) return null;
+    if (_companyEvents is EqualUnmodifiableListView) return _companyEvents;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   @override
   String toString() {
-    return 'CalendarItem(holidays: $holidays)';
+    return 'CalendarItem(holidays: $holidays, scheduleWorkSaturdays: $scheduleWorkSaturdays, companyEvents: $companyEvents)';
   }
 
   @override
@@ -1511,13 +1574,20 @@ class _$CalendarItemImpl implements _CalendarItem {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$CalendarItemImpl &&
-            const DeepCollectionEquality().equals(other._holidays, _holidays));
+            const DeepCollectionEquality().equals(other._holidays, _holidays) &&
+            const DeepCollectionEquality()
+                .equals(other._scheduleWorkSaturdays, _scheduleWorkSaturdays) &&
+            const DeepCollectionEquality()
+                .equals(other._companyEvents, _companyEvents));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_holidays));
+  int get hashCode => Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_holidays),
+      const DeepCollectionEquality().hash(_scheduleWorkSaturdays),
+      const DeepCollectionEquality().hash(_companyEvents));
 
   @JsonKey(ignore: true)
   @override
@@ -1535,8 +1605,11 @@ class _$CalendarItemImpl implements _CalendarItem {
 
 abstract class _CalendarItem implements CalendarItem {
   const factory _CalendarItem(
-          {@JsonKey(name: 'holidays') final List<HolidayItem>? holidays}) =
-      _$CalendarItemImpl;
+      {@JsonKey(name: 'holidays') final List<HolidayItem>? holidays,
+      @JsonKey(name: 'scheduleWorkSaturdays')
+      final List<ScheduleWorkSaturdayItem>? scheduleWorkSaturdays,
+      @JsonKey(name: 'companyEvents')
+      final List<CompanyEventItem>? companyEvents}) = _$CalendarItemImpl;
 
   factory _CalendarItem.fromJson(Map<String, dynamic> json) =
       _$CalendarItemImpl.fromJson;
@@ -1545,9 +1618,690 @@ abstract class _CalendarItem implements CalendarItem {
   @JsonKey(name: 'holidays')
   List<HolidayItem>? get holidays;
   @override
+  @JsonKey(name: 'scheduleWorkSaturdays')
+  List<ScheduleWorkSaturdayItem>? get scheduleWorkSaturdays;
+  @override
+  @JsonKey(name: 'companyEvents')
+  List<CompanyEventItem>? get companyEvents;
+  @override
   @JsonKey(ignore: true)
   _$$CalendarItemImplCopyWith<_$CalendarItemImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+CompanyEventItem _$CompanyEventItemFromJson(Map<String, dynamic> json) {
+  return _CompanyEventItem.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CompanyEventItem {
+  @JsonKey(name: 'ID')
+  int? get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'EventDate')
+  DateTime? get eventDate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'YearValue')
+  int? get yearValue => throw _privateConstructorUsedError;
+  @JsonKey(name: 'MonthValue')
+  int? get monthValue => throw _privateConstructorUsedError;
+  @JsonKey(name: 'DayValue')
+  int? get dayValue => throw _privateConstructorUsedError;
+  @JsonKey(name: 'Note')
+  String? get note => throw _privateConstructorUsedError;
+  @JsonKey(name: 'CompanyEventTypeID')
+  int? get companyEventTypeId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'Name')
+  String? get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'Code')
+  String? get code => throw _privateConstructorUsedError;
+  @JsonKey(name: 'TypeText')
+  String? get typeText => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $CompanyEventItemCopyWith<CompanyEventItem> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CompanyEventItemCopyWith<$Res> {
+  factory $CompanyEventItemCopyWith(
+          CompanyEventItem value, $Res Function(CompanyEventItem) then) =
+      _$CompanyEventItemCopyWithImpl<$Res, CompanyEventItem>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'EventDate') DateTime? eventDate,
+      @JsonKey(name: 'YearValue') int? yearValue,
+      @JsonKey(name: 'MonthValue') int? monthValue,
+      @JsonKey(name: 'DayValue') int? dayValue,
+      @JsonKey(name: 'Note') String? note,
+      @JsonKey(name: 'CompanyEventTypeID') int? companyEventTypeId,
+      @JsonKey(name: 'Name') String? name,
+      @JsonKey(name: 'Code') String? code,
+      @JsonKey(name: 'TypeText') String? typeText});
+}
+
+/// @nodoc
+class _$CompanyEventItemCopyWithImpl<$Res, $Val extends CompanyEventItem>
+    implements $CompanyEventItemCopyWith<$Res> {
+  _$CompanyEventItemCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? eventDate = freezed,
+    Object? yearValue = freezed,
+    Object? monthValue = freezed,
+    Object? dayValue = freezed,
+    Object? note = freezed,
+    Object? companyEventTypeId = freezed,
+    Object? name = freezed,
+    Object? code = freezed,
+    Object? typeText = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      eventDate: freezed == eventDate
+          ? _value.eventDate
+          : eventDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      yearValue: freezed == yearValue
+          ? _value.yearValue
+          : yearValue // ignore: cast_nullable_to_non_nullable
+              as int?,
+      monthValue: freezed == monthValue
+          ? _value.monthValue
+          : monthValue // ignore: cast_nullable_to_non_nullable
+              as int?,
+      dayValue: freezed == dayValue
+          ? _value.dayValue
+          : dayValue // ignore: cast_nullable_to_non_nullable
+              as int?,
+      note: freezed == note
+          ? _value.note
+          : note // ignore: cast_nullable_to_non_nullable
+              as String?,
+      companyEventTypeId: freezed == companyEventTypeId
+          ? _value.companyEventTypeId
+          : companyEventTypeId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      name: freezed == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      code: freezed == code
+          ? _value.code
+          : code // ignore: cast_nullable_to_non_nullable
+              as String?,
+      typeText: freezed == typeText
+          ? _value.typeText
+          : typeText // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$CompanyEventItemImplCopyWith<$Res>
+    implements $CompanyEventItemCopyWith<$Res> {
+  factory _$$CompanyEventItemImplCopyWith(_$CompanyEventItemImpl value,
+          $Res Function(_$CompanyEventItemImpl) then) =
+      __$$CompanyEventItemImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'EventDate') DateTime? eventDate,
+      @JsonKey(name: 'YearValue') int? yearValue,
+      @JsonKey(name: 'MonthValue') int? monthValue,
+      @JsonKey(name: 'DayValue') int? dayValue,
+      @JsonKey(name: 'Note') String? note,
+      @JsonKey(name: 'CompanyEventTypeID') int? companyEventTypeId,
+      @JsonKey(name: 'Name') String? name,
+      @JsonKey(name: 'Code') String? code,
+      @JsonKey(name: 'TypeText') String? typeText});
+}
+
+/// @nodoc
+class __$$CompanyEventItemImplCopyWithImpl<$Res>
+    extends _$CompanyEventItemCopyWithImpl<$Res, _$CompanyEventItemImpl>
+    implements _$$CompanyEventItemImplCopyWith<$Res> {
+  __$$CompanyEventItemImplCopyWithImpl(_$CompanyEventItemImpl _value,
+      $Res Function(_$CompanyEventItemImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? eventDate = freezed,
+    Object? yearValue = freezed,
+    Object? monthValue = freezed,
+    Object? dayValue = freezed,
+    Object? note = freezed,
+    Object? companyEventTypeId = freezed,
+    Object? name = freezed,
+    Object? code = freezed,
+    Object? typeText = freezed,
+  }) {
+    return _then(_$CompanyEventItemImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      eventDate: freezed == eventDate
+          ? _value.eventDate
+          : eventDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      yearValue: freezed == yearValue
+          ? _value.yearValue
+          : yearValue // ignore: cast_nullable_to_non_nullable
+              as int?,
+      monthValue: freezed == monthValue
+          ? _value.monthValue
+          : monthValue // ignore: cast_nullable_to_non_nullable
+              as int?,
+      dayValue: freezed == dayValue
+          ? _value.dayValue
+          : dayValue // ignore: cast_nullable_to_non_nullable
+              as int?,
+      note: freezed == note
+          ? _value.note
+          : note // ignore: cast_nullable_to_non_nullable
+              as String?,
+      companyEventTypeId: freezed == companyEventTypeId
+          ? _value.companyEventTypeId
+          : companyEventTypeId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      name: freezed == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      code: freezed == code
+          ? _value.code
+          : code // ignore: cast_nullable_to_non_nullable
+              as String?,
+      typeText: freezed == typeText
+          ? _value.typeText
+          : typeText // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CompanyEventItemImpl implements _CompanyEventItem {
+  const _$CompanyEventItemImpl(
+      {@JsonKey(name: 'ID') this.id,
+      @JsonKey(name: 'EventDate') this.eventDate,
+      @JsonKey(name: 'YearValue') this.yearValue,
+      @JsonKey(name: 'MonthValue') this.monthValue,
+      @JsonKey(name: 'DayValue') this.dayValue,
+      @JsonKey(name: 'Note') this.note,
+      @JsonKey(name: 'CompanyEventTypeID') this.companyEventTypeId,
+      @JsonKey(name: 'Name') this.name,
+      @JsonKey(name: 'Code') this.code,
+      @JsonKey(name: 'TypeText') this.typeText});
+
+  factory _$CompanyEventItemImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CompanyEventItemImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'ID')
+  final int? id;
+  @override
+  @JsonKey(name: 'EventDate')
+  final DateTime? eventDate;
+  @override
+  @JsonKey(name: 'YearValue')
+  final int? yearValue;
+  @override
+  @JsonKey(name: 'MonthValue')
+  final int? monthValue;
+  @override
+  @JsonKey(name: 'DayValue')
+  final int? dayValue;
+  @override
+  @JsonKey(name: 'Note')
+  final String? note;
+  @override
+  @JsonKey(name: 'CompanyEventTypeID')
+  final int? companyEventTypeId;
+  @override
+  @JsonKey(name: 'Name')
+  final String? name;
+  @override
+  @JsonKey(name: 'Code')
+  final String? code;
+  @override
+  @JsonKey(name: 'TypeText')
+  final String? typeText;
+
+  @override
+  String toString() {
+    return 'CompanyEventItem(id: $id, eventDate: $eventDate, yearValue: $yearValue, monthValue: $monthValue, dayValue: $dayValue, note: $note, companyEventTypeId: $companyEventTypeId, name: $name, code: $code, typeText: $typeText)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CompanyEventItemImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.eventDate, eventDate) ||
+                other.eventDate == eventDate) &&
+            (identical(other.yearValue, yearValue) ||
+                other.yearValue == yearValue) &&
+            (identical(other.monthValue, monthValue) ||
+                other.monthValue == monthValue) &&
+            (identical(other.dayValue, dayValue) ||
+                other.dayValue == dayValue) &&
+            (identical(other.note, note) || other.note == note) &&
+            (identical(other.companyEventTypeId, companyEventTypeId) ||
+                other.companyEventTypeId == companyEventTypeId) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.code, code) || other.code == code) &&
+            (identical(other.typeText, typeText) ||
+                other.typeText == typeText));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, eventDate, yearValue,
+      monthValue, dayValue, note, companyEventTypeId, name, code, typeText);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CompanyEventItemImplCopyWith<_$CompanyEventItemImpl> get copyWith =>
+      __$$CompanyEventItemImplCopyWithImpl<_$CompanyEventItemImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CompanyEventItemImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _CompanyEventItem implements CompanyEventItem {
+  const factory _CompanyEventItem(
+          {@JsonKey(name: 'ID') final int? id,
+          @JsonKey(name: 'EventDate') final DateTime? eventDate,
+          @JsonKey(name: 'YearValue') final int? yearValue,
+          @JsonKey(name: 'MonthValue') final int? monthValue,
+          @JsonKey(name: 'DayValue') final int? dayValue,
+          @JsonKey(name: 'Note') final String? note,
+          @JsonKey(name: 'CompanyEventTypeID') final int? companyEventTypeId,
+          @JsonKey(name: 'Name') final String? name,
+          @JsonKey(name: 'Code') final String? code,
+          @JsonKey(name: 'TypeText') final String? typeText}) =
+      _$CompanyEventItemImpl;
+
+  factory _CompanyEventItem.fromJson(Map<String, dynamic> json) =
+      _$CompanyEventItemImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'ID')
+  int? get id;
+  @override
+  @JsonKey(name: 'EventDate')
+  DateTime? get eventDate;
+  @override
+  @JsonKey(name: 'YearValue')
+  int? get yearValue;
+  @override
+  @JsonKey(name: 'MonthValue')
+  int? get monthValue;
+  @override
+  @JsonKey(name: 'DayValue')
+  int? get dayValue;
+  @override
+  @JsonKey(name: 'Note')
+  String? get note;
+  @override
+  @JsonKey(name: 'CompanyEventTypeID')
+  int? get companyEventTypeId;
+  @override
+  @JsonKey(name: 'Name')
+  String? get name;
+  @override
+  @JsonKey(name: 'Code')
+  String? get code;
+  @override
+  @JsonKey(name: 'TypeText')
+  String? get typeText;
+  @override
+  @JsonKey(ignore: true)
+  _$$CompanyEventItemImplCopyWith<_$CompanyEventItemImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ScheduleWorkSaturdayItem _$ScheduleWorkSaturdayItemFromJson(
+    Map<String, dynamic> json) {
+  return _ScheduleWorkSaturdayItem.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ScheduleWorkSaturdayItem {
+  @JsonKey(name: 'ID')
+  int? get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'DateValue')
+  DateTime? get dateValue => throw _privateConstructorUsedError;
+  @JsonKey(name: 'Status')
+  bool? get status => throw _privateConstructorUsedError;
+  @JsonKey(name: 'WorkDay')
+  int? get workDay => throw _privateConstructorUsedError;
+  @JsonKey(name: 'WorkMonth')
+  int? get workMonth => throw _privateConstructorUsedError;
+  @JsonKey(name: 'WorkYear')
+  int? get workYear => throw _privateConstructorUsedError;
+  @JsonKey(name: 'IsApproved')
+  bool? get isApproved => throw _privateConstructorUsedError;
+  @JsonKey(name: 'Note')
+  String? get note => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $ScheduleWorkSaturdayItemCopyWith<ScheduleWorkSaturdayItem> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ScheduleWorkSaturdayItemCopyWith<$Res> {
+  factory $ScheduleWorkSaturdayItemCopyWith(ScheduleWorkSaturdayItem value,
+          $Res Function(ScheduleWorkSaturdayItem) then) =
+      _$ScheduleWorkSaturdayItemCopyWithImpl<$Res, ScheduleWorkSaturdayItem>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'DateValue') DateTime? dateValue,
+      @JsonKey(name: 'Status') bool? status,
+      @JsonKey(name: 'WorkDay') int? workDay,
+      @JsonKey(name: 'WorkMonth') int? workMonth,
+      @JsonKey(name: 'WorkYear') int? workYear,
+      @JsonKey(name: 'IsApproved') bool? isApproved,
+      @JsonKey(name: 'Note') String? note});
+}
+
+/// @nodoc
+class _$ScheduleWorkSaturdayItemCopyWithImpl<$Res,
+        $Val extends ScheduleWorkSaturdayItem>
+    implements $ScheduleWorkSaturdayItemCopyWith<$Res> {
+  _$ScheduleWorkSaturdayItemCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? dateValue = freezed,
+    Object? status = freezed,
+    Object? workDay = freezed,
+    Object? workMonth = freezed,
+    Object? workYear = freezed,
+    Object? isApproved = freezed,
+    Object? note = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      dateValue: freezed == dateValue
+          ? _value.dateValue
+          : dateValue // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      workDay: freezed == workDay
+          ? _value.workDay
+          : workDay // ignore: cast_nullable_to_non_nullable
+              as int?,
+      workMonth: freezed == workMonth
+          ? _value.workMonth
+          : workMonth // ignore: cast_nullable_to_non_nullable
+              as int?,
+      workYear: freezed == workYear
+          ? _value.workYear
+          : workYear // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isApproved: freezed == isApproved
+          ? _value.isApproved
+          : isApproved // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      note: freezed == note
+          ? _value.note
+          : note // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$ScheduleWorkSaturdayItemImplCopyWith<$Res>
+    implements $ScheduleWorkSaturdayItemCopyWith<$Res> {
+  factory _$$ScheduleWorkSaturdayItemImplCopyWith(
+          _$ScheduleWorkSaturdayItemImpl value,
+          $Res Function(_$ScheduleWorkSaturdayItemImpl) then) =
+      __$$ScheduleWorkSaturdayItemImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'ID') int? id,
+      @JsonKey(name: 'DateValue') DateTime? dateValue,
+      @JsonKey(name: 'Status') bool? status,
+      @JsonKey(name: 'WorkDay') int? workDay,
+      @JsonKey(name: 'WorkMonth') int? workMonth,
+      @JsonKey(name: 'WorkYear') int? workYear,
+      @JsonKey(name: 'IsApproved') bool? isApproved,
+      @JsonKey(name: 'Note') String? note});
+}
+
+/// @nodoc
+class __$$ScheduleWorkSaturdayItemImplCopyWithImpl<$Res>
+    extends _$ScheduleWorkSaturdayItemCopyWithImpl<$Res,
+        _$ScheduleWorkSaturdayItemImpl>
+    implements _$$ScheduleWorkSaturdayItemImplCopyWith<$Res> {
+  __$$ScheduleWorkSaturdayItemImplCopyWithImpl(
+      _$ScheduleWorkSaturdayItemImpl _value,
+      $Res Function(_$ScheduleWorkSaturdayItemImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? dateValue = freezed,
+    Object? status = freezed,
+    Object? workDay = freezed,
+    Object? workMonth = freezed,
+    Object? workYear = freezed,
+    Object? isApproved = freezed,
+    Object? note = freezed,
+  }) {
+    return _then(_$ScheduleWorkSaturdayItemImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int?,
+      dateValue: freezed == dateValue
+          ? _value.dateValue
+          : dateValue // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      workDay: freezed == workDay
+          ? _value.workDay
+          : workDay // ignore: cast_nullable_to_non_nullable
+              as int?,
+      workMonth: freezed == workMonth
+          ? _value.workMonth
+          : workMonth // ignore: cast_nullable_to_non_nullable
+              as int?,
+      workYear: freezed == workYear
+          ? _value.workYear
+          : workYear // ignore: cast_nullable_to_non_nullable
+              as int?,
+      isApproved: freezed == isApproved
+          ? _value.isApproved
+          : isApproved // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      note: freezed == note
+          ? _value.note
+          : note // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ScheduleWorkSaturdayItemImpl implements _ScheduleWorkSaturdayItem {
+  const _$ScheduleWorkSaturdayItemImpl(
+      {@JsonKey(name: 'ID') this.id,
+      @JsonKey(name: 'DateValue') this.dateValue,
+      @JsonKey(name: 'Status') this.status,
+      @JsonKey(name: 'WorkDay') this.workDay,
+      @JsonKey(name: 'WorkMonth') this.workMonth,
+      @JsonKey(name: 'WorkYear') this.workYear,
+      @JsonKey(name: 'IsApproved') this.isApproved,
+      @JsonKey(name: 'Note') this.note});
+
+  factory _$ScheduleWorkSaturdayItemImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ScheduleWorkSaturdayItemImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'ID')
+  final int? id;
+  @override
+  @JsonKey(name: 'DateValue')
+  final DateTime? dateValue;
+  @override
+  @JsonKey(name: 'Status')
+  final bool? status;
+  @override
+  @JsonKey(name: 'WorkDay')
+  final int? workDay;
+  @override
+  @JsonKey(name: 'WorkMonth')
+  final int? workMonth;
+  @override
+  @JsonKey(name: 'WorkYear')
+  final int? workYear;
+  @override
+  @JsonKey(name: 'IsApproved')
+  final bool? isApproved;
+  @override
+  @JsonKey(name: 'Note')
+  final String? note;
+
+  @override
+  String toString() {
+    return 'ScheduleWorkSaturdayItem(id: $id, dateValue: $dateValue, status: $status, workDay: $workDay, workMonth: $workMonth, workYear: $workYear, isApproved: $isApproved, note: $note)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ScheduleWorkSaturdayItemImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.dateValue, dateValue) ||
+                other.dateValue == dateValue) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.workDay, workDay) || other.workDay == workDay) &&
+            (identical(other.workMonth, workMonth) ||
+                other.workMonth == workMonth) &&
+            (identical(other.workYear, workYear) ||
+                other.workYear == workYear) &&
+            (identical(other.isApproved, isApproved) ||
+                other.isApproved == isApproved) &&
+            (identical(other.note, note) || other.note == note));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, dateValue, status, workDay,
+      workMonth, workYear, isApproved, note);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ScheduleWorkSaturdayItemImplCopyWith<_$ScheduleWorkSaturdayItemImpl>
+      get copyWith => __$$ScheduleWorkSaturdayItemImplCopyWithImpl<
+          _$ScheduleWorkSaturdayItemImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ScheduleWorkSaturdayItemImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ScheduleWorkSaturdayItem implements ScheduleWorkSaturdayItem {
+  const factory _ScheduleWorkSaturdayItem(
+          {@JsonKey(name: 'ID') final int? id,
+          @JsonKey(name: 'DateValue') final DateTime? dateValue,
+          @JsonKey(name: 'Status') final bool? status,
+          @JsonKey(name: 'WorkDay') final int? workDay,
+          @JsonKey(name: 'WorkMonth') final int? workMonth,
+          @JsonKey(name: 'WorkYear') final int? workYear,
+          @JsonKey(name: 'IsApproved') final bool? isApproved,
+          @JsonKey(name: 'Note') final String? note}) =
+      _$ScheduleWorkSaturdayItemImpl;
+
+  factory _ScheduleWorkSaturdayItem.fromJson(Map<String, dynamic> json) =
+      _$ScheduleWorkSaturdayItemImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'ID')
+  int? get id;
+  @override
+  @JsonKey(name: 'DateValue')
+  DateTime? get dateValue;
+  @override
+  @JsonKey(name: 'Status')
+  bool? get status;
+  @override
+  @JsonKey(name: 'WorkDay')
+  int? get workDay;
+  @override
+  @JsonKey(name: 'WorkMonth')
+  int? get workMonth;
+  @override
+  @JsonKey(name: 'WorkYear')
+  int? get workYear;
+  @override
+  @JsonKey(name: 'IsApproved')
+  bool? get isApproved;
+  @override
+  @JsonKey(name: 'Note')
+  String? get note;
+  @override
+  @JsonKey(ignore: true)
+  _$$ScheduleWorkSaturdayItemImplCopyWith<_$ScheduleWorkSaturdayItemImpl>
+      get copyWith => throw _privateConstructorUsedError;
 }
 
 HolidayItem _$HolidayItemFromJson(Map<String, dynamic> json) {

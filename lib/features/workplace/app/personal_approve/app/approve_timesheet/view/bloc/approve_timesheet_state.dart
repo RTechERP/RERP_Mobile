@@ -20,8 +20,9 @@ class ApproveTimesheetState extends BaseBlocState {
   final Set<int> filteredTTypes;
 
   /// Filter trạng thái duyệt TBP (chỉ dùng cho TBP).
-  /// null = tất cả, 0 = chưa duyệt, 1 = đã duyệt.
-  final int? filteredStatus;
+  /// `null` → tất cả. Dùng [ApproveTbpStatus] để map sang giá trị `Status`
+  /// gửi lên API.
+  final ApproveTbpStatus? filteredStatus;
 
   /// ID của Senior (dùng khi gửi duyệt/từ chối).
   final int? seniorId;

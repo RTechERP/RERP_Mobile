@@ -15,6 +15,10 @@ abstract class _$PersonalApproveMenuStateCWProxy {
 
   PersonalApproveMenuState currentUserName(String? currentUserName);
 
+  PersonalApproveMenuState pendingCounts(Map<int, int> pendingCounts);
+
+  PersonalApproveMenuState totalPendingCount(int totalPendingCount);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PersonalApproveMenuState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -26,6 +30,8 @@ abstract class _$PersonalApproveMenuStateCWProxy {
     String? message,
     int? currentUserEmployeeId,
     String? currentUserName,
+    Map<int, int>? pendingCounts,
+    int? totalPendingCount,
   });
 }
 
@@ -52,6 +58,14 @@ class _$PersonalApproveMenuStateCWProxyImpl
       this(currentUserName: currentUserName);
 
   @override
+  PersonalApproveMenuState pendingCounts(Map<int, int> pendingCounts) =>
+      this(pendingCounts: pendingCounts);
+
+  @override
+  PersonalApproveMenuState totalPendingCount(int totalPendingCount) =>
+      this(totalPendingCount: totalPendingCount);
+
+  @override
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PersonalApproveMenuState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -64,6 +78,8 @@ class _$PersonalApproveMenuStateCWProxyImpl
     Object? message = const $CopyWithPlaceholder(),
     Object? currentUserEmployeeId = const $CopyWithPlaceholder(),
     Object? currentUserName = const $CopyWithPlaceholder(),
+    Object? pendingCounts = const $CopyWithPlaceholder(),
+    Object? totalPendingCount = const $CopyWithPlaceholder(),
   }) {
     return PersonalApproveMenuState(
       status: status == const $CopyWithPlaceholder() || status == null
@@ -83,6 +99,16 @@ class _$PersonalApproveMenuStateCWProxyImpl
           ? _value.currentUserName
           // ignore: cast_nullable_to_non_nullable
           : currentUserName as String?,
+      pendingCounts:
+          pendingCounts == const $CopyWithPlaceholder() || pendingCounts == null
+              ? _value.pendingCounts
+              // ignore: cast_nullable_to_non_nullable
+              : pendingCounts as Map<int, int>,
+      totalPendingCount: totalPendingCount == const $CopyWithPlaceholder() ||
+              totalPendingCount == null
+          ? _value.totalPendingCount
+          // ignore: cast_nullable_to_non_nullable
+          : totalPendingCount as int,
     );
   }
 }

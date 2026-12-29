@@ -15,12 +15,16 @@ class TypeFormReceiver extends StatefulWidget {
   const TypeFormReceiver({
     super.key,
     required this.projects,
+    required this.projectsStream,
     required this.arrivalProvinces,
     required this.formKey,
     required this.typeTransportKey,
   });
 
   final List<BookingVehicleProjectItem> projects;
+
+  /// Stream danh sách dự án - sheet chọn dự án tự cập nhật khi bloc tải xong.
+  final Stream<List<BookingVehicleProjectItem>> projectsStream;
   final List<ProvinceArrivesItem> arrivalProvinces;
   final GlobalKey<FormBuilderState> formKey;
   final GlobalKey<FormBuilderFieldState> typeTransportKey;
@@ -58,7 +62,7 @@ class _TypeFormReceiverState extends State<TypeFormReceiver> {
     await openSelectBottomSheet<BookingVehicleProjectItem>(
       context: context,
       title: 'Chọn dự án',
-      items: _projects,
+      itemsStream: widget.projectsStream,
       displayText: (v) => '${v.projectCode ?? ''} - ${v.projectName ?? ''}',
       onSelected: (item) {
         final val = '${item.projectCode ?? ''} - ${item.projectName ?? ''}'.trim();

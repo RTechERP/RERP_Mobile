@@ -1022,12 +1022,15 @@ class _BookingGuestHouseAddScreenState
 
   Future<void> _openProjectSheet() async {
     if (!mounted) return;
-    final projects = context.read<BookingGuestHouseBloc>().state.projects;
+    final bloc = context.read<BookingGuestHouseBloc>();
     await openSelectBottomSheet<ProjectFilterItem>(
       context: context,
       title: 'Chọn dự án',
       hintText: 'Tìm theo mã / tên dự án',
-      items: projects,
+      itemsStream: projectItemsStream(
+        bloc,
+        selectItems: (state) => state.projects,
+      ),
       initialSelectedItem: _selectedProject,
       displayText: (p) => _projectText(p),
       onSelected: (p) {

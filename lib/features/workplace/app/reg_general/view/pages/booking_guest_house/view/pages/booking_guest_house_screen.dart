@@ -110,15 +110,18 @@ class _BookingGuestHousePageState extends State<BookingGuestHousePage> {
   }
 
   Future<void> _openProjectFilter() async {
-    final state = _state;
-    if (state.projects.isEmpty) {
+    final bloc = _bloc;
+    if (_state.projects.isEmpty) {
       _bloc.add(const BookingGuestHouseEvent.loadFilters());
     }
     await openSelectBottomSheet<ProjectFilterItem>(
       context: context,
       title: 'Chọn dự án',
       hintText: 'Tìm theo mã / tên dự án',
-      items: _state.projects,
+      itemsStream: projectItemsStream(
+        bloc,
+        selectItems: (state) => state.projects,
+      ),
       initialSelectedItem: _state.selectedProject,
       displayText: (p) {
         if (p.projectCode != null && p.projectCode!.isNotEmpty) {

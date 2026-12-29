@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../../base/widgets/base_scaffold.dart';
+import '../../../../../../base/widgets/base_widget.dart';
 import '../../../../../../common/app_theme/index.dart';
+import '../../../../../../common/constants/app_image.dart';
 import '../../../../../../common/services/permissions/permission_service.dart';
 import '../../../../../../common/utils/dialog/dialog_service.dart';
 import '../../../../../../common/utils/navigation/navigation_utils.dart';
+import '../../../../../../common/widgets/icon_grid.dart';
 import '../../../../../../features/auth/data/repository/auth_repository.dart';
 import '../../../../../../routes/route_names.dart';
+
+import '../bloc/personal_approve_menu_bloc.dart';
 
 /// Menu "Duyệt công" - chọn loại phiếu cần duyệt.
 ///
@@ -20,6 +26,9 @@ import '../../../../../../routes/route_names.dart';
 /// - Không có quyền nào → báo lỗi.
 ///
 /// Thứ tự ưu tiên: Senior > TBP.
+///
+/// Mỗi ô loại phiếu hiển thị badge số phiếu đang chờ TBP duyệt. Số được
+/// gọi trực tiếp từ API khi vào màn (không cache) → luôn là số mới nhất.
 class PersonalApproveTimesheetMenuScreen extends StatefulWidget {
   const PersonalApproveTimesheetMenuScreen({super.key});
 
@@ -29,9 +38,22 @@ class PersonalApproveTimesheetMenuScreen extends StatefulWidget {
 }
 
 class _PersonalApproveTimesheetMenuScreenState
-    extends State<PersonalApproveTimesheetMenuScreen> {
+    extends
+        BaseState<
+          PersonalApproveTimesheetMenuScreen,
+          PersonalApproveMenuEvent,
+          PersonalApproveMenuState,
+          PersonalApproveMenuBloc
+        > {
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    super.initState();
+    // Màn này chỉ cần số badge → gọi API đếm phiếu chờ duyệt.
+    bloc.add(const PersonalApproveMenuEvent.loadPendingCounts());
+  }
+
+  @override
+  Widget renderUI(BuildContext context) {
     return BaseScaffold(
       appBar: AppBarCommon(
         title: Text('Duyệt công', style: AppStyles.headingTitle2),
@@ -42,36 +64,15 @@ class _PersonalApproveTimesheetMenuScreenState
   }
 
   Widget _buildMenuContent(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: SingleChildScrollView(
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.grey.shade300),
-              ),
-              child: GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: 3,
-                crossAxisSpacing: 13,
-                mainAxisSpacing: 13,
-                childAspectRatio: 1,
-                children: [
-                  for (final menu in _kPersonalApproveSubMenus)
-                    _MenuTile(
-                      icon: menu.icon,
-                      title: menu.title,
-                      onTap: () => _resolveAndNavigate(context, menu.tType),
-                    ),
-                ],
-              ),
-            ),
+    return SingleChildScrollView(
+      child: SafeArea(
+        child: BlocBuilder<PersonalApproveMenuBloc, PersonalApproveMenuState>(
+          buildWhen: (prev, curr) => prev.pendingCounts != curr.pendingCounts,
+          builder: (context, state) => IconGrid(
+            items: _kPersonalApproveSubMenus,
+            countOf: (index) => state.countOf(_kPersonalApproveSubMenus[index].tType),
+            onSelected: (index) =>
+                _resolveAndNavigate(context, _kPersonalApproveSubMenus[index].tType),
           ),
         ),
       ),
@@ -84,7 +85,8 @@ class _PersonalApproveTimesheetMenuScreenState
   /// 1. Có quyền Senior (`N85` hoặc `personal_approve:senior`) → màn Senior.
   ///    (Admin mặc định có `personal_approve:senior` do `AppRole.admin` có
   ///    mọi permission — trừ khi admin cũng có `N1`/`N32` thì ưu tiên TBP.)
-  /// 2. Có quyền TBP (`N1`/`N32`) → màn TBP với query `?tType=` (filter API).
+  /// 2. Có quyền TBP (`N1`/`N32`) → màn TBP với query `?tType=` để
+  ///    API `getApproveTimesheet` filter theo loại phiếu.
   /// 3. Không có quyền nào → báo lỗi.
   Future<void> _resolveAndNavigate(BuildContext context, int tType) async {
     // Capture router trước khi await để tránh `use_build_context_synchronously`
@@ -98,20 +100,24 @@ class _PersonalApproveTimesheetMenuScreenState
         .map((e) => e.trim())
         .toSet();
     final hasTbp = codes.any(_tbpPermissionCodes.contains);
-    final hasSenior = codes.contains('N85') ||
+    final hasSenior =
+        codes.contains('N85') ||
         PermissionService.hasAccess('personal_approve:senior');
 
     if (hasTbp) {
       // Có quyền TBP (N1/N32) → ưu tiên màn TBP với query `?tType=` để
       // API `getApproveTimesheet` filter theo loại phiếu.
-      router.push(RouteNames.personalApproveTimesheetByType(tType));
+      await router.push(RouteNames.personalApproveTimesheetByType(tType));
+      // Quay lại từ màn duyệt → số badge có thể đã thay đổi → gọi lại API.
+      _reloadCounts();
       return;
     }
 
     if (hasSenior) {
       // Senior duyệt: vào thẳng màn Senior (xem tất cả phiếu,
       // không filter theo tType).
-      router.push(RouteNames.personalApproveSeniorTimesheet);
+      await router.push(RouteNames.personalApproveSeniorTimesheet);
+      _reloadCounts();
       return;
     }
 
@@ -125,126 +131,88 @@ class _PersonalApproveTimesheetMenuScreenState
 
   /// Mã permission cho phép user duyệt ở màn TBP.
   static const _tbpPermissionCodes = {'N1', 'N32'};
+
+  /// Gọi lại API lấy số badge mới sau khi user duyệt xong quay lại menu.
+  void _reloadCounts() {
+    if (!mounted) return;
+    bloc.add(const PersonalApproveMenuEvent.loadPendingCounts());
+  }
 }
 
 /// Danh sách các mục con của menu Duyệt công.
 ///
-/// Mỗi mục map sang 1 `tType` của API `getApproveTimesheet` (1..9).
+/// Mỗi mục map sang 1 `tType` của API `getApproveTimesheet` (1..11).
 /// Khi user bấm, route được mở với query `?tType=<value>` → màn TBP
 /// filter API theo `TType` trong payload.
 ///
 /// Thứ tự hiển thị lấy theo yêu cầu nghiệp vụ (không trùng với thứ tự
 /// số `tType`).
+
 const _kPersonalApproveSubMenus = <_PersonalApproveSubMenu>[
   _PersonalApproveSubMenu(
     tType: 1,
-    icon: Icons.event_busy_outlined,
-    title: 'Đăng ký nghỉ',
+    imageUrl: AppImages.app_leave,
+    label: 'Đăng ký nghỉ',
   ),
   _PersonalApproveSubMenu(
     tType: 2,
-    icon: Icons.access_time_outlined,
-    title: 'Đ.muộn - v.sớm',
+    imageUrl: AppImages.app_in_out,
+    label: 'Đ.muộn - v.sớm',
   ),
   _PersonalApproveSubMenu(
     tType: 3,
-    icon: Icons.more_time_outlined,
-    title: 'Làm thêm',
+    imageUrl: AppImages.app_overtime,
+    label: 'Làm thêm',
   ),
   _PersonalApproveSubMenu(
     tType: 8,
-    icon: Icons.nightlight_outlined,
-    title: 'Làm đêm',
+    imageUrl: AppImages.app_overnight,
+    label: 'Làm đêm',
   ),
   _PersonalApproveSubMenu(
     tType: 4,
-    icon: Icons.airport_shuttle_outlined,
-    title: 'Công tác',
+    imageUrl: AppImages.app_work_trip,
+    label: 'Công tác',
   ),
   _PersonalApproveSubMenu(
     tType: 9,
-    icon: Icons.directions_car_outlined,
-    title: 'Đặt xe',
+    imageUrl: AppImages.app_vehicle,
+    label: 'Đặt xe',
   ),
   _PersonalApproveSubMenu(
     tType: 5,
-    icon: Icons.home_work_outlined,
-    title: 'WFH',
+    imageUrl: AppImages.app_wfh,
+    label: 'WFH',
   ),
   _PersonalApproveSubMenu(
     tType: 6,
-    icon: Icons.fingerprint_outlined,
-    title: 'Quên chấm công',
+    imageUrl: AppImages.app_missed,
+    label: 'Quên chấm công',
   ),
   _PersonalApproveSubMenu(
     tType: 7,
-    icon: Icons.payments_outlined,
-    title: 'Tạm ứng lương',
+    imageUrl: AppImages.app_salary_advance,
+    label: 'Tạm ứng lương',
   ),
   _PersonalApproveSubMenu(
     tType: 11,
-    icon: Icons.payments_outlined,
-    title: 'Đăng ký nhà nghỉ',
+    imageUrl: AppImages.app_vehicle,
+    label: 'Đăng ký nhà nghỉ',
   ),
 ];
 
 /// Mô tả 1 mục con của menu Duyệt công.
-class _PersonalApproveSubMenu {
+///
+/// Kế thừa từ [IconGridItem] để dùng chung widget `IconGrid` với màn
+/// "Tổng hợp cá nhân".
+class _PersonalApproveSubMenu extends IconGridItem {
   const _PersonalApproveSubMenu({
     required this.tType,
-    required this.icon,
-    required this.title,
+    required super.label,
+    required super.imageUrl,
   });
 
   /// `TType` của API `getApproveTimesheet` tương ứng với loại phiếu.
   final int tType;
-
-  /// Icon hiển thị.
-  final IconData icon;
-
-  /// Tiêu đề hiển thị.
-  final String title;
 }
 
-/// Widget menu tile cho menu Duyệt công.
-class _MenuTile extends StatelessWidget {
-  const _MenuTile({
-    required this.icon,
-    required this.title,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: onTap,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: AppColors.primaryERP.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: AppColors.primaryERP, size: 24),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            title,
-            style: AppStyles.caption1,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
-      ),
-    );
-  }
-}

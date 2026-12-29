@@ -134,11 +134,80 @@ _$CalendarItemImpl _$$CalendarItemImplFromJson(Map<String, dynamic> json) =>
       holidays: (json['holidays'] as List<dynamic>?)
           ?.map((e) => HolidayItem.fromJson(e as Map<String, dynamic>))
           .toList(),
+      scheduleWorkSaturdays: (json['scheduleWorkSaturdays'] as List<dynamic>?)
+          ?.map((e) =>
+              ScheduleWorkSaturdayItem.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      companyEvents: (json['companyEvents'] as List<dynamic>?)
+          ?.map((e) => CompanyEventItem.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$$CalendarItemImplToJson(_$CalendarItemImpl instance) =>
     <String, dynamic>{
       'holidays': instance.holidays,
+      'scheduleWorkSaturdays': instance.scheduleWorkSaturdays,
+      'companyEvents': instance.companyEvents,
+    };
+
+_$CompanyEventItemImpl _$$CompanyEventItemImplFromJson(
+        Map<String, dynamic> json) =>
+    _$CompanyEventItemImpl(
+      id: (json['ID'] as num?)?.toInt(),
+      eventDate: json['EventDate'] == null
+          ? null
+          : DateTime.parse(json['EventDate'] as String),
+      yearValue: (json['YearValue'] as num?)?.toInt(),
+      monthValue: (json['MonthValue'] as num?)?.toInt(),
+      dayValue: (json['DayValue'] as num?)?.toInt(),
+      note: json['Note'] as String?,
+      companyEventTypeId: (json['CompanyEventTypeID'] as num?)?.toInt(),
+      name: json['Name'] as String?,
+      code: json['Code'] as String?,
+      typeText: json['TypeText'] as String?,
+    );
+
+Map<String, dynamic> _$$CompanyEventItemImplToJson(
+        _$CompanyEventItemImpl instance) =>
+    <String, dynamic>{
+      'ID': instance.id,
+      'EventDate': instance.eventDate?.toIso8601String(),
+      'YearValue': instance.yearValue,
+      'MonthValue': instance.monthValue,
+      'DayValue': instance.dayValue,
+      'Note': instance.note,
+      'CompanyEventTypeID': instance.companyEventTypeId,
+      'Name': instance.name,
+      'Code': instance.code,
+      'TypeText': instance.typeText,
+    };
+
+_$ScheduleWorkSaturdayItemImpl _$$ScheduleWorkSaturdayItemImplFromJson(
+        Map<String, dynamic> json) =>
+    _$ScheduleWorkSaturdayItemImpl(
+      id: (json['ID'] as num?)?.toInt(),
+      dateValue: json['DateValue'] == null
+          ? null
+          : DateTime.parse(json['DateValue'] as String),
+      status: json['Status'] as bool?,
+      workDay: (json['WorkDay'] as num?)?.toInt(),
+      workMonth: (json['WorkMonth'] as num?)?.toInt(),
+      workYear: (json['WorkYear'] as num?)?.toInt(),
+      isApproved: json['IsApproved'] as bool?,
+      note: json['Note'] as String?,
+    );
+
+Map<String, dynamic> _$$ScheduleWorkSaturdayItemImplToJson(
+        _$ScheduleWorkSaturdayItemImpl instance) =>
+    <String, dynamic>{
+      'ID': instance.id,
+      'DateValue': instance.dateValue?.toIso8601String(),
+      'Status': instance.status,
+      'WorkDay': instance.workDay,
+      'WorkMonth': instance.workMonth,
+      'WorkYear': instance.workYear,
+      'IsApproved': instance.isApproved,
+      'Note': instance.note,
     };
 
 _$HolidayItemImpl _$$HolidayItemImplFromJson(Map<String, dynamic> json) =>

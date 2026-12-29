@@ -431,7 +431,10 @@ class _WorkTripDetailScreenState
     await openSelectBottomSheet<WorkTripProject>(
       context: context,
       title: 'Chọn dự án',
-      items: bloc.state.workTripProjects,
+      itemsStream: projectItemsStream(
+        bloc,
+        selectItems: (state) => state.workTripProjects,
+      ),
       displayText: (p) =>
           '${p.projectCode ?? ''} - ${p.projectName ?? ''}'.trim(),
       onSelected: (p) {

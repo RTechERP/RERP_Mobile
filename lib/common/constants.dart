@@ -60,6 +60,21 @@ class ApiEndPoint {
 
   static const String saveReportTech = '/DailyReportTech/save-report-tech';
 
+  /// Lưu ca làm thêm kèm liên kết hạng mục công việc (ProjectItemID).
+  static const String saveOvertimeTech = '/DailyReportTech/save-overtime-tech';
+
+  /// Lấy ca làm thêm đã đăng ký trong ngày (kèm ProjectItemID).
+  static const String getOvertimeByDate =
+      '/DailyReportTech/get-overtime-by-date';
+
+  /// Lấy các phát sinh của một hạng mục công việc.
+  static const String getProjectHistoryProblemByProjectItem =
+      '/DailyReportTech/get-project-history-problem-by-project-item';
+
+  /// Kiểm tra hạng mục công việc có đủ thông tin để báo cáo hay chưa.
+  static const String checkInformationReport =
+      '/projecttask/check-information-report';
+
   static const String sendMailReport = '/DailyReportTech/send-email-report';
 
   static const String getById = '/DailyReportTech/get-by-id';
@@ -101,6 +116,18 @@ class ApiEndPoint {
   static const String getTypeProject = '/DailyReportSale/get-projecttypebase';
 
   static const String getStatusProject = '/DailyReportSale/get-projectstatus';
+
+  static const String getLatestSaleReport =
+      '/DailyReportSale/get-latest-daily-report-sale';
+
+  static const String getLatestFollowProject =
+      '/DailyReportSale/get-latest-follow-project-base';
+
+  static const String getProjectIdByCustomer = '/Lead/project-id-by-customer';
+
+  static const String getProjectDetail = '/project/get-project';
+
+  static const String getActiveEmployees = '/Employee/employees';
   static const String getCustomerContact =
       '/DailyReportSale/get-customercontact';
 
@@ -174,9 +201,11 @@ class ApiEndPoint {
       '/vehiclebookingmanagement/upload-file';
 
   // Rental Vehicle
+  static const String projectVehicleRental = '/project/get-project-modal';
   /// Tìm kiếm yêu cầu thuê xe tải.
   /// API: POST /VehicleRentalRequest/search
   static const String searchVehicleRental = '/VehicleRentalRequest/search';
+
   /// API: POST /VehicleRentalRequest/save-data
   static const String saveVehicleRental = '/VehicleRentalRequest/save-data';
 
@@ -237,6 +266,11 @@ class ApiEndPoint {
   static const String saveOvertime = '/EmployeeOverTime/save-data-employee';
 
   static const String getOvertimeById = '/EmployeeOverTime/get-by-id';
+
+  /// Danh sách departmentID bắt buộc chọn hạng mục công việc khi đăng ký
+  /// làm thêm. Bổ sung cho danh sách hardcode phía app.
+  static const String getDepartmentRequireProjectItem =
+      '/EmployeeOverTime/get-department-require-project-item';
 
   static const String getApproverOvertime = '/EmployeeOverTime/get-approver';
 
@@ -327,6 +361,16 @@ class ApiEndPoint {
       '/Assets/get-personal-property-details';
 
   static const String savePersonalProperty = '/Assets/save-personal-property';
+
+  /// Bật/tắt trạng thái duyệt của một biên bản tài sản.
+  ///
+  /// Payload: `{AssetID, AssetCategory, IsApprove}`. `IsApprove: true` là duyệt,
+  /// `false` là huỷ duyệt (bấm lại cùng nút).
+  static const String changeStatusAsset = '/Assets/change-status-asset';
+
+  /// Số lượng biên bản tài sản cá nhân chưa xác nhận.
+  static const String getAssetUnapproveQuantity =
+      '/Assets/get-quantity-unapprove';
 
   static const String getTypeNotification =
       '/notificationtype/get-data-by-userid';
@@ -464,6 +508,9 @@ class ApiEndPoint {
   static const String getApproveUserTeam = '/home/get-user-team';
   static const String getApproveSeniorInfo =
       '/home/get-user-team-link-by-leader-id';
+  /// Số lượng phiếu chờ duyệt theo từng loại (TType) — dùng cho badge.
+  static const String getApproveQuantityByType =
+      '/home/get-approve-quantity-by-type';
   // Senior approve/reject
   static const String approveSeniorNew = '/Approve/approve-senior-new';
   // TBP approve/reject
@@ -563,8 +610,226 @@ class ApiEndPoint {
   /// Body: `[{ "ID": <billId>, "IsOrderReceived": true|false }, ...]`
   static const String updateStatusReceive = '/billexport/status-receive';
 
+  /// Lịch sử nhập/xuất kho.
+  /// API: POST /HistoryImportExport
+  static const String getHistoryImportExport = '/HistoryImportExport';
+
+  /// Kiểm kê kho — danh sách nhân viên được giao kiểm kê.
+  /// API: GET /WarehouseInventoryCount/get-employees
+  static const String getInventoryCountEmployees =
+      '/WarehouseInventoryCount/get-employees';
+
+  /// Kiểm kê kho — danh sách đợt kiểm kê trong khoảng ngày.
+  /// API: GET /WarehouseInventoryCount/get-all?dateStart=yyyy-MM-dd&dateEnd=yyyy-MM-dd
+  static const String getInventoryCounts = '/WarehouseInventoryCount/get-all';
+
+  /// Kiểm kê kho — sinh mã đợt kiểm kê theo ngày.
+  /// API: GET /WarehouseInventoryCount/generate-code?date=yyyy-MM-dd
+  static const String generateInventoryCountCode =
+      '/WarehouseInventoryCount/generate-code';
+
+  /// Kiểm kê kho — tạo mới đợt kiểm kê.
+  /// API: POST /WarehouseInventoryCount/save-data
+  static const String saveInventoryCount = '/WarehouseInventoryCount/save-data';
+
+  /// Kiểm kê kho — chi tiết một đợt kiểm kê theo id (dùng để fill màn sửa).
+  /// API: GET /WarehouseInventoryCount/get-by-id?id=X
+  static const String getInventoryCountById =
+      '/WarehouseInventoryCount/get-by-id';
+
+  /// Kiểm kê kho — xoá một đợt kiểm kê (kèm toàn bộ chi tiết liên quan).
+  /// API: POST /WarehouseInventoryCount/delete?id=X
+  static const String deleteInventoryCount = '/WarehouseInventoryCount/delete';
+
+  /// Kiểm kê kho — phiếu kiểm kê kèm danh sách sản phẩm đã kiểm kê.
+  /// API: GET /WarehouseInventoryCount/get-inventory-sheet?countId=X
+  static const String getInventoryCountSheet =
+      '/WarehouseInventoryCount/get-inventory-sheet';
+
+  /// Kiểm kê kho (mobile) — lấy tiến độ kiểm kê theo vị trí kho & Modula.
+  /// API: GET /WarehouseInventoryCount/get-location-progress-mobile?countId=X
+  static const String getInventoryLocationProgressMobile =
+      '/WarehouseInventoryCount/get-location-progress-mobile';
+
+  /// Kiểm kê kho (mobile) — bảng sản phẩm kiểm kê, lọc theo vị trí.
+  /// API: GET /WarehouseInventoryCount/get-inventory-sheet-mobile?countId=X
+  static const String getInventorySheetMobile =
+      '/WarehouseInventoryCount/get-inventory-sheet-mobile';
+
+  /// Kiểm kê kho — lưu kết quả kiểm kê thực tế của các dòng sản phẩm.
+  /// API: POST /WarehouseInventoryCount/save-count-details
+  static const String saveInventoryCountDetails =
+      '/WarehouseInventoryCount/save-count-details';
+
+  /// Kiểm kê kho — xác nhận hoàn thành / mở lại một đợt kiểm kê.
+  /// API: POST /WarehouseInventoryCount/confirm-complete?id=X&isComplete=true
+  static const String confirmCompleteInventoryCount =
+      '/WarehouseInventoryCount/confirm-complete';
+
+  /// Kiểm kê kho Sale — danh sách nhân viên được giao kiểm kê.
+  /// API: GET /WarehouseInventoryCountSale/get-employees
+  static const String getInventoryCountSaleEmployees =
+      '/WarehouseInventoryCountSale/get-employees';
+
+  /// Kiểm kê kho Sale — danh sách đợt kiểm kê trong khoảng ngày.
+  /// API: GET /WarehouseInventoryCountSale/get-all?dateStart=yyyy-MM-dd&dateEnd=yyyy-MM-dd
+  static const String getInventoryCountSales =
+      '/WarehouseInventoryCountSale/get-all';
+
+  /// Kiểm kê kho Sale — sinh mã đợt kiểm kê theo ngày.
+  /// API: GET /WarehouseInventoryCountSale/generate-code?date=yyyy-MM-dd
+  static const String generateInventoryCountSaleCode =
+      '/WarehouseInventoryCountSale/generate-code';
+
+  /// Kiểm kê kho Sale — tạo mới đợt kiểm kê.
+  /// API: POST /WarehouseInventoryCountSale/save-data
+  static const String saveInventoryCountSale =
+      '/WarehouseInventoryCountSale/save-data';
+
+  /// Kiểm kê kho Sale — chi tiết một đợt kiểm kê theo id (fill màn sửa).
+  /// API: GET /WarehouseInventoryCountSale/get-by-id?id=X
+  static const String getInventoryCountSaleById =
+      '/WarehouseInventoryCountSale/get-by-id';
+
+  /// Kiểm kê kho Sale — xoá một đợt kiểm kê (kèm chi tiết liên quan).
+  /// API: POST /WarehouseInventoryCountSale/delete?id=X
+  static const String deleteInventoryCountSale =
+      '/WarehouseInventoryCountSale/delete';
+
+  /// Kiểm kê kho Sale — phiếu kiểm kê kèm danh sách sản phẩm đã kiểm kê.
+  /// API: GET /WarehouseInventoryCountSale/get-inventory-sheet?countId=X
+  static const String getInventoryCountSaleSheet =
+      '/WarehouseInventoryCountSale/get-inventory-sheet';
+
+  /// Kiểm kê kho Sale (mobile) — tiến độ kiểm kê theo vị trí kho & Modula.
+  /// API: GET /WarehouseInventoryCountSale/get-location-progress-mobile?countId=X
+  static const String getInventoryLocationSaleProgressMobile =
+      '/WarehouseInventoryCountSale/get-location-progress-mobile';
+
+  /// Kiểm kê kho Sale (mobile) — bảng sản phẩm kiểm kê, lọc theo vị trí.
+  /// API: GET /WarehouseInventoryCountSale/get-inventory-sheet-mobile?countId=X
+  static const String getInventorySheetSaleMobile =
+      '/WarehouseInventoryCountSale/get-inventory-sheet-mobile';
+
+  /// Kiểm kê kho Sale — lưu kết quả kiểm kê thực tế của các dòng sản phẩm.
+  /// API: POST /WarehouseInventoryCountSale/save-count-details
+  static const String saveInventoryCountSaleDetails =
+      '/WarehouseInventoryCountSale/save-count-details';
+
+  /// Kiểm kê kho Sale — xác nhận hoàn thành / mở lại một đợt kiểm kê.
+  /// API: POST /WarehouseInventoryCountSale/confirm-complete?id=X&isComplete=true
+  static const String confirmCompleteInventoryCountSale =
+      '/WarehouseInventoryCountSale/confirm-complete';
+
+  /// Kiểm kê kho Sale — danh sách kho dùng cho đợt kiểm kê.
+  /// API: GET /WarehouseInventoryCountSale/get-warehouses
+  static const String getInventoryCountSaleWarehouses =
+      '/WarehouseInventoryCountSale/get-warehouses';
+
+  /// Nhóm sản phẩm RTC trong kho — dùng để bổ sung sản phẩm vào phiếu kiểm kê.
+  /// API: GET /ProductRTC/product-group-rtc-new?warehouseId=1&isDeleted=false&isVisible=false&warehouseType=1
+  static const String getProductGroupRtcNew =
+      '/ProductRTC/product-group-rtc-new';
+
+  /// Duyệt trả sản phẩm — nhân viên (kèm phòng ban & nhóm) được giao duyệt.
+  /// API: GET /borrow/get-employee-team-and-department
+  static const String getBorrowEmployeeTeamAndDepartment =
+      '/borrow/get-employee-team-and-department';
+
+  /// Duyệt trả sản phẩm — lịch sử mượn / trả sản phẩm.
+  /// API: GET /borrow/get-product-history?keyWords=&dateStart=&dateEnd=&warehouseID=&userID=&status=&isDeleted=&warehouseType=&page=&size=
+  static const String getBorrowProductHistory = '/borrow/get-product-history';
+
+  /// Duyệt trả sản phẩm — chi tiết 1 phiếu trả sản phẩm.
+  /// API: GET /borrow/get-history-product-rtc-by-id?productHistoryID=X
+  static const String getBorrowHistoryProductRtcById =
+      '/borrow/get-history-product-rtc-by-id';
+
+  /// Duyệt trả sản phẩm — duyệt phiếu trả sản phẩm.
+  /// API: POST /borrow/return-productrtc
+  static const String returnBorrowProductRtc = '/borrow/return-productrtc';
+
+  /// Trả sản phẩm có QR — lấy danh sách sản phẩm trả theo các id phiếu.
+  /// API: POST /HistoryProductRTC/get-return-items-by-history-ids
+  static const String getReturnItemsByHistoryIds =
+      '/HistoryProductRTC/get-return-items-by-history-ids';
+
+  /// Trả sản phẩm có QR — đối chiếu mã vị trí quét với vị trí quy định.
+  /// API: GET /HistoryProductRTC/verify-return-location
+  static const String verifyReturnLocation =
+      '/HistoryProductRTC/verify-return-location';
+
+  /// Trả sản phẩm có QR — đăng ký trả kèm mã QR sản phẩm + vị trí đã quét.
+  /// API: POST /HistoryProductRTC/save-data-product-qr
+  static const String saveDataProductQr =
+      '/HistoryProductRTC/save-data-product-qr';
+
+  /// Tra cứu vị trí kho — danh sách kệ & giá để đồ.
+  /// API: GET /ProductLocationtechnical/get-rack-shelves?warehouseID=&warehouseType=
+  static const String getProductLocationRackShelves =
+      '/ProductLocationtechnical/get-rack-shelves';
+
+  /// Tra cứu vị trí kho — danh sách toàn bộ vị trí / hộp trong kho.
+  /// API: GET /ProductLocationtechnical/get-all?warehouseID=&warehouseType=
+  static const String getProductLocationAll =
+      '/ProductLocationtechnical/get-all';
+
+  /// Tra cứu vị trí kho — tìm sản phẩm theo kệ / giá / vị trí / từ khoá.
+  /// API: GET /ProductLocationtechnical/search-products-by-location
+  static const String searchProductsByLocation =
+      '/ProductLocationtechnical/search-products-by-location';
+
+  /// Chuyển vị trí — danh sách sản phẩm kèm mã QR và vị trí hiện tại.
+  /// API: GET /AddQRCode/get-product-and-qrcode?wareHouseID=1&filterText=
+  static const String getProductAndQrCode = '/AddQRCode/get-product-and-qrcode';
+
+  /// Chuyển vị trí — lấy id vị trí hiện tại của 1 mã QR sản phẩm.
+  /// API: GET /ProductLocationtechnical/get-qrcode-locations/{qrCodeId}
+  static const String getQrcodeLocations =
+      '/ProductLocationtechnical/get-qrcode-locations';
+
+  /// Chuyển vị trí — gán mã QR sản phẩm sang vị trí mới.
+  /// API: POST /ProductLocationtechnical/assign-qrcode-locations
+  static const String assignQrcodeLocations =
+      '/ProductLocationtechnical/assign-qrcode-locations';
+
+  /// Kho sale — sơ đồ vị trí (cây Zone → Rack/Aisle → Floor → Row → Bin).
+  /// API: GET /SaleWarehouseLocation/get-all
+  /// ?warehouseID=&productGroupID=&zoneName=&keyword=
+  static const String saleWarehouseLocationGetAll =
+      '/SaleWarehouseLocation/get-all';
+
+  /// Kho sale — danh sách sản phẩm theo vị trí / nhóm / từ khoá.
+  /// API: GET /SaleWarehouseLocation/search-products
+  /// ?warehouseID=&productGroupID=&zoneName=&rackName=&aisleName=&floorName=
+  /// &rowName=&locationID=&keyword=&includeUnassigned=
+  static const String saleWarehouseLocationSearchProducts =
+      '/SaleWarehouseLocation/search-products';
+
+  /// Kho sale — danh sách sản phẩm tồn dùng cho bước chuyển đổi vị trí.
+  /// API: GET /SaleWarehouseLocation/get-inventories-for-assign?warehouseID=
+  static const String saleWarehouseLocationGetInventoriesForAssign =
+      '/SaleWarehouseLocation/get-inventories-for-assign';
+
+  /// Kho sale — xác nhận gán sản phẩm tồn sang vị trí mới.
+  /// API: POST /SaleWarehouseLocation/assign-product-locations
+  static const String saleWarehouseLocationAssignProductLocations =
+      '/SaleWarehouseLocation/assign-product-locations';
+
+  /// Kho sale — danh sách vị trí hiện tại của 1 sản phẩm (kèm LocationQty).
+  /// API: GET /SaleWarehouseLocation/get-product-locations
+  /// ?productSaleID=&warehouseID=&inventoryID=
+  static const String saleWarehouseLocationGetProductLocations =
+      '/SaleWarehouseLocation/get-product-locations';
+
+  /// Kho sale — gỡ 1 vị trí khỏi sản phẩm.
+  /// API: POST /SaleWarehouseLocation/remove-product-location
+  static const String saleWarehouseLocationRemoveProductLocation =
+      '/SaleWarehouseLocation/remove-product-location';
+
   // Material Category
-  static const String getMaterialCategories = '/MaterialCategory/get-material-categories';
+  static const String getMaterialCategories =
+      '/MaterialCategory/get-material-categories';
 
   /// Lấy chi tiết phiếu card theo registrationId.
   /// API: GET /ESLRegistration/get-details?registrationId=X.
@@ -765,4 +1030,144 @@ class ApiEndPoint {
   /// POST /ProjectPartList/request-export.
   /// Body: `{ "WarehouseCode": "HN|HCM|BN|HP|DP", "ListItem": [ ... ] }`.
   static const String requestExport = '/ProjectPartList/request-export';
+
+  // CRM - Tổng hợp khách hàng
+  /// Danh sách khách hàng + dự án tương ứng (dữ liệu tổng hợp CRM).
+  /// API: GET /Customer/customer-synthetic.
+  static const String getCustomerSynthetic = '/Customer/customer-synthetic';
+
+  // CRM - Lead Marketing
+  /// Danh sách nhân viên sale.
+  /// API: GET /Lead/get-sale-employees?onlyAssignable=false.
+  static const String getLeadSaleEmployees = '/Lead/get-sale-employees';
+
+  /// Danh sách nhân viên marketing.
+  /// API: GET /Lead/get-marketing-employees.
+  static const String getLeadMarketingEmployees =
+      '/Lead/get-marketing-employees';
+
+  /// Danh sách nguồn lead.
+  /// API: GET /LeadSource?sourceGroup=0.
+  static const String getLeadSource = '/LeadSource';
+
+  /// Tạo/sửa nguồn lead.
+  /// API: POST /LeadSource.
+  /// Payload: { "ID": 0, "Code": "...", "Name": "...", "SourceGroup": 1|2, "STT": ..., "Note": "..." }.
+  static const String leadSource = '/LeadSource';
+
+  /// Xoá nguồn lead.
+  /// API: POST /LeadSource/delete.
+  /// Payload: [12, 13, ...].
+  static const String leadSourceDelete = '/LeadSource/delete';
+
+  /// Quyền của người dùng hiện tại trong module Lead.
+  /// API: GET /Lead/get-role-context.
+  static const String getLeadRoleContext = '/Lead/get-role-context';
+
+  /// Danh sách phiếu lead.
+  /// API: GET /Lead/get-data?ViewMode=1&DateStart=...&DateEnd=...&...
+  static const String getLeadData = '/Lead/get-data';
+
+  /// Chi tiết phiếu lead (kèm hoạt động, lịch sử và quyền thao tác).
+  /// API: GET /Lead/get-detail?id=11320.
+  static const String getLeadDetail = '/Lead/get-detail';
+
+  /// Danh sách file đính kèm của phiếu lead.
+  /// API: GET /Lead/get-files?customerContactId=11294&fileType=1.
+  static const String getLeadFiles = '/Lead/get-files';
+
+  /// Lưu file đính kèm của phiếu lead.
+  /// API: POST /Lead/customer-po?customerContactId=11342&fileType=1&note=
+  ///
+  /// Body multipart gồm `customerContactId`, `fileType`, `note` và `files`.
+  static const String leadCustomerPo = '/Lead/customer-po';
+
+  /// Xoá file đính kèm của phiếu lead.
+  /// API: GET /Lead/deleted-files?customerContactFileId=10.
+  static const String deleteLeadFile = '/Lead/deleted-files';
+
+  /// Danh sách nhóm hàng (loại PO) dùng khi tạo phiếu lead.
+  /// API: GET /Lead/po-types.
+  static const String getLeadPoTypes = '/Lead/po-types';
+
+  /// Kiểm tra trùng lặp phiếu lead theo SĐT / email / tên công ty.
+  /// API: POST /Lead/check-duplicate.
+  static const String checkLeadDuplicate = '/Lead/check-duplicate';
+
+  /// Tạo / cập nhật phiếu lead.
+  /// API: POST /Lead/save-data.
+  static const String saveLeadData = '/Lead/save-data';
+
+  /// Xoá phiếu lead.
+  /// API: POST /Lead/delete — body là mảng ID phiếu cần xoá.
+  static const String deleteLead = '/Lead/delete';
+
+  /// Ghi hoạt động lên phiếu lead.
+  /// API: POST /Lead/save-activity.
+  static const String saveLeadActivity = '/Lead/save-activity';
+
+  /// Xác nhận TT không phù hợp — loại bỏ lead khỏi danh sách theo dõi.
+  /// API: POST /Lead/disqualify — body `{ "Ids": [11337], "Note": "..." }`.
+  static const String disqualifyLead = '/Lead/disqualify';
+
+  /// Huỷ xác nhận TT không phù hợp — mở lại lead.
+  /// API: POST /Lead/reopen — body `{ "Ids": [11337], "Note": "..." }`.
+  static const String reopenLead = '/Lead/reopen';
+
+  /// Phân công lead cho nhân viên sale.
+  /// API: POST /Lead/assign — body `{ "Ids": [11340], "SaleEmployeeID": 752,
+  /// "Note": "..." }`.
+  static const String assignLead = '/Lead/assign';
+
+  /// Hoàn trả lead về cho Marketing.
+  /// API: POST /Lead/return — body `{ "LeadID": 11340, "Reason": "..." }`.
+  static const String returnLead = '/Lead/return';
+
+  /// Xác nhận lead không thành công (chuyển sang Thất bại).
+  /// API: POST /Lead/close — body `{ "LeadID": 11317, "IsConverted": false,
+  /// "LostReason": "..." }`.
+  static const String closeLead = '/Lead/close';
+
+  /// Danh sách Leader Sale nhận bàn giao.
+  /// API: GET /Lead/get-sale-leaders.
+  static const String getLeadSaleLeaders = '/Lead/get-sale-leaders';
+
+  /// Danh sách Admin Sale.
+  /// API: GET /Lead/get-sale-admin.
+  static const String getLeadSaleAdmin = '/Lead/get-sale-admin';
+
+  /// Lấy Admin Sale tương ứng với Leader Sale đã chọn.
+  /// API: GET /Lead/admin-sale-id?leaderSaleId=36.
+  static const String getLeadAdminSaleId = '/Lead/admin-sale-id';
+
+  /// Bàn giao lead cho Leader Sale.
+  /// API: POST /Lead/handover — body `{ "Ids": [11340], "LeaderEmployeeID": 23,
+  /// "AdminSaleID": 518, "Note": "..." }`.
+  static const String handoverLead = '/Lead/handover';
+
+  // CRM - Danh mục khách hàng (dùng khi tạo phiếu lead)
+  /// Danh sách lĩnh vực của khách hàng.
+  /// API: GET /Customer/get-customer-industry.
+  static const String getCustomerIndustries = '/Customer/get-customer-industry';
+
+  /// Danh sách ngành nghề của khách hàng.
+  /// API: GET /Customer/get-customer-specialization.
+  static const String getCustomerSpecializations =
+      '/Customer/get-customer-specialization';
+
+  /// Danh sách lĩnh vực kinh doanh (business field).
+  /// API: GET /Customer/get-business-field.
+  static const String getBusinessFields = '/Customer/get-business-field';
+
+  /// Danh sách tỉnh/thành.
+  /// API: GET /Customer/get-provinces.
+  static const String getCustomerProvinces = '/Customer/get-provinces';
+
+  /// Danh sách khách hàng.
+  /// API: GET /Customer/get-customers.
+  static const String getCustomerList = '/Customer/get-customers';
+
+  /// Chi tiết khách hàng.
+  /// API: GET /Customer/get-detail?id=3.
+  static const String getCustomerDetail = '/Customer/get-detail';
 }

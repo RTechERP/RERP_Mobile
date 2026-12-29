@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +20,7 @@ import '../../../features/workplace/app/reg_work/view/pages/work_trip/data/datas
 import '../../../features/workplace/app/reg_work/view/pages/work_trip/view/widgets/work_trip_add_constants.dart';
 import '../../../features/workplace/app/reg_work/view/pages/work_trip/view/widgets/work_trip_vehicle_dialog.dart';
 import '../../../features/workplace/app/reports/view/tech/view/bloc/tech_bloc.dart';
+import '../../../features/workplace/app/reports/view/tech/view/widgets/tech_hours_rule_content.dart';
 import '../../../routes/route_names.dart';
 import '../../app_theme/index.dart';
 import '../../common_ui.dart';
@@ -167,6 +169,21 @@ class DialogService {
     );
   }
 
+  /// Dialog thông báo thiết bị hiện tại không phải PDA nên không thao tác
+  /// được chức năng quét bằng phần cứng.
+  static Future<void> showPdaDeviceRequired({required BuildContext context}) {
+    return BaseDialog.oneOptionDialog(
+      context: context,
+      image: const Icon(Icons.qr_code_scanner, size: 56, color: AppColors.main),
+      title: 'Thiết bị không hỗ trợ',
+      description: 'Vui lòng sử dụng thiết bị PDA để thao tác',
+      contentButton: 'Đã hiểu',
+      onTapFunc: () {
+        Navigator.of(context, rootNavigator: true).pop();
+      },
+    );
+  }
+
   /// Dialog bắt buộc cập nhật phiên bản mới.
   /// - Cập nhật ngay: mở store.
   /// - Huỷ: thoát app.
@@ -185,6 +202,107 @@ class DialogService {
       bottomButtonFunc: () {
         Navigator.of(context, rootNavigator: true).pop();
         ForceUpdateService.exitApp();
+      },
+    );
+  }
+
+  /// Dialog hiển thị nội dung cập nhật sau khi app đã được update.
+  /// [content] là field `Content` lấy từ API version.
+  static Future<void> showUpdateContent({
+    required BuildContext context,
+    required String content,
+  }) {
+    return BaseDialog.oneOptionDialog(
+      context: context,
+      contentWidget: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Icon xác nhận cập nhật thành công (check xanh), tránh gây hiểu nhầm
+          // là app đang cần cập nhật.
+          Center(
+            child: Container(
+              width: 68.w,
+              height: 68.w,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.stateSuccessColor.withValues(alpha: 0.12),
+              ),
+              child: Icon(
+                Icons.check_rounded,
+                size: 38.sp,
+                color: AppColors.stateSuccessColor,
+              ),
+            ),
+          ),
+          SizedBox(height: AppUICommons.mediumVerticalSpacing),
+          Center(
+            child: Text(
+              'Cập nhật thành công',
+              textAlign: TextAlign.center,
+              style: AppStyles.headingTitle6.copyWith(
+                color: AppColors.textSuccessColor,
+              ),
+            ),
+          ),
+          SizedBox(height: AppUICommons.mediumVerticalSpacing),
+
+          // Tiêu đề nhỏ cho phần nội dung.
+          Row(
+            children: [
+              Container(
+                width: 3.w,
+                height: 14.h,
+                decoration: BoxDecoration(
+                  color: AppColors.main,
+                  borderRadius: BorderRadius.circular(2.r),
+                ),
+              ),
+              SizedBox(width: AppUICommons.smallHorizontalSpacing),
+              Text(
+                'Nội dung cập nhật',
+                style: AppStyles.subtitle3.copyWith(
+                  color: AppColors.textSuccessColor,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: AppUICommons.smallVerticalSpacing),
+
+          // Khung nội dung: ôm theo text, scroll khi nội dung vượt quá giới hạn.
+          Container(
+            width: double.infinity,
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * 0.4,
+            ),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppUICommons.smallHorizontalPadding,
+              vertical: AppUICommons.smallVerticalPadding,
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.bgCard,
+              borderRadius: BorderRadius.circular(12.r),
+              border: Border.all(color: AppColors.borderColor),
+            ),
+            child: Scrollbar(
+              child: SingleChildScrollView(
+                child: Text(
+                  content,
+                  textAlign: TextAlign.left,
+                  style: AppStyles.body2.copyWith(
+                    color: AppColors.textSecondaryColor,
+                    height: 1.6,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: AppUICommons.smallVerticalSpacing),
+        ],
+      ),
+      contentButton: 'Đã hiểu',
+      onTapFunc: () {
+        Navigator.of(context, rootNavigator: true).pop();
       },
     );
   }
@@ -747,14 +865,18 @@ class DialogService {
     return confirmed;
   }
 
-  static Future<bool> showConfirmDelete({required BuildContext context}) async {
+  static Future<bool> showConfirmDelete({
+    required BuildContext context,
+    String title = 'Xác nhận xoá',
+    String description = 'Bạn có chắc muốn xoá báo cáo này không?',
+  }) async {
     bool confirmed = false;
 
     await BaseDialog.twoOptionVerticalDialog(
       context: context,
       image: const Icon(Icons.delete_outline, size: 64, color: Colors.red),
-      title: 'Xác nhận xoá',
-      description: 'Bạn có chắc muốn xoá báo cáo này không?',
+      title: title,
+      description: description,
       contentTopButton: 'Xoá',
       topButtonFunc: () {
         confirmed = true;
@@ -949,7 +1071,11 @@ class DialogService {
 
     await BaseDialog.twoOptionVerticalDialog(
       context: context,
-      image: const Icon(Icons.warning_amber_rounded, size: 56, color: Colors.orange),
+      image: const Icon(
+        Icons.warning_amber_rounded,
+        size: 56,
+        color: Colors.orange,
+      ),
       title: title,
       description: message,
       contentTopButton: 'Đồng ý',
@@ -1134,13 +1260,163 @@ class DialogService {
     );
   }
 
+  /// Dialog xác nhận đã kiểm vị trí — gửi kết quả kiểm kê đã nhập lên server.
+  ///
+  /// [stagedCount] là số sản phẩm đang chờ lưu.
+  ///
+  /// Trả về `true` nếu người dùng đồng ý, `false` nếu huỷ.
+  static Future<bool> showConfirmInventoryCountLocation({
+    required BuildContext context,
+    required String countCode,
+    required int stagedCount,
+  }) async {
+    bool confirmed = false;
+
+    final code = countCode.trim();
+
+    await BaseDialog.twoOptionVerticalDialog(
+      context: context,
+      image: const Icon(
+        Icons.verified_outlined,
+        size: 64,
+        color: AppColors.stateSuccessColor,
+      ),
+      title: 'Xác nhận đã kiểm vị trí',
+      description:
+          'Bạn có chắc chắn muốn lưu kết quả kiểm kê cho [$code]?\n\n'
+          '$stagedCount sản phẩm đã cập nhật số lượng thực tế sẽ được gửi lên '
+          'hệ thống.',
+      contentTopButton: 'Xác nhận',
+      topButtonFunc: () {
+        confirmed = true;
+        onBack(context);
+      },
+      contentBottomButton: 'Huỷ',
+      bottomButtonFunc: () {
+        confirmed = false;
+        onBack(context);
+      },
+    );
+
+    return confirmed;
+  }
+
+  /// Cảnh báo khi bỏ tick / xoá vị trí của sản phẩm đã xác nhận kiểm kê.
+  ///
+  /// [countedLocation] là vị trí đã kiểm kê của sản phẩm, [removedLocation] là
+  /// vị trí đang bị bỏ tick / xoá — xoá sẽ làm tồn dồn về ô còn lại và gây
+  /// lệch số liệu kiểm kê. Chỉ có nút "Đã hiểu".
+  static Future<void> showCountedLocationRemovedWarning({
+    required BuildContext context,
+    required String countedLocation,
+    required String removedLocation,
+    String buttonLabel = 'Đã hiểu',
+  }) async {
+    await BaseDialog.oneOptionDialog(
+      context: context,
+      image: const Icon(
+        Icons.warning_amber_rounded,
+        size: 64,
+        color: AppColors.stateWarningColor,
+      ),
+      title: 'Không thể bỏ vị trí này',
+      descriptionWidget: RichText(
+        textAlign: TextAlign.center,
+        text: TextSpan(
+          style: AppStyles.body2.copyWith(
+            color: AppColors.textSecondaryColor,
+          ),
+          children: [
+            const TextSpan(text: 'Vị trí '),
+            TextSpan(
+              text: countedLocation,
+              style: const TextStyle(
+                color: AppColors.stateSuccessColor,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const TextSpan(
+              text: ' cũng đang có sản phẩm này và đã được kiểm kê.\n'
+                  'Nếu bỏ / xoá vị trí ',
+            ),
+            TextSpan(
+              text: removedLocation,
+              style: const TextStyle(
+                color: AppColors.stateErrorColor,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const TextSpan(
+              text: ' thì tồn sẽ dồn sang vị trí còn lại, làm chênh lệch '
+                  'số liệu kiểm kê. Vui lòng giữ nguyên vị trí đã chọn.',
+            ),
+          ],
+        ),
+      ),
+      contentButton: buttonLabel,
+      onTapFunc: () => onBack(context),
+    );
+  }
+
+  /// Dialog xác nhận hoàn thành / mở lại một đợt kiểm kê.
+  ///
+  /// [isComplete] = `true` → xác nhận hoàn thành (cache số lượng tồn kho &
+  /// mượn), `false` → mở lại (số lượng tính động theo dữ liệu kho hiện thời).
+  ///
+  /// Trả về `true` nếu người dùng đồng ý, `false` nếu huỷ.
+  static Future<bool> showConfirmInventoryCountComplete({
+    required BuildContext context,
+    required String countCode,
+    required bool isComplete,
+  }) async {
+    bool confirmed = false;
+
+    final code = countCode.trim();
+
+    await BaseDialog.twoOptionVerticalDialog(
+      context: context,
+      image: Icon(
+        isComplete ? Icons.task_alt : Icons.restart_alt,
+        size: 64,
+        color: isComplete
+            ? AppColors.stateSuccessColor
+            : AppColors.stateWarningColor,
+      ),
+      title: isComplete ? 'Xác nhận hoàn thành' : 'Mở lại đợt kiểm kê',
+      description: isComplete
+          ? 'Bạn có chắc chắn muốn xác nhận hoàn thành đợt kiểm kê [$code]?\n\n'
+                'Sau khi hoàn thành, số lượng tồn kho và mượn của các sản phẩm '
+                'đã kiểm sẽ được lưu cố định (cache) và không bị biến động '
+                'theo xuất/nhập sau này.'
+          : 'Bạn có chắc muốn mở lại đợt kiểm kê [$code]?\n\n'
+                'Số lượng tồn kho và mượn sẽ được tính động trở lại theo dữ liệu '
+                'kho hiện thời.',
+      contentTopButton: isComplete ? 'Hoàn thành' : 'Mở lại',
+      topButtonFunc: () {
+        confirmed = true;
+        onBack(context);
+      },
+      contentBottomButton: 'Huỷ',
+      bottomButtonFunc: () {
+        confirmed = false;
+        onBack(context);
+      },
+    );
+
+    return confirmed;
+  }
+
   /// Dialog xác nhận trả bàn test (chỉ áp dụng với phiếu đã duyệt).
   static Future<bool> showConfirmReturn({required BuildContext context}) async {
     bool confirmed = false;
 
     await BaseDialog.twoOptionVerticalDialog(
       context: context,
-      image: const Icon(Icons.keyboard_return, size: 64, color: AppColors.primaryERP),
+      image: const Icon(
+        Icons.keyboard_return,
+        size: 64,
+        color: AppColors.primaryERP,
+      ),
       title: 'Xác nhận trả bàn',
       description: 'Bạn có chắc muốn trả bàn test này không?',
       contentTopButton: 'Trả bàn',
@@ -1167,7 +1443,7 @@ class DialogService {
 
     await BaseDialog.twoOptionHorizontalDialogWithCompany(
       context: context,
-      logo:Image.asset(AppImages.logo_login, width: 32, height: 32),
+      logo: Image.asset(AppImages.logo_login, width: 32, height: 32),
       companyName: "RTC",
       title: title,
       description: message,
@@ -1180,10 +1456,424 @@ class DialogService {
       rightButtonFunc: () {
         confirmed = false;
         onBack(context);
-      }
+      },
     );
 
     return confirmed;
+  }
+
+  /// Dialog xác nhận lưu phiếu lead bị trùng.
+  ///
+  /// Hiển thị danh sách mã phiếu lead bị trùng do API `check-duplicate` trả
+  /// về. Trả về `true` nếu người dùng xác nhận vẫn lưu, `false` nếu huỷ.
+  static Future<bool> showConfirmDuplicateLead({
+    required BuildContext context,
+    required List<String> codes,
+  }) async {
+    bool confirmed = false;
+
+    // Danh sách mã phiếu trùng dạng chip, căn giữa, cuộn được khi có quá
+    // nhiều bản ghi.
+    final codesWidget = ConstrainedBox(
+      constraints: const BoxConstraints(maxHeight: 180),
+      child: SingleChildScrollView(
+        child: Center(
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final code in codes)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 7,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.warning.withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: AppColors.warning.withValues(alpha: 0.30),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.description_outlined,
+                        size: 15,
+                        color: AppColors.warning,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        code,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.warning,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    final descriptionWidget = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          'Dữ liệu đã tồn tại trong hệ thống:',
+          textAlign: TextAlign.center,
+          style: AppStyles.body2.copyWith(
+            color: AppColors.neutralText,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        SizedBox(height: AppUICommons.smallVerticalSpacing),
+        codesWidget,
+        SizedBox(height: AppUICommons.mediumVerticalSpacing),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: AppColors.warning.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            'Bạn có chắc muốn lưu phiếu lead bị trùng này?',
+            textAlign: TextAlign.center,
+            style: AppStyles.body2.copyWith(color: AppColors.neutralText),
+          ),
+        ),
+      ],
+    );
+
+    await BaseDialog.twoOptionVerticalDialog(
+      context: context,
+      image: Container(
+        width: 64,
+        height: 64,
+        decoration: BoxDecoration(
+          color: AppColors.warning.withValues(alpha: 0.12),
+          shape: BoxShape.circle,
+        ),
+        child: const Icon(
+          Icons.warning_amber_rounded,
+          size: 34,
+          color: AppColors.warning,
+        ),
+      ),
+      title: 'Phát hiện dữ liệu trùng',
+      descriptionWidget: descriptionWidget,
+      contentTopButton: 'Vẫn lưu',
+      topButtonFunc: () {
+        confirmed = true;
+        onBack(context);
+      },
+      contentBottomButton: 'Huỷ',
+      bottomButtonFunc: () {
+        confirmed = false;
+        onBack(context);
+      },
+    );
+
+    return confirmed;
+  }
+
+  /// Dialog xác nhận xoá phiếu lead.
+  ///
+  /// Trả về `true` nếu người dùng đồng ý xoá, `false` nếu huỷ.
+  static Future<bool> showConfirmDeleteLead({
+    required BuildContext context,
+    String? leadCode,
+  }) async {
+    bool confirmed = false;
+    final code = (leadCode ?? '').trim();
+
+    await BaseDialog.twoOptionVerticalDialog(
+      context: context,
+      image: const Icon(
+        Icons.delete_outline,
+        size: 56,
+        color: AppColors.stateErrorColor,
+      ),
+      title: 'Xác nhận xoá phiếu lead',
+      description: code.isEmpty
+          ? 'Bạn có chắc chắn muốn xoá phiếu lead này không?'
+          : 'Bạn có chắc chắn muốn xoá phiếu lead $code không?',
+      contentTopButton: 'Xoá',
+      topButtonFunc: () {
+        confirmed = true;
+        onBack(context);
+      },
+      contentBottomButton: 'Huỷ',
+      bottomButtonFunc: () {
+        confirmed = false;
+        onBack(context);
+      },
+    );
+
+    return confirmed;
+  }
+
+  /// Dialog xác nhận TT không phù hợp (loại bỏ lead) / huỷ xác nhận TT
+  /// không phù hợp (mở lại lead).
+  ///
+  /// Hiển thị thông tin phiếu lead (mã + công ty) kèm ô nhập lý do/ghi chú.
+  /// Trả về nội dung đã nhập nếu người dùng bấm "Lưu", `null` nếu huỷ.
+  ///
+  /// [isDisqualify] = true → thao tác loại bỏ (màu đỏ, icon khoá, bắt buộc
+  /// nhập lý do); `false` → thao tác mở lại (màu xanh, icon mở khoá, ghi chú
+  /// không bắt buộc).
+  static Future<String?> showLeadStageReasonDialog({
+    required BuildContext context,
+    required bool isDisqualify,
+    String? leadCode,
+    String? companyName,
+  }) async {
+    final formKey = GlobalKey<FormBuilderState>();
+
+    final code = (leadCode ?? '').trim();
+    final company = (companyName ?? '').trim();
+
+    // Màu tương phản: loại bỏ dùng đỏ, mở lại dùng xanh.
+    final accentColor = isDisqualify
+        ? AppColors.stateErrorColor
+        : AppColors.stateSuccessColor;
+    final title = isDisqualify
+        ? 'Xác nhận TT không phù hợp'
+        : 'Huỷ xác nhận TT không phù hợp';
+    // Nút xác nhận khác nhau theo thao tác: loại bỏ vs mở lại.
+    final confirmText = isDisqualify ? 'Loại bỏ' : 'Mở lại';
+
+    // Thông tin phiếu lead: mã phiếu + tên công ty.
+    final leadInfoWidget = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          code.isEmpty ? 'Lead' : 'Lead:$code',
+          style: AppStyles.body2.copyWith(
+            fontWeight: FontWeight.w700,
+            color: AppColors.neutralText,
+          ),
+        ),
+        if (company.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(
+            company,
+            style: AppStyles.body2.copyWith(
+              color: AppColors.textSecondaryColor,
+            ),
+          ),
+        ],
+      ],
+    );
+
+    final descriptionWidget = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FormLeftBorderCard(
+          icon: isDisqualify ? Icons.block_outlined : Icons.lock_open_outlined,
+          iconColor: accentColor,
+          borderColor: accentColor,
+          backgroundColor: accentColor.withValues(alpha: 0.08),
+          child: leadInfoWidget,
+        ),
+        SizedBox(height: AppUICommons.mediumVerticalSpacing),
+        FormBuilder(
+          key: formKey,
+          child: FormInputField(
+            nameForm: 'lead_stage_reason_form',
+            nameTextField: 'lead_stage_reason_field',
+            // Loại bỏ thì bắt buộc nhập lý do, mở lại chỉ là ghi chú nên không bắt buộc.
+            label: isDisqualify ? 'Lý do loại bỏ' : 'Ghi chú',
+            icon: Icons.edit_note,
+            isRequired: isDisqualify,
+            maxLines: 4,
+            autoExpand: true,
+            keyboardType: TextInputType.multiline,
+            textInputAction: TextInputAction.newline,
+            maxLength: 500,
+            validator: isDisqualify
+                ? FormBuilderValidators.compose([
+                    FormBuilderValidators.required(
+                      errorText: 'Vui lòng nhập lý do loại bỏ',
+                    ),
+                    FormBuilderValidators.minLength(
+                      3,
+                      errorText: 'Lý do phải có ít nhất 3 ký tự',
+                    ),
+                  ])
+                : null,
+          ),
+        ),
+      ],
+    );
+
+    return await BaseDialog.twoOptionVerticalDialog(
+      context: context,
+      image: Container(
+        width: 64,
+        height: 64,
+        decoration: BoxDecoration(
+          color: accentColor.withValues(alpha: 0.12),
+          shape: BoxShape.circle,
+        ),
+        child: Icon(
+          isDisqualify ? Icons.block_outlined : Icons.lock_open_outlined,
+          size: 34,
+          color: accentColor,
+        ),
+      ),
+      title: title,
+      descriptionWidget: descriptionWidget,
+      contentTopButton: confirmText,
+      colorTopButton: accentColor,
+      topButtonFunc: () {
+        final state = formKey.currentState;
+        if (state?.saveAndValidate() ?? false) {
+          // Mở lại không bắt buộc nhập → ghi chú có thể rỗng.
+          final value =
+              state!.value['lead_stage_reason_field'] as String? ?? '';
+          context.pop(value);
+        }
+      },
+      contentBottomButton: 'Huỷ bỏ',
+      colorTextBottomButton: accentColor,
+      bottomButtonFunc: () {
+        onBack(context);
+      },
+    );
+  }
+
+  /// Dialog nhập lý do / ghi chú cho thao tác chuyển giai đoạn của Lead Sale
+  /// (hoàn trả Marketing, không thành công, mở lại lead không thành công).
+  ///
+  /// Hiển thị thông tin phiếu lead (mã, công ty, Sale hiện tại) kèm ô nhập.
+  /// Trả về nội dung đã nhập khi bấm [confirmText], `null` nếu huỷ.
+  ///
+  /// - [accentColor], [icon]: màu và icon nhận diện thao tác.
+  /// - [inputLabel]: nhãn ô nhập (vd "Lý do", "Ghi chú").
+  /// - [isRequired] = true → bắt buộc nhập tối thiểu 3 ký tự.
+  static Future<String?> showLeadSaleReasonDialog({
+    required BuildContext context,
+    required String title,
+    required String confirmText,
+    required Color accentColor,
+    required IconData icon,
+    required String inputLabel,
+    bool isRequired = true,
+    String? leadCode,
+    String? companyName,
+    String? saleName,
+  }) async {
+    final formKey = GlobalKey<FormBuilderState>();
+
+    final code = (leadCode ?? '').trim();
+    final company = (companyName ?? '').trim();
+    final sale = (saleName ?? '').trim();
+    final companyLine = [
+      if (company.isNotEmpty) company,
+      if (sale.isNotEmpty) 'Sale hiện tại: $sale',
+    ].join(' - ');
+
+    final descriptionWidget = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FormLeftBorderCard(
+          icon: icon,
+          iconColor: accentColor,
+          borderColor: accentColor,
+          backgroundColor: accentColor.withValues(alpha: 0.08),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                code.isEmpty ? 'Lead' : 'Lead: $code',
+                style: AppStyles.body2.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.neutralText,
+                ),
+              ),
+              if (companyLine.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(
+                  companyLine,
+                  style: AppStyles.body2.copyWith(
+                    color: AppColors.textSecondaryColor,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        SizedBox(height: AppUICommons.mediumVerticalSpacing),
+        FormBuilder(
+          key: formKey,
+          child: FormInputField(
+            nameForm: 'lead_sale_reason_form',
+            nameTextField: 'lead_sale_reason_field',
+            label: inputLabel,
+            icon: Icons.edit_note,
+            isRequired: isRequired,
+            maxLines: 4,
+            autoExpand: true,
+            keyboardType: TextInputType.multiline,
+            textInputAction: TextInputAction.newline,
+            maxLength: 500,
+            validator: isRequired
+                ? FormBuilderValidators.compose([
+                    FormBuilderValidators.required(
+                      errorText: 'Vui lòng nhập ${inputLabel.toLowerCase()}',
+                    ),
+                    FormBuilderValidators.minLength(
+                      3,
+                      errorText: '$inputLabel phải có ít nhất 3 ký tự',
+                    ),
+                  ])
+                : null,
+          ),
+        ),
+      ],
+    );
+
+    return await BaseDialog.twoOptionVerticalDialog(
+      context: context,
+      image: Container(
+        width: 64,
+        height: 64,
+        decoration: BoxDecoration(
+          color: accentColor.withValues(alpha: 0.12),
+          shape: BoxShape.circle,
+        ),
+        child: Icon(icon, size: 34, color: accentColor),
+      ),
+      title: title,
+      descriptionWidget: descriptionWidget,
+      contentTopButton: confirmText,
+      colorTopButton: accentColor,
+      topButtonFunc: () {
+        final state = formKey.currentState;
+        if (state?.saveAndValidate() ?? false) {
+          final value = state!.value['lead_sale_reason_field'] as String? ?? '';
+          context.pop(value.trim());
+        }
+      },
+      contentBottomButton: 'Huỷ bỏ',
+      colorTextBottomButton: accentColor,
+      bottomButtonFunc: () {
+        onBack(context);
+      },
+    );
   }
 
   static Future<void> showCancelBooking({
@@ -1309,6 +1999,33 @@ class DialogService {
     );
   }
 
+  /// Hiển thị thông báo quy định điền giờ hành chính / giờ OT.
+  /// Dùng cho màn tạo báo cáo để nhắc người dùng không cộng dồn giờ OT
+  /// vào ô "Số giờ".
+  static Future<void> showNotificationWorkingHoursRule({
+    required BuildContext context,
+    VoidCallback? onConfirm,
+  }) {
+    return BaseDialog.oneOptionDialog(
+      context: context,
+      image: const Icon(
+        Icons.schedule_outlined,
+        size: 44,
+        color: AppColors.primaryERP,
+      ),
+      title: 'Quy định điền giờ',
+      descriptionWidget: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: const TechHoursRuleContent(),
+      ),
+      contentButton: 'Đã hiểu',
+      onTapFunc: () {
+        onBack(context);
+        onConfirm?.call();
+      },
+    );
+  }
+
   static Future<Map<String, dynamic>?> showApproveTask({
     required BuildContext context,
     String title = 'Xác nhận duyệt công việc',
@@ -1323,14 +2040,20 @@ class DialogService {
 
     await BaseDialog.twoOptionVerticalDialog(
       context: context,
-      image: const Icon(Icons.check_circle_outline, size: 64, color: AppColors.stateSuccessColor),
+      image: const Icon(
+        Icons.check_circle_outline,
+        size: 64,
+        color: AppColors.stateSuccessColor,
+      ),
       title: title,
       descriptionWidget: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             'Đánh giá hoàn thành',
-            style: AppStyles.body2.copyWith(color: AppColors.textSecondaryColor),
+            style: AppStyles.body2.copyWith(
+              color: AppColors.textSecondaryColor,
+            ),
           ),
           SizedBox(height: AppUICommons.smallVerticalSpacing),
           StatefulBuilder(
@@ -1365,7 +2088,9 @@ class DialogService {
               decoration: InputDecoration(
                 labelText: isCommentRequired ? 'Nhận xét *' : 'Nhận xét',
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppUICommons.mediumRadius),
+                  borderRadius: BorderRadius.circular(
+                    AppUICommons.mediumRadius,
+                  ),
                 ),
               ),
               maxLines: 3,

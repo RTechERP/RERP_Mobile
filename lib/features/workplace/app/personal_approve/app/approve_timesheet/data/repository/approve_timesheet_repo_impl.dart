@@ -60,6 +60,26 @@ class ApproveTimesheetRepoImpl implements ApproveTimesheetRepo {
     }
   }
 
+  // Call API lấy số lượng phiếu chờ duyệt theo từng loại (badge menu "Duyệt công")
+  @override
+  Future<Either<BaseError, List<ApproveTimesheetQuantity>>>
+  getApproveQuantityByType({required int employeeId}) async {
+    try {
+      final res = await _service.getApproveQuantityByType(employeeId: employeeId);
+      if (res.status == 1 && res.data != null) {
+        return right(res.data!);
+      } else {
+        return left(
+          BaseError.httpInternalServerError(
+            res.message ?? 'Lấy số lượng phiếu cần duyệt thất bại',
+          ),
+        );
+      }
+    } on DioException catch (e) {
+      return left(e.baseError);
+    }
+  }
+
   // Duyệt / huỷ duyệt / từ chối hàng loạt (Senior)
   @override
   Future<Either<BaseError, bool>> approveSenior({

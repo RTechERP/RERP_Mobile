@@ -10,6 +10,7 @@ class AppVersion with _$AppVersion {
   const factory AppVersion({
     @JsonKey(name: 'ID') required int id,
     @JsonKey(name: 'MinSupportedVersion') String? minSupportedVersion,
+    @JsonKey(name: 'Content') String? content,
   }) = _AppVersion;
 
   factory AppVersion.fromJson(Map<String, dynamic> json) =>

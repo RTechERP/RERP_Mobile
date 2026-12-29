@@ -73,9 +73,13 @@ class _WorkPlaceScreenState
     final deptId = user.departmentId;
     final posId = user.positionId;
 
-    if (roles.contains(AppRole.tech) && employeeId != 271 ||
-        roles.contains(AppRole.agv) ||
-        roles.contains(AppRole.ad)) {
+    // Phòng LRTK (departmentID = 23) dùng màn báo cáo AD riêng.
+    if (deptId == 23 || roles.contains(AppRole.ad)) {
+      return RouteNames.reportADdepart;
+    }
+
+    if ((roles.contains(AppRole.tech) && employeeId != 271) ||
+        roles.contains(AppRole.agv)) {
       return RouteNames.reportITdepart;
     }
 
@@ -256,6 +260,14 @@ class _WorkPlaceScreenState
                         route: RouteNames.report,
                         imageUrl: AppImages.app_menu_report,
                       ),
+                      AppItemModel(
+                        id: 'borrow_history',
+                        iconCodePoint:
+                            Icons.history_toggle_off_outlined.codePoint,
+                        name: 'Lịch sử mượn',
+                        route: RouteNames.borrowHistory,
+                        imageUrl: AppImages.warehouse_history,
+                      ),
                     ],
                   ),
 
@@ -263,7 +275,6 @@ class _WorkPlaceScreenState
 
                   WpActionCard(
                     onItemTap: (item) {
-
                       // Personal Approve: route đã được WorkspaceBloc resolve sẵn
                       // lúc load workspace (theo permission Senior N85).
                       // Bấm là vào thẳng, không gọi API, không show processing.
@@ -314,7 +325,7 @@ class _WorkPlaceScreenState
                           iconCodePoint: Icons.approval_outlined.codePoint,
                           name: 'applications.personal_approve'.tr(),
                           // route trống - sẽ resolve ngay khi tap
-                          // imageUrl: AppImages.app_menu_week_plan,
+                          imageUrl: AppImages.warehouse_approval,
                         ),
                       // AppItemModel(
                       //   id: 'stock',
@@ -343,13 +354,23 @@ class _WorkPlaceScreenState
                       //   route: RouteNames.projectMenu,
                       //   imageUrl: AppImages.project,
                       // ),
-
                       AppItemModel(
                         id: 'signature',
                         iconCodePoint: Icons.assignment.codePoint,
                         name: 'Chữ ký',
                         route: RouteNames.signature,
                         imageUrl: AppImages.signature,
+                      ),
+
+                      // CRM - menu trung gian: bấm "CRM" vào menu CRM,
+                      // sau đó chọn "Tổng hợp khách hàng" mới vào màn chi tiết.
+                      // Dùng icon Material sẵn có của Flutter (không imageUrl),
+                      // ActionIconTile sẽ fallback sang iconCodePoint.
+                      AppItemModel(
+                        id: 'crm',
+                        iconCodePoint: Icons.groups_2_outlined.codePoint,
+                        name: 'applications.crm'.tr(),
+                        route: RouteNames.crmMenu,
                       ),
                       // AppItemModel(
                       //   id: 'warehouse',
