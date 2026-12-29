@@ -72,8 +72,8 @@ const _kBookingGnSubMenus = <_PersonalApproveBookingGnSubMenu>[
   ),
   _PersonalApproveBookingGnSubMenu(
     queryType: 'payment',
-    icon: Icons.request_quote_outlined,
-    title: 'Duyệt ĐNTT',
+    label: 'Duyệt ĐNTT',
+    imageUrl: AppImages.reg_general_contract,
   ),
 ];
 

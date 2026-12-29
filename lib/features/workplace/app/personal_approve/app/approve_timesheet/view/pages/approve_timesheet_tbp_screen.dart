@@ -11,6 +11,8 @@ import '../../../../../../../../common/utils/snack_bar_helper.dart';
 import '../../../../../../../../common/widgets/date_range_picker.dart';
 import '../../../../../../../../routes/route_names.dart';
 import '../../../../../../../auth/data/repository/auth_repository.dart';
+import '../../../../view/pages/personal_approve_timesheet_menu_screen.dart';
+
 import '../../data/datasource/models/approve_timesheet_model.dart';
 import '../bloc/approve_timesheet_bloc.dart';
 import '../widgets/approve_timesheet_section.dart';
@@ -119,9 +121,17 @@ class _ApproveTimesheetTbpScreenState
   Widget renderUI(BuildContext context) {
     return BaseScaffold(
       appBar: AppBarCommon(
-        title: Text(
-          'TBP duyệt',
-          style: AppStyles.headingTitle2,
+        centerTitle: false,
+        title: blocBuilder(
+          (context, state) {
+            final label = widget.initialTType != null
+                ? personalApproveTimesheetLabelOf(widget.initialTType!)
+                : null;
+            return Text(
+              label != null ? '$label (${state.totalCount})' : 'Đơn cần duyệt (${state.totalCount})',
+              style: AppStyles.headingTitle2,
+            );
+          },
         ),
         onBackTap: () => onBack(context),
         actions: [
@@ -297,14 +307,9 @@ class _ApproveTimesheetTbpScreenState
           tType: g.tType,
           count: g.items.length,
           items: g.items,
-          isGroupAllSelected: state.isGroupAllSelected(g.tType),
-          isGroupSomeSelected: state.isGroupSomeSelected(g.tType),
           selectedIds: state.selectedIds,
           showSeniorStage: false,
-          onToggleGroup: () => bloc.add(
-            ApproveTimesheetEvent.toggleSelectGroup(g.tType),
-          ),
-          onItemTap: (item) {},
+          onItemTap: (item) => _openDetail(item),
           onItemCheckboxTap: (item) => _toggleSelection(item),
         );
       },

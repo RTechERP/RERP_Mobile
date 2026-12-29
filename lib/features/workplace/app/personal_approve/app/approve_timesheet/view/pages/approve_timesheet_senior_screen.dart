@@ -9,6 +9,7 @@ import '../../../../../../../../common/utils/dialog/dialog_service.dart';
 import '../../../../../../../../common/utils/navigation/navigation_utils.dart';
 import '../../../../../../../../common/widgets/date_range_picker.dart';
 import '../../../../../../../../routes/route_names.dart';
+import '../../../../view/pages/personal_approve_timesheet_menu_screen.dart';
 import '../../data/datasource/models/approve_timesheet_model.dart';
 import '../bloc/approve_timesheet_bloc.dart';
 import '../widgets/approve_timesheet_section.dart';
@@ -40,9 +41,20 @@ class _ApproveTimesheetSeniorScreenState
   Widget renderUI(BuildContext context) {
     return BaseScaffold(
       appBar: AppBarCommon(
-        title: Text(
-          'Senior duyệt',
-          style: AppStyles.headingTitle2,
+        title: blocBuilder(
+          (context, state) {
+            // Khi user lọc đúng 1 loại phiếu → hiện tên loại đó;
+            // xem tất cả → "Duyệt công" khớp với mục menu gốc.
+            final label = state.filteredTTypes.length == 1
+                ? personalApproveTimesheetLabelOf(
+                    state.filteredTTypes.first,
+                  )
+                : null;
+            return Text(
+              label != null ? '$label (${state.totalCount})' : 'Duyệt công (${state.totalCount})',
+              style: AppStyles.headingTitle2,
+            );
+          },
         ),
         onBackTap: () => onBack(context),
         actions: [
@@ -226,12 +238,7 @@ class _ApproveTimesheetSeniorScreenState
           tType: g.tType,
           count: g.items.length,
           items: g.items,
-          isGroupAllSelected: state.isGroupAllSelected(g.tType),
-          isGroupSomeSelected: state.isGroupSomeSelected(g.tType),
           selectedIds: state.selectedIds,
-          onToggleGroup: () => bloc.add(
-            ApproveTimesheetEvent.toggleSelectGroup(g.tType),
-          ),
           onItemTap: (item) => _openDetail(item),
           onItemCheckboxTap: (item) => _toggleSelection(item),
         );

@@ -25,9 +25,17 @@ import '../widgets/approve_timesheet_pipeline_status.dart';
 /// này dùng chung cho cả hai luồng (route detail của Senior và TBP cùng trỏ
 /// về screen này, bloc cũng nằm chung ở ShellRoute cha).
 class ApproveTimesheetDetailScreen extends StatefulWidget {
-  const ApproveTimesheetDetailScreen({super.key, required this.item});
+  const ApproveTimesheetDetailScreen({
+    super.key,
+    required this.item,
+    this.showSeniorStage = true,
+  });
 
   final ApproveTimesheetItem item;
+
+  /// Có hiển thị giai đoạn Senior trong pipeline hay không — phải khớp với
+  /// danh sách nguồn (Senior có, TBP không).
+  final bool showSeniorStage;
 
   @override
   State<ApproveTimesheetDetailScreen> createState() =>
@@ -117,10 +125,7 @@ class _ApproveTimesheetDetailScreenState
     } else if (state.status == BaseStateStatus.failed) {
       setState(() => _awaitingResult = false);
       if (mounted && (state.message ?? '').isNotEmpty) {
-        DialogService.showToastFailed(
-          context: context,
-          mess: state.message!,
-        );
+        DialogService.showToastFailed(context: context, mess: state.message!);
       }
     }
   }
@@ -140,12 +145,13 @@ class _ApproveTimesheetDetailScreenState
 
   @override
   Widget build(BuildContext context) {
-    final detailLines = ApproveTimesheetContentParser.parse(widget.item.noiDung);
+    final detailLines = ApproveTimesheetContentParser.parse(
+      widget.item.noiDung,
+    );
 
     return BlocListener<ApproveTimesheetBloc, ApproveTimesheetState>(
       listenWhen: (prev, curr) =>
-          prev.status != curr.status ||
-          prev.message != curr.message,
+          prev.status != curr.status || prev.message != curr.message,
       listener: _onBlocChange,
       child: BaseScaffold(
         appBar: AppBarCommon(
@@ -165,11 +171,15 @@ class _ApproveTimesheetDetailScreenState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _PipelineCard(item: widget.item),
+                    _PipelineCard(
+                      item: widget.item,
+                      showSeniorStage: widget.showSeniorStage,
+                    ),
                     const SizedBox(height: 16),
                     _EmployeeCard(item: widget.item),
                     const SizedBox(height: 16),
-                    if (detailLines.isNotEmpty) _ContentCard(lines: detailLines),
+                    if (detailLines.isNotEmpty)
+                      _ContentCard(lines: detailLines),
                     if (detailLines.isNotEmpty) const SizedBox(height: 16),
                     if ((widget.item.reason ?? '').trim().isNotEmpty)
                       _ReasonCard(reason: widget.item.reason!),
@@ -204,12 +214,14 @@ class _ApproveTimesheetDetailScreenState
                       ),
                     if ((widget.item.reasonDeciline ?? '').trim().isNotEmpty)
                       const SizedBox(height: 16),
-                    if (widget.item.checkIn != null || widget.item.checkOut != null)
+                    if (widget.item.checkIn != null ||
+                        widget.item.checkOut != null)
                       _CheckTimeCard(
                         checkIn: widget.item.checkIn,
                         checkOut: widget.item.checkOut,
                       ),
-                    if (widget.item.checkIn != null || widget.item.checkOut != null)
+                    if (widget.item.checkIn != null ||
+                        widget.item.checkOut != null)
                       const SizedBox(height: 16),
                     if (_hasFile)
                       ApproveTimesheetFileAttachment(
@@ -290,9 +302,7 @@ class _ActionBar extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border(
-          top: BorderSide(color: Colors.grey.shade200, width: 1),
-        ),
+        border: Border(top: BorderSide(color: Colors.grey.shade200, width: 1)),
       ),
       child: Row(
         children: [
@@ -352,15 +362,16 @@ class _ActionBar extends StatelessWidget {
 // ===== Header cards =====
 
 class _PipelineCard extends StatelessWidget {
-  const _PipelineCard({required this.item});
+  const _PipelineCard({required this.item, required this.showSeniorStage});
 
   final ApproveTimesheetItem item;
+  final bool showSeniorStage;
 
   @override
   Widget build(BuildContext context) {
     return FormCard(
       title: 'Quy trình duyệt',
-      child: _Pipeline(item: item),
+      child: _Pipeline(item: item, showSeniorStage: showSeniorStage),
     );
   }
 }
@@ -567,9 +578,7 @@ class _InfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return FormCard(
       title: title,
-      actions: [
-        Icon(icon, size: 18, color: iconColor),
-      ],
+      actions: [Icon(icon, size: 18, color: iconColor)],
       child: Text(
         body,
         style: const TextStyle(
@@ -618,7 +627,8 @@ class _InfoRow extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 value,
-                style: valueStyle ??
+                style:
+                    valueStyle ??
                     const TextStyle(
                       fontSize: 14,
                       color: AppColors.heading,
@@ -636,9 +646,10 @@ class _InfoRow extends StatelessWidget {
 // ===== Pipeline =====
 
 class _Pipeline extends StatelessWidget {
-  const _Pipeline({required this.item});
+  const _Pipeline({required this.item, required this.showSeniorStage});
 
   final ApproveTimesheetItem item;
+  final bool showSeniorStage;
 
   @override
   Widget build(BuildContext context) {
@@ -649,13 +660,38 @@ class _Pipeline extends StatelessWidget {
         children: [
           Row(
             children: [
-              _Stage(label: 'Senior', state: stages.senior),
-              _Connector(approved: stages.senior == ApproveTimesheetStageState.approved),
-              _Stage(label: 'HR', state: stages.hr),
-              _Connector(approved: stages.hr == ApproveTimesheetStageState.approved),
-              _Stage(label: 'TBP', state: stages.tbp),
-              _Connector(approved: stages.tbp == ApproveTimesheetStageState.approved),
-              _Stage(label: 'BGD', state: stages.bgd),
+              if (showSeniorStage && stages.hasSenior) ...[
+                _Stage(
+                  label: 'Senior',
+                  state: stages.senior,
+                  statusText: item.isSeniorApprovedText,
+                ),
+                _Connector(
+                  approved:
+                      stages.senior == ApproveTimesheetStageState.approved,
+                ),
+              ],
+              _Stage(
+                label: 'TBP',
+                state: stages.tbp,
+                statusText: item.statusText,
+              ),
+              _Connector(
+                approved: stages.tbp == ApproveTimesheetStageState.approved,
+              ),
+              _Stage(
+                label: 'HR',
+                state: stages.hr,
+                statusText: item.statusHRText,
+              ),
+              _Connector(
+                approved: stages.hr == ApproveTimesheetStageState.approved,
+              ),
+              _Stage(
+                label: 'BGD',
+                state: stages.bgd,
+                statusText: item.statusBGDText,
+              ),
             ],
           ),
         ],
@@ -665,10 +701,23 @@ class _Pipeline extends StatelessWidget {
 }
 
 class _Stage extends StatelessWidget {
-  const _Stage({required this.label, required this.state});
+  const _Stage({required this.label, required this.state, this.statusText});
 
   final String label;
   final ApproveTimesheetStageState state;
+  final String? statusText;
+
+  String get _statusText {
+    final text = (statusText ?? '').trim();
+    if (text.isEmpty || text == '0' || text == '-1') {
+      return state == ApproveTimesheetStageState.approved
+          ? 'Đã duyệt'
+          : state == ApproveTimesheetStageState.declined
+          ? 'Không duyệt'
+          : 'Chờ duyệt';
+    }
+    return text;
+  }
 
   bool get isApproved => state == ApproveTimesheetStageState.approved;
   bool get isDeclined => state == ApproveTimesheetStageState.declined;
@@ -687,44 +736,47 @@ class _Stage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 32,
-          height: 32,
-          decoration: BoxDecoration(
-            color: isPending
-                ? AppColors.stateWarningColor.withValues(alpha: 0.1)
-                : _color.withValues(alpha: 0.15),
-            shape: BoxShape.circle,
-            border: Border.all(color: _color, width: 1.5),
-          ),
-          child: Center(
-            child: isApproved
-                ? Icon(Icons.check, size: 16, color: _color)
-                : isDeclined
-                    ? Icon(Icons.close, size: 16, color: _color)
-                    : Text(
-                        label,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: _color,
-                        ),
+    return Tooltip(
+      message: '$label - $_statusText',
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              color: isPending
+                  ? AppColors.stateWarningColor.withValues(alpha: 0.1)
+                  : _color.withValues(alpha: 0.15),
+              shape: BoxShape.circle,
+              border: Border.all(color: _color, width: 1.5),
+            ),
+            child: Center(
+              child: isApproved
+                  ? Icon(Icons.check, size: 16, color: _color)
+                  : isDeclined
+                  ? Icon(Icons.close, size: 16, color: _color)
+                  : Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: _color,
                       ),
+                    ),
+            ),
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-            color: _color,
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+              color: _color,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -848,8 +900,9 @@ class _ContentLineText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text =
-        line.label.isEmpty ? line.value : '${line.label}: ${line.value}';
+    final text = line.label.isEmpty
+        ? line.value
+        : '${line.label}: ${line.value}';
     return Text(
       text,
       style: TextStyle(

@@ -27,12 +27,14 @@ ApproveTimesheetStageState resolveApproveTimesheetStageState({
 }) {
   if (useTextAsSourceOfTruth) {
     final text = (statusText ?? '').trim().toLowerCase();
-    final textIndicatesApproved = text.contains('đã duyệt') ||
+    final textIndicatesApproved =
+        text.contains('đã duyệt') ||
         text.contains('da duyet') ||
         text.contains('phê duyệt') ||
         text.contains('phe duyet') ||
         text.contains('approved');
-    final textIndicatesDeclined = text.contains('từ chối') ||
+    final textIndicatesDeclined =
+        text.contains('từ chối') ||
         text.contains('tu choi') ||
         text.contains('không duyệt') ||
         text.contains('khong duyet') ||
@@ -66,6 +68,7 @@ class ApproveTimesheetStages {
     required this.hr,
     required this.tbp,
     required this.bgd,
+    this.approvedSeniorName,
   });
 
   final ApproveTimesheetStageState senior;
@@ -73,8 +76,15 @@ class ApproveTimesheetStages {
   final ApproveTimesheetStageState tbp;
   final ApproveTimesheetStageState bgd;
 
+  final String? approvedSeniorName;
+
+  /// Phiếu có Senior duyệt hay không — `ApprovedSeniorName` rỗng/null nghĩa là
+  /// workflow không có Senior, ẩn hẳn stage Senior dù text báo "Đã duyệt".
+  bool get hasSenior => (approvedSeniorName ?? '').trim().isNotEmpty;
+
   factory ApproveTimesheetStages.fromItem(ApproveTimesheetItem item) {
     return ApproveTimesheetStages(
+      approvedSeniorName: item.approvedSeniorName,
       senior: resolveApproveTimesheetStageState(
         statusValue: item.isSeniorApproved,
         declineValue: item.decilineApproveSenior,

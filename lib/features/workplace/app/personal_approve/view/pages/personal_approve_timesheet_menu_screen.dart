@@ -201,6 +201,15 @@ const _kPersonalApproveSubMenus = <_PersonalApproveSubMenu>[
   ),
 ];
 
+/// Nhãn mục menu Duyệt công theo `tType` — dùng để hiển thị tiêu đề
+/// màn duyệt khớp với mục người dùng vừa chọn.
+String? personalApproveTimesheetLabelOf(int tType) {
+  for (final menu in _kPersonalApproveSubMenus) {
+    if (menu.tType == tType) return menu.label;
+  }
+  return null;
+}
+
 /// Mô tả 1 mục con của menu Duyệt công.
 ///
 /// Kế thừa từ [IconGridItem] để dùng chung widget `IconGrid` với màn

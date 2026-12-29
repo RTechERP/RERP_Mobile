@@ -15,10 +15,7 @@ class ApproveTimesheetSection extends StatelessWidget {
     required this.tType,
     required this.count,
     required this.items,
-    required this.isGroupAllSelected,
-    required this.isGroupSomeSelected,
     required this.selectedIds,
-    required this.onToggleGroup,
     required this.onItemTap,
     required this.onItemCheckboxTap,
     this.showSeniorStage = true,
@@ -28,10 +25,7 @@ class ApproveTimesheetSection extends StatelessWidget {
   final int tType;
   final int count;
   final List<ApproveTimesheetItem> items;
-  final bool isGroupAllSelected;
-  final bool isGroupSomeSelected;
   final Set<int> selectedIds;
-  final VoidCallback onToggleGroup;
   final bool showSeniorStage;
 
   /// Tap vào phần thân card (trừ checkbox) — thường dùng để mở chi tiết.
@@ -64,9 +58,6 @@ class ApproveTimesheetSection extends StatelessWidget {
           _SectionHeader(
             typeText: typeText,
             count: count,
-            isAllSelected: isGroupAllSelected,
-            isSomeSelected: isGroupSomeSelected,
-            onToggle: onToggleGroup,
           ),
           const Divider(
             height: 1,
@@ -116,16 +107,10 @@ class _SectionHeader extends StatelessWidget {
   const _SectionHeader({
     required this.typeText,
     required this.count,
-    required this.isAllSelected,
-    required this.isSomeSelected,
-    required this.onToggle,
   });
 
   final String typeText;
   final int count;
-  final bool isAllSelected;
-  final bool isSomeSelected;
-  final VoidCallback onToggle;
 
   @override
   Widget build(BuildContext context) {
@@ -137,12 +122,6 @@ class _SectionHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          _GroupCheckBox(
-            isAll: isAllSelected,
-            isSome: isSomeSelected,
-            onTap: onToggle,
-          ),
-          const SizedBox(width: 8),
           Container(
             width: 3,
             height: 16,
@@ -186,55 +165,6 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-class _GroupCheckBox extends StatelessWidget {
-  const _GroupCheckBox({
-    required this.isAll,
-    required this.isSome,
-    required this.onTap,
-  });
-
-  final bool isAll;
-  final bool isSome;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final filled = isAll || isSome;
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        width: 24,
-        height: 24,
-        decoration: BoxDecoration(
-          color: filled ? AppColors.primaryERP : Colors.transparent,
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(
-            color: filled
-                ? AppColors.primaryERP
-                : AppColors.primaryERP.withValues(alpha: 0.4),
-            width: 1.5,
-          ),
-        ),
-        child: Center(
-          child: isAll
-              ? const Icon(Icons.check, size: 16, color: Colors.white)
-              : isSome
-                  ? Container(
-                      width: 10,
-                      height: 2,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(1),
-                      ),
-                    )
-                  : const SizedBox.shrink(),
-        ),
-      ),
-    );
-  }
-}
-
 // ====================================================================
 // Card
 // ====================================================================
@@ -273,13 +203,17 @@ class ApproveTimesheetCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(10),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.primaryERP.withValues(alpha: 0.05) : Colors.white,
+            color: isSelected
+                ? AppColors.primaryERP.withValues(alpha: 0.05)
+                : Colors.white,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: AppColors.primaryERP,
-              width: 1.2,
+              color: isSelected
+                  ? AppColors.primaryERP
+                  : AppColors.borderColor,
+              width: isSelected ? 1.4 : 1,
             ),
           ),
           child: Column(
@@ -433,23 +367,30 @@ class _CheckBox extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 120),
-        width: 24,
-        height: 24,
-        decoration: BoxDecoration(
-          color: checked ? AppColors.primaryERP : Colors.transparent,
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(
-            color: checked
-                ? AppColors.primaryERP
-                : AppColors.gray.withValues(alpha: 0.6),
-            width: 1.5,
+      child: Container(
+        width: 36,
+        height: 36,
+        color: Colors.transparent,
+        child: Center(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 120),
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(
+              color: checked ? AppColors.primaryERP : Colors.transparent,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(
+                color: checked
+                    ? AppColors.primaryERP
+                    : AppColors.gray.withValues(alpha: 0.6),
+                width: 1.5,
+              ),
+            ),
+            child: checked
+                ? const Icon(Icons.check, size: 16, color: Colors.white)
+                : const SizedBox.shrink(),
           ),
         ),
-        child: checked
-            ? const Icon(Icons.check, size: 16, color: Colors.white)
-            : const SizedBox.shrink(),
       ),
     );
   }
@@ -475,7 +416,7 @@ class _Pipeline extends StatelessWidget {
     // - TBP duyệt:    TBP - HR - BGĐ (bỏ Senior — TBP chỉ quan tâm stage
     //   còn lại trong quy trình duyệt của mình).
     final stageConfigs = <_StageConfig>[
-      if (showSeniorStage)
+      if (showSeniorStage && stages.hasSenior)
         _StageConfig(
           label: 'Senior',
           state: stages.senior,

@@ -1823,7 +1823,7 @@ class AppRouter {
                   if (extra is (ApproveTimesheetItem, ApproveTimesheetRole)) {
                     return ApproveTimesheetDetailScreen(
                       item: extra.$1,
-                      // role: extra.$2,
+                      showSeniorStage: extra.$2 == ApproveTimesheetRole.senior,
                     );
                   }
                   return Scaffold(
@@ -1847,7 +1847,7 @@ class AppRouter {
                   if (extra is (ApproveTimesheetItem, ApproveTimesheetRole)) {
                     return ApproveTimesheetDetailScreen(
                       item: extra.$1,
-                      // role: extra.$2,
+                      showSeniorStage: extra.$2 == ApproveTimesheetRole.senior,
                     );
                   }
                   return Scaffold(
