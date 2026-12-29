@@ -6,14 +6,11 @@ import '../../data/datasource/models/approve_timesheet_model.dart';
 import 'approve_timesheet_content_parser.dart';
 import 'approve_timesheet_pipeline_status.dart';
 
-/// 1 section = 1 khung việc chứa header (TypeText + count + chọn tất cả nhóm)
-/// và danh sách item.
+/// 1 section = 1 nhóm phiếu (theo `TType`), gồm các card xếp dọc cách nhau.
+/// Tiêu đề nhóm và số phiếu đã có ở `ListHeader`, nên section không vẽ header.
 class ApproveTimesheetSection extends StatelessWidget {
   const ApproveTimesheetSection({
     super.key,
-    required this.typeText,
-    required this.tType,
-    required this.count,
     required this.items,
     required this.selectedIds,
     required this.onItemTap,
@@ -21,9 +18,6 @@ class ApproveTimesheetSection extends StatelessWidget {
     this.showSeniorStage = true,
   });
 
-  final String typeText;
-  final int tType;
-  final int count;
   final List<ApproveTimesheetItem> items;
   final Set<int> selectedIds;
   final bool showSeniorStage;
@@ -36,131 +30,21 @@ class ApproveTimesheetSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: AppColors.primaryERP.withValues(alpha: 0.18),
-          width: 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.heading.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < items.length; i++) ...[
+          if (i > 0) const SizedBox(height: 10),
+          ApproveTimesheetCard(
+            item: items[i],
+            isSelected: items[i].id != null &&
+                selectedIds.contains(items[i].id),
+            showSeniorStage: showSeniorStage,
+            onTap: () => onItemTap(items[i]),
+            onCheckboxTap: () => onItemCheckboxTap(items[i]),
           ),
         ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _SectionHeader(
-            typeText: typeText,
-            count: count,
-          ),
-          const Divider(
-            height: 1,
-            thickness: 1,
-            color: AppColors.borderColor,
-          ),
-          for (var i = 0; i < items.length; i++) ...[
-            if (i > 0)
-              const Divider(
-                height: 1,
-                thickness: 1,
-                color: AppColors.borderColor,
-              ),
-            _ItemInSection(
-              child: ApproveTimesheetCard(
-                item: items[i],
-                isSelected: items[i].id != null &&
-                    selectedIds.contains(items[i].id),
-                showSeniorStage: showSeniorStage,
-                onTap: () => onItemTap(items[i]),
-                onCheckboxTap: () => onItemCheckboxTap(items[i]),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// Bọc card bên trong section: padding để card con tách khỏi header / divider.
-class _ItemInSection extends StatelessWidget {
-  const _ItemInSection({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
-      child: child,
-    );
-  }
-}
-
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({
-    required this.typeText,
-    required this.count,
-  });
-
-  final String typeText;
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      decoration: BoxDecoration(
-        color: AppColors.primaryERP.withValues(alpha: 0.05),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 3,
-            height: 16,
-            decoration: BoxDecoration(
-              color: AppColors.primaryERP,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              typeText,
-              style: const TextStyle(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w700,
-                color: AppColors.heading,
-              ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              color: AppColors.primaryERP.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Text(
-              '$count',
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: AppColors.primaryERP,
-              ),
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -169,8 +53,8 @@ class _SectionHeader extends StatelessWidget {
 // Card
 // ====================================================================
 
-/// Card phân khu rõ ràng: header (checkbox + pipeline + tên NV), body (nội dung),
-/// footer (lý do + thời gian).
+/// Card phân khu rõ ràng: statusChip ở đầu, hàng nhân sự (checkbox + mã/tên NV),
+/// body (nội dung), footer (lý do).
 ///
 /// Tap vào **checkbox** → gọi [onCheckboxTap] (dùng để toggle chọn).
 /// Tap vào phần còn lại của card → gọi [onTap] (mặc định mở chi tiết).
@@ -196,6 +80,7 @@ class ApproveTimesheetCard extends StatelessWidget {
     final reasonTrim = (item.reason ?? '').trim();
     final hasContent = detailLines.isNotEmpty;
     final hasReason = reasonTrim.isNotEmpty;
+    final registerDate = item.ngayDangKy;
 
     return Material(
       color: Colors.transparent,
@@ -203,7 +88,6 @@ class ApproveTimesheetCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(10),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           decoration: BoxDecoration(
             color: isSelected
                 ? AppColors.primaryERP.withValues(alpha: 0.05)
@@ -215,21 +99,34 @@ class ApproveTimesheetCard extends StatelessWidget {
                   : AppColors.borderColor,
               width: isSelected ? 1.4 : 1,
             ),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.heading.withValues(alpha: 0.04),
+                blurRadius: 6,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _CardHeader(
+              _StatusHeader(
+                item: item,
+                showSeniorStage: showSeniorStage,
+              ),
+              _EmployeeRow(
                 item: item,
                 isSelected: isSelected,
                 onCheckboxTap: onCheckboxTap,
-                showSeniorStage: showSeniorStage,
               ),
               if (hasContent) ...[
-                const Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: AppColors.borderColor,
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(12, 4, 12, 4),
+                  child: Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: AppColors.borderColor,
+                  ),
                 ),
                 _ContentBlock(
                   lines: detailLines,
@@ -237,13 +134,33 @@ class ApproveTimesheetCard extends StatelessWidget {
                 ),
               ],
               if (hasReason) ...[
-                const Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: AppColors.borderColor,
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(12, 4, 12, 4),
+                  child: Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: AppColors.borderColor,
+                  ),
                 ),
                 _ReasonBlock(reason: reasonTrim),
               ],
+              if (registerDate != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 2, 12, 10),
+                  child: Align(
+                    alignment: Alignment.bottomRight,
+                    child: Text(
+                      'Ngày đăng ký: ${DateFormat('dd/MM/yyyy').format(registerDate)}',
+                      style: const TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.textTertiaryColor,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
@@ -252,19 +169,39 @@ class ApproveTimesheetCard extends StatelessWidget {
   }
 }
 
-// ===== Header (checkbox + pipeline + tên NV) =====
+// ===== Status header (statusChip đầu card) =====
 
-class _CardHeader extends StatelessWidget {
-  const _CardHeader({
+/// Dòng đầu card: status pipeline.
+class _StatusHeader extends StatelessWidget {
+  const _StatusHeader({
     required this.item,
-    required this.isSelected,
-    required this.onCheckboxTap,
     required this.showSeniorStage,
   });
 
   final ApproveTimesheetItem item;
-  final bool isSelected;
   final bool showSeniorStage;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+      child: _Pipeline(item: item, showSeniorStage: showSeniorStage),
+    );
+  }
+}
+
+// ===== Hàng nhân sự (checkbox + mã/tên NV) =====
+
+/// Hàng nhân sự: checkbox chọn phiếu + `Mã NV - Tên NV`.
+class _EmployeeRow extends StatelessWidget {
+  const _EmployeeRow({
+    required this.item,
+    required this.isSelected,
+    required this.onCheckboxTap,
+  });
+
+  final ApproveTimesheetItem item;
+  final bool isSelected;
   final VoidCallback onCheckboxTap;
 
   String get _employeeLine {
@@ -277,77 +214,26 @@ class _CardHeader extends StatelessWidget {
     return '—';
   }
 
-  /// Tóm tắt thời gian để TBP nhìn nhanh: ngày đăng ký + giờ vào/ra
-  /// (nếu là loại phiếu có CheckIn/CheckOut) + ngày Senior duyệt.
-  ///
-  /// Trả về `null` khi phiếu không có bất kỳ mốc thời gian nào → header
-  /// sẽ không vẽ dòng này (giữ card gọn).
-  List<({IconData icon, String text})> get _timeMetas {
-    final metas = <({IconData icon, String text})>[];
-
-    final ngayDangKy = item.ngayDangKy;
-    if (ngayDangKy != null) {
-      metas.add((
-        icon: Icons.event_outlined,
-        text: 'Ngày: ${DateFormat('dd/MM/yyyy').format(ngayDangKy)}',
-      ));
-    }
-
-    final checkIn = (item.checkIn ?? '').trim();
-    final checkOut = (item.checkOut ?? '').trim();
-    if (checkIn.isNotEmpty || checkOut.isNotEmpty) {
-      metas.add((
-        icon: Icons.schedule,
-        text: 'Giờ: ${checkIn.isEmpty ? '—' : checkIn}'
-            ' → ${checkOut.isEmpty ? '—' : checkOut}',
-      ));
-    }
-
-    if (showSeniorStage &&
-        (item.isSeniorApproved ?? 0) == 1 &&
-        item.dateApprovedSenitor != null) {
-      metas.add((
-        icon: Icons.verified_outlined,
-        text:
-            'Senior duyệt: ${DateFormat('dd/MM/yyyy').format(item.dateApprovedSenitor!)}',
-      ));
-    }
-
-    return metas;
-  }
-
   @override
   Widget build(BuildContext context) {
-    final timeMetas = _timeMetas;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
+      padding: const EdgeInsets.fromLTRB(12, 2, 12, 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           _CheckBox(checked: isSelected, onTap: onCheckboxTap),
-          const SizedBox(width: 10),
+          const SizedBox(width: 12),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _employeeLine,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.heading,
-                    height: 1.2,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                if (timeMetas.isNotEmpty) ...[
-                  const SizedBox(height: 5),
-                  _TimeMetaRow(metas: timeMetas),
-                ],
-                const SizedBox(height: 6),
-                _Pipeline(item: item, showSeniorStage: showSeniorStage),
-              ],
+            child: Text(
+              _employeeLine,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: AppColors.heading,
+                height: 1.2,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ],
@@ -368,26 +254,26 @@ class _CheckBox extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        width: 36,
-        height: 36,
+        width: 44,
+        height: 44,
         color: Colors.transparent,
         child: Center(
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 120),
-            width: 24,
-            height: 24,
+            width: 30,
+            height: 30,
             decoration: BoxDecoration(
               color: checked ? AppColors.primaryERP : Colors.transparent,
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(7),
               border: Border.all(
                 color: checked
                     ? AppColors.primaryERP
                     : AppColors.gray.withValues(alpha: 0.6),
-                width: 1.5,
+                width: 2,
               ),
             ),
             child: checked
-                ? const Icon(Icons.check, size: 16, color: Colors.white)
+                ? const Icon(Icons.check, size: 20, color: Colors.white)
                 : const SizedBox.shrink(),
           ),
         ),
@@ -486,19 +372,34 @@ class _PipelineStage extends StatelessWidget {
     return Tooltip(
       message: '${config.label} - $_statusText',
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
         decoration: BoxDecoration(
-          color: _color.withValues(alpha: 0.15),
+          color: _color.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: _color, width: 1.2),
+          border: Border.all(color: _color.withValues(alpha: 0.45), width: 1),
         ),
-        child: Text(
-          config.label,
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w700,
-            color: _color,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 6,
+              height: 6,
+              decoration: BoxDecoration(
+                color: _color,
+                borderRadius: BorderRadius.circular(3),
+              ),
+            ),
+            const SizedBox(width: 5),
+            Text(
+              config.label,
+              style: TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w700,
+                color: _color,
+                height: 1.2,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -521,45 +422,47 @@ class _ContentBlock extends StatelessWidget {
     final border = isInvalid
         ? const Color(0xFFE6B800)
         : Colors.transparent;
-    return Container(
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: border, width: 1),
-      ),
+    final labelColor = isInvalid
+        ? const Color(0xFFB7860B)
+        : AppColors.primaryERP;
+    return Padding(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                isInvalid ? Icons.warning_amber_rounded : Icons.description_outlined,
-                size: 13,
-                color: isInvalid
-                    ? const Color(0xFFB7860B)
-                    : AppColors.primaryERP,
-              ),
-              const SizedBox(width: 5),
-              Text(
-                isInvalid ? 'Nội dung' : 'Nội dung',
-                style: TextStyle(
-                  fontSize: 10.5,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.4,
-                  color: isInvalid
-                      ? const Color(0xFFB7860B)
-                      : AppColors.primaryERP,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: border, width: 1),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  isInvalid ? Icons.warning_amber_rounded : Icons.description_outlined,
+                  size: 13,
+                  color: labelColor,
                 ),
-              ),
+                const SizedBox(width: 5),
+                Text(
+                  'Nội dung',
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.4,
+                    color: labelColor,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            for (var i = 0; i < lines.length; i++) ...[
+              if (i > 0) const SizedBox(height: 4),
+              _ContentLineText(line: lines[i]),
             ],
-          ),
-          const SizedBox(height: 6),
-          for (var i = 0; i < lines.length; i++) ...[
-            if (i > 0) const SizedBox(height: 4),
-            _ContentLineText(line: lines[i]),
           ],
-        ],
+        ),
       ),
     );
   }
@@ -578,7 +481,7 @@ class _ReasonBlock extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const _SectionLabel(icon: Icons.info_outline, text: 'Lý do'),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(
             reason,
             style: const TextStyle(
@@ -615,41 +518,6 @@ class _SectionLabel extends StatelessWidget {
             color: AppColors.primaryERP,
           ),
         ),
-      ],
-    );
-  }
-}
-
-// ===== Time meta row (ngày đăng ký, giờ vào/ra, ngày Senior duyệt) =====
-
-class _TimeMetaRow extends StatelessWidget {
-  const _TimeMetaRow({required this.metas});
-
-  final List<({IconData icon, String text})> metas;
-
-  @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 10,
-      runSpacing: 3,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        for (final m in metas)
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(m.icon, size: 12, color: AppColors.textTertiaryColor),
-              const SizedBox(width: 4),
-              Text(
-                m.text,
-                style: const TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textTertiaryColor,
-                ),
-              ),
-            ],
-          ),
       ],
     );
   }

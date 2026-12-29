@@ -11,6 +11,7 @@ import '../../../../../../../../common/utils/snack_bar_helper.dart';
 import '../../../../../../../../common/widgets/date_range_picker.dart';
 import '../../../../../../../../routes/route_names.dart';
 import '../../../../../../../auth/data/repository/auth_repository.dart';
+import '../../../../../reg_general/view/pages/rental_vehicle/view/widgets/list_header.dart';
 import '../../../../view/pages/personal_approve_timesheet_menu_screen.dart';
 
 import '../../data/datasource/models/approve_timesheet_model.dart';
@@ -128,7 +129,7 @@ class _ApproveTimesheetTbpScreenState
                 ? personalApproveTimesheetLabelOf(widget.initialTType!)
                 : null;
             return Text(
-              label != null ? '$label (${state.totalCount})' : 'Đơn cần duyệt (${state.totalCount})',
+              label ?? 'Đơn cần duyệt',
               style: AppStyles.headingTitle2,
             );
           },
@@ -296,23 +297,32 @@ class _ApproveTimesheetTbpScreenState
       return const Center(child: Text('Không có phiếu cần duyệt'));
     }
 
-    return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-      itemCount: filteredGroups.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 16),
-      itemBuilder: (context, index) {
-        final g = filteredGroups[index];
-        return ApproveTimesheetSection(
-          typeText: g.typeText,
-          tType: g.tType,
-          count: g.items.length,
-          items: g.items,
-          selectedIds: state.selectedIds,
-          showSeniorStage: false,
-          onItemTap: (item) => _openDetail(item),
-          onItemCheckboxTap: (item) => _toggleSelection(item),
-        );
-      },
+    return Column(
+      children: [
+        ListHeader(
+          total: state.totalCount,
+          dateStart: state.dateStart ?? ApproveTimesheetState.defaultDateStart(),
+          dateEnd: state.dateEnd ?? ApproveTimesheetState.defaultDateEnd(),
+          isSearching: false,
+        ),
+        Expanded(
+          child: ListView.separated(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            itemCount: filteredGroups.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 16),
+            itemBuilder: (context, index) {
+              final g = filteredGroups[index];
+              return ApproveTimesheetSection(
+                items: g.items,
+                selectedIds: state.selectedIds,
+                showSeniorStage: false,
+                onItemTap: (item) => _openDetail(item),
+                onItemCheckboxTap: (item) => _toggleSelection(item),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 
