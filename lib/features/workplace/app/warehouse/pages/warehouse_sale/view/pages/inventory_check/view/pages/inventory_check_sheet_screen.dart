@@ -273,7 +273,6 @@ class _InventoryCheckSaleSheetScreenState
       return;
     }
 
-
     final confirmCompleteError = state.confirmCompleteError;
     if (confirmCompleteError != null && confirmCompleteError.isNotEmpty) {
       context.showMessage(confirmCompleteError, type: SnackBarType.error);
@@ -895,8 +894,9 @@ class _InventoryCheckSaleSheetScreenState
     });
 
     // Vào tab sản phẩm hoặc tab vị trí: bắt đầu nghe mã quét từ phần cứng
-    // PDA. Bộ lọc trạng thái mặc định là "Chưa kiểm" (đặt sẵn khi tải phiếu)
-    // và giữ nguyên lựa chọn của người dùng nếu đã đổi.
+    // PDA. Bộ lọc trạng thái do `_onSelectLocation` đặt theo vị trí vừa chọn:
+    // vị trí đã xong mở với "Đã kiểm", chưa xong mở với "Chưa kiểm"; người
+    // dùng vẫn đổi được bằng sheet bộ lọc khi đang ở tab sản phẩm.
     if (tab == _SheetTab.products || tab == _SheetTab.locations) {
       _startScanListening();
       if (tab == _SheetTab.products) return;

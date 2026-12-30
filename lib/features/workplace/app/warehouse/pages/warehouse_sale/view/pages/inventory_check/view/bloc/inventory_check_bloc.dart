@@ -521,12 +521,21 @@ class InventoryCheckSaleBloc
 
   /// Chọn một vị trí cụ thể (hoặc "Chưa có vị trí") để lọc sản phẩm.
   ///
-  /// [name] = `null` → bỏ lọc.
+  /// [name] = `null` → bỏ lọc. Chọn vị trí cũng đặt lại bộ lọc trạng thái
+  /// cho tab sản phẩm theo tình trạng của vị trí đó: vị trí đã xong mở với
+  /// "Đã kiểm", chưa xong mở với mặc định "Chưa kiểm" (xem
+  /// [InventoryCheckSaleState.sheetFilterForLocation]) — người dùng vẫn đổi
+  /// được bằng sheet bộ lọc sau khi vào tab sản phẩm.
   Future<void> _onSelectLocation(
     Emitter<InventoryCheckSaleState> emit, {
     required String? name,
   }) async {
-    emit(state.copyWith(locationFilter: name));
+    emit(
+      state.copyWith(
+        locationFilter: name,
+        sheetFilter: state.sheetFilterForLocation(name),
+      ),
+    );
   }
 
   /// Bỏ lọc theo vị trí → xem toàn bộ sản phẩm của đợt.

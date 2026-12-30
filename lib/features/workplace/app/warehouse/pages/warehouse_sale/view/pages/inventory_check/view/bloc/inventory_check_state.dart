@@ -914,6 +914,39 @@ class InventoryCheckSaleState extends BaseBlocState {
 
   bool isCounted(InventoryCountSaleSheetItem item) => item.hasCounted;
 
+  /// Bộ lọc trạng thái nên áp dụng khi chuyển sang tab sản phẩm của [location].
+  ///
+  /// Vị trí đã xong (mọi dòng đều đã kiểm hoặc đã chốt hoàn thành, cùng tiêu
+  /// chí chip "Xong" ở tab vị trí) thì mở tab sản phẩm với bộ lọc "Đã kiểm"
+  /// để xem lại kết quả vừa đếm; vị trí chưa xong giữ mặc định "Chưa kiểm".
+  /// [location] dùng cùng giá trị với [locationFilter] (`null` = toàn bộ
+  /// phiếu trong nhóm, [kNoLocationFilter] = chưa có vị trí,
+  /// [kAnyLocationFilter] = mọi vị trí đã gán, còn lại là tên ô cụ thể).
+  /// Vị trí rỗng (không có dòng nào) coi như chưa xong.
+  InventoryCheckSaleSheetFilter sheetFilterForLocation(String? location) {
+    final bool isCompleted;
+    if (location == kNoLocationFilter) {
+      // Dùng số liệu đã loại dòng trùng rò cờ từ vị trí thật (xem
+      // [scopedNoLocationCountedItems]) thay vì đếm trực tiếp các dòng.
+      isCompleted =
+          scopedNoLocationItems > 0 &&
+          (scopedNoLocationCompletedItems >= scopedNoLocationItems ||
+              scopedNoLocationCountedItems >= scopedNoLocationItems);
+    } else {
+      final items = _productGroupScopedItems.where((item) {
+        if (location == null) return true;
+        if (location == kAnyLocationFilter) return _hasLocation(item);
+        return locationBoxesOf(item).contains(location);
+      }).toList();
+      isCompleted =
+          items.isNotEmpty &&
+          items.every((item) => isCounted(item) || item.isComplete);
+    }
+    return isCompleted
+        ? InventoryCheckSaleSheetFilter.counted
+        : InventoryCheckSaleSheetFilter.defaultFilter;
+  }
+
   /// Dòng sản phẩm có vị trí kho hay không.
   ///
   /// Dựa trên ô lưu trữ thực tế (xem [locationBoxesOf]): ưu tiên `AddressBox`,
