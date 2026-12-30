@@ -1,10 +1,13 @@
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
+import 'package:rtc_erp/di/injection.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/sale_gdn/data/datasource/models/sale_gdn_model.dart';
 
 /// Card hiển thị một dòng chi tiết sản phẩm trong phiếu xuất kho.
@@ -581,6 +584,94 @@ class _LocalPhotoThumb extends StatelessWidget {
   }
 }
 
+/// Cache bytes ảnh server theo URL để thumbnail, fullscreen viewer và
+/// sheet xoá dùng chung một lần tải (kèm token qua Dio).
+final Map<String, Future<Uint8List>> _serverImageBytesCache = {};
+
+/// Tải bytes ảnh server qua Dio của app (tự đính kèm `Authorization`
+/// qua [DioInterceptor]). Lý do không dùng `Image.network` trần:
+/// endpoint `/share/...` ở production yêu cầu token, request không
+/// header sẽ bị trả JSON/HTML lỗi thay vì file ảnh.
+Future<Uint8List> _fetchServerImageBytes(String url) {
+  return _serverImageBytesCache.putIfAbsent(url, () async {
+    try {
+      final res = await getIt<Dio>().get<Uint8List>(
+        url,
+        options: Options(responseType: ResponseType.bytes),
+      );
+      final status = res.statusCode ?? 0;
+      if (status < 200 || status >= 300) {
+        throw Exception('Tải ảnh thất bại (HTTP $status)');
+      }
+      final contentType = res.headers.value('content-type') ?? '';
+      if (contentType.contains('application/json') ||
+          contentType.contains('text/html')) {
+        throw Exception('Server không trả về file ảnh (HTTP $status)');
+      }
+      final bytes = res.data;
+      if (bytes == null || bytes.isEmpty) {
+        throw Exception('File rỗng');
+      }
+      return bytes;
+    } catch (_) {
+      _serverImageBytesCache.remove(url);
+      rethrow;
+    }
+  });
+}
+
+/// Widget hiển thị ảnh server tải bằng Dio có token.
+class _AuthenticatedNetworkImage extends StatelessWidget {
+  const _AuthenticatedNetworkImage({
+    required this.url,
+    this.width,
+    this.height,
+    this.fit = BoxFit.cover,
+    required this.loadingWidget,
+    required this.errorWidget,
+  });
+
+  final String url;
+  final double? width;
+  final double? height;
+  final BoxFit fit;
+  final Widget loadingWidget;
+  final Widget errorWidget;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Uint8List>(
+      future: _fetchServerImageBytes(url),
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          return Image.memory(
+            snapshot.data!,
+            width: width,
+            height: height,
+            fit: fit,
+          );
+        }
+        if (snapshot.hasError) return errorWidget;
+        return loadingWidget;
+      },
+    );
+  }
+}
+
+/// Placeholder ảnh lỗi dùng chung cho thumbnail server.
+Widget _brokenServerThumb() {
+  return Container(
+    width: 64,
+    height: 64,
+    color: AppColors.gray.withValues(alpha: 0.2),
+    child: Icon(
+      Icons.broken_image_outlined,
+      color: AppColors.gray,
+      size: 20,
+    ),
+  );
+}
+
 class _ServerPhotoThumb extends StatelessWidget {
   const _ServerPhotoThumb({
     required this.image,
@@ -600,36 +691,24 @@ class _ServerPhotoThumb extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         child: Stack(
           children: [
-            Image.network(
-              image.url,
+            _AuthenticatedNetworkImage(
+              url: image.url,
               width: 64,
               height: 64,
               fit: BoxFit.cover,
-              loadingBuilder: (_, child, loadingProgress) {
-                if (loadingProgress == null) return child;
-                return Container(
-                  width: 64,
-                  height: 64,
-                  color: AppColors.gray.withValues(alpha: 0.1),
-                  child: const Center(
-                    child: SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
-                  ),
-                );
-              },
-              errorBuilder: (_, _, _) => Container(
+              loadingWidget: Container(
                 width: 64,
                 height: 64,
-                color: AppColors.gray.withValues(alpha: 0.2),
-                child: Icon(
-                  Icons.broken_image_outlined,
-                  color: AppColors.gray,
-                  size: 20,
+                color: AppColors.gray.withValues(alpha: 0.1),
+                child: const Center(
+                  child: SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
                 ),
               ),
+              errorWidget: _brokenServerThumb(),
             ),
             if (isMarkedDeleted) const _MarkedDeletedOverlay(),
           ],
@@ -966,10 +1045,27 @@ class _FullScreenImageViewerState extends State<_FullScreenImageViewer> {
         ),
         builder: (context, index) {
           final path = widget.imagePaths[index];
+          if (!widget.isLocal) {
+            // Ảnh server tải bằng Dio có token (xem _fetchServerImageBytes),
+            // không dùng NetworkImage trần vì /share/ yêu cầu Authorization.
+            return PhotoViewGalleryPageOptions.customChild(
+              child: SizedBox.expand(
+                child: _AuthenticatedNetworkImage(
+                  url: path,
+                  fit: BoxFit.contain,
+                  loadingWidget: const Center(
+                    child: CircularProgressIndicator(color: Colors.white),
+                  ),
+                  errorWidget: _errorPlaceholder(),
+                ),
+              ),
+              minScale: PhotoViewComputedScale.contained,
+              maxScale: PhotoViewComputedScale.covered * 4,
+              initialScale: PhotoViewComputedScale.contained,
+            );
+          }
           return PhotoViewGalleryPageOptions(
-            imageProvider: widget.isLocal
-                ? FileImage(File(path))
-                : NetworkImage(path) as ImageProvider,
+            imageProvider: FileImage(File(path)),
             minScale: PhotoViewComputedScale.contained,
             maxScale: PhotoViewComputedScale.covered * 4,
             initialScale: PhotoViewComputedScale.contained,
@@ -1150,11 +1246,11 @@ class _BulkDeleteImageSheetState extends State<_BulkDeleteImageSheet> {
                                   errorBuilder: (_, _, _) =>
                                       _brokenThumb(),
                                 )
-                              : Image.network(
-                                  item.previewUrl,
+                              : _AuthenticatedNetworkImage(
+                                  url: item.previewUrl,
                                   fit: BoxFit.cover,
-                                  errorBuilder: (_, _, _) =>
-                                      _brokenThumb(),
+                                  loadingWidget: _brokenThumb(),
+                                  errorWidget: _brokenThumb(),
                                 ),
                         ),
                         // Selected overlay

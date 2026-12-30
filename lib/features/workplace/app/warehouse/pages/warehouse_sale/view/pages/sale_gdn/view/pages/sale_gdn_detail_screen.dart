@@ -285,15 +285,19 @@ class _SaleGdnDetailScreenState
                     : <ReadFileResponse>[];
 
                 // Tạo danh sách (url, fileId) cho server images của dòng này.
+                // Dùng ServerPath, fallback OriginPath (có file API files
+                // chỉ trả OriginPath) giống resolveLeadFileUrl ở CRM.
                 final serverImages = serverFiles
-                    .where((f) =>
-                        (f.serverPath ?? '').isNotEmpty &&
-                        (f.fileName ?? '').isNotEmpty)
-                    .map((f) => (
-                          url: _fixFileUrl(
-                              '${f.serverPath}\\${f.fileName}'),
-                          fileId: f.id,
-                        ))
+                    .map((f) {
+                      final folder = (f.serverPath ?? f.originPath ?? '').trim();
+                      final name = (f.fileName ?? '').trim();
+                      return (
+                        url: (folder.isEmpty || name.isEmpty)
+                            ? ''
+                            : _fixFileUrl('$folder\\$name'),
+                        fileId: f.id,
+                      );
+                    })
                     .where((rec) => rec.url.isNotEmpty)
                     .toList();
 
@@ -428,29 +432,21 @@ class _SaleGdnDetailScreenState
     bloc.add(const SaleGdnEvent.submitImages());
   }
 
+  /// `{BASE_URL}/share/<path sau host IP>/<FileName>`.
+  /// `BASE_URL` trong dotenv đã gồm sẵn `/api/api`, chỉ cần thêm `/share`.
   String _fixFileUrl(String? path) {
-    if (path == null || path.isEmpty) return '';
+    if (path == null || path.trim().isEmpty) return '';
+    final baseUrl = (dotenv.env['BASE_URL'] ?? '')
+        .trim()
+        .replaceFirst(RegExp(r'/$'), '');
+    if (baseUrl.isEmpty) return '';
 
-    final baseUrl = dotenv.env['BASE_URL'] ?? '';
-    final newPrefix = '${baseUrl.replaceFirst(RegExp(r'/$'), '')}/share';
+    var normalized = path.trim().replaceAll('\\', '/');
+    final ipMatch = RegExp(r'(?:\d{1,3}\.){3}\d{1,3}').firstMatch(normalized);
+    if (ipMatch != null) normalized = normalized.substring(ipMatch.end);
+    normalized = normalized.replaceFirst(RegExp(r'^/+'), '');
+    if (normalized.isEmpty) return '';
 
-    // Chuẩn hoá path: thay tất cả backslash `\` (UNC path Windows) thành
-    // forward slash `/` để URL hợp lệ với HTTP. Đồng thời thêm scheme
-    // nếu path bắt đầu bằng `//` (vd `//192.168.1.190/...` → `https://...`).
-    var normalized = path.replaceAll('\\', '/');
-    if (normalized.startsWith('//')) {
-      normalized = 'https:$normalized';
-    }
-
-    if (normalized.contains('192.168.1.190')) {
-      final relative = normalized.split('192.168.1.190').last;
-      // Đảm bảo relative path bắt đầu bằng `/`.
-      final withSlash = relative.startsWith('/') ? relative : '/$relative';
-      return '$newPrefix$withSlash';
-    }
-    if (normalized.startsWith('http://') || normalized.startsWith('https://')) {
-      return normalized;
-    }
-    return 'http://$normalized';
+    return '$baseUrl/share/${normalized.replaceAll(' ', '%20')}';
   }
 }
