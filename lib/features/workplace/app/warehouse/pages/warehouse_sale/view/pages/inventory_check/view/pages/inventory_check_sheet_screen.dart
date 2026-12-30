@@ -313,22 +313,15 @@ class _InventoryCheckSaleSheetScreenState
             /// Tải lại danh sách vị trí: gọi lại API phiếu kiểm kê để cây vị
             /// trí + số sản phẩm mỗi vị trí khớp với server (dữ liệu có thể đã
             /// thay đổi do người khác kiểm kê cùng lúc).
+            ///
+            /// Icon giữ tĩnh `refresh` kể cả đang tải — không đổi thành
+            /// spinner; lần bấm thừa khi đang tải được chặn trong
+            /// [_reloadLocations].
             if (_tab == _SheetTab.locations)
-              BlocBuilder<InventoryCheckSaleBloc, InventoryCheckSaleState>(
-                bloc: bloc,
-                buildWhen: (prev, curr) =>
-                    prev.isLoadingSheet != curr.isLoadingSheet,
-                builder: (context, state) => IconButton(
-                  icon: state.isLoadingSheet
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.refresh),
-                  tooltip: 'Tải lại danh sách vị trí',
-                  onPressed: state.isLoadingSheet ? null : _reloadLocations,
-                ),
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: 'Tải lại danh sách vị trí',
+                onPressed: _reloadLocations,
               ),
 
             /// Quét mã vị trí trên máy thường (Android / iOS); PDA đã có nút
@@ -444,17 +437,29 @@ class _InventoryCheckSaleSheetScreenState
   void _toggleSearch() {
     if (_isSearching) {
       setState(() => _isSearching = false);
-      _searchController.clear();
-      // Xoá từ khoá theo tab đang mở để không ảnh hưởng tab còn lại.
-      if (_tab == _SheetTab.productGroups) {
-        setState(() => _productGroupKeyword = '');
-      } else if (_tab == _SheetTab.locations) {
-        _applyLocationKeyword('');
-      } else {
-        bloc.add(const InventoryCheckSaleEvent.searchSheet(''));
-      }
+      _clearCurrentSearchText();
       return;
     }
+
+    _openSearchField();
+  }
+
+  /// Mở ô tìm kiếm và nạp sẵn từ khoá đang áp dụng của tab hiện tại.
+  ///
+  /// Nhờ vậy sau khi lọc bằng quét mã dự án (chưa từng mở ô tìm kiếm), bấm
+  /// Tìm kiếm hoặc bấm vào chip từ khoá là thấy ngay từ khoá cũ trong ô để
+  /// sửa / xoá, thay vì ô trống không biết đang lọc theo cái gì.
+  void _openSearchField() {
+    final currentKeyword = switch (_tab) {
+      _SheetTab.productGroups => _productGroupKeyword,
+      _SheetTab.locations => _locationKeyword,
+      _SheetTab.products => bloc.state.sheetKeyword,
+    };
+    _searchController.text = currentKeyword;
+    _searchController.selection = TextSelection(
+      baseOffset: 0,
+      extentOffset: currentKeyword.length,
+    );
 
     setState(() => _isSearching = true);
     // Mở bàn phím ngay sau khi ô nhập được dựng.
@@ -462,6 +467,22 @@ class _InventoryCheckSaleSheetScreenState
       if (!mounted) return;
       _searchFocusNode.requestFocus();
     });
+  }
+
+  /// Xoá nội dung ô tìm kiếm và bỏ từ khoá của tab đang mở.
+  ///
+  /// Không đóng ô nhập — dùng cho nút xoá (X) trong ô tìm kiếm khi người
+  /// dùng muốn bỏ lọc nhưng vẫn ở lại màn để tìm tiếp.
+  void _clearCurrentSearchText() {
+    _searchController.clear();
+    // Xoá từ khoá theo tab đang mở để không ảnh hưởng tab còn lại.
+    if (_tab == _SheetTab.productGroups) {
+      setState(() => _productGroupKeyword = '');
+    } else if (_tab == _SheetTab.locations) {
+      _applyLocationKeyword('');
+    } else {
+      bloc.add(const InventoryCheckSaleEvent.searchSheet(''));
+    }
   }
 
   /// Ô nhập tìm kiếm thay cho tiêu đề AppBar.
@@ -483,11 +504,28 @@ class _InventoryCheckSaleSheetScreenState
         hintText: switch (_tab) {
           _SheetTab.productGroups => 'Tìm nhóm sản phẩm',
           _SheetTab.locations => 'Tìm vị trí theo tên / mã',
-          _SheetTab.products => 'Tìm theo mã sản phẩm / mã nội bộ / tên',
+          _SheetTab.products => 'Tìm theo mã SP / mã nội bộ / tên / mã dự án',
         },
         hintStyle: const TextStyle(fontSize: 14, color: AppColors.gray),
         prefixIcon: const Icon(Icons.search, size: 18, color: AppColors.gray),
         prefixIconConstraints: const BoxConstraints(
+          minWidth: 34,
+          minHeight: 34,
+        ),
+        // Nút xoá ngay trong ô: bỏ từ khoá nhưng vẫn ở lại ô nhập để tìm
+        // tiếp, không phải đóng ô tìm kiếm rồi mở lại.
+        suffixIcon: ValueListenableBuilder<TextEditingValue>(
+          valueListenable: _searchController,
+          builder: (context, value, _) {
+            if (value.text.isEmpty) return const SizedBox.shrink();
+            return IconButton(
+              onPressed: _clearCurrentSearchText,
+              icon: const Icon(Icons.close, size: 18, color: AppColors.gray),
+              tooltip: 'Xoá từ khoá',
+            );
+          },
+        ),
+        suffixIconConstraints: const BoxConstraints(
           minWidth: 34,
           minHeight: 34,
         ),
@@ -541,13 +579,19 @@ class _InventoryCheckSaleSheetScreenState
 
   /// Tải lại cây danh sách vị trí của đợt kiểm kê đang xem.
   ///
-  /// Coi như mở lại màn: gửi [InventoryCheckSaleEvent.reloadSheet] (giữ phiếu cũ
-  /// trong lúc tải nên không nháy màn) và đặt lại toàn bộ trạng thái UI cục bộ
-  /// (ô tìm kiếm, từ khoá, vị trí đang chọn) về mặc định.
+  /// Coi như mở lại màn: gửi [InventoryCheckSaleEvent.reloadSheet] (xoá phiếu
+  /// cũ, hiện loading toàn màn tới khi phiếu mới về) và đặt lại toàn bộ trạng
+  /// thái UI cục bộ (ô tìm kiếm, từ khoá, vị trí đang chọn) về mặc định.
   ///
   /// Reload huỷ nháp chưa lưu (xem `_onReloadSheet`) nên phải hỏi trước khi mất
   /// số liệu người dùng vừa đếm.
   Future<void> _reloadLocations() async {
+    // Đang tải lại rồi thì bỏ qua lần bấm thừa (icon reload giữ tĩnh nên
+    // không có spinner/visual báo đang tải để người dùng tự biết).
+    if (bloc.state.isLoadingSheet || bloc.state.isSilentReloadingSheet) {
+      return;
+    }
+
     final stagedCount = bloc.state.stagedCountEdits.values
         .where((edit) => edit.hasQuantity)
         .length;
@@ -834,12 +878,28 @@ class _InventoryCheckSaleSheetScreenState
     );
   }
 
+  /// Xoá mã + tên sản phẩm đang hiển thị ở ô quét.
+  ///
+  /// Phải gọi trong `setState` (trừ khi nơi gọi đã tự setState) để ô quét
+  /// dựng lại trạng thái trống.
+  void _resetScanField() {
+    _scanController.clear();
+    _scanProductName = null;
+    _scanMatched = false;
+  }
+
   /// Chọn 1 vị trí → lọc sản phẩm theo vị trí đó rồi chuyển tab sản phẩm.
   ///
   /// [name] = `null` → xem toàn bộ sản phẩm của nhóm đang chọn.
+  ///
+  /// Đổi vị trí là đổi ngữ cảnh kiểm kê nên xoá luôn mã sản phẩm vừa quét ở
+  /// vị trí cũ — giữ lại sẽ hiển thị sản phẩm của vị trí trước dù đã sang
+  /// vị trí mới. Luồng quét sản phẩm ở vị trí khác: hàm này chạy trước rồi
+  /// `_handleScannedCode` mới fill mã của sản phẩm vừa quét lên sau.
   void _handleLocationSelected(String? name) {
     bloc.add(InventoryCheckSaleEvent.selectLocation(name));
     setState(() {
+      _resetScanField();
       _hasPickedLocation = true;
       _locationFilterLabel = switch (name) {
         null => 'Tất cả vị trí',
@@ -888,6 +948,7 @@ class _InventoryCheckSaleSheetScreenState
       }
     }
 
+    final previousTab = _tab;
     setState(() {
       _tab = tab;
       _isSearching = false;
@@ -899,16 +960,18 @@ class _InventoryCheckSaleSheetScreenState
     // dùng vẫn đổi được bằng sheet bộ lọc khi đang ở tab sản phẩm.
     if (tab == _SheetTab.products || tab == _SheetTab.locations) {
       _startScanListening();
-      if (tab == _SheetTab.products) return;
     }
 
-    // Rời khỏi tab sản phẩm → xoá nội dung mã + tên vừa quét để lần vào lại
-    // không hiển thị kết quả cũ. Chỉ dừng nghe quét khi rời cả 2 tab có quét.
-    if (tab != _SheetTab.locations) {
+    // Vào hoặc rời tab sản phẩm (kể cả chuyển vị trí qua lại) → xoá nội
+    // dung mã + tên vừa quét để không hiển thị sản phẩm của vị trí cũ.
+    // Luồng quét sản phẩm ở vị trí khác đổi vị trí qua
+    // `_handleLocationSelected` rồi mới fill mã mới lên sau nên không bị
+    // xoá mất. Chỉ dừng nghe quét khi rời cả 2 tab có quét.
+    if (previousTab == _SheetTab.products || tab == _SheetTab.products) {
+      setState(_resetScanField);
+    }
+    if (tab == _SheetTab.productGroups) {
       _stopScanListening();
-      _scanController.clear();
-      _scanProductName = null;
-      _scanMatched = false;
     }
   }
 
@@ -975,6 +1038,19 @@ class _InventoryCheckSaleSheetScreenState
           ),
         ),
 
+        /// ===== HÀNG TỪ KHOÁ ĐANG TÌM =====
+        /// Chỉ hiện khi đang lọc theo từ khóa (gõ tay / quét mã dự án): bấm
+        /// vào chip để mở lại ô tìm kiếm đã nạp sẵn từ khóa cũ mà sửa, bấm
+        /// "Xoá" để bỏ lọc ngay tại chỗ.
+        if (state.sheetKeyword.trim().isNotEmpty)
+          SliverToBoxAdapter(
+            child: _ActiveSearchBar(
+              keyword: state.sheetKeyword.trim(),
+              onTap: _openSearchField,
+              onClear: _clearSheetKeyword,
+            ),
+          ),
+
         /// ===== THANH TIÊU ĐỀ DANH SÁCH SẢN PHẨM =====
         /// Đặt ngay dưới thanh vị trí: đây là thông tin phạm vi danh sách đang
         /// xem, nên thuộc cùng cụm với vị trí thay vì chen giữa ô quét / nút
@@ -1025,7 +1101,12 @@ class _InventoryCheckSaleSheetScreenState
 
         /// ===== DANH SÁCH SẢN PHẨM =====
         if (items.isEmpty)
-          SliverToBoxAdapter(child: const _EmptyItems())
+          SliverToBoxAdapter(
+            child: _EmptyItems(
+              hasKeywordFilter: state.sheetKeyword.trim().isNotEmpty,
+              onClearKeyword: _clearSheetKeyword,
+            ),
+          )
         else
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
@@ -1323,6 +1404,23 @@ class _InventoryCheckSaleSheetScreenState
   /// "Chưa có vị trí"), hỏi xác nhận chuyển vị trí đang kiểm sang vị trí của
   /// sản phẩm đó (xem [_confirmSwitchLocation]).
   Future<void> _handleScannedCode(String code) async {
+    // Mã dự án chưa xuất (MD mục 3.1.1): quét mã dự án không mở sheet nhập
+    // số lượng mà lọc danh sách xuống các dòng thuộc dự án đó. Server không
+    // tìm `keyword` theo mã dự án nên mobile tự lọc qua `searchSheet`.
+    if (_matchesAnyProjectCode(code)) {
+      _scanController.clear();
+      setState(() {
+        _scanProductName = null;
+        _scanMatched = false;
+      });
+      bloc.add(InventoryCheckSaleEvent.searchSheet(code.trim()));
+      context.showMessage(
+        'Đã lọc sản phẩm thuộc dự án "${code.trim()}"',
+        type: SnackBarType.info,
+      );
+      return;
+    }
+
     final target = _findItemByCode(code) ?? _findItemInSheetByCode(code);
     if (target == null) {
       context.showMessage(
@@ -1493,7 +1591,7 @@ class _InventoryCheckSaleSheetScreenState
     final code = await QrBarcodeScannerPage.open(
       context,
       scanMode: ScanMode.all,
-      title: 'Quét mã sản phẩm',
+      title: 'Quét mã sản phẩm / dự án',
     );
     if (!mounted || code == null || code.trim().isEmpty) return;
     _handleScannedCode(code);
@@ -1631,6 +1729,28 @@ class _InventoryCheckSaleSheetScreenState
     return (value ?? '').trim().toLowerCase() == code;
   }
 
+  /// Mã vừa quét có khớp đúng một mã trong `ProjectCodeUnexported` của dòng
+  /// nào trong phiếu (cùng nhóm đang chọn) hay không.
+  ///
+  /// Field này nối nhiều mã bằng dấu phẩy theo sản phẩm + kho (MD mục
+  /// 3.1.1) nên tách theo dấu phẩy và so khớp chính xác từng mã — tránh
+  /// quét trúng một phần mã dự án rồi lọc nhầm cả danh sách.
+  bool _matchesAnyProjectCode(String code) {
+    final target = code.trim().toLowerCase();
+    if (target.isEmpty) return false;
+
+    final state = bloc.state;
+    for (final item in state.allSheetItems) {
+      if (!state.isInSelectedProductGroup(item)) continue;
+      final raw = item.projectCodeUnexported;
+      if (raw == null || raw.trim().isEmpty) continue;
+      for (final part in raw.split(',')) {
+        if (part.trim().toLowerCase() == target) return true;
+      }
+    }
+    return false;
+  }
+
   /// Đang có bộ lọc đang áp dụng hay không.
   bool _hasFilter(InventoryCheckSaleState state) =>
       state.sheetKeyword.isNotEmpty ||
@@ -1647,10 +1767,21 @@ class _InventoryCheckSaleSheetScreenState
   void _clearLocationFilter() {
     bloc.add(InventoryCheckSaleEvent.clearLocationFilter());
     setState(() {
+      _resetScanField();
       _hasPickedLocation = false;
       _locationFilterLabel = null;
     });
     _switchTab(_SheetTab.locations);
+  }
+
+  /// Bỏ từ khóa lọc danh sách sản phẩm (gõ tay hoặc quét mã dự án).
+  ///
+  /// Dùng cho nút Xoá trên [_ActiveSearchBar] và nút bỏ lọc ở trạng thái
+  /// rỗng: xoá keyword tại chỗ, không cần mở lại ô tìm kiếm trên AppBar.
+  /// Đồng bộ xoá luôn nội dung ô tìm kiếm nếu đang mở.
+  void _clearSheetKeyword() {
+    _searchController.clear();
+    bloc.add(const InventoryCheckSaleEvent.searchSheet(''));
   }
 
   /// Tên vị trí đang được chọn để lọc (null = không lọc theo vị trí).
@@ -1878,6 +2009,98 @@ class _SelectedLocationBar extends StatelessWidget {
             ),
             tooltip: 'Bỏ lọc vị trí',
             visualDensity: VisualDensity.compact,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Hàng hiển thị từ khoá đang tìm trên danh sách sản phẩm.
+///
+/// Chỉ hiện khi đang có từ khoá (gõ tay / quét mã dự án). Bấm vào chip để
+/// mở lại ô tìm kiếm với từ khoá cũ đã nạp sẵn mà sửa; bấm "Xoá" để bỏ lọc
+/// ngay, không phải mở ô tìm kiếm rồi bấm đóng.
+class _ActiveSearchBar extends StatelessWidget {
+  const _ActiveSearchBar({
+    required this.keyword,
+    required this.onTap,
+    required this.onClear,
+  });
+
+  /// Từ khoá đang áp dụng (đã trim).
+  final String keyword;
+
+  /// Bấm vào chip → mở lại ô tìm kiếm để sửa từ khoá.
+  final VoidCallback onTap;
+
+  /// Bấm Xoá → bỏ lọc từ khoá.
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Row(
+        children: [
+          Flexible(
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(20),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.primaryERP.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: AppColors.primaryERP.withValues(alpha: 0.35),
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.search,
+                      size: 14,
+                      color: AppColors.primaryERP,
+                    ),
+                    const SizedBox(width: 5),
+                    Flexible(
+                      child: Text(
+                        keyword,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primaryERP,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(
+                      Icons.edit,
+                      size: 12,
+                      color: AppColors.primaryERP,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          TextButton.icon(
+            onPressed: onClear,
+            icon: const Icon(Icons.close, size: 15),
+            label: const Text('Xoá'),
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.primaryERP,
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+            ),
           ),
         ],
       ),
@@ -2323,9 +2546,15 @@ class _DialogLocationRow extends StatelessWidget {
   }
 }
 
-/// Trạng thái rỗng khi phiếu không có sản phẩm nào.
+/// Trạng thái rỗng khi danh sách sản phẩm không có dòng nào khớp lọc.
 class _EmptyItems extends StatelessWidget {
-  const _EmptyItems();
+  const _EmptyItems({this.hasKeywordFilter = false, this.onClearKeyword});
+
+  /// Đang có từ khoá lọc danh sách (gõ tay / quét mã dự án) hay không.
+  final bool hasKeywordFilter;
+
+  /// Callback bỏ lọc từ khoá — chỉ truyền khi [hasKeywordFilter] là `true`.
+  final VoidCallback? onClearKeyword;
 
   @override
   Widget build(BuildContext context) {
@@ -2339,11 +2568,21 @@ class _EmptyItems extends StatelessWidget {
             color: AppColors.gray,
           ),
           const SizedBox(height: 12),
-          const Text(
-            'Chưa có sản phẩm nào trong phiếu kiểm kê',
-            style: TextStyle(color: AppColors.gray, fontSize: 13),
+          Text(
+            hasKeywordFilter
+                ? 'Không có sản phẩm nào khớp từ khoá đang lọc'
+                : 'Chưa có sản phẩm nào trong phiếu kiểm kê',
+            style: const TextStyle(color: AppColors.gray, fontSize: 13),
             textAlign: TextAlign.center,
           ),
+          if (hasKeywordFilter && onClearKeyword != null) ...[
+            const SizedBox(height: 14),
+            OutlinedButton.icon(
+              onPressed: onClearKeyword,
+              icon: const Icon(Icons.close, size: 16),
+              label: const Text('Bỏ lọc từ khoá'),
+            ),
+          ],
         ],
       ),
     );

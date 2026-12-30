@@ -4154,6 +4154,17 @@ mixin _$InventoryCountSaleSheetItem {
   @JsonKey(name: 'HasCounted')
   bool get hasCounted => throw _privateConstructorUsedError;
 
+  /// Mã dự án còn nhập chưa xuất của sản phẩm tại kho của đợt kiểm kê
+  /// (MD mục 3.1.1).
+  ///
+  /// Nhiều mã nối bằng `", "`. Phạm vi theo sản phẩm + kho, không theo
+  /// vị trí — các dòng cùng `ProductSaleID` có cùng giá trị. Chỉ để hiển
+  /// thị / tìm kiếm cục bộ trên mobile, không gửi lại trong
+  /// `save-count-details`. Có thể `null`/rỗng/không có khi backend chưa
+  /// triển khai.
+  @JsonKey(name: 'ProjectCodeUnexported')
+  String? get projectCodeUnexported => throw _privateConstructorUsedError;
+
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
   $InventoryCountSaleSheetItemCopyWith<InventoryCountSaleSheetItem>
@@ -4197,7 +4208,8 @@ abstract class $InventoryCountSaleSheetItemCopyWith<$Res> {
       @JsonKey(name: 'QuantityActual') double? quantityActual,
       @JsonKey(name: 'Difference') double? difference,
       @JsonKey(name: 'Note') String? note,
-      @JsonKey(name: 'HasCounted') bool hasCounted});
+      @JsonKey(name: 'HasCounted') bool hasCounted,
+      @JsonKey(name: 'ProjectCodeUnexported') String? projectCodeUnexported});
 }
 
 /// @nodoc
@@ -4242,6 +4254,7 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
     Object? difference = freezed,
     Object? note = freezed,
     Object? hasCounted = null,
+    Object? projectCodeUnexported = freezed,
   }) {
     return _then(_value.copyWith(
       id: freezed == id
@@ -4356,6 +4369,10 @@ class _$InventoryCountSaleSheetItemCopyWithImpl<$Res,
           ? _value.hasCounted
           : hasCounted // ignore: cast_nullable_to_non_nullable
               as bool,
+      projectCodeUnexported: freezed == projectCodeUnexported
+          ? _value.projectCodeUnexported
+          : projectCodeUnexported // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -4398,7 +4415,8 @@ abstract class _$$InventoryCountSaleSheetItemImplCopyWith<$Res>
       @JsonKey(name: 'QuantityActual') double? quantityActual,
       @JsonKey(name: 'Difference') double? difference,
       @JsonKey(name: 'Note') String? note,
-      @JsonKey(name: 'HasCounted') bool hasCounted});
+      @JsonKey(name: 'HasCounted') bool hasCounted,
+      @JsonKey(name: 'ProjectCodeUnexported') String? projectCodeUnexported});
 }
 
 /// @nodoc
@@ -4442,6 +4460,7 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
     Object? difference = freezed,
     Object? note = freezed,
     Object? hasCounted = null,
+    Object? projectCodeUnexported = freezed,
   }) {
     return _then(_$InventoryCountSaleSheetItemImpl(
       id: freezed == id
@@ -4556,6 +4575,10 @@ class __$$InventoryCountSaleSheetItemImplCopyWithImpl<$Res>
           ? _value.hasCounted
           : hasCounted // ignore: cast_nullable_to_non_nullable
               as bool,
+      projectCodeUnexported: freezed == projectCodeUnexported
+          ? _value.projectCodeUnexported
+          : projectCodeUnexported // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -4593,7 +4616,8 @@ class _$InventoryCountSaleSheetItemImpl
       @JsonKey(name: 'QuantityActual') this.quantityActual,
       @JsonKey(name: 'Difference') this.difference,
       @JsonKey(name: 'Note') this.note,
-      @JsonKey(name: 'HasCounted') this.hasCounted = false});
+      @JsonKey(name: 'HasCounted') this.hasCounted = false,
+      @JsonKey(name: 'ProjectCodeUnexported') this.projectCodeUnexported});
 
   factory _$InventoryCountSaleSheetItemImpl.fromJson(
           Map<String, dynamic> json) =>
@@ -4754,9 +4778,21 @@ class _$InventoryCountSaleSheetItemImpl
   @JsonKey(name: 'HasCounted')
   final bool hasCounted;
 
+  /// Mã dự án còn nhập chưa xuất của sản phẩm tại kho của đợt kiểm kê
+  /// (MD mục 3.1.1).
+  ///
+  /// Nhiều mã nối bằng `", "`. Phạm vi theo sản phẩm + kho, không theo
+  /// vị trí — các dòng cùng `ProductSaleID` có cùng giá trị. Chỉ để hiển
+  /// thị / tìm kiếm cục bộ trên mobile, không gửi lại trong
+  /// `save-count-details`. Có thể `null`/rỗng/không có khi backend chưa
+  /// triển khai.
+  @override
+  @JsonKey(name: 'ProjectCodeUnexported')
+  final String? projectCodeUnexported;
+
   @override
   String toString() {
-    return 'InventoryCountSaleSheetItem(id: $id, warehouseInventoryCountSaleId: $warehouseInventoryCountSaleId, productSaleId: $productSaleId, productCode: $productCode, productName: $productName, productNewCode: $productNewCode, qCode: $qCode, maker: $maker, unitName: $unitName, addressBox: $addressBox, locationName: $locationName, productGroupRtcId: $productGroupRtcId, productGroupName: $productGroupName, locationId: $locationId, locationCode: $locationCode, fullPathText: $fullPathText, hasLocationLedger: $hasLocationLedger, isComplete: $isComplete, serial: $serial, numberInStore: $numberInStore, totalQuantityLastActual: $totalQuantityLastActual, locationQty: $locationQty, locationCount: $locationCount, totalActualByProduct: $totalActualByProduct, quantityActual: $quantityActual, difference: $difference, note: $note, hasCounted: $hasCounted)';
+    return 'InventoryCountSaleSheetItem(id: $id, warehouseInventoryCountSaleId: $warehouseInventoryCountSaleId, productSaleId: $productSaleId, productCode: $productCode, productName: $productName, productNewCode: $productNewCode, qCode: $qCode, maker: $maker, unitName: $unitName, addressBox: $addressBox, locationName: $locationName, productGroupRtcId: $productGroupRtcId, productGroupName: $productGroupName, locationId: $locationId, locationCode: $locationCode, fullPathText: $fullPathText, hasLocationLedger: $hasLocationLedger, isComplete: $isComplete, serial: $serial, numberInStore: $numberInStore, totalQuantityLastActual: $totalQuantityLastActual, locationQty: $locationQty, locationCount: $locationCount, totalActualByProduct: $totalActualByProduct, quantityActual: $quantityActual, difference: $difference, note: $note, hasCounted: $hasCounted, projectCodeUnexported: $projectCodeUnexported)';
   }
 
   @override
@@ -4817,7 +4853,9 @@ class _$InventoryCountSaleSheetItemImpl
                 other.difference == difference) &&
             (identical(other.note, note) || other.note == note) &&
             (identical(other.hasCounted, hasCounted) ||
-                other.hasCounted == hasCounted));
+                other.hasCounted == hasCounted) &&
+            (identical(other.projectCodeUnexported, projectCodeUnexported) ||
+                other.projectCodeUnexported == projectCodeUnexported));
   }
 
   @JsonKey(ignore: true)
@@ -4851,7 +4889,8 @@ class _$InventoryCountSaleSheetItemImpl
         quantityActual,
         difference,
         note,
-        hasCounted
+        hasCounted,
+        projectCodeUnexported
       ]);
 
   @JsonKey(ignore: true)
@@ -4901,8 +4940,9 @@ abstract class _InventoryCountSaleSheetItem
       @JsonKey(name: 'QuantityActual') final double? quantityActual,
       @JsonKey(name: 'Difference') final double? difference,
       @JsonKey(name: 'Note') final String? note,
-      @JsonKey(name: 'HasCounted')
-      final bool hasCounted}) = _$InventoryCountSaleSheetItemImpl;
+      @JsonKey(name: 'HasCounted') final bool hasCounted,
+      @JsonKey(name: 'ProjectCodeUnexported')
+      final String? projectCodeUnexported}) = _$InventoryCountSaleSheetItemImpl;
 
   factory _InventoryCountSaleSheetItem.fromJson(Map<String, dynamic> json) =
       _$InventoryCountSaleSheetItemImpl.fromJson;
@@ -5061,6 +5101,18 @@ abstract class _InventoryCountSaleSheetItem
   /// Đã kiểm kê dòng này hay chưa.
   @JsonKey(name: 'HasCounted')
   bool get hasCounted;
+  @override
+
+  /// Mã dự án còn nhập chưa xuất của sản phẩm tại kho của đợt kiểm kê
+  /// (MD mục 3.1.1).
+  ///
+  /// Nhiều mã nối bằng `", "`. Phạm vi theo sản phẩm + kho, không theo
+  /// vị trí — các dòng cùng `ProductSaleID` có cùng giá trị. Chỉ để hiển
+  /// thị / tìm kiếm cục bộ trên mobile, không gửi lại trong
+  /// `save-count-details`. Có thể `null`/rỗng/không có khi backend chưa
+  /// triển khai.
+  @JsonKey(name: 'ProjectCodeUnexported')
+  String? get projectCodeUnexported;
   @override
   @JsonKey(ignore: true)
   _$$InventoryCountSaleSheetItemImplCopyWith<_$InventoryCountSaleSheetItemImpl>

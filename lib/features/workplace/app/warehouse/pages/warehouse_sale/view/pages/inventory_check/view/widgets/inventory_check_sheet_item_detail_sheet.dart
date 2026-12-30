@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_project_chips.dart';
 
 /// Bottom sheet hiển thị đầy đủ thông tin của một dòng sản phẩm trong phiếu
 /// kiểm kê.
@@ -63,6 +64,12 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
                         _orDash(item.productGroupName),
                       ),
                     ),
+                    // Mã dự án còn nhập chưa xuất (MD mục 3.1.1): phạm vi theo
+                    // sản phẩm + kho. Một sản phẩm có thể có nhiều mã dự án
+                    // nên hiển thị dạng chip, tự xuống dòng chiếm cả hàng,
+                    // kèm nhãn như các ô khác trong nhóm. Backend chưa triển
+                    // khai thì null/rỗng → hiển thị `--`.
+                    _gridRow(_buildProjectCell()),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -313,6 +320,40 @@ class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+
+  /// Ô “Dự án chưa xuất”: nhãn giống các ô khác, giá trị là chips mã dự án.
+  ///
+  /// Rỗng (backend chưa có dữ liệu) thì hiện `--` dưới nhãn để người dùng
+  /// biết trường này đã được xét, không phải thiếu sót bố cục.
+  Widget _buildProjectCell() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Text(
+          'Dự án chưa xuất',
+          style: TextStyle(
+            fontSize: 10.5,
+            fontWeight: FontWeight.w500,
+            color: AppColors.gray,
+            height: 1.3,
+          ),
+        ),
+        const SizedBox(height: 2),
+        if (item.projectCodesUnexported.isEmpty)
+          const Text(
+            '--',
+            style: TextStyle(
+              fontSize: 12.5,
+              color: AppColors.disableText,
+              height: 1.35,
+            ),
+          )
+        else
+          InventoryCheckSaleProjectChips(codes: item.projectCodesUnexported),
+      ],
     );
   }
 
