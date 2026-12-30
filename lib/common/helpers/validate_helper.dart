@@ -133,8 +133,13 @@ class ValidateHelper {
       return 'Tổng giờ hành chính trong ngày không được lớn hơn 8h';
     }
 
-    if (requireLocationDetail && (location?.trim().isEmpty ?? true)) {
-      return 'Vui lòng nhập Nơi làm việc';
+    // Địa điểm làm việc là bắt buộc: chưa chọn (location rỗng) → báo lỗi,
+    // không mặc định văn phòng. Chọn "Địa điểm công tác" thì phải nhập
+    // thêm địa chỉ cụ thể.
+    if (location?.trim().isEmpty ?? true) {
+      return requireLocationDetail
+          ? 'Vui lòng nhập Nơi làm việc'
+          : 'Vui lòng chọn địa điểm làm việc';
     }
 
     if (nextPlan?.trim().isEmpty ?? true) {

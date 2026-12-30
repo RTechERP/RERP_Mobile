@@ -27,7 +27,7 @@ class TechLocation {
   ///
   /// Dùng chung bảng địa điểm với module làm thêm:
   /// 1 = Văn phòng, 4 = Nhà máy RTC, 2 = Địa điểm công tác, 3 = Tại nhà.
-  static int overtimeLocationOf(String type) {
+  static int overtimeLocationOf(String? type) {
     switch (type) {
       case rtcFactory:
         return 4;
@@ -63,7 +63,9 @@ class TechLocation {
   /// gửi nguyên văn.
   static String toApiValue(String? location) {
     final value = (location ?? '').trim();
-    if (value.isEmpty) return officeCode;
+    // Chưa chọn địa điểm → không tự mặc định văn phòng, để tránh lưu sai
+    // dữ liệu; nghiệp vụ chặn ở form trước khi gửi lên BE.
+    if (value.isEmpty) return '';
     if (value.toLowerCase() == office.toLowerCase()) return officeCode;
     return value;
   }
@@ -71,10 +73,11 @@ class TechLocation {
   /// Chuẩn hoá giá trị nơi làm việc lấy từ BE về 1 trong các lựa chọn.
   ///
   /// Dữ liệu cũ lưu `VP RTC` → quy về [office]; các địa chỉ tự nhập
-  /// → quy về [site].
-  static String resolve(String? rawLocation) {
+  /// → quy về [site]. Chưa có giá trị → `null` (chưa chọn), không mặc định
+  /// văn phòng để người dùng tự chọn khi sửa báo cáo.
+  static String? resolve(String? rawLocation) {
     final normalized = (rawLocation ?? '').trim().toLowerCase();
-    if (normalized.isEmpty) return office;
+    if (normalized.isEmpty) return null;
 
     for (final option in options) {
       if (option.toLowerCase() == normalized) return option;

@@ -24,6 +24,7 @@ import '../widgets/tech_add_work_item.dart';
 import '../widgets/tech_admin_hours_chip.dart';
 import '../widgets/tech_history_problems_card.dart';
 import '../widgets/tech_hours_rule_button.dart';
+import '../widgets/tech_location_choice_group.dart';
 
 class TechAddScreen extends StatefulWidget {
   final List<CopyNullResponse>? copyItems;
@@ -39,6 +40,9 @@ class _TechAddScreenState
     extends BaseState<TechAddScreen, TechEvent, TechState, TechBloc> {
   final _screenFormKey = GlobalKey<FormBuilderState>();
   bool _showExtraInfo = false;
+
+  /// Đã submit mà chưa chọn "Địa điểm làm việc" → hiện lỗi dưới nhóm lựa chọn.
+  bool _showLocationError = false;
 
   /// Latch true khi submit gặp lỗi từ API.
   /// Khi true: OS back / AppBar back sẽ hỏi xác nhận trước khi thoát
@@ -496,23 +500,27 @@ class _TechAddScreenState
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    FormChoiceGroup<String>(
+                                    TechLocationChoiceGroup(
                                       name: 'location_type',
                                       label: 'Địa điểm làm việc',
                                       icon: Icons.location_on_outlined,
+                                      options: TechLocation.options,
                                       initialValue: state.locationType,
+                                      isRequired: true,
+                                      showError: _showLocationError &&
+                                          (state.locationType == null ||
+                                              state.locationType!
+                                                  .trim()
+                                                  .isEmpty),
+                                      selectedColor: AppColors.primaryERP,
                                       columns: 2,
-                                      options: [
-                                        for (final option
-                                            in TechLocation.options)
-                                          FormChoiceOption(
-                                            value: option,
-                                            label: option,
-                                            selectedColor: AppColors.primaryERP,
-                                          ),
-                                      ],
                                       onChanged: (v) {
                                         if (v == null) return;
+                                        if (_showLocationError) {
+                                          setState(
+                                            () => _showLocationError = false,
+                                          );
+                                        }
                                         bloc.add(
                                           TechEvent.updateLocation(type: v),
                                         );
@@ -699,6 +707,20 @@ class _TechAddScreenState
                           final formState = _screenFormKey.currentState;
                           if (formState == null) return;
 
+                          // Địa điểm làm việc bắt buộc chọn (không còn mặc
+                          // định Văn phòng RTC): chưa chọn → chỉ hiện lỗi
+                          // dưới field (isRequired) qua _showLocationError,
+                          // không showMessage trùng với lỗi đã hiển thị.
+                          final pickedLocation =
+                              (formState.value['location_type'] as String?) ??
+                              state.locationType;
+                          if (pickedLocation == null ||
+                              pickedLocation.trim().isEmpty) {
+                            setState(() => _showLocationError = true);
+                            formState.saveAndValidate();
+                            return;
+                          }
+
                           final isValid = formState.saveAndValidate();
                           if (!isValid) {
                             FormHelper.focusFirstError(
@@ -711,6 +733,7 @@ class _TechAddScreenState
                                 'tech_add_percent', // Tiến độ
                                 'tech_add_content', // Nội dung
                                 'tech_add_result', // Kết quả
+                                'location_type', // Địa điểm làm việc
                               ],
                             );
                             return;
