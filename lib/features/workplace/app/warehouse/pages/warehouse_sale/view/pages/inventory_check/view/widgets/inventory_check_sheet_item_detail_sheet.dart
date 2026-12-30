@@ -10,7 +10,11 @@ import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/vi
 /// và ghi chú — mỗi nhóm là một khối riêng để dễ quét, không dồn tất cả vào
 /// một danh sách label/value dài.
 class InventoryCheckSaleSheetItemDetailSheet extends StatelessWidget {
-  const InventoryCheckSaleSheetItemDetailSheet({super.key, required this.item});
+  const InventoryCheckSaleSheetItemDetailSheet({
+    super.key,
+    required this.item,
+    this.warehouseName,
+  });
 
   /// Dòng sản phẩm cần xem chi tiết.
   final InventoryCountSaleSheetItem item;

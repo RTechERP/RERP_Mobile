@@ -1092,12 +1092,20 @@ class _InventoryCheckSaleSheetScreenState
         ),
 
         /// ===== NÚT XÁC NHẬN ĐÃ KIỂM VỊ TRÍ =====
-        SliverToBoxAdapter(
-          child: _ConfirmLocationButton(
-            stagedCount: state.scopedStagedCountEdits.length,
-            onPressed: () => _handleConfirmLocation(),
+        /// Đợt kiểm kê đã hoàn thành thì không còn gì để xác nhận/lưu nữa
+        /// (cùng điều kiện khiến bấm card mở detail sheet thay vì edit sheet
+        /// ở `_handleItemTap`) → ẩn nút thay vì hiện nút bấm không có tác dụng.
+        if (!(sheet.master?.isComplete ?? false))
+          SliverToBoxAdapter(
+            child: _ConfirmLocationButton(
+              stagedCount: state.scopedStagedCountEdits.length,
+              onPressed: () => _handleConfirmLocation(),
+            ),
           ),
-        ),
+        // (Khoảng cách quanh nút xác nhận: margin top/bottom 12 trong
+        // `_ConfirmLocationButton` — trên là ô quét, dưới là card đầu tiên.
+        // Khi nút ẩn (đợt hoàn thành) thì padding top 12 của danh sách bên
+        // dưới bù khoảng này để card không dính ô quét.)
 
         /// ===== DANH SÁCH SẢN PHẨM =====
         if (items.isEmpty)
@@ -1109,7 +1117,10 @@ class _InventoryCheckSaleSheetScreenState
           )
         else
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            // Top 12: bù khoảng dưới nút xác nhận khi nút bị ẩn (đợt hoàn
+            // thành); khi nút hiện thì cộng với margin bottom của nút
+            // (12) thành 24 giữa nút và card đầu tiên.
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
             sliver: SliverList.separated(
               itemCount: items.length,
               separatorBuilder: (_, _) => const SizedBox(height: 10),
@@ -1181,7 +1192,11 @@ class _InventoryCheckSaleSheetScreenState
   void _handleItemTap(InventoryCountSaleSheetItem item) {
     final isComplete = bloc.state.sheet?.master?.isComplete ?? false;
     if (isComplete) {
-      InventoryCheckSaleSheetItemDetailSheet.show(context, item);
+      InventoryCheckSaleSheetItemDetailSheet.show(
+        context,
+        item,
+        warehouseName: bloc.state.sheet?.master?.warehouseName,
+      );
       return;
     }
     _openEditItemSheet(item);
@@ -1403,6 +1418,10 @@ class _InventoryCheckSaleSheetScreenState
   /// Nếu sản phẩm đang ở vị trí khác vị trí đang kiểm (kể cả khi đang ở
   /// "Chưa có vị trí"), hỏi xác nhận chuyển vị trí đang kiểm sang vị trí của
   /// sản phẩm đó (xem [_confirmSwitchLocation]).
+  ///
+  /// Đợt kiểm kê đã hoàn thành thì không hỏi chuyển vị trí, không cộng nháp
+  /// và không mở edit sheet — chỉ fill ô quét rồi mở detail sheet xem thông
+  /// tin, cùng hành vi với bấm card ở [_handleItemTap].
   Future<void> _handleScannedCode(String code) async {
     // Mã dự án chưa xuất (MD mục 3.1.1): quét mã dự án không mở sheet nhập
     // số lượng mà lọc danh sách xuống các dòng thuộc dự án đó. Server không
@@ -1426,6 +1445,29 @@ class _InventoryCheckSaleSheetScreenState
       context.showMessage(
         'Mã "$code" không khớp sản phẩm nào trong danh sách',
         type: SnackBarType.error,
+      );
+      return;
+    }
+
+    // Đợt kiểm kê đã hoàn thành → chỉ xem thông tin sản phẩm vừa quét:
+    // fill ô quét rồi mở detail sheet, bỏ qua hỏi chuyển vị trí, cộng nháp
+    // và edit sheet (giống hệt bấm card ở `_handleItemTap`).
+    final isComplete = bloc.state.sheet?.master?.isComplete ?? false;
+    if (isComplete) {
+      final productCode = (target.productCode ?? '').trim();
+      final newCode = (target.productNewCode ?? '').trim();
+      setState(() {
+        _scanProductName = target.productName;
+        _scanMatched = true;
+      });
+      _scanController.setCodes(
+        productCode: productCode.isEmpty ? null : productCode,
+        newCode: newCode.isEmpty ? null : newCode,
+      );
+      await InventoryCheckSaleSheetItemDetailSheet.show(
+        context,
+        target,
+        warehouseName: bloc.state.sheet?.master?.warehouseName,
       );
       return;
     }
@@ -2137,7 +2179,7 @@ class _ScanField extends StatelessWidget {
     final name = (productName ?? '').trim();
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       decoration: BoxDecoration(
         color: AppColors.backgroundLight,
         borderRadius: BorderRadius.circular(12),
@@ -2409,7 +2451,10 @@ class _ConfirmLocationButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      // Top 12 cách ô quét phía trên; bottom 12 cách card đầu tiên bên dưới
+      // (danh sách còn cộng thêm padding top 12 nên tổng khoảng nút→card là
+      // 24, khớp nhịp dọc 12 của cả màn).
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       width: double.infinity,
       child: ElevatedButton.icon(
         onPressed: onPressed,
