@@ -112,7 +112,8 @@ class InventorySheetLocationGroup extends Equatable {
   int get completed => locations.fold(0, (sum, e) => sum + e.completed);
 
   /// Đã hoàn thành toàn bộ vị trí con trong nhóm hay chưa.
-  bool get isCompleted => locations.isNotEmpty && locations.every((e) => e.isCompleted);
+  bool get isCompleted =>
+      locations.isNotEmpty && locations.every((e) => e.isCompleted);
 
   @override
   List<Object?> get props => [key, title, locations];
@@ -697,7 +698,9 @@ class InventoryCheckSaleState extends BaseBlocState {
     var sum = 0.0;
     for (final item in allSheetItems) {
       final productId = item.productSaleId;
-      if (productId != null && productId != 0 && !seenProductIds.add(productId)) {
+      if (productId != null &&
+          productId != 0 &&
+          !seenProductIds.add(productId)) {
         continue;
       }
       sum += item.totalQuantityLastActual ?? 0;
@@ -914,6 +917,39 @@ class InventoryCheckSaleState extends BaseBlocState {
 
   bool isCounted(InventoryCountSaleSheetItem item) => item.hasCounted;
 
+  /// Bộ lọc trạng thái nên áp dụng khi chuyển sang tab sản phẩm của [location].
+  ///
+  /// Vị trí đã xong (mọi dòng đều đã kiểm hoặc đã chốt hoàn thành, cùng tiêu
+  /// chí chip "Xong" ở tab vị trí) thì mở tab sản phẩm với bộ lọc "Đã kiểm"
+  /// để xem lại kết quả vừa đếm; vị trí chưa xong giữ mặc định "Chưa kiểm".
+  /// [location] dùng cùng giá trị với [locationFilter] (`null` = toàn bộ
+  /// phiếu trong nhóm, [kNoLocationFilter] = chưa có vị trí,
+  /// [kAnyLocationFilter] = mọi vị trí đã gán, còn lại là tên ô cụ thể).
+  /// Vị trí rỗng (không có dòng nào) coi như chưa xong.
+  InventoryCheckSaleSheetFilter sheetFilterForLocation(String? location) {
+    final bool isCompleted;
+    if (location == kNoLocationFilter) {
+      // Dùng số liệu đã loại dòng trùng rò cờ từ vị trí thật (xem
+      // [scopedNoLocationCountedItems]) thay vì đếm trực tiếp các dòng.
+      isCompleted =
+          scopedNoLocationItems > 0 &&
+          (scopedNoLocationCompletedItems >= scopedNoLocationItems ||
+              scopedNoLocationCountedItems >= scopedNoLocationItems);
+    } else {
+      final items = _productGroupScopedItems.where((item) {
+        if (location == null) return true;
+        if (location == kAnyLocationFilter) return _hasLocation(item);
+        return locationBoxesOf(item).contains(location);
+      }).toList();
+      isCompleted =
+          items.isNotEmpty &&
+          items.every((item) => isCounted(item) || item.isComplete);
+    }
+    return isCompleted
+        ? InventoryCheckSaleSheetFilter.counted
+        : InventoryCheckSaleSheetFilter.defaultFilter;
+  }
+
   /// Dòng sản phẩm có vị trí kho hay không.
   ///
   /// Dựa trên ô lưu trữ thực tế (xem [locationBoxesOf]): ưu tiên `AddressBox`,
@@ -1075,12 +1111,14 @@ class InventoryCheckSaleState extends BaseBlocState {
   ///
   /// Dùng đúng bộ trường mà API `get-inventory-sheet` hỗ trợ lọc:
   /// `ProductCode`, `ProductName`, `ProductNewCode`, `Maker`, `AddressBox`,
-  /// `LocationName`, `ProductGroupName`.
+  /// `LocationName`, `ProductGroupName`, `ProjectCodeUnexported`.
   /// So khớp từ khoá với một dòng sản phẩm.
   ///
   /// Ưu tiên đúng 3 trường người dùng hay tìm: mã sản phẩm gốc (`ProductCode`),
   /// mã nội bộ / mã mới (`ProductNewCode`) và tên sản phẩm. Các trường còn lại
-  /// (hãng, vị trí, nhóm) vẫn được so khớp để không mất khả năng lọc cũ.
+  /// (hãng, vị trí, nhóm, mã dự án chưa xuất) vẫn được so khớp để không mất khả
+  /// năng lọc cũ — `keyword` phía server không tìm theo mã dự án (MD mục
+  /// 3.1.1) nên mobile tự lọc theo `ProjectCodeUnexported` tại đây.
   static bool _matchesSheetKeyword(
     InventoryCountSaleSheetItem item,
     String keyword,
@@ -1091,7 +1129,8 @@ class InventoryCheckSaleState extends BaseBlocState {
         (item.maker ?? '').toLowerCase().contains(keyword) ||
         (item.addressBox ?? '').toLowerCase().contains(keyword) ||
         (item.locationName ?? '').toLowerCase().contains(keyword) ||
-        (item.productGroupName ?? '').toLowerCase().contains(keyword);
+        (item.productGroupName ?? '').toLowerCase().contains(keyword) ||
+        (item.projectCodeUnexported ?? '').toLowerCase().contains(keyword);
   }
 
   /// Kiểm tra một dòng sản phẩm có khớp bộ lọc sắp xếp đang chọn hay không.

@@ -12,7 +12,6 @@ class InventoryCheckSaleLocationProgressCard extends StatelessWidget {
     required this.title,
     required this.total,
     required this.counted,
-    this.completed = 0,
   });
 
   /// Tên nhóm sản phẩm đang xem (null = chưa có tên).
@@ -24,15 +23,11 @@ class InventoryCheckSaleLocationProgressCard extends StatelessWidget {
   /// Số sản phẩm đã kiểm của nhóm đang xem.
   final int counted;
 
-  /// Số dòng đã chốt hoàn thành của nhóm đang xem (`IsComplete`).
-  final int completed;
-
   @override
   Widget build(BuildContext context) {
     final ratio = total == 0 ? 0.0 : (counted / total).clamp(0.0, 1.0);
     final isDone = total > 0 && counted >= total;
     final uncounted = (total - counted).clamp(0, total);
-    final isAllCompleted = total > 0 && completed >= total;
 
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
@@ -67,12 +62,30 @@ class InventoryCheckSaleLocationProgressCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Text(
-                '$counted/$total',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  color: isDone ? AppColors.stateSuccessColor : AppColors.gray,
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '$counted',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: counted == 0
+                            ? AppColors.gray
+                            : AppColors.stateSuccessColor,
+                      ),
+                    ),
+                    TextSpan(
+                      text: '/$total',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: isDone
+                            ? AppColors.stateSuccessColor
+                            : AppColors.gray,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -93,14 +106,31 @@ class InventoryCheckSaleLocationProgressCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
 
-          /// ===== GHI CHÚ SỐ SẢN PHẨM CHƯA KIỂM / CHƯA HOÀN THÀNH =====
-          Text(
-            isAllCompleted
-                ? 'Đã hoàn thành toàn bộ vị trí'
-                : uncounted == 0
-                ? 'Đã kiểm toàn bộ — đã hoàn thành $completed/$total dòng'
-                : '$uncounted sản phẩm chưa được kiểm kê • Đã hoàn thành $completed/$total dòng',
-            style: const TextStyle(fontSize: 11, color: AppColors.gray),
+          /// ===== GHI CHÚ SỐ SẢN PHẨM CHƯA KIỂM =====
+          /// Chỉ hiển thị số sản phẩm chưa kiểm để tập trung việc còn lại;
+          /// highlight số đếm bằng màu cảnh báo (vàng) khi còn hàng, xanh
+          /// khi đã kiểm toàn bộ.
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: '$uncounted',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: uncounted == 0
+                        ? AppColors.stateSuccessColor
+                        : AppColors.stateWarningColor,
+                  ),
+                ),
+                TextSpan(
+                  text: uncounted == 0
+                      ? ' sản phẩm chưa được kiểm kê — đã kiểm toàn bộ'
+                      : ' sản phẩm chưa được kiểm kê',
+                  style: const TextStyle(fontSize: 11, color: AppColors.gray),
+                ),
+              ],
+            ),
           ),
         ],
       ),

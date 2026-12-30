@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:rtc_erp/common/app_theme/index.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_difference_chip.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_project_chips.dart';
 
 /// Card hiển thị một dòng sản phẩm trong phiếu kiểm kê.
 ///
@@ -213,6 +214,19 @@ class InventoryCountSaleSheetItemCard extends StatelessWidget {
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 8),
+              ],
+
+              /// ===== MÃ DỰ ÁN CHƯA XUẤT =====
+              /// `ProjectCodeUnexported` (MD mục 3.1.1): mã dự án còn nhập
+              /// chưa xuất của sản phẩm tại kho của đợt. Một sản phẩm có thể
+              /// có nhiều mã nên hiển thị dạng chip, tự xuống dòng theo bề
+              /// rộng card. Chỉ hiển thị — không gửi lại khi lưu.
+              if (item.projectCodesUnexported.isNotEmpty) ...[
+                InventoryCheckSaleProjectChips(
+                  codes: item.projectCodesUnexported,
+                  compact: true,
                 ),
                 const SizedBox(height: 8),
               ],

@@ -340,6 +340,7 @@ _$InventoryCountSaleSheetItemImpl _$$InventoryCountSaleSheetItemImplFromJson(
       difference: (json['Difference'] as num?)?.toDouble(),
       note: json['Note'] as String?,
       hasCounted: json['HasCounted'] as bool? ?? false,
+      projectCodeUnexported: json['ProjectCodeUnexported'] as String?,
     );
 
 Map<String, dynamic> _$$InventoryCountSaleSheetItemImplToJson(
@@ -373,4 +374,5 @@ Map<String, dynamic> _$$InventoryCountSaleSheetItemImplToJson(
       'Difference': instance.difference,
       'Note': instance.note,
       'HasCounted': instance.hasCounted,
+      'ProjectCodeUnexported': instance.projectCodeUnexported,
     };

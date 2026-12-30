@@ -435,6 +435,16 @@ class InventoryCountSaleSheetItem with _$InventoryCountSaleSheetItem {
 
     /// Đã kiểm kê dòng này hay chưa.
     @JsonKey(name: 'HasCounted') @Default(false) bool hasCounted,
+
+    /// Mã dự án còn nhập chưa xuất của sản phẩm tại kho của đợt kiểm kê
+    /// (MD mục 3.1.1).
+    ///
+    /// Nhiều mã nối bằng `", "`. Phạm vi theo sản phẩm + kho, không theo
+    /// vị trí — các dòng cùng `ProductSaleID` có cùng giá trị. Chỉ để hiển
+    /// thị / tìm kiếm cục bộ trên mobile, không gửi lại trong
+    /// `save-count-details`. Có thể `null`/rỗng/không có khi backend chưa
+    /// triển khai.
+    @JsonKey(name: 'ProjectCodeUnexported') String? projectCodeUnexported,
   }) = _InventoryCountSaleSheetItem;
 
   factory InventoryCountSaleSheetItem.fromJson(Map<String, dynamic> json) =>
@@ -480,6 +490,17 @@ extension InventoryCountSaleSheetItemQuantity on InventoryCountSaleSheetItem {
   ///
   /// Null khi phản hồi không có trường này để UI hiển thị `--`.
   double? get locationStockQuantity => locationQty;
+
+  /// Danh sách mã dự án chưa xuất đã tách từng mã.
+  ///
+  /// `ProjectCodeUnexported` nối nhiều mã bằng `", "` (MD mục 3.1.1) — tách
+  /// theo dấu phẩy, bỏ mã rỗng và giữ nguyên thứ tự server trả về (giảm dần
+  /// theo SL chưa xuất). Trả về danh sách rỗng khi backend chưa triển khai
+  /// trường này.
+  List<String> get projectCodesUnexported => [
+    for (final part in (projectCodeUnexported ?? '').split(','))
+      if (part.trim().isNotEmpty) part.trim(),
+  ];
 
   /// Sản phẩm còn tồn thực tế hay không.
   bool get hasTotalStock => totalStockQuantity > 0;

@@ -8,6 +8,7 @@ import 'package:rtc_erp/common/widgets/form/index.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/data/datasource/models/inventory_check_model.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/bloc/inventory_check_bloc.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_difference_chip.dart';
+import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_project_chips.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/inventory_check/view/widgets/inventory_check_location_picker_sheet.dart';
 import 'package:rtc_erp/features/workplace/app/warehouse/pages/warehouse_sale/view/pages/product_lookup/data/datasource/models/product_lookup_model.dart';
 import 'package:rtc_erp/di/injection.dart';
@@ -258,6 +259,23 @@ class _InventoryCheckSaleSheetItemEditSheetState
       if ((draft - current).abs() > 0.000001) return true;
     }
     return false;
+  }
+
+  /// Sản phẩm đã có vị trí lưu trữ hay chưa.
+  ///
+  /// Có vị trí khi phiếu trả ô lưu trữ (`AddressBox` / `LocationName`), dòng
+  /// thuộc một ô cụ thể (`LocationID > 0`), hoặc sổ vị trí của sản phẩm có
+  /// ít nhất một ô. Sản phẩm chưa có vị trí chỉ kiểm theo tổng tồn nên
+  /// bottom sheet ẩn ô "Tồn vị trí" (tránh hiện `0` gây hiểu nhầm).
+  bool get _hasLocation {
+    if (InventoryCheckSaleState.locationBoxesOf(widget.item).isNotEmpty) {
+      return true;
+    }
+    if ((widget.item.locationId ?? 0) > 0) return true;
+    final links =
+        widget.productLocations[widget.item.productSaleId] ??
+        const <SaleProductLocation>[];
+    return links.any((link) => (link.locationId ?? 0) > 0);
   }
 
   /// Chênh lệch giữa số lượng thực tế đang nhập và số lượng kỳ vọng.
@@ -580,6 +598,10 @@ class _InventoryCheckSaleSheetItemEditSheetState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildInfoRow(item),
+                    if (item.projectCodesUnexported.isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      _buildProjectRow(item),
+                    ],
                     const SizedBox(height: 14),
                     _buildQuantityField(),
                     const SizedBox(height: 12),
@@ -671,8 +693,9 @@ class _InventoryCheckSaleSheetItemEditSheetState
 
   /// Dải thông tin số lượng của sản phẩm.
   ///
-  /// Gồm tổng tồn thực tế (số kỳ vọng), tồn tại vị trí của dòng và chênh
-  /// lệch so với số lượng thực tế đang nhập.
+  /// Gồm tổng tồn thực tế (số kỳ vọng), tồn tại vị trí của dòng (chỉ hiển
+  /// thị khi sản phẩm đã có vị trí — sản phẩm chưa có vị trí kiểm theo tổng
+  /// tồn nên ẩn ô này) và chênh lệch so với số lượng thực tế đang nhập.
   Widget _buildInfoRow(InventoryCountSaleSheetItem item) {
     final difference = _difference;
 
@@ -691,17 +714,65 @@ class _InventoryCheckSaleSheetItemEditSheetState
               highlighted: true,
             ),
           ),
-          Expanded(
-            child: _InfoCell(
-              label: 'Tồn vị trí',
-              value: _formatQty(item.locationStockQuantity),
+          if (_hasLocation)
+            Expanded(
+              child: _InfoCell(
+                label: 'Tồn vị trí',
+                value: _formatQty(item.locationStockQuantity),
+              ),
             ),
-          ),
           Expanded(
             child: _InfoCell(
               label: 'Chênh lệch',
               value: difference == null ? '--' : _formatQty(difference),
               valueColor: _differenceColor(difference),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Dòng mã dự án còn nhập chưa xuất của sản phẩm (MD mục 3.1.1).
+  ///
+  /// Một sản phẩm có thể có nhiều mã dự án nên hiển thị dạng chip, tự xuống
+  /// dòng theo bề rộng sheet, kèm nhãn “Dự án chưa xuất” ở trên (khác card
+  /// chỉ hiện chip). Chỉ để hiển thị khi đang đếm, không gửi lại trong
+  /// `save-count-details`.
+  Widget _buildProjectRow(InventoryCountSaleSheetItem item) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.backgroundLight,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.folder_open_outlined,
+            size: 15,
+            color: AppColors.gray,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'Dự án chưa xuất',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.gray,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                InventoryCheckSaleProjectChips(
+                  codes: item.projectCodesUnexported,
+                ),
+              ],
             ),
           ),
         ],
