@@ -849,7 +849,6 @@ class _InventoryCheckSaleSheetScreenState
           title: state.selectedProductGroup?.name,
           total: state.scopedTotalItems,
           counted: state.scopedCountedItems,
-          completed: state.scopedCompletedItems,
         ),
 
         /// ===== TỔNG QUAN (chỉ khi phiếu có 1 nhóm sản phẩm) =====
