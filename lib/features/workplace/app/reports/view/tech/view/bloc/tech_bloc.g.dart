@@ -37,7 +37,7 @@ abstract class _$TechStateCWProxy {
 
   TechState keyword(String? keyword);
 
-  TechState locationType(String locationType);
+  TechState locationType(String? locationType);
 
   TechState siteLocation(String siteLocation);
 
@@ -262,7 +262,7 @@ class _$TechStateCWProxyImpl implements _$TechStateCWProxy {
   TechState keyword(String? keyword) => this(keyword: keyword);
 
   @override
-  TechState locationType(String locationType) =>
+  TechState locationType(String? locationType) =>
       this(locationType: locationType);
 
   @override
@@ -568,11 +568,10 @@ class _$TechStateCWProxyImpl implements _$TechStateCWProxy {
           ? _value.keyword
           // ignore: cast_nullable_to_non_nullable
           : keyword as String?,
-      locationType:
-          locationType == const $CopyWithPlaceholder() || locationType == null
-              ? _value.locationType
-              // ignore: cast_nullable_to_non_nullable
-              : locationType as String,
+      locationType: locationType == const $CopyWithPlaceholder()
+          ? _value.locationType
+          // ignore: cast_nullable_to_non_nullable
+          : locationType as String?,
       siteLocation:
           siteLocation == const $CopyWithPlaceholder() || siteLocation == null
               ? _value.siteLocation

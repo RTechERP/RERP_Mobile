@@ -27,7 +27,10 @@ class TechState extends BaseBlocState {
   final String? keyword;
 
   /// Lựa chọn "Nơi làm việc" hiện tại (một trong [TechLocation.options]).
-  final String locationType;
+  ///
+  /// `null` = chưa chọn — form tạo mới không tự động chọn mặc định,
+  /// người dùng phải tự chọn (kiểm tra lúc submit).
+  final String? locationType;
 
   /// Địa chỉ cụ thể do người dùng nhập khi chọn "Địa điểm công tác".
   final String siteLocation;
@@ -242,9 +245,9 @@ class TechState extends BaseBlocState {
     selectedProject: null,
     expandedProjectIndex: 0,
     expandedWorkIndex: null,
-    locationType: TechLocation.office,
+    locationType: null,
     siteLocation: '',
-    location: TechLocation.office,
+    location: null,
     isSubmitting: false,
     submitSuccess: false,
     projectError: null,
